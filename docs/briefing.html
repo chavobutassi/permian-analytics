@@ -145,7 +145,7 @@
 
   <section class="chapter reveal"><div class="wrap">
     <span class="num">02 · THE EFFICIENCY</span>
-    <h2>More oil, from fewer rigs.</h2>
+    <h2>More oil from fewer rigs, over the long run.</h2>
     <p class="prose">The story of modern shale is efficiency. Longer laterals, better completions, and smarter targeting mean operators pull more barrels from each rig every year. The proof is in how two lines move relative to each other.</p>
     <div class="stat">
       <div><div class="v" id="s-rigs">—</div><div class="l">Active rigs</div></div>
@@ -244,10 +244,13 @@
     html('d-scale','Crude sits at '+b(num(crude.v,1)+' M bbl/d')+
       (crudeY!=null?', '+b(pct(crudeY))+' over the year — the trend is still up.':'.'));
   if(rigsY!=null && crudeY!=null){
-    var decoupled = (rigsY<0 && crudeY>-0.5);
-    html('d-eff','Rigs are '+b(pct(rigsY))+' while crude is '+b(pct(crudeY))+'. '+
-      (decoupled?'Output is decoupling from rig count — that is efficiency, not luck.'
-                :'Activity and output are moving in step this year.'));
+    var pk=0; for(var j=1;j<=idxHist;j++){ if((rows[j].active_rigs||0)>(rows[pk].active_rigs||0)) pk=j; }
+    var longRun='Long run: since the rig peak ('+x[pk].slice(0,7)+'), rigs are '+
+      b(pct((rigs.v/rows[pk].active_rigs-1)*100))+' and crude is '+b(pct((crude.v/rows[pk].crude_oil_prod-1)*100))+'. ';
+    var shortRun='Last 12 months: rigs '+b(pct(rigsY))+', crude '+b(pct(crudeY))+
+      (rigsY>crudeY?' — rigs grew faster than output, so this year alone does not show an efficiency gain.'
+                   :' — output grew faster than the rig count.');
+    html('d-eff',longRun+shortRun);
   }
   if(net.v!=null && dec.v!=null)
     html('d-engine','Net stands at '+b(num(net.v,0)+' k bbl/d')+'. New wells are '+
@@ -255,9 +258,11 @@
       b(num(Math.abs(dec.v),0)+' k bbl/d')+'.');
   if(duc.v!=null && dr.v!=null && cp.v!=null){
     var building = dr.v>cp.v;
-    html('d-duc','Inventory is at '+b(num(duc.v,0)+' wells')+'. Drilling ('+b(num(dr.v,0))+
-      '/mo) is '+(building?'outpacing':'trailing')+' completions ('+b(num(cp.v,0))+'/mo), so the buffer is '+
-      (building?'building.':'drawing down.'));
+    var ducY=yoyv('ducs');
+    html('d-duc','Inventory is at '+b(num(duc.v,0)+' wells')+
+      (ducY!=null?', '+b(pct(ducY))+' over 12 months':'')+'. In the latest month, drilling ('+b(num(dr.v,0))+
+      '/mo) '+(building?'outpaced':'trailed')+' completions ('+b(num(cp.v,0))+'/mo), so the buffer '+
+      (building?'grew.':'shrank.'));
   }
 
   // ---- charts ----

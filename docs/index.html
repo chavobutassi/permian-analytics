@@ -71,6 +71,16 @@
   .chart{width:100%;height:300px}
   .chart.tall{height:360px}
 
+  .sowhat{padding-bottom:24px}
+  .sowhat h2{font-family:Archivo,sans-serif;color:var(--navy);font-size:21px;margin:4px 0 4px}
+  .sw-lede{color:var(--muted);margin:0 0 14px;max-width:80ch}
+  .sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1000px){.sw-grid{grid-template-columns:1fr}}
+  .sw{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:10px;padding:14px 16px}
+  .sw h3{font-family:Archivo,sans-serif;color:var(--navy);font-size:15px;margin:0 0 8px}
+  .sw dl{margin:0}
+  .sw dt{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-top:10px}
+  .sw dd{margin:2px 0 0}
   footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:18px 0 40px;line-height:1.7}
   footer b{color:var(--ink)} footer a{color:var(--navy)}
   footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
@@ -128,7 +138,7 @@
       <div id="c-prod" class="chart tall"></div>
     </div>
     <div class="panel">
-      <div class="h"><h3>Efficiency: rigs vs. output</h3><span class="sub">Rigs (left) · crude (right) — fewer rigs, more output</span></div>
+      <div class="h"><h3>Efficiency: rigs vs. output</h3><span class="sub">Rigs (left) · crude (right) — long-run efficiency; recent months can differ</span></div>
       <div id="c-eff" class="chart"></div>
     </div>
     <div class="panel">
@@ -140,18 +150,25 @@
       <div id="c-duc" class="chart"></div>
     </div>
     <div class="panel wide">
-      <div class="h"><h3>Production economics: price vs. drilling</h3><span class="sub">WTI spot (left) · active rigs (right) · Permian breakeven band shaded — as price nears breakeven, drilling cools</span></div>
+      <div class="h"><h3>Production economics: price vs. drilling</h3><span class="sub">WTI spot (left) · active rigs (right) · reference line: Q1 2026 new-well breakeven (not a historical series)</span></div>
       <div id="c-econ" class="chart"></div>
     </div>
   </section>
 
+  <section class="sowhat" aria-labelledby="sw-title">
+    <h2 id="sw-title">So what? Three variables, read for decisions</h2>
+    <p class="sw-lede">Each card separates what the data shows from what is still a hypothesis. Figures recalculate from the latest actual month. Alert levels are the author's own working thresholds. Not investment advice.</p>
+    <div class="sw-grid" id="sw"></div>
+  </section>
+
   <footer>
-    <b>Source:</b> U.S. Energy Information Administration — Short-Term Energy Outlook (STEO), via EIA API v2. Monthly, basin/region granularity; values past the latest actual month are EIA forecasts (shaded). Crude &amp; tight oil in million bbl/day; new-well and base-change series in thousand bbl/day; gas in Bcf/day. WTI spot price in US$/bbl (EIA STEO); Permian breakeven from the Dallas Fed Energy Survey. Built with Python (automated ETL) and Plotly.
+    <b>Source:</b> U.S. Energy Information Administration — Short-Term Energy Outlook (STEO), via EIA API v2. Monthly, basin/region granularity; values past the latest actual month are EIA forecasts (shaded). Crude &amp; tight oil in million bbl/day; new-well and base-change series in thousand bbl/day; gas in Bcf/day. WTI spot price in US$/bbl (EIA STEO); Permian new-well breakeven ($67) from the <a href="https://www.dallasfed.org/research/surveys/des/2026/2601">Dallas Fed Energy Survey, Q1 2026</a>. Built with Python (automated ETL) and Plotly.
     <div class="sig"><img src="logo-primary.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
   </footer>
 </div>
 
 <script src="data.js"></script>
+<script src="sowhat.js"></script>
 <script>
 (function(){
   if(!window.PERMIAN){document.getElementById('kpis').innerHTML='<p>data.js not found — run export_web.py.</p>';return;}
@@ -182,9 +199,11 @@
     {k:'net_oil_change',l:'Net oil change',u:'k bbl/d',d:0,c:'oil'}
   ];
   document.getElementById('kpis').innerHTML=defs.map(function(dd){
-    var l=lastHist(dd.k),y=yoyv(dd.k);
+    var l=lastHist(dd.k),abs=dd.k==='net_oil_change',y;
+    // net change can cross zero, so a percentage is meaningless: show the difference
+    if(abs){y=(l.i<12||rows[l.i-12][dd.k]==null)?null:l.v-rows[l.i-12][dd.k];}else{y=yoyv(dd.k);}
     var cls=y==null?'flat':(y>0.05?'up':(y<-0.05?'down':'flat'));
-    var yt=y==null?'—':(y>0?'▲ ':(y<0?'▼ ':''))+Math.abs(y).toFixed(1)+'% y/y';
+    var yt=y==null?'—':(y>0?'▲ ':(y<0?'▼ ':''))+Math.abs(y).toFixed(abs?0:1)+(abs?' k bbl/d y/y':'% y/y');
     return '<div class="kpi '+dd.c+'"><div class="l">'+dd.l+'</div>'+
       '<div class="v">'+num(l.v,dd.d)+'</div><div class="u">'+dd.u+'</div>'+
       '<div class="y '+cls+'">'+yt+'</div></div>';
@@ -283,11 +302,11 @@
     var v=view(),vx=X(v);
     var lay=baseLayout(vx,'WTI ($/bbl)',{yaxis2:{title:{text:'Active rigs',font:{size:11}},overlaying:'y',side:'right',gridcolor:'rgba(0,0,0,0)',zeroline:false}});
     lay.shapes=(lay.shapes||[]).concat([
-      {type:'rect',xref:'paper',yref:'y',x0:0,x1:1,y0:61,y1:62,fillcolor:DEC,opacity:0.10,line:{width:0}},
-      {type:'line',xref:'paper',yref:'y',x0:0,x1:1,y0:61.5,y1:61.5,line:{color:DEC,width:1,dash:'dot'}}
+      {type:'rect',xref:'paper',yref:'y',x0:0,x1:1,y0:66.5,y1:67.5,fillcolor:DEC,opacity:0.10,line:{width:0}},
+      {type:'line',xref:'paper',yref:'y',x0:0,x1:1,y0:67,y1:67,line:{color:DEC,width:1,dash:'dot'}}
     ]);
     lay.annotations=(lay.annotations||[]).concat([
-      {x:0,y:62,xref:'paper',yref:'y',xanchor:'left',yanchor:'bottom',text:'Permian breakeven ≈ $61–62 (Dallas Fed)',showarrow:false,font:{size:10,color:DEC,family:'IBM Plex Mono,monospace'}}
+      {x:0,y:67.5,xref:'paper',yref:'y',xanchor:'left',yanchor:'bottom',text:'Permian new-well breakeven $67 (Dallas Fed, Q1 2026)',showarrow:false,font:{size:10,color:DEC,family:'IBM Plex Mono,monospace'}}
     ]);
     Plotly.react('c-econ',[
       {x:vx,y:C(v,'wti'),name:'WTI spot',mode:'lines',line:{color:NAVY,width:2.4},connectgaps:false,hovertemplate:HT('$/bbl',0)},

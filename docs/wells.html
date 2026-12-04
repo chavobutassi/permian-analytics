@@ -101,7 +101,7 @@
     <div class="note" id="note"></div>
 
     <footer>
-      <b>Source:</b> FracFocus chemical-disclosure registry (public). Each record is a hydraulically-fractured well with real surface coordinates, operator, county and job date. This view is <b>well count and location</b>, not production volume; per-well production and decline curves come from state regulators (Texas RRC / New Mexico OCD) in a later phase. Satellite imagery © Esri, Maxar, Earthstar Geographics. Built with Python (automated ETL) and Plotly.
+      <b>Source:</b> FracFocus chemical-disclosure registry (public). Each record is a hydraulically-fractured well with real surface coordinates, operator, county and job date. This view is <b>well count and location</b>, not production volume; per-well production and decline curves come from state regulators (Texas RRC / New Mexico OCD) in a later phase. Basemaps © Esri and its data providers (light gray canvas; satellite imagery © Esri, Maxar, Earthstar Geographics). Built with Python (automated ETL) and Plotly.
       <div class="sig"><img src="logo-primary.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
     </footer>
   </div>
@@ -131,8 +131,12 @@
   // ---- basemaps (Esri raster tiles, no token needed) ----
   var ESRI_IMG='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   var ESRI_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+  var ESRI_GRAY='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  var ESRI_GRAY_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
   var BASEMAPS={
-    light:{style:'carto-positron',layers:[]},
+    light:{style:'white-bg',layers:[
+      {sourcetype:'raster',source:[ESRI_GRAY],below:'traces'},
+      {sourcetype:'raster',source:[ESRI_GRAY_REF],below:'traces'}]},
     satellite:{style:'white-bg',layers:[{sourcetype:'raster',source:[ESRI_IMG],below:'traces'}]},
     hybrid:{style:'white-bg',layers:[
       {sourcetype:'raster',source:[ESRI_IMG],below:'traces'},
