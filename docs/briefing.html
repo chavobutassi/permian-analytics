@@ -130,7 +130,7 @@
 <section class="hero"><div class="wrap">
   <p class="kicker">Energy Intelligence Briefing</p>
   <h1 class="display">America's oil engine doesn't idle.</h1>
-  <p class="lede">The Permian Basin produces about <b id="h-crude">6.6</b> million barrels of crude a day — roughly <b><span id="share">48</span>% of all U.S. crude</b>. This briefing reads that number the way a data analyst would: not as a single figure, but as a system you can watch, question, and draw conclusions from — chart by chart.</p>
+  <p class="lede">The Permian Basin produces about <b id="h-crude">6.9</b> million barrels of crude a day — roughly <b><span id="share">50</span>% of all U.S. crude</b>. This briefing reads that number the way a data analyst would: not as a single figure, but as a system you can watch, question, and draw conclusions from — chart by chart.</p>
   <div class="herofig">
     <div id="c-hero" class="chart" style="height:clamp(280px,44vw,320px)"></div>
     <div class="cap">Permian crude oil production, monthly. Shaded region = EIA forecast.</div>
@@ -146,7 +146,7 @@
     <div class="stat">
       <div><div class="v" id="s-crude">—</div><div class="l">Crude oil · M bbl/d</div></div>
       <div><div class="v" id="s-tight">—</div><div class="l">Tight oil · M bbl/d</div></div>
-      <div><div class="v">~<span id="share2">48</span>%</div><div class="l">of U.S. crude (EIA)</div></div>
+      <div><div class="v">~<span id="share2">50</span>%</div><div class="l">of U.S. crude (EIA)</div></div>
     </div>
     <figure><div id="c-oil" class="chart"></div>
       <figcaption>Regional crude and tight-oil production. Forecast shaded.</figcaption></figure>
@@ -185,7 +185,7 @@
     <figure><div id="c-dec" class="chart"></div>
       <figcaption>New-well additions (+) vs. base decline (−), with the net line.</figcaption></figure>
     <div class="read">
-      <div class="line"><span class="tag look">Read the chart</span><p>Green bars are what new wells add; red bars are what the existing base loses. Track the navy net line against the zero baseline — above zero, the basin grows; below, it shrinks.</p></div>
+      <div class="line"><span class="tag look">Read the chart</span><p>Teal bars are what new wells add; red bars are what the existing base loses. Track the navy net line against the zero baseline — above zero, the basin grows; below, it shrinks.</p></div>
       <div class="line"><span class="tag out">The data shows</span><p id="d-engine">—</p></div>
     </div>
   </div></section>
@@ -213,7 +213,7 @@
   <h2>Why this reading matters.</h2>
   <p>Energy independence and the resilience of critical infrastructure are national priorities for the United States. Faster, more transparent, reproducible production analytics — built on the same public data operators and regulators rely on — support better decisions on resource allocation, transport capacity, and supply continuity. Benefits that reach well beyond any single company.</p>
   <p style="margin-top:14px">Every figure here is generated automatically from official data: no manual downloads, no cherry-picked windows. The same pipeline can be pointed at any U.S. basin.</p>
-  <p class="method"><b style="color:#c8d4de">Method.</b> Source: U.S. Energy Information Administration, Short-Term Energy Outlook (STEO), via the EIA API v2. Monthly, basin/region granularity; values past the latest actual month are EIA forecasts (shaded). Crude &amp; tight oil in million bbl/day; new-well and base-change series in thousand bbl/day. Well-level decline curves, water cut, and gas-oil ratio require well-level data (Texas RRC / New Mexico OCD) and are out of scope at this granularity. Built with Python (ETL) and Plotly. Visits are measured with PostHog, without cookies or session recording.</p>
+  <p class="method"><b style="color:#c8d4de">Method.</b> Source: U.S. Energy Information Administration, Short-Term Energy Outlook (STEO), via the EIA API v2. Monthly, basin/region granularity; values past the latest actual month are EIA forecasts (shaded). Recent months are EIA estimates and can be revised. Crude &amp; tight oil in million bbl/day; new-well and base-change series in thousand bbl/day. Well-level decline curves, water cut, and gas-oil ratio require well-level data (Texas RRC / New Mexico OCD) and are out of scope at this granularity. Built with Python (ETL) and Plotly. Visits are measured with PostHog, without cookies or session recording.</p>
   <p class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">Claudio Julián Butassi
     <span>Energy &amp; Data Analytics · github.com/chavobutassi</span></p>
 </div></section>
@@ -255,7 +255,7 @@
   // ---- "The data shows" — deduced conclusions ----
   if(crude.v!=null)
     html('d-scale','Crude sits at '+b(num(crude.v,1)+' M bbl/d')+
-      (crudeY!=null?', '+b(pct(crudeY))+' over the year — the trend is still up.':'.'));
+      (crudeY!=null?', '+b(pct(crudeY))+' over the year'+(crudeY>0?' — higher than a year earlier.':' — not higher than a year earlier.'):'.'));
   if(rigsY!=null && crudeY!=null){
     var pk=0; for(var j=1;j<=idxHist;j++){ if((rows[j].active_rigs||0)>(rows[pk].active_rigs||0)) pk=j; }
     var longRun='Long run: since the rig peak ('+x[pk].slice(0,7)+'), rigs are '+

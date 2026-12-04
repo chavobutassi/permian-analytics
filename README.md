@@ -12,11 +12,11 @@
 
 Energy is one of the **16 critical-infrastructure sectors** identified by the U.S. Cybersecurity and Infrastructure Security Agency (CISA) — a sector whose reliability underpins nearly every other. The Permian Basin, spanning West Texas and New Mexico, is its single largest contributor: its shale and tight formations produce roughly **<!--CRUDE-->6.9<!--/CRUDE--> million barrels of crude oil per day — about <!--SHARE_PCT-->50<!--/SHARE_PCT-->% of total U.S. crude output** (EIA Short-Term Energy Outlook). This figure is **recomputed from EIA data on every weekly refresh** (Permian crude ÷ total U.S. crude), so it tracks the basin's real share over time rather than a fixed number.
 
-Keeping critical-infrastructure data **ingested, validated, and visualized reproducibly** — with no manual steps and a clear trail back to the source — is what lets operators, regulators, and analysts make faster, better-informed decisions on resource allocation, transport capacity, and supply continuity. This project demonstrates that capability end to end on a critical-infrastructure dataset: it pulls official data straight from the EIA API, models basin dynamics, validates the series, and publishes an automatically refreshed dashboard.
+Keeping critical-infrastructure data **ingested, checked, and visualized reproducibly** — with no manual steps and a clear trail back to the source — is what lets operators, regulators, and analysts make faster, better-informed decisions on resource allocation, transport capacity, and supply continuity. This project demonstrates that capability end to end on a critical-infrastructure dataset: it pulls official data straight from the EIA API, models basin dynamics, runs basic quality checks (coverage, missing values, ranges), and publishes an automatically refreshed dashboard.
 
 ### Relevance to my proposed endeavor
 
-This project is a public demonstration of the data methods behind my proposed U.S. endeavor: **organizing large external datasets, checking their consistency, and presenting the results through accessible, decision-ready interfaces**, refreshed automatically and traceable to the source. The subject here is energy production, but the pipeline itself — ingest → validate → visualize, on a schedule — is the same one I apply to operational-readiness and asset/resource data for the infrastructure operators, security providers, and field-service organizations my endeavor serves. Its companion project, [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics), carries the same approach further into explicit asset-register and model (IFC) data validation.
+This project is a public demonstration of the data methods behind my proposed U.S. endeavor: **organizing large external datasets, checking their consistency, and presenting the results through accessible, decision-ready interfaces**, refreshed automatically and traceable to the source. The subject here is energy production, but the pipeline itself — ingest → check → visualize, on a schedule — is the same one I apply to operational-readiness and asset/resource data for the infrastructure operators, security providers, and field-service organizations my endeavor serves. Its companion project, [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics), carries the same approach further into explicit asset-register and model (IFC) data validation.
 
 ## What it does
 
@@ -27,24 +27,28 @@ This project is a public demonstration of the data methods behind my proposed U.
 
 ## Data source
 
-All data comes from the **EIA Short-Term Energy Outlook (STEO)**, accessed programmatically through the [EIA API v2](https://www.eia.gov/opendata/) — no manual downloads. Fifteen Permian series are used, including crude oil production (`COPRPM`), tight oil and shale gas by formation (`TOPRPM`, `SNGPRPM`), active rigs (`RIGSPM`), DUC inventory (`DUCSPM`), and new-well / existing-well production changes (`CONWPM`, `COEOPPM`).
+All data comes from the **EIA Short-Term Energy Outlook (STEO)**, accessed programmatically through the [EIA API v2](https://www.eia.gov/opendata/) — no manual downloads. Seventeen series are used (Permian series plus U.S. total crude and the WTI price), including crude oil production (`COPRPM`), tight oil and shale gas by formation (`TOPRPM`, `SNGPRPM`), active rigs (`RIGSPM`), DUC inventory (`DUCSPM`), and new-well / existing-well production changes (`CONWPM`, `COEOPPM`). Recent months are EIA estimates and can be revised; the DUC count is derived by EIA from rig, drilling and completion estimates.
 
 ## Methodology & scope
 
 - Data is **monthly, at basin/region granularity**. Values beyond the latest actual month are **EIA forecasts** (shaded in the dashboard).
 - Units: crude and tight oil in **million bbl/day**; new-well and base-change series in **thousand bbl/day**; gas in **Bcf/day**.
 - A note on scope: at basin granularity, well-level **decline-curve modeling (Arps), water cut, and gas-oil ratio are not available** — those require well-level data (Texas Railroad Commission / New Mexico OCD) and are planned for a v2. At this level, base decline is represented in aggregate via the existing-well production-change series.
-- "Permian by formation" (~6.0 Mbbl/d) and "geographic Permian region" (~6.6 Mbbl/d) are distinct EIA series; this project is consistent about which it uses.
+- "Permian by formation" (~6.2 Mbbl/d) and "geographic Permian region" (~6.9 Mbbl/d) are distinct EIA series; this project is consistent about which it uses.
 
 ## How it works
 
 ```
 explore_eia.py   →  discovers the Permian series available in the EIA API
-etl.py           →  extracts the 15 series (with caching) → data/processed/permian.csv
+etl.py           →  extracts the 17 series (with caching) → data/processed/permian.csv
 analysis.py      →  KPIs + charts (PNG) for quick inspection
 export_web.py    →  writes docs/data.js for the dashboard
 docs/index.html  →  self-contained Plotly dashboard (GitHub Pages)
 ```
+
+## Automation
+
+A GitHub Actions workflow refreshes the data every Monday and commits the result. The Dallas Fed breakeven price is a survey figure updated by hand once a year. The wells map (FracFocus) is a manual snapshot.
 
 ## Run it yourself
 
@@ -66,7 +70,6 @@ The `.env` file holds the API key and is excluded from version control via `.git
 ## Roadmap
 
 - **v2 — well-level analytics:** integrate Texas RRC and New Mexico OCD data for true per-well decline curves, water cut, and GOR.
-- **Automation:** weekly refresh via GitHub Actions (CI/CD) to keep the dashboard current with no manual steps.
 
 ## Tech stack
 
