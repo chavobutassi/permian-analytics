@@ -76,7 +76,7 @@
   <div class="wrap">
     <section class="hero">
       <h1>Permian Wells — the real footprint</h1>
-      <p class="lede">Every hydraulically-fractured well disclosed in the Permian Basin — <b id="h-n">—</b> wells with real coordinates, mapped by density, ranked by operator. Source: the public <b>FracFocus</b> chemical-disclosure registry.</p>
+      <p class="lede">Hydraulically fractured wells disclosed in 26 Permian counties (24 in Texas, 2 in New Mexico) — <b id="h-n">—</b> wells with coordinates, mapped by density, ranked by operator. Source: the public <b>FracFocus</b> chemical-disclosure registry, snapshot built September 2026.</p>
     </section>
 
     <section class="kpis" id="kpis"></section>
@@ -98,11 +98,11 @@
 
     <section class="grid">
       <div class="panel">
-        <h3>Top operators</h3><div class="sub">By number of fractured wells</div>
+        <h3>Top operators</h3><div class="sub">By number of fractured wells · names as reported; mergers and name variants not combined</div>
         <div id="c-ops" class="chart"></div>
       </div>
       <div class="panel">
-        <h3>Wells fractured per year</h3><div class="sub">Drilling-completion activity over time</div>
+        <h3>Wells fractured per year</h3><div class="sub">By disclosed job date · 2010 and 2026 are partial years</div>
         <div id="c-year" class="chart"></div>
       </div>
       <div class="panel wide">
@@ -216,9 +216,9 @@
      xaxis:{gridcolor:'#eaeef2',title:{text:'wells',font:{size:11}}},yaxis:{automargin:true}},cfg);
 
   document.getElementById('note').innerHTML =
-    'The map bins all '+n(D.kpis.total_wells)+' wells into ~5 km cells, so it shows the true drilling footprint rather than a sample. '+
+    'The map bins all '+n(D.kpis.total_wells)+' wells into ~5 km cells, so it shows the full set of disclosed wells in those counties rather than a sample. '+
     'Switch the basemap to <b>Satellite</b> or <b>Hybrid</b> to see the wells over real terrain. '+
-    '<b>What this proves:</b> a repeatable pipeline turning a large public dataset into a verifiable map and operator ranking — location and activity, not production.';
+    '<b>What this shows:</b> a repeatable pipeline turning a large public dataset into a verifiable map and operator ranking — location and activity, not production.';
 })();
 </script>
 </body>

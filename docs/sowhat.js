@@ -17,9 +17,10 @@
   function corr(a,b){var m=a.length,ma=0,mb=0,s=0,va=0,vb=0,i;for(i=0;i<m;i++){ma+=a[i]/m;mb+=b[i]/m;}
     for(i=0;i<m;i++){s+=(a[i]-ma)*(b[i]-mb);va+=Math.pow(a[i]-ma,2);vb+=Math.pow(b[i]-mb,2);}return s/Math.sqrt(va*vb);}
   function yy(k,i){return (i<12||rows[i][k]==null||rows[i-12][k]==null)?null:rows[i][k]/rows[i-12][k]-1;}
-  function bestLag(since){var best=null;for(var L=0;L<=12;L++){var a=[],b=[];for(var i=12;i<=end;i++){
+  function bestLag(since){var best=null,all=[];for(var L=0;L<=12;L++){var a=[],b=[];for(var i=12;i<=end;i++){
       if(rows[i].period<since||i-L<12)continue;var x=yy('active_rigs',i-L),y=yy('crude_oil_prod',i);if(x!=null&&y!=null){a.push(x);b.push(y);}}
-    if(a.length>24){var r=corr(a,b);if(!best||r>best.r)best={lag:L,r:r};}}return best;}
+    if(a.length>24){var r=corr(a,b);all.push({lag:L,r:r});if(!best||r>best.r)best={lag:L,r:r};}}
+    if(best){var near=all.filter(function(o){return best.r-o.r<=0.02;}).map(function(o){return o.lag;});best.lo=Math.min.apply(null,near);best.hi=Math.max.apply(null,near);}return best;}
 
   function card(title,f){
     var keys=['Measure','Source and status','Change','Hypothesis','Knock-on effect','Decision it informs','What would change my view'];
@@ -33,7 +34,7 @@
     'Average number of rigs drilling in the Permian during the month.',
     actual,
     n(cur.active_rigs)+' rigs: '+sg(cur.active_rigs-prevM.active_rigs)+' vs. prior month, '+pc(cur.active_rigs,prevY.active_rigs)+' vs. a year earlier. Crude: '+pc(cur.crude_oil_prod,prevY.crude_oil_prod)+' over the same year.',
-    'Rig changes reach output with a delay, because wells must be drilled and then completed.'+(lag?' Since 2022, year-on-year rig changes line up best with crude changes '+lag.lag+' months later (r = '+lag.r.toFixed(2)+'). This is a correlation on overlapping periods, not proof of cause.':''),
+    'Rig changes reach output with a delay, because wells must be drilled and then completed.'+(lag?' Since 2022, year-on-year rig changes line up best with crude changes '+lag.lag+' months later (r = '+lag.r.toFixed(2)+')'+(lag.hi>lag.lo?'; lags of '+lag.lo+' to '+lag.hi+' months are nearly as strong':'')+'. This is a correlation on overlapping periods, not proof of cause.':''),
     'More rigs add to wells drilled first, then to completions or to the uncompleted inventory.',
     'A service company can test its crew and equipment plan for the coming months against this trend.',
     'Three monthly declines in a row. Current run of declines: '+down+'.'
