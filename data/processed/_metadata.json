@@ -1,11 +1,11 @@
 {
-  "generado_en": "2026-12-08T01:05:19+00:00",
+  "generado_en": "2026-12-08T19:09:53+00:00",
   "fuente": "EIA API v2 — Short-Term Energy Outlook (STEO)",
   "series": 17,
   "filas": 168,
   "periodo_min": "2014-01",
   "periodo_max": "2027-12",
-  "ultimo_mes_real": "2026-10",
+  "ultimo_mes_real": "2026-11",
   "unidades": {
     "crude_oil_prod": "M bbl/d",
     "us_crude_prod": "M bbl/d",
@@ -35,7 +35,7 @@
       "cobertura_pct": 100.0,
       "nulos": 0,
       "min": 1.497,
-      "max": 7.317
+      "max": 7.21
     },
     {
       "columna": "us_crude_prod",
@@ -44,25 +44,25 @@
       "cobertura_pct": 100.0,
       "nulos": 0,
       "min": 8.072,
-      "max": 14.552
+      "max": 14.36
     },
     {
       "columna": "tight_oil_prod",
       "unidad": "M bbl/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 0.649,
-      "max": 6.18
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 0.646,
+      "max": 6.175
     },
     {
       "columna": "shale_gas_prod",
       "unidad": "Bcf/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 1.711,
-      "max": 24.691
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 1.701,
+      "max": 24.615
     },
     {
       "columna": "gas_marketed_prod",
@@ -71,106 +71,106 @@
       "cobertura_pct": 100.0,
       "nulos": 0,
       "min": 4.824,
-      "max": 33.642
+      "max": 34.252
     },
     {
       "columna": "active_rigs",
       "unidad": "rigs",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
       "min": 122.75,
       "max": 565.0
     },
     {
       "columna": "new_wells_drilled",
       "unidad": "pozos/mes",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 151.0,
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 152.0,
       "max": 722.0
     },
     {
       "columna": "new_wells_completed",
       "unidad": "pozos/mes",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
       "min": 84.0,
       "max": 671.0
     },
     {
       "columna": "wells_drilled_per_rig",
       "unidad": "pozos/rig",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 1.041,
-      "max": 1.897
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 1.044,
+      "max": 1.909
     },
     {
       "columna": "ducs",
       "unidad": "pozos",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
       "min": 665.0,
-      "max": 4681.0
+      "max": 4707.0
     },
     {
       "columna": "newwell_oil_prod",
       "unidad": "k bbl/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 87.156,
-      "max": 508.199
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 87.354,
+      "max": 506.824
     },
     {
       "columna": "newwell_oil_per_rig",
       "unidad": "k bbl/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
       "min": 0.189,
       "max": 2.007
     },
     {
       "columna": "existing_oil_change",
       "unidad": "k bbl/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": -483.948,
-      "max": -64.25
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": -486.346,
+      "max": -64.439
     },
     {
       "columna": "newwell_gas_prod",
       "unidad": "MMcf/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 156.911,
-      "max": 997.167
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 157.161,
+      "max": 997.712
     },
     {
       "columna": "newwell_gas_per_rig",
       "unidad": "MMcf/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 0.357,
-      "max": 3.887
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 0.356,
+      "max": 3.856
     },
     {
       "columna": "existing_gas_change",
       "unidad": "MMcf/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": -879.015,
-      "max": -73.885
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": -881.376,
+      "max": -72.233
     },
     {
       "columna": "wti",
@@ -184,20 +184,20 @@
     {
       "columna": "completion_ratio",
       "unidad": "ratio",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": 0.409,
-      "max": 1.899
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": 0.407,
+      "max": 1.888
     },
     {
       "columna": "net_oil_change",
       "unidad": "k bbl/d",
-      "filas": 154,
-      "cobertura_pct": 91.7,
-      "nulos": 14,
-      "min": -89.569,
-      "max": 103.492
+      "filas": 155,
+      "cobertura_pct": 92.3,
+      "nulos": 13,
+      "min": -89.553,
+      "max": 103.493
     }
   ]
 }
