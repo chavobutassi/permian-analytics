@@ -1,0 +1,42 @@
+{
+  "vaca_muerta": {
+    "label": "Vaca Muerta",
+    "country": "Argentina",
+    "project": "Vaca Muerta Analytics",
+    "project_url": "https://github.com/chavobutassi/vaca-muerta-analytics",
+    "dashboard_url": "https://chavobutassi.github.io/vaca-muerta-analytics/",
+    "source": "Secretaría de Energía de la Nación (Argentina), well-level production (Capítulo IV), datos.energia.gob.ar",
+    "base_url": "https://raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/",
+    "files": {
+      "production": "01_vm_produccion_mensual.csv",
+      "new_wells": "06_vm_nuevos_pozos.csv",
+      "metadata": "_metadata.json"
+    },
+    "provisional_months": 3,
+    "stale_days": 150,
+    "new_wells_from": "2012-01"
+  },
+  "permian": {
+    "label": "Permian",
+    "country": "United States",
+    "project": "Permian Analytics",
+    "project_url": "https://github.com/chavobutassi/permian-analytics",
+    "dashboard_url": "https://chavobutassi.github.io/permian-analytics/",
+    "source": "U.S. Energy Information Administration, Short-Term Energy Outlook (STEO), EIA API v2"
+  },
+  "comparison": {
+    "from": "2014-01",
+    "index_base_year": 2019,
+    "cagr_years": 5
+  },
+  "units": {
+    "bbl_per_m3": 6.2898,
+    "ft3_per_m3": 35.3147
+  },
+  "plausibility": {
+    "vm_oil_kbd": [20, 3000],
+    "vm_gas_bcfd": [0.05, 20],
+    "jump_pct": 50,
+    "jump_min_oil_kbd": 50
+  }
+}

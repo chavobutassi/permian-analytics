@@ -58,12 +58,12 @@ def test_module_scripts_are_covered():
 
 @pytest.mark.parametrize("page", PAGES)
 def test_pages_share_identity(page):
-    """All pages load the shared stylesheet and the same four-item navigation."""
+    """All pages load the shared stylesheet and the same five-item navigation."""
     html = (ROOT / "docs" / page).read_text(encoding="utf-8")
     assert 'href="site.css"' in html
     assert 'class="site-hd"' in html
     nav = re.search(r'<nav class="pagenav">(.*?)</nav>', html, re.S)
     assert nav, "missing page navigation"
     links = re.findall(r'href="([^"]+)"', nav.group(1))
-    assert links == ["index.html", "briefing.html", "wells.html", "diorama.html"]
+    assert links == ["index.html", "briefing.html", "wells.html", "diorama.html", "compare.html"]
     assert len(re.findall(r'class="active"', nav.group(1))) == 1

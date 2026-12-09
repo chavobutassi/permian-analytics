@@ -829,7 +829,12 @@ def fingerprint(df: pd.DataFrame) -> str:
     d = df[cols].copy()
     d["period"] = pd.to_datetime(d["period"]).dt.strftime("%Y-%m")
     d = d.sort_values("period")
-    payload = d.round(6).to_csv(index=False, na_rep="")
+    # Two-step rounding: CSV parsers in different pandas versions can return doubles that
+    # differ by 1 ULP; rounding to 9 decimals first collapses that before the 6-decimal cut,
+    # so the same CSV gives the same fingerprint in CI and locally.
+    num = d.columns.drop("period")
+    d[num] = d[num].astype(float).round(9).round(6)
+    payload = d.to_csv(index=False, na_rep="")
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
 

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permian vs Vaca Muerta — International Shale Comparison</title>
+<meta name="description" content="Production, productivity, history, drilling activity and trends of the Permian Basin (EIA) and Vaca Muerta (Argentina), compared on a documented common basis.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/compare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Permian vs Vaca Muerta — International Shale Comparison">
+<meta property="og:description" content="Two shale basins, two official sources, one documented comparison: production, productivity, drilling activity and trends.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/compare.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<style>
+  :root{
+    --bg:#07141c; --card:#0e2230; --card2:#112a3b; --border:#1c3a4d; --hair:#16303f;
+    --ink:#e8eef3; --muted:#8da4b5; --soft:#b9c9d6;
+    --pm:#f2a33a; --vm:#5db6f0; --pos:#4cc38a; --decline:#ef6b5f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--pm)}
+  .pm{color:var(--pm)}.vm{color:var(--vm)}
+
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .hero h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:86ch;margin:0}
+  .lede b{color:#fff;font-weight:600}
+  .status{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  .status b{color:var(--ink)}.status .warn{color:var(--pm);display:block;font-weight:600;margin-bottom:4px}
+
+  section.blk{padding:30px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--pm);font-weight:600}
+  .sec-h h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 14px;max-width:90ch}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.duo{grid-template-columns:1fr}}
+  .basin{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:12px;padding:16px 18px;border-top:3px solid var(--pm)}
+  .basin.v{border-top-color:var(--vm)}
+  .basin .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .basin h3{font-family:Archivo,sans-serif;font-size:20px;margin:0}
+  .basin .src{font-size:11.5px;color:var(--muted)}
+  .basin .src a{color:var(--soft)}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+  @media(max-width:520px){.kv{grid-template-columns:repeat(2,1fr)}}
+  .kv .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .kv .v{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;line-height:1.15;margin-top:4px}
+  .kv .p{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#6f8798}
+  .kv .p .f{color:var(--pm)}
+  .kv .na{color:#4d6677;font-size:15px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px 0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 14px 8px;min-width:0}
+  .panel.wide{grid-column:1 / -1}
+  .panel .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .panel h3{font-family:Archivo,sans-serif;font-size:15px;margin:0;color:#fff}
+  .panel .sub{font-size:12px;color:var(--muted)}
+  .chart{width:100%;height:320px}.chart.tall{height:400px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:var(--card2)}
+  .seg button{font:inherit;font-size:12.5px;padding:5px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--pm);color:#1a1205;font-weight:700}
+  .seg button:focus-visible{outline:2px solid var(--pm);outline-offset:1px}
+
+  .find{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .find li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--soft)}
+  .find li b{color:#fff}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 4px}
+  .tg{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;color:#8da4b5;background:rgba(141,164,181,.1)}
+  .tg.arithmetic{color:#bfe3fa;background:rgba(93,182,240,.12)}.tg.data_caveat{color:#a6efe4;background:rgba(52,195,176,.12)}
+  details.evd{margin-top:6px}
+  details.evd summary{cursor:pointer;font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .ev{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9fb4c3;margin:3px 0 0 2px;line-height:1.45}
+
+  .meth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.meth{grid-template-columns:1fr}}
+  .meth .panel{padding:16px 18px}
+  .meth h3{margin-bottom:8px}
+  .meth li,.meth p{color:var(--soft);font-size:13px}
+  .meth li b{color:#fff}
+  .meth ul{margin:0;padding-left:18px}.meth li{margin-bottom:6px}
+  .checks{list-style:none;padding:0!important;margin:0}
+  .checks li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--hair);margin:0}
+  .checks li:last-child{border-bottom:0}
+  .checks .s{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;min-width:38px}
+  .checks .s.pass{color:var(--pos)}.checks .s.warn{color:var(--pm)}.checks .s.fail{color:var(--decline)}
+  .checks .d{color:var(--muted);font-size:12px;display:block}
+  .tbl-wrap{overflow-x:auto}
+  table.f{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+  table.f td{padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td:first-child{color:#fff;font-weight:600}
+
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:22px}
+  footer b{color:var(--soft)}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="index.html">Dashboard</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html">3D diorama</a>
+    <a href="compare.html" class="active">Permian vs Vaca Muerta</a>
+  </div></nav>
+
+<header class="site-hd"><div class="wrap in">
+  <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+  <span class="live"><span class="dot"></span>Permian (EIA) through <b id="l-pm">—</b> · Vaca Muerta (SE Argentina) through <b id="l-vm">—</b> · input checks <b id="l-chk">—</b></span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">International comparison · Energy Analytics portfolio</p>
+    <h1>Permian vs Vaca Muerta</h1>
+    <p class="lede">The largest U.S. shale basin and Argentina's main unconventional play, side by side: <b>production</b>, <b>historical evolution</b>, <b>drilling activity</b>, <b>productivity ratios</b> and <b>trends</b>. Each basin comes from its own project and official source (<a href="index.html">Permian Analytics</a>, EIA STEO; <a href="https://chavobutassi.github.io/vaca-muerta-analytics/">Vaca Muerta Analytics</a>, Secretaría de Energía). Both are converted to the same units, and the places where their definitions differ are listed below, not hidden.</p>
+    <p class="status" id="status">intelligence data not loaded.</p>
+  </section>
+
+  <section class="blk" id="snapshot">
+    <div class="sec-h"><span class="n">01</span><h2>Side by side</h2></div>
+    <p class="sec-d">Each basin's latest month. Months flagged <span class="pm">est.</span> or <span class="pm">prov.</span> are recent and can be revised. A dash means the source has no comparable series.</p>
+    <div class="duo" id="duo"></div>
+  </section>
+
+  <section class="blk" id="production">
+    <div class="sec-h"><span class="n">02</span><h2>Production and historical evolution</h2></div>
+    <p class="sec-d">Monthly oil and gas in common units. Dotted segments are the flagged recent months. The logarithmic scale shows growth rates; the linear scale shows size.</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3>Oil production</h3><div class="sub">Thousand barrels per day · Permian crude incl. lease condensate · Vaca Muerta reported oil, from m³</div></div>
+        <div class="seg" id="oilscale" role="group" aria-label="Scale"><button data-s="log" class="on">Log</button><button data-s="linear">Linear</button></div></div>
+        <div id="c-oil" class="chart tall"></div></div>
+      <div class="panel"><div class="ph"><div><h3>Gas production</h3><div class="sub">Billion cubic feet per day · Permian marketed gas · Vaca Muerta reported gas</div></div></div>
+        <div id="c-gas" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3>Vaca Muerta as a share of the Permian</h3><div class="sub">Same month, oil and gas, % · months both basins report</div></div></div>
+        <div id="c-share" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="trends">
+    <div class="sec-h"><span class="n">03</span><h2>Trends</h2></div>
+    <p class="sec-d">Growth measured two ways: indexed to each basin's <span id="by">2019</span> average, and year on year.</p>
+    <div class="grid">
+      <div class="panel"><div class="ph"><div><h3>Oil, indexed</h3><div class="sub">Each basin's <span class="by">2019</span> average = 100</div></div></div><div id="c-index" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3>Oil, year on year</h3><div class="sub">% change vs the same month a year earlier</div></div></div><div id="c-yoy" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="activity">
+    <div class="sec-h"><span class="n">04</span><h2>Drilling activity</h2></div>
+    <p class="sec-d">Wells brought online, as a 12-month rolling total. Permian: EIA estimate of new wells completed. Vaca Muerta: wells by first month of reported production. The scales differ by about an order of magnitude, so each basin has its own axis.</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3>Wells brought online, last 12 months</h3><div class="sub">Permian left axis · Vaca Muerta right axis</div></div></div><div id="c-wells" class="chart"></div><p class="sub" id="spike-note" style="margin:4px 4px 8px"></p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="productivity">
+    <div class="sec-h"><span class="n">05</span><h2>Productivity ratios</h2></div>
+    <p class="sec-d">Two ratios that both sources allow. They relate whole-basin output to recent activity. They are not the output of individual new wells, which needs well-level data the EIA STEO does not publish.</p>
+    <div class="grid">
+      <div class="panel"><div class="ph"><div><h3>Oil output per well brought online</h3><div class="sub">12-month average oil ÷ wells brought online in those 12 months · b/d per well</div></div></div><div id="c-opw" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3>Net growth per well brought online</h3><div class="sub">Year-on-year change in 12-month average oil ÷ wells brought online that year · b/d per well</div></div></div><div id="c-net" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="findings">
+    <div class="sec-h"><span class="n">06</span><h2>What the data shows</h2></div>
+    <p class="sec-d">Generated from the data on each refresh. Every statement names its indicators and periods (open "Evidence"). They describe and compute; they do not explain causes or forecast.</p>
+    <ul class="find" id="find"></ul>
+  </section>
+
+  <section class="blk" id="method">
+    <div class="sec-h"><span class="n">07</span><h2>Comparability and method</h2></div>
+    <div class="meth">
+      <div class="panel"><h3>Where the sources differ</h3><ul id="caveats"></ul></div>
+      <div class="panel"><h3>Vaca Muerta input checks</h3><ul class="checks" id="checks"></ul><p id="run" style="margin:12px 0 0;font-size:12px;color:var(--muted)"></p></div>
+      <div class="panel" style="grid-column:1/-1"><h3>Definitions</h3>
+        <div class="tbl-wrap"><table class="f"><thead><tr><th>Measure</th><th>Permian</th><th>Vaca Muerta</th></tr></thead><tbody>
+          <tr><td>Source</td><td>EIA Short-Term Energy Outlook (API v2), regional series</td><td>Secretaría de Energía, Capítulo IV well-level production, via the Vaca Muerta Analytics pipeline</td></tr>
+          <tr><td>Oil</td><td>Crude oil incl. lease condensate, million b/d → ×1,000 kb/d</td><td>Reported oil, m³/month × 6.2898 bbl/m³ ÷ days in month ÷ 1,000 → kb/d</td></tr>
+          <tr><td>Gas</td><td>Marketed natural gas, Bcf/d</td><td>Reported gas, thousand m³/month × 1,000 × 35.3147 ft³/m³ ÷ days ÷ 10⁹ → Bcf/d</td></tr>
+          <tr><td>Wells brought online</td><td>New wells completed (EIA estimate)</td><td>Wells by first month with reported production (from 2012)</td></tr>
+          <tr><td>Rigs</td><td>Active rigs (EIA)</td><td>Not available in either project's data</td></tr>
+          <tr><td>Producing wells</td><td>Not in the EIA STEO</td><td>Wells reporting production in the month</td></tr>
+          <tr><td>Recent months</td><td>Latest 3 actual months flagged as estimates; forecast months excluded</td><td>Latest 3 months flagged as provisional</td></tr>
+          <tr><td>Refresh</td><td>Weekly (Mondays), EIA API</td><td>Weekly (Mondays) in the Vaca Muerta project; read here at each Permian refresh</td></tr>
+        </tbody></table></div></div>
+      <div class="panel" style="grid-column:1/-1"><h3>Guardrails</h3><ul id="guard"></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Sources:</b> U.S. Energy Information Administration, Short-Term Energy Outlook (via API v2); Secretaría de Energía de la Nación (Argentina), datos.energia.gob.ar, processed by <a href="https://github.com/chavobutassi/vaca-muerta-analytics">vaca-muerta-analytics</a>. Comparison built by <code>international.py</code>, refreshed with the weekly Permian pipeline. Visits are measured with PostHog, without cookies or session recording.
+    <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="international.js"></script>
+<script>
+(function(){
+  var I=window.PERMIAN_INTL;
+  function $(id){return document.getElementById(id);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function n(v,d){return v==null||isNaN(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function sg(v,d){return v==null?'—':(v>0?'+':(v<0?'−':''))+n(Math.abs(v),d);}
+  if(!I||!I.basins){ $('status').textContent='international.js not found: run international.py.'; return; }
+  var B=I.basins, P=B.permian, V=B.vaca_muerta, COL={permian:'#f2a33a',vaca_muerta:'#5db6f0'};
+
+  // ---- status ----
+  $('l-pm').textContent=P.latest; $('l-vm').textContent=V.latest;
+  $('l-chk').textContent=I.checks_status==='pass'?'✓ '+I.checks.length+'/'+I.checks.length+' passed':(I.checks_status==='warn'?'warnings':'failed');
+  document.querySelectorAll('.by').forEach(function(e){e.textContent=I.config.comparison.index_base_year;}); $('by').textContent=I.config.comparison.index_base_year;
+  var warn=[], la=I.last_attempt||{};
+  if(la.outcome&&la.outcome!=='published') warn.push('The last refresh attempt ('+esc(la.at)+') did not update this comparison: '+esc(la.reason)+'. Showing the last good version.');
+  var fpData=((window.PERMIAN||{}).meta||{}).data_fingerprint;
+  if(fpData&&I.fingerprints&&fpData!==I.fingerprints.permian) warn.push('Built from a different Permian data version than the dashboard (data '+esc(fpData)+', comparison '+esc(I.fingerprints.permian)+').');
+  $('status').innerHTML=warn.map(function(w){return '<span class="warn">'+w+'</span>';}).join('')+
+    'Latest month both report: <b>'+esc(I.common_latest)+'</b> · Permian flagged <b>'+(P.flagged?P.flagged.join(' to '):'none')+'</b> (estimate) · Vaca Muerta flagged <b>'+(V.flagged?V.flagged.join(' to '):'none')+'</b> (provisional) · built '+esc((I.generated_at||'').slice(0,10))+
+    ' · versions <span class="mono">'+esc(I.fingerprints.permian)+'</span> / <span class="mono">'+esc(I.fingerprints.vaca_muerta)+'</span>';
+
+  // ---- side by side ----
+  var KV=[
+    ['oil_kbd','Oil','kb/d',0],['gas_bcfd','Gas','Bcf/d',2],['oil_yoy_pct','Oil y/y','%',1,true],
+    ['new_wells_12m','Wells online, 12 mo','wells',0],['new_wells_12m_yoy_pct','Wells online y/y','%',1,true],['oil_per_new_well_12m','Oil per well online','b/d',0],
+    ['net_add_per_new_well_12m','Net growth per well online','b/d',0,true],['rigs','Active rigs','rigs',0],['oil_per_producing_well','Oil per producing well','b/d',0]
+  ];
+  function card(b,key,cls){
+    var s=b.snapshot;
+    return '<div class="basin '+cls+'"><div class="bh"><h3 class="'+(key==='permian'?'pm':'vm')+'">'+esc(b.label)+'</h3><span class="src">'+esc(b.country)+' · <a href="'+esc(b.dashboard_url)+'">'+esc(b.project)+'</a></span></div>'+
+      '<div class="kv">'+KV.map(function(k){
+        var x=s[k[0]];
+        if(!x) return '<div><div class="l">'+k[1]+'</div><div class="v na">—</div><div class="p">not in source</div></div>';
+        var v=k[4]?sg(x.value,k[3]):n(x.value,k[3]);
+        var fl=x.status==='estimate'?' <span class="f">est.</span>':(x.status==='provisional'?' <span class="f">prov.</span>':'');
+        return '<div><div class="l">'+k[1]+'</div><div class="v">'+v+(k[2]==='%'?'%':'')+'</div><div class="p">'+(k[2]!=='%'?esc(k[2])+' · ':'')+esc(x.period)+fl+'</div></div>';
+      }).join('')+'</div><div class="src">'+esc(b.source)+'</div></div>';
+  }
+  $('duo').innerHTML=card(P,'permian','')+card(V,'vaca_muerta','v');
+
+  // ---- charts ----
+  if(!window.Plotly){ document.querySelectorAll('.chart').forEach(function(e){e.innerHTML='<p style="color:#8da4b5;padding:20px">Charts need the Plotly library (blocked or offline).</p>';}); }
+  var cfg={displayModeBar:false,responsive:true};
+  function x(b){return b.series.period.map(function(p){return p+'-01';});}
+  // Solid line for reported months, dotted for flagged months (joined at the last reported month).
+  function tr(key,col,opt){
+    opt=opt||{}; var b=B[key], s=b.series, xs=x(b), ys=s[col], fl=s.status.map(function(t){return t==='estimate'||t==='provisional';});
+    var first=fl.indexOf(true); if(first<0) first=xs.length;
+    var lab=b.label+(opt.suffix||''), base={mode:'lines',line:{color:opt.color||COL[key],width:opt.w||2.2},yaxis:opt.yaxis||'y',connectgaps:false};
+    var t=[Object.assign({},base,{x:xs.slice(0,first),y:ys.slice(0,first),name:lab,legendgroup:key+(opt.suffix||''),
+      hovertemplate:lab+': %{y:,.'+(opt.d==null?0:opt.d)+'f}'+(opt.unit||'')+'<extra></extra>'})];
+    if(first<xs.length){ var a=Math.max(first-1,0);
+      t.push(Object.assign({},base,{x:xs.slice(a),y:ys.slice(a),name:lab+' ('+b.flag_label+')',legendgroup:key+(opt.suffix||''),showlegend:false,
+        line:Object.assign({},base.line,{dash:'dot'}),hovertemplate:lab+' ('+b.flag_label+'): %{y:,.'+(opt.d==null?0:opt.d)+'f}'+(opt.unit||'')+'<extra></extra>'})); }
+    return t;
+  }
+  function lay(ytitle,extra){return Object.assign({
+    margin:{l:56,r:20,t:10,b:34},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    font:{family:'Inter,sans-serif',size:11.5,color:'#b9c9d6'},hovermode:'x unified',
+    hoverlabel:{bgcolor:'#0e2230',bordercolor:'#1c3a4d',font:{color:'#e8eef3'}},
+    legend:{orientation:'h',y:1.12,x:0,font:{size:11.5}},
+    xaxis:{gridcolor:'#16303f',zeroline:false},
+    yaxis:{title:{text:ytitle,font:{size:11}},gridcolor:'#16303f',zerolinecolor:'#2d5873'}},extra||{});}
+  var LOGT={tickvals:[10,20,50,100,200,500,1000,2000,5000,10000],ticktext:['10','20','50','100','200','500','1,000','2,000','5,000','10,000']};
+  function plot(id,traces,layout){ if(window.Plotly) Plotly.newPlot(id,traces,layout,cfg); }
+
+  plot('c-oil',tr('permian','oil_kbd',{unit:' kb/d'}).concat(tr('vaca_muerta','oil_kbd',{unit:' kb/d'})),lay('kb/d',{yaxis:Object.assign({type:'log',title:{text:'kb/d (log)',font:{size:11}},gridcolor:'#16303f'},LOGT)}));
+  document.querySelectorAll('#oilscale button').forEach(function(btn){btn.addEventListener('click',function(){
+    document.querySelectorAll('#oilscale button').forEach(function(o){o.classList.toggle('on',o===btn);});
+    var lg=btn.dataset.s==='log'; if(window.Plotly) Plotly.relayout('c-oil',{'yaxis.type':btn.dataset.s,'yaxis.title.text':lg?'kb/d (log)':'kb/d','yaxis.tickvals':lg?LOGT.tickvals:null,'yaxis.ticktext':lg?LOGT.ticktext:null,'yaxis.tickmode':lg?'array':'auto'});});});
+  plot('c-gas',tr('permian','gas_bcfd',{unit:' Bcf/d',d:2}).concat(tr('vaca_muerta','gas_bcfd',{unit:' Bcf/d',d:2})),lay('Bcf/d'));
+
+  // share: same month
+  var mp={}; P.series.period.forEach(function(p,i){mp[p]=i;});
+  var sx=[],so=[],sgv=[];
+  V.series.period.forEach(function(p,i){ var j=mp[p]; if(j==null)return; var po=P.series.oil_kbd[j], vo=V.series.oil_kbd[i], pg=P.series.gas_bcfd[j], vg=V.series.gas_bcfd[i];
+    sx.push(p+'-01'); so.push(po&&vo!=null?vo/po*100:null); sgv.push(pg&&vg!=null?vg/pg*100:null); });
+  plot('c-share',[{x:sx,y:so,name:'Oil',mode:'lines',line:{color:'#5db6f0',width:2.2},hovertemplate:'Oil: %{y:.1f}%<extra></extra>'},
+                  {x:sx,y:sgv,name:'Gas (indicative)',mode:'lines',line:{color:'#34c3b0',width:1.6,dash:'dash'},hovertemplate:'Gas: %{y:.1f}%<extra></extra>'}],lay('% of Permian'));
+
+  plot('c-index',tr('permian','oil_index',{unit:''}).concat(tr('vaca_muerta','oil_index',{unit:''})),
+    lay('Index',{yaxis:Object.assign({type:'log',title:{text:'Index (log)',font:{size:11}},gridcolor:'#16303f'},LOGT),
+      shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:100,y1:100,line:{color:'#2d5873',width:1,dash:'dot'}}]}));
+  plot('c-yoy',tr('permian','oil_yoy_pct',{unit:'%',d:1}).concat(tr('vaca_muerta','oil_yoy_pct',{unit:'%',d:1})),lay('% y/y'));
+  // Months where the Vaca Muerta source shows a batch of wells: shade the 12 months whose totals include them.
+  function spikeShapes(){ var sh=[],an=[]; (I.vm_new_well_spikes||[]).forEach(function(sp){
+    var y=+sp.period.slice(0,4), m=+sp.period.slice(5,7)+11; y+=Math.floor((m-1)/12); m=((m-1)%12)+1;
+    var end=y+'-'+(m<10?'0':'')+m+'-01';
+    sh.push({type:'rect',xref:'x',yref:'paper',x0:sp.period+'-01',x1:end,y0:0,y1:1,fillcolor:'#5db6f0',opacity:0.07,line:{width:0}});
+    an.push({x:sp.period+'-01',y:1,xref:'x',yref:'paper',xanchor:'left',yanchor:'top',showarrow:false,
+      text:'VM: '+n(sp.value)+' wells in '+esc(sp.period)+' (see note)',font:{size:10,color:'#8fc9f2',family:'IBM Plex Mono,monospace'}}); });
+    return {shapes:sh,annotations:an}; }
+  var SP=spikeShapes();
+  plot('c-wells',tr('permian','new_wells_12m',{unit:' wells'}).concat(tr('vaca_muerta','new_wells_12m',{unit:' wells',yaxis:'y2'})),
+    lay('Permian, wells / 12 mo',{yaxis2:{title:{text:'Vaca Muerta, wells / 12 mo',font:{size:11}},overlaying:'y',side:'right',gridcolor:'rgba(0,0,0,0)',zeroline:false},margin:{l:60,r:60,t:10,b:34},shapes:SP.shapes,annotations:SP.annotations}));
+  plot('c-opw',tr('permian','oil_per_new_well_12m',{unit:' b/d'}).concat(tr('vaca_muerta','oil_per_new_well_12m',{unit:' b/d'})),lay('b/d per well'));
+  plot('c-net',tr('permian','net_add_per_new_well_12m',{unit:' b/d'}).concat(tr('vaca_muerta','net_add_per_new_well_12m',{unit:' b/d'})),lay('b/d per well'));
+
+  var spn=(I.vm_new_well_spikes||[]).map(function(sp){return esc(sp.period)+': '+n(sp.value)+' Vaca Muerta wells with a first production month vs a median of '+n(sp.median)+' in the surrounding months'+(sp.producing_wells_change!=null?'; producing wells change by '+sg(sp.producing_wells_change)+' the same month':'');});
+  if(spn.length) $('spike-note').innerHTML='<b style="color:#fff">Source note.</b> '+spn.join('. ')+'. Shown as reported, not adjusted; the shaded 12 months include it.';
+  // ---- findings ----
+  var TOP={scale:'Scale',growth:'Growth',activity:'Drilling activity',productivity:'Productivity'}, KIND={arithmetic:'Arithmetic',data_caveat:'Data caveat'};
+  function evi(e){
+    var who=e.basin==='permian'?'<span class="pm">Permian</span>':'<span class="vm">Vaca Muerta</span>';
+    return '<span class="ev">'+who+' · '+esc(e.label)+': '+n(e.value,e.value!=null&&Math.abs(e.value)<10?2:0)+' '+esc(e.unit)+' ('+esc(e.period)+')'+
+      (e.ref_period?' vs '+n(e.ref_value,e.ref_value!=null&&Math.abs(e.ref_value)<10?2:0)+' ('+esc(e.ref_period)+')':'')+
+      (e.result!=null?' → '+n(e.result,1)+' '+esc(e.result_unit||''):'')+'</span>';
+  }
+  $('find').innerHTML=I.findings.map(function(f){
+    return '<li><div class="tags"><span class="tg">'+esc(f.topic_label)+'</span>'+(KIND[f.kind]?'<span class="tg '+f.kind+'">'+KIND[f.kind]+'</span>':'')+'</div>'+f.text+
+      (f.evidence&&f.evidence.length?'<details class="evd"><summary>Evidence ('+f.evidence.length+')</summary>'+f.evidence.map(evi).join('')+'</details>':'')+'</li>';
+  }).join('');
+
+  // ---- method ----
+  $('caveats').innerHTML=I.caveats.map(function(c){return '<li>'+c+'</li>';}).join('');
+  $('guard').innerHTML=I.guardrails.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('checks').innerHTML=I.checks.map(function(c){return '<li><span class="s '+c.status+'">'+c.status.toUpperCase()+'</span><span><b style="color:#fff">'+esc(c.check)+'</b><span class="d">'+esc(c.detail)+'</span></span></li>';}).join('');
+  var src=I.vm_source||{};
+  $('run').innerHTML='Vaca Muerta data read from <b>'+esc(src.origin)+'</b>'+(src.pipeline_run_utc?'; produced by the Vaca Muerta pipeline on '+esc(src.pipeline_run_utc.slice(0,10)):'')+
+    (src.wells?' ('+n(src.wells)+' wells)':'')+'. Last attempt: '+esc((la.at||'').slice(0,16).replace('T',' '))+' UTC, '+esc(la.outcome||'—')+'.'+
+    (src.download_error?' Download failed, cached copy used: '+esc(src.download_error)+'.':'');
+})();
+</script>
+</body>
+</html>

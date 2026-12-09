@@ -1,9 +1,9 @@
 {
  "module": "Energy Intelligence",
  "version": "1.0",
- "generated_at": "2026-12-09T17:13:25+00:00",
+ "generated_at": "2026-12-09T17:50:59+00:00",
  "data_generated_at": "2026-12-09T17:13:24+00:00",
- "data_fingerprint": "0ebb82579f9a1920",
+ "data_fingerprint": "325f0038542692c1",
  "last_actual": "2026-11",
  "forecast_from": "2026-12",
  "history_from": "2014-01",
@@ -2011,7 +2011,7 @@
  "associations": {
   "rigs→crude": {
    "lag": 5,
-   "r": 0.7981127510564412,
+   "r": 0.7981127510564415,
    "n": 59,
    "from": "2022-01",
    "to": "2026-11",
@@ -2022,7 +2022,7 @@
   },
   "wti→rigs": {
    "lag": 8,
-   "r": 0.9231622629685315,
+   "r": 0.9231622629685325,
    "n": 59,
    "from": "2022-01",
    "to": "2026-11",

@@ -25,6 +25,7 @@ This project is a public demonstration of the data methods behind my proposed U.
 - **New wells vs. base decline** — the central shale dynamic: new-well additions offsetting the natural decline of existing wells, with the resulting net change.
 - **Drilled-but-uncompleted (DUC) inventory** alongside drilling and completion pace.
 - **Energy Intelligence** — an automated reading in three blocks (*What the data shows*, *What it could mean*, *What to watch*) plus configurable alerts. See below.
+- **Permian vs Vaca Muerta** — an international comparison that connects this project with [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics): production, historical evolution, drilling activity, productivity ratios and trends of both basins in common units ([live page](https://chavobutassi.github.io/permian-analytics/compare.html)). See below.
 
 ## Data source
 
@@ -45,6 +46,7 @@ etl.py           →  extracts the 17 series (with caching) → data/processed/p
 analysis.py      →  KPIs + charts (PNG) for quick inspection
 export_web.py    →  writes docs/data.js for the dashboard
 intelligence.py  →  Energy Intelligence (run by export_web.py) → docs/intelligence.js
+international.py →  Permian vs Vaca Muerta comparison → docs/international.js (docs/compare.html)
 docs/index.html  →  self-contained Plotly dashboard (GitHub Pages)
 ```
 
@@ -60,12 +62,21 @@ docs/index.html  →  self-contained Plotly dashboard (GitHub Pages)
 
 Tests: `python -m pytest tests/`.
 
+## International comparison: Permian vs Vaca Muerta
+
+`international.py` connects the two portfolio projects. At every weekly refresh it reads the Permian board produced here and the monthly CSVs that [vaca-muerta-analytics](https://github.com/chavobutassi/vaca-muerta-analytics) publishes from Argentina's Secretaría de Energía (well-level production, Capítulo IV). It writes `docs/international.js` for [`compare.html`](https://chavobutassi.github.io/permian-analytics/compare.html), plus `data/processed/international.json` and a normalized monthly table (`international_monthly.csv`) for lineage.
+
+- **Common units:** oil in kb/d (Vaca Muerta m³ × 6.2898 ÷ days in month) and gas in Bcf/d (thousand m³ × 35.3147 ft³/m³). Factors and thresholds are in `international_config.json`.
+- **Compared:** production levels and the Vaca Muerta/Permian ratio, growth indexed to 2019, year on year and as 5-year compound growth, wells brought online over 12 months, and two productivity ratios (12-month output per well brought online; net growth per well brought online).
+- **Not compared, and said so:** rig counts (no Vaca Muerta series), producing wells (no Permian series), EIA forecast months, and the causes of any difference. Every finding lists its indicators and periods.
+- **Quality:** the Vaca Muerta input goes through 12 checks (schema, nulls, duplicates, negatives, dates, continuity, freshness, unit plausibility, monthly jumps, spikes in wells brought online, revisions, history length). A failed check, or the source being down, keeps the last good comparison and never blocks the Permian refresh. Spikes are reported and not adjusted: January 2024 shows 266 Vaca Muerta wells with a first production month, against a median of 35, and the producing-well count rises by 259 the same month.
+
 ## Automation
 
 A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs every Monday and on demand:
 
 1. installs pinned dependency ranges (`requirements-dev.txt`) and runs the test suite: if the pipeline code is broken, nothing is touched;
-2. runs `etl.py` (EIA API, retries only on transient errors) and `export_web.py` (dashboard data + Energy Intelligence);
+2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails);
 3. writes a job summary (`pipeline_report.py`), commits the data with push retries, and uploads the run log as an artifact;
 4. **verifies the GitHub Pages deployment**: it polls the live site until it serves exactly the `data.js` just committed (up to 10 minutes) and fails otherwise;
 5. fails the run when the ETL could not publish for a reason that needs attention (stale data, bad key, schema change, failed checks), after recording the attempt.
@@ -101,7 +112,7 @@ Each month is labelled `actual`, `estimate` (the 3 most recent actual months, a 
 
 ## Tech stack
 
-Python (pandas, requests) · EIA API v2 · Plotly · GitHub Pages
+Python (pandas, requests) · EIA API v2 · Secretaría de Energía open data (via vaca-muerta-analytics) · Plotly · GitHub Pages
 
 ---
 
@@ -112,5 +123,7 @@ Proyecto de analítica automatizada sobre la producción de petróleo y gas de l
 **Dashboard en vivo:** https://chavobutassi.github.io/permian-analytics/
 
 **Cómo correrlo:** conseguir una API key gratis en eia.gov/opendata, ponerla en un archivo `.env`, instalar dependencias (`pip install -r requirements-dev.txt`, más matplotlib para `analysis.py`) y correr en orden `etl.py` → `analysis.py` → `export_web.py`, y abrir `docs/index.html`.
+
+**Comparativo internacional:** `compare.html` compara Permian y Vaca Muerta (producción, evolución histórica, actividad de perforación, productividad y tendencias) en unidades comunes. Los datos de Vaca Muerta salen del proyecto hermano vaca-muerta-analytics y se actualizan en cada refresco semanal. Las diferencias de definición entre fuentes se listan en la página y no se concilian.
 
 **Alcance:** los datos del STEO son mensuales y a nivel cuenca; las curvas de declinación por pozo, el water cut y el GOR necesitan datos por pozo (Texas RRC / Nuevo México OCD) y quedan para la v2.
