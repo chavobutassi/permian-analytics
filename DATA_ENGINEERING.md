@@ -66,6 +66,7 @@ Results are stored in `_metadata.json` and published in `docs/data.js` (`meta.ch
 | Response schema invalid | previous kept | red |
 | Any quality check fails | previous kept | red |
 | Pages does not serve the new `data.js` within 10 min | published | red |
+| Manual run on a branch other than `main` (test run) | committed to that branch | Pages check skipped (Pages serves `main`) |
 
 ## Traceability
 

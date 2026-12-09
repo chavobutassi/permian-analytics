@@ -102,6 +102,9 @@ def test_full_run_publishes_with_lineage_and_status(env, monkeypatch):
     assert json.loads((env / "data/reference/eia_units.json").read_text())["units"]["COPRPM"] == "unit-crude_oil_prod"
     cache = json.loads((env / "data/raw/COPRPM.json").read_text())
     assert "request" not in cache["response"]
+    pq = pytest.importorskip("pyarrow") and pd.read_parquet(env / "data/processed/permian.parquet")
+    pd.testing.assert_frame_equal(pq, pd.read_csv(env / "data/processed/permian.csv", parse_dates=["period"]),
+                                  check_dtype=False)
     no_key_anywhere(env)
 
 
