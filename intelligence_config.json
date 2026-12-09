@@ -1,0 +1,88 @@
+{
+  "_doc": "Energy Intelligence settings. Every threshold the module uses lives here; edit and re-run `python intelligence.py` (export_web.py also runs it). Units follow data/processed/_metadata.json.",
+  "version": 1,
+
+  "breakeven": {
+    "value": 67,
+    "label": "Dallas Fed Energy Survey, Q1 2026",
+    "url": "https://www.dallasfed.org/research/surveys/des/2026/2601",
+    "_doc": "Survey average breakeven for a new Permian well, US$/bbl. Updated by hand once a year."
+  },
+
+  "history": {
+    "since": "2014-01",
+    "zscore_window_months": 36,
+    "_doc": "Percentiles and base rates use actual months from `since` on. Z-scores compare the latest monthly change with the previous `zscore_window_months` changes."
+  },
+
+  "relevance": {
+    "z_unusual": 2.0,
+    "extreme_min_months": 24,
+    "streak_min_months": 3,
+    "yoy_gap_pp": 1.0,
+    "net_thin_pct": 10,
+    "revision_pct": 0.5,
+    "revision_abs": 5,
+    "revision_months": 12,
+    "_doc": "When a change is reported as relevant: |z| >= z_unusual; highest/lowest in at least extreme_min_months; a run of streak_min_months; y/y growth gaps above yoy_gap_pp points; net growth under net_thin_pct % of base decline. Revisions: level series moving >= revision_pct %, or change series (k bbl/d) moving >= revision_abs, in the last revision_months actual months."
+  },
+
+  "association": {
+    "since": "2022-01",
+    "max_lag_months": 12,
+    "min_obs": 24,
+    "min_abs_r": 0.3,
+    "near_best_r": 0.02,
+    "pairs": [
+      {"lead": "rigs", "follow": "crude", "label": "rig count → crude production"},
+      {"lead": "wti", "follow": "rigs", "label": "WTI price → rig count"}
+    ],
+    "_doc": "Pearson r between y/y change of `lead` at t−L and y/y change of `follow` at t. Reported only when |r| >= min_abs_r with at least min_obs months. Association, never cause."
+  },
+
+  "alerts": [
+    {"id": "crude_yoy_negative", "topic": "production", "severity": "alert", "metric": "crude", "type": "threshold", "stat": "yoy_pct", "op": "<", "value": 0, "near": 1,
+     "name": "Crude output below its year-earlier level"},
+    {"id": "crude_mom_drop", "topic": "production", "severity": "watch", "metric": "crude", "type": "threshold", "stat": "mom_pct", "op": "<=", "value": -2, "near": 1,
+     "name": "Monthly crude drop of 2% or more"},
+    {"id": "crude_mom_unusual", "topic": "production", "severity": "watch", "metric": "crude", "type": "zscore", "value": 2,
+     "name": "Unusual monthly crude move vs. recent history"},
+
+    {"id": "rigs_decline_run", "topic": "drilling", "severity": "alert", "metric": "rigs", "type": "streak", "direction": "down", "value": 3,
+     "name": "Three or more monthly rig declines in a row"},
+    {"id": "rigs_yoy_swing", "topic": "drilling", "severity": "watch", "metric": "rigs", "type": "threshold", "stat": "yoy_pct", "op": "abs>=", "value": 10, "near": 2,
+     "name": "Rig count 10% or more away from a year earlier"},
+    {"id": "completions_yoy_drop", "topic": "drilling", "severity": "watch", "metric": "completed", "type": "threshold", "stat": "yoy_pct", "op": "<=", "value": -10, "near": 3,
+     "name": "Well completions down 10% or more y/y"},
+
+    {"id": "output_per_rig_drop", "topic": "productivity", "severity": "watch", "metric": "out_per_rig", "type": "threshold", "stat": "yoy_pct", "op": "<=", "value": -5, "near": 2,
+     "name": "Output per rig down 5% or more y/y"},
+    {"id": "newwell_per_rig_drop", "topic": "productivity", "severity": "watch", "metric": "newwell_per_rig", "type": "threshold", "stat": "yoy_pct", "op": "<=", "value": -5, "near": 2,
+     "name": "New-well output per rig down 5% or more y/y"},
+
+    {"id": "net_change_negative", "topic": "decline", "severity": "alert", "metric": "net_change", "type": "threshold", "stat": "value", "op": "<", "value": 0, "near": 10,
+     "name": "New wells no longer offset base decline (net < 0)"},
+    {"id": "net_change_thin", "topic": "decline", "severity": "watch", "metric": "net_to_decline", "type": "threshold", "stat": "value", "op": "<", "value": 5,
+     "name": "Net growth under 5% of base decline"},
+    {"id": "decline_rate_high", "topic": "decline", "severity": "watch", "metric": "decline_rate", "type": "percentile", "op": ">=", "value": 90, "near": 10,
+     "name": "Base decline rate in the top 10% of its history"},
+
+    {"id": "duc_cover_low", "topic": "duc", "severity": "alert", "metric": "duc_cover", "type": "threshold", "stat": "value", "op": "<", "value": 1.5, "near": 0.25,
+     "name": "DUC inventory below 1.5 months of completions"},
+    {"id": "duc_draw_run", "topic": "duc", "severity": "watch", "metric": "ducs", "type": "streak", "direction": "down", "value": 3,
+     "name": "Three or more monthly DUC draws in a row"},
+    {"id": "duc_build_run", "topic": "duc", "severity": "info", "metric": "ducs", "type": "streak", "direction": "up", "value": 3,
+     "name": "Three or more monthly DUC builds in a row"},
+    {"id": "duc_low_history", "topic": "duc", "severity": "watch", "metric": "ducs", "type": "percentile", "op": "<=", "value": 10, "near": 10,
+     "name": "DUC inventory in the bottom 10% of its history"},
+
+    {"id": "wti_below_breakeven", "topic": "price", "severity": "alert", "metric": "wti_margin", "type": "threshold", "stat": "value", "op": "<", "value": 0, "near": 5,
+     "name": "WTI below the survey breakeven"},
+    {"id": "wti_margin_thin", "topic": "price", "severity": "watch", "metric": "wti_margin", "type": "threshold", "stat": "value", "op": "<", "value": 10, "near": 5,
+     "name": "WTI within $10 of the survey breakeven"},
+    {"id": "wti_mom_swing", "topic": "price", "severity": "watch", "metric": "wti", "type": "threshold", "stat": "mom_pct", "op": "abs>=", "value": 15, "near": 5,
+     "name": "WTI moved 15% or more in a month"},
+    {"id": "wti_mom_unusual", "topic": "price", "severity": "watch", "metric": "wti", "type": "zscore", "value": 2,
+     "name": "Unusual monthly WTI move vs. recent history"}
+  ]
+}

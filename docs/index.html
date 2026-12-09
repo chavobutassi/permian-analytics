@@ -123,6 +123,30 @@
   .ib .st{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:1px}
   .st.ok{color:var(--pos);background:rgba(76,195,138,.12)}.st.hit{color:var(--decline);background:rgba(239,107,95,.14)}
   .intel-note{font-size:12px;color:var(--muted);margin:-6px 0 20px;max-width:90ch}
+  .ib-sub{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+  .ib li{padding-bottom:9px;border-bottom:1px solid var(--hair)}.ib li:last-child{border-bottom:0}
+  .ib .tags{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 3px}
+  .ib .tp,.ib .kd{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;color:#8da4b5;background:rgba(141,164,181,.1)}
+  .ib .kd.arithmetic{color:#bfe3fa;background:rgba(93,182,240,.12)}.ib .kd.association{color:#ffd9a0;background:rgba(242,163,58,.13)}.ib .kd.data_caveat{color:#a6efe4;background:rgba(52,195,176,.12)}
+  .ib .tags .st{margin-left:0}
+  .st.near{color:var(--oil);background:rgba(242,163,58,.13)}.st.na{color:var(--muted);background:rgba(141,164,181,.1)}
+  details.evd{margin-top:5px}
+  details.evd summary{cursor:pointer;font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  details.evd summary:focus-visible{outline:2px solid var(--oil);outline-offset:1px}
+  .ev{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9fb4c3;margin:3px 0 0 2px;line-height:1.45}
+  .ev .ev-s{color:#ffd9a0}
+  .intel-status{font-size:12.5px;color:var(--muted);margin:-4px 0 12px}
+  .intel-status b{color:var(--ink)}.intel-status .c-hit{color:var(--decline)}.intel-status .c-near{color:var(--oil)}
+  .intel-status .stale{display:block;color:var(--decline);font-weight:600;margin-bottom:4px}
+  .alerts-panel{padding:14px 16px;margin:0 0 16px}
+  .btn{font:inherit;font-size:12.5px;padding:6px 12px;border:1px solid var(--border);border-radius:7px;background:var(--card2);color:var(--ink);cursor:pointer}
+  .btn:hover{border-color:#2d5873}.btn:focus-visible{outline:2px solid var(--oil);outline-offset:1px}
+  table.al td .d{display:block;color:var(--muted);font-size:11.5px;font-weight:400;font-family:Inter,sans-serif}
+  table.al td:first-child{white-space:nowrap}
+  table.al .st{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px}
+  .sev{font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;font-weight:600}
+  .sev-a{color:var(--decline)}.sev-w{color:var(--oil)}.sev-i{color:var(--blue)}
+  ul.guard{padding-left:18px;margin-top:0}ul.guard li{margin:0 0 3px}
 
   .sowhat{padding:6px 0 22px}
   .sowhat h3.sw-t{font-family:Archivo,sans-serif;font-size:17px;margin:0 0 4px}
@@ -262,9 +286,15 @@
 
   <section class="blk" id="intelligence" aria-labelledby="intel-title">
     <div class="sec-h"><span class="n">06</span><h2 id="intel-title">Energy intelligence</h2></div>
-    <p class="sec-d">Three layers, kept apart: what the data shows, what it could mean, and what to watch. Text recalculates from the latest actual month.</p>
+    <p class="sec-d">Generated automatically by the Energy Intelligence module (<code>intelligence.py</code>) from actual EIA months only, and rebuilt on every data refresh. Three layers are kept apart, and every statement carries its indicator, series and period: open <i>Evidence</i> under any line.</p>
+    <p class="intel-status" id="intel-status"></p>
     <div class="intel" id="intel"></div>
-    <p class="intel-note">Correlations are not causes. Interpretations are hypotheses the data alone cannot confirm. Watch levels are the author's own working thresholds. No forecasts beyond the EIA's own; not investment advice.</p>
+    <div class="panel alerts-panel">
+      <div class="ph"><div><h3>Alert rules</h3><div class="sub">Thresholds are set in <code>intelligence_config.json</code>. History: months since the series start in which the same rule held.</div></div>
+        <button type="button" class="btn" id="intel-all">Show all rules</button></div>
+      <div class="tbl-wrap"><table class="f al" id="intel-alerts"><thead><tr><th>Status</th><th>Level</th><th>Topic</th><th>Rule</th><th>Now</th><th>History</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <ul class="intel-note guard" id="intel-guard"></ul>
     <div class="sowhat">
       <h3 class="sw-t" id="sw-title">Three variables, read for decisions</h3>
       <p class="sw-lede">Each card separates what the data shows from what is still a hypothesis.</p>
@@ -307,7 +337,9 @@
 </div>
 
 <script src="data.js"></script>
+<script src="intelligence.js"></script>
 <script src="sowhat.js"></script>
+<script src="intel.js"></script>
 <script>
 (function(){
   if(!window.PERMIAN){document.getElementById('kpis').innerHTML='<p>data.js not found — run export_web.py.</p>';return;}
@@ -519,45 +551,6 @@
 
   function renderAll(){renderProd();renderEff();renderEcon();renderDuc();}
 
-  // ---------- 06 energy intelligence ----------
-  (function(){
-    var margin=cur.wti-BE.value;
-    var netShare=Math.abs(cur.net_oil_change/cur.existing_oil_change)*100;
-    var rigDown=streak(M.rigs,-1), ducDraw=ducDn, month=upd.slice(0,7);
-    var shows=[
-      '<b>Crude '+num(cur.crude_oil_prod,2)+' M bbl/d</b> in '+month+', '+sg(yc,1)+'% y/y and '+sg(pct(M.crude,end,1),1)+'% m/m.',
-      '<b>Rigs '+num(cur.active_rigs,0)+'</b> ('+sg(yr,1)+'% y/y) against crude '+sg(yc,1)+'% y/y: '+(yr>yc+1?'activity is growing faster than output.':(yr<yc-1?'output is growing faster than activity.':'both are moving together.'))+'',
-      '<b>New wells add '+num(cur.newwell_oil_prod,0)+' k bbl/d</b> against a base decline of '+num(-cur.existing_oil_change,0)+'; the net is '+sg(cur.net_oil_change,0)+' k bbl/d, '+(cur.net_oil_change>=0?'about '+num(netShare,0)+'% of the decline.':'a shortfall.'),
-      '<b>DUC inventory '+num(cur.ducs,0)+' wells</b> ('+sg(pct(M.duc,end,12),1)+'% y/y), about '+num(cover,1)+' months of completions; '+(ducUp?'up '+ducUp+' month(s) in a row.':(ducDn?'down '+ducDn+' month(s) in a row.':'flat this month.')),
-      '<b>WTI $'+num(cur.wti,2)+'</b>, '+(margin>=0?'$'+num(margin,0)+' above':'$'+num(-margin,0)+' below')+' the $'+BE.value+' survey breakeven.'
-    ];
-    var lag=lagCorr('active_rigs','crude_oil_prod','2022-01-01');
-    var means=[
-      (yr>yc+1)
-        ?'Output has not yet followed rig additions. Wells must be drilled and then completed, so a delay is plausible'+(lag&&lag.r>=0.3?' (since 2022 the best-fitting lag is '+lag.lag+' months, r = '+lag.r.toFixed(2)+')':'')+'; the data cannot separate delay from lower output per rig.'
-        :'Output is keeping pace with or ahead of activity, consistent with efficiency gains. Completions drawn from the DUC buffer could also contribute.',
-      netShare<15&&cur.net_oil_change>=0
-        ?'Net growth is a small difference between two large numbers ('+num(netShare,0)+'% of the decline), so modest moves in either one can change its sign.'
-        :'Net growth '+(cur.net_oil_change>=0?'comfortably exceeds':'falls short of')+' the base decline.',
-      (ducUp>=3)
-        ?'More wells have been drilled than completed for '+ducUp+' months, so the buffer is rebuilding. This could reflect completion capacity, timing or deliberate buffering; the data does not say which.'
-        :(ducDn>=3?'Completions have outpaced drilling for '+ducDn+' months, drawing the buffer down.':'The inventory is broadly stable: drilling and completions are close.'),
-      margin>=0
-        ?'A positive margin supports drilling, but costs, hedges, budgets and takeaway capacity can hold activity back.'
-        :'A negative margin puts pressure on new drilling for the average respondent.'
-    ];
-    function st(hit){return '<span class="st '+(hit?'hit':'ok')+'">'+(hit?'TRIGGERED':'not triggered')+'</span>';}
-    var watch=[
-      '<b>Rigs:</b> three monthly declines in a row. Current run: '+rigDown+'.'+st(rigDown>=3),
-      '<b>Price margin:</b> WTI within $10 of breakeven (below $'+(BE.value+10)+'). Now $'+num(cur.wti,0)+'.'+st(cur.wti<BE.value+10),
-      '<b>DUC cover:</b> below 1.5 months or three monthly draws. Now '+num(cover,1)+' months, run of draws '+ducDraw+'.'+st(cover<1.5||ducDraw>=3),
-      '<b>Net oil change:</b> turning negative. Now '+sg(cur.net_oil_change,0)+' k bbl/d.'+st(cur.net_oil_change<0),
-      '<b>Next EIA STEO:</b> revisions to recent months and a new actual month.'
-    ];
-    function col(cls,t,a){return '<div class="ib '+cls+'"><h3>'+t+'</h3><ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
-    document.getElementById('intel').innerHTML=col('show','What the data shows',shows)+col('mean','What it could mean',means)+col('watch','What to watch',watch);
-  })();
-
   // ---------- 07 methodology ----------
   (function(){
     var src=document.getElementById('m-src'),L=[];
@@ -582,7 +575,12 @@
       ['DUC cover','<code>ducs ÷ new_wells_completed</code>','months','At the latest monthly completion pace'],
       ['Inventory change','<code>ducs_t − ducs_(t−1)</code>','wells','Positive: more drilled than completed'],
       ['WTI margin','<code>wti − breakeven</code>','$/bbl','WTI = WTIPUUS (national); breakeven $'+BE.value+', survey average'],
-      ['Lag correlation','Pearson r of YoY(A) at t−L vs YoY(B) at t, L = 0…12, since 2022','r, months','Association only; overlapping periods']
+      ['Lag correlation','Pearson r of YoY(A) at t−L vs YoY(B) at t, L = 0…12, since 2022','r, months','Association only; overlapping periods'],
+      ['Base decline rate','<code>−existing_oil_change ÷ (crude_oil_prod · 1000) · 100</code>','% / month','Energy Intelligence; decline split = Δrate·output + rate·Δoutput'],
+      ['3-month change','<code>mean(x, last 3 mo) ÷ mean(x, 3 mo before) − 1</code>','%','Energy Intelligence; smooths single-month noise'],
+      ['Historical percentile','share of actual months since 2014 with a value ≤ x_t','percentile','Uses only months up to t (no look-ahead)'],
+      ['Unusual move (z)','<code>(Δx_t − mean(Δx)) ÷ sd(Δx)</code> over the previous 36 monthly changes','z','|z| ≥ 2 flagged; Δ in % or level per indicator'],
+      ['Alert base rate','months in which the same rule held ÷ months it could be evaluated','%','Rules and thresholds in intelligence_config.json']
     ];
     document.querySelector('#m-table tbody').innerHTML=T.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('');
   })();

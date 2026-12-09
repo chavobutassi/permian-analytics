@@ -3,8 +3,13 @@
 (function(){
   var box=document.getElementById('sw'), P=window.PERMIAN;
   if(!box||!P)return;
-  // Update once a year, after the Dallas Fed Q1 survey.
-  var BE={value:67,label:'Dallas Fed Energy Survey, Q1 2026'};
+  // Breakeven and watch thresholds come from intelligence_config.json (via intelligence.js), so the cards,
+  // the KPI margin and the Energy Intelligence alerts all use the same values. Fallbacks only if it is missing.
+  var IC=(window.PERMIAN_INTEL&&window.PERMIAN_INTEL.config)||{}, RULES={};
+  ((window.PERMIAN_INTEL&&window.PERMIAN_INTEL.alerts)||[]).forEach(function(a){RULES[a.id]=a.rule;});
+  function thr(id,def){return RULES[id]?RULES[id].value:def;}
+  var BE=IC.breakeven?{value:IC.breakeven.value,label:IC.breakeven.label}:{value:67,label:'Dallas Fed Energy Survey, Q1 2026'};
+  var T={rigRun:thr('rigs_decline_run',3),margin:thr('wti_margin_thin',10),cover:thr('duc_cover_low',1.5),draws:thr('duc_draw_run',3)};
   window.BREAKEVEN=BE;   // shared with index.html (margin KPI, chart line, intelligence)
   var rows=P.rows, end=rows.map(function(r){return r.period;}).indexOf(P.updated);
   if(end<12)return;
@@ -38,7 +43,7 @@
     'Rig changes reach output with a delay, because wells must be drilled and then completed.'+(lag?' Since 2022, year-on-year rig changes line up best with crude changes '+lag.lag+' months later (r = '+lag.r.toFixed(2)+')'+(lag.hi>lag.lo?'; lags of '+lag.lo+' to '+lag.hi+' months are nearly as strong':'')+'. This is a correlation on overlapping periods, not proof of cause.':''),
     'More rigs add to wells drilled first, then to completions or to the uncompleted inventory.',
     'A service company can test its crew and equipment plan for the coming months against this trend.',
-    'Three monthly declines in a row. Current run of declines: '+down+'.'
+    T.rigRun+' monthly declines in a row. Current run of declines: '+down+'.'
   ]);
 
   // 2. price vs breakeven
@@ -50,7 +55,7 @@
     gap>=0?'The margin supports drilling, but costs, hedges, budgets and takeaway capacity can hold activity back.':'New drilling is under pressure for the average respondent.',
     'A sustained change in margin tends to show in the rig count before it shows in production.',
     'Whether to plan around expanding, flat or shrinking drilling activity.',
-    'WTI within $10 of breakeven (below $'+(BE.value+10)+').'+(f6?' EIA forecast for '+f6.period.slice(0,7)+': $'+n(f6.wti,0)+' (a forecast, not a measurement).':'')
+    'WTI within $'+T.margin+' of breakeven (below $'+(BE.value+T.margin)+').'+(f6?' EIA forecast for '+f6.period.slice(0,7)+': $'+n(f6.wti,0)+' (a forecast, not a measurement).':'')
   ]);
 
   // 3. DUCs
@@ -63,7 +68,7 @@
     'A thinner buffer leaves less room to raise completions without drilling more. The data alone does not show why operators built or drew it.',
     'Latest month: '+n(cur.new_wells_drilled)+' drilled, '+n(cur.new_wells_completed)+' completed ('+sg(gapW)+'). The inventory equals about '+cover.toFixed(1)+' months of completions.',
     'How much near-term supply can come from completion crews alone, compared with new drilling.',
-    'Cover below 1.5 months, or three monthly draws in a row. Current run of draws: '+dns+'.'
+    'Cover below '+T.cover+' months, or '+T.draws+' monthly draws in a row. Current run of draws: '+dns+'.'
   ]);
 
   box.innerHTML=rigs+price+duc;

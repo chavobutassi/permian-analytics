@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 import pandas as pd
 
+import intelligence
 import quality
 
 SRC = Path("data/processed/permian.csv")
@@ -95,6 +96,7 @@ def main():
         fc_from = fut[0] if fut else None
     meta = {"generated_at": gen, "last_actual": updated, "forecast_from": fc_from,
             "source": "EIA API v2 — Short-Term Energy Outlook (STEO)",
+            "data_fingerprint": intelligence.fingerprint(full),
             "checks_status": quality.resumen(chequeos),
             "checks": [{"name": c["nombre"], "status": c["estado"], "detail": c["detalle"]}
                        for c in chequeos]}
@@ -105,6 +107,9 @@ def main():
     _actualizar_readme(share_pct, crude_latest)
     print(f"OK — {len(rows)} filas -> {OUT}  (último histórico: {updated}; "
           f"Permian ≈ {share_pct}% de EE.UU.)")
+
+    # Energy Intelligence se regenera con los mismos datos (misma huella) en cada exportación.
+    intelligence.main()
 
 
 if __name__ == "__main__":

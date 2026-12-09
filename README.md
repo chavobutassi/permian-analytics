@@ -24,6 +24,7 @@ This project is a public demonstration of the data methods behind my proposed U.
 - **Efficiency analysis** — production against active rig count, showing how the basin grows output with fewer rigs.
 - **New wells vs. base decline** — the central shale dynamic: new-well additions offsetting the natural decline of existing wells, with the resulting net change.
 - **Drilled-but-uncompleted (DUC) inventory** alongside drilling and completion pace.
+- **Energy Intelligence** — an automated reading in three blocks (*What the data shows*, *What it could mean*, *What to watch*) plus configurable alerts. See below.
 
 ## Data source
 
@@ -43,8 +44,21 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 etl.py           →  extracts the 17 series (with caching) → data/processed/permian.csv
 analysis.py      →  KPIs + charts (PNG) for quick inspection
 export_web.py    →  writes docs/data.js for the dashboard
+intelligence.py  →  Energy Intelligence (run by export_web.py) → docs/intelligence.js
 docs/index.html  →  self-contained Plotly dashboard (GitHub Pages)
 ```
+
+## Energy Intelligence
+
+`intelligence.py` reads the processed board and writes `docs/intelligence.js` (rendered by `docs/intel.js`) and `data/processed/intelligence.json`. It runs inside `export_web.py`, so it is rebuilt on every weekly refresh; each output carries a fingerprint of the data it was built from, and the dashboard flags a mismatch with the charts.
+
+- **What the data shows** — per topic (production, drilling activity, productivity, base decline, DUC inventory, WTI): latest level, m/m, y/y and 3-month changes, runs of rises/falls, historical extremes ("highest since 2023-04"), and moves that are unusual against the previous 36 monthly changes (|z| ≥ 2).
+- **What it could mean** — limited to three kinds of statement, each labelled: *arithmetic* (identities between series, e.g. net = new-well additions + base change; decline = rate × output split into size and rate effects), *association* (lagged correlations with r, n and period, never presented as cause), and *data caveats* (an unusual month in a recent EIA estimate may be revised; no cause assigned).
+- **What to watch** — alert rules that are triggered or near their threshold, each with how often the same rule held historically and when it last did; EIA revisions since the previous data version; and the next release.
+- **Alerts** — 19 rules of four types (threshold, run, historical percentile, z-score) defined in `intelligence_config.json`, where the breakeven price and every relevance threshold also live. Edit the file and re-run `python intelligence.py`.
+- **Guardrails** — only actual months are used (EIA forecast months never enter a calculation); the module produces no forecasts; every statement lists its evidence (series, period, value, reference period, result).
+
+Tests: `python -m pytest tests/`.
 
 ## Automation
 
