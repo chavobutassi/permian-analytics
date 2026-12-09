@@ -27,18 +27,12 @@
   body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
   .mono{font-family:"IBM Plex Mono",monospace}
   .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
-  .pagenav{background:#16324f}
-  .pagenav .wrap{display:flex;gap:4px}
-  .pagenav a{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#9fb3c4;text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent}
-  .pagenav a:hover{color:#fff}.pagenav a.active{color:#fff;border-bottom-color:#c47d1a}
-  header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
-  header img{height:30px;width:auto;display:block}
-  .live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--pos)}
   .hero{padding:24px 0 4px}
   .hero h1{font-family:Archivo,sans-serif;color:var(--navy);font-size:clamp(23px,3.3vw,33px);margin:0 0 8px;letter-spacing:-.01em}
   .hero .lede{max-width:78ch;color:var(--muted);font-size:15px;margin:0}.hero .lede b{color:var(--ink);font-weight:600}
+  .snap{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 11px;border-radius:6px;
+    background:#fff4e2;border:1px solid #efd3a3;color:#7a4b0c;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .snap b{color:#5a3606}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 20px}
   @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
   .kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 15px;border-left:3px solid var(--oil)}
@@ -60,6 +54,7 @@
   footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:18px 0 40px;line-height:1.7}
   footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}footer .sig img{height:26px}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
   <nav class="pagenav"><div class="wrap">
@@ -69,15 +64,16 @@
     <a href="diorama.html">3D diorama</a>
   </div></nav>
 
-  <header><div class="wrap in">
-    <img src="logo-primary.svg" alt="Claudio Butassi — Energy & Data Analytics">
-    <span class="live"><span class="dot"></span>FracFocus · <b class="mono" id="live-n" style="color:var(--ink)">—</b> wells</span>
+  <header class="site-hd"><div class="wrap in">
+    <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+    <span class="live"><span class="dot static" title="Snapshot, not refreshed automatically"></span>FracFocus snapshot · <b id="live-d">—</b> · <b class="mono" id="live-n">—</b> wells</span>
   </div></header>
 
   <div class="wrap">
     <section class="hero">
-      <h1>Permian Wells — the real footprint</h1>
-      <p class="lede">Hydraulically fractured wells disclosed in 26 Permian counties (24 in Texas, 2 in New Mexico) — <b id="h-n">—</b> wells with coordinates, mapped by density, ranked by operator. Source: the public <b>FracFocus</b> chemical-disclosure registry, snapshot built September 2026.</p>
+      <div class="snap" id="snap">Snapshot built <b id="snap-d">September 2026</b> · not refreshed automatically (the EIA charts are refreshed weekly)</div>
+      <h1>Permian Wells — fractured wells disclosed in <span id="h-c">26</span> counties</h1>
+      <p class="lede">Hydraulically fractured wells disclosed in <span id="h-c2">26</span> Permian counties (24 in Texas, 2 in New Mexico): <b id="h-n">—</b> wells with coordinates, mapped by density, ranked by operator. Source: the public <b>FracFocus</b> chemical-disclosure registry. Coverage is limited to these counties and to wells whose operators disclosed the job, so it is not a complete census of Permian wells.</p>
     </section>
 
     <section class="kpis" id="kpis"></section>
@@ -120,6 +116,7 @@
     </footer>
   </div>
 
+<script src="data.js"></script>
 <script src="wells_web.js"></script>
 <script>
 (function(){
@@ -131,6 +128,28 @@
   function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
 
   set('live-n', n(D.kpis.total_wells)); set('h-n', n(D.kpis.total_wells));
+  if(D.kpis.counties){ set('h-c', D.kpis.counties); set('h-c2', D.kpis.counties); }
+  var gen=D.generado_en?new Date(D.generado_en):null;
+  if(gen && !isNaN(gen)){
+    set('live-d', gen.toISOString().slice(0,10));
+    set('snap-d', gen.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}));
+  }
+
+  // FracFocus vs EIA counts for the last full calendar year in the snapshot.
+  // Different definitions, so they are shown side by side and not reconciled.
+  var cmp='';
+  (function(){
+    if(!gen||isNaN(gen)||!D.by_year)return;
+    var yr=gen.getUTCFullYear()-1, ff=null;
+    D.by_year.forEach(function(r){ if(r.year===yr) ff=r.wells; });
+    var P=window.PERMIAN, eia=null, m=0;
+    if(P&&P.rows){ eia=0; P.rows.forEach(function(r){
+      if(r.period.slice(0,4)===String(yr) && r.new_wells_completed!=null && r.data_status!=='forecast'){ eia+=r.new_wells_completed; m++; } }); }
+    if(ff==null)return;
+    cmp='<b>Counts are not EIA counts.</b> FracFocus lists '+n(ff)+' wells with a fracturing job dated '+yr+' in these counties'+
+      (m===12?'; the EIA (STEO) reports about '+n(Math.round(eia))+' new wells completed in the Permian region in '+yr:'')+
+      '. The two use different definitions: FracFocus counts each disclosed well once, in the year of its fracturing-job date (that job is not necessarily a new well\u2019s first completion), and coverage follows county lines and operator disclosure; while the EIA figure is an estimate of new wells completed in its Permian region. They are shown side by side and not reconciled. ';
+  })();
 
   var kp=[
     {l:'Wells',v:n(D.kpis.total_wells),u:'fractured, disclosed'},
@@ -216,7 +235,7 @@
      font:{family:'IBM Plex Mono,monospace',size:11,color:'#3a4652'},
      xaxis:{gridcolor:'#eaeef2',title:{text:'wells',font:{size:11}}},yaxis:{automargin:true}},cfg);
 
-  document.getElementById('note').innerHTML =
+  document.getElementById('note').innerHTML = cmp +
     'The map bins all '+n(D.kpis.total_wells)+' wells into ~5 km cells, so it shows the full set of disclosed wells in those counties rather than a sample. '+
     'Switch the basemap to <b>Satellite</b> or <b>Hybrid</b> to see the wells over real terrain. '+
     '<b>What this shows:</b> a repeatable pipeline turning a large public dataset into a verifiable map and operator ranking — location and activity, not production.';

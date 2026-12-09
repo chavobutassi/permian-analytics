@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
 <style>
   :root{
@@ -34,17 +34,6 @@
     font-family:Newsreader,Georgia,serif;font-size:clamp(16px,1.1vw,18px);line-height:1.62;-webkit-font-smoothing:antialiased}
   .display{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.02}
   .wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-
-  /* sticky bar */
-  .bar{position:sticky;top:0;z-index:20;background:rgba(13,33,54,.94);color:#fff;
-    backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.1)}
-  .bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-  .bar img{height:clamp(22px,4.4vw,28px);width:auto;display:block}
-  .bar .live{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,2.4vw,11px);color:#9fb3c4;
-    display:flex;align-items:center;gap:7px;white-space:nowrap}
-  .dot{width:7px;height:7px;border-radius:50%;background:#38b26a;animation:pulse 2.4s infinite;flex:none}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,178,106,.5)}70%{box-shadow:0 0 0 7px rgba(56,178,106,0)}100%{box-shadow:0 0 0 0 rgba(56,178,106,0)}}
 
   /* hero */
   .hero{background:linear-gradient(160deg,#16324f 0%,#0d2136 100%);color:#fff;
@@ -103,16 +92,28 @@
   .sig{font-family:Archivo,sans-serif;font-weight:700;margin-top:28px;color:#fff}
   .sig span{display:block;font-weight:400;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#93a6b6;margin-top:6px}
 
+
+  /* what to watch (from intelligence.js) */
+  .watch{background:var(--paper);border-top:1px solid var(--hair);padding-top:clamp(40px,7vw,60px);padding-bottom:clamp(40px,7vw,60px)}
+  .watch h2{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,5vw,36px);margin:10px 0 0;color:var(--navy)}
+  .watch .sub{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin:10px 0 0;max-width:90ch;line-height:1.6}
+  .wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+  .wlist li{border:1px solid var(--hair);border-left:3px solid #8a97a3;border-radius:10px;padding:12px 14px;background:var(--steel)}
+  .wlist li.hit{border-left-color:var(--oil)}
+  .wlist .st{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+  .wlist li.hit .st{color:#8a560f}
+  .wlist .nm{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;line-height:1.25;margin:4px 0 6px;color:var(--ink)}
+  .wlist .dt{font-size:14px;color:#25313d;line-height:1.45}
+  .wlist a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--navy);display:inline-block;margin-top:8px}
+  .watch .more{font-family:"IBM Plex Mono",monospace;font-size:12.5px;margin-top:18px}
+  .watch .more a{color:var(--navy)}
+  .watch .stale{color:var(--decline)}
+  .k-est{color:#e0a84e}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
-  .pagenav{position:sticky;top:0;z-index:30;background:#0d2136;border-bottom:1px solid rgba(255,255,255,.1)}
-  .pagenav .wrap{display:flex;gap:4px}
-  .pagenav a{font-family:Archivo,sans-serif;font-size:13px;font-weight:700;color:#93a6b6;
-    text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent}
-  .pagenav a:hover{color:#fff}
-  .pagenav a.active{color:#fff;border-bottom-color:#e0a84e}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
   <nav class="pagenav"><div class="wrap">
@@ -123,18 +124,18 @@
   </div></nav>
 
 
-<div class="bar"><div class="wrap in">
+<header class="site-hd"><div class="wrap in">
   <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
-  <span class="live"><span class="dot"></span>EIA data · actual through <b style="color:#fff;font-weight:600" id="b-updated">—</b></span>
-</div></div>
+  <span class="live"><span class="dot"></span>EIA STEO · actual through <b id="b-updated">—</b> · refreshed <b id="b-gen">—</b></span>
+</div></header>
 
 <section class="hero"><div class="wrap">
-  <p class="kicker">Energy Intelligence Briefing</p>
-  <h1 class="display">America's oil engine doesn't idle.</h1>
-  <p class="lede">The Permian Basin produces about <b id="h-crude">6.9</b> million barrels of crude a day — roughly <b><span id="share">50</span>% of all U.S. crude</b>. This briefing reads that number the way a data analyst would: not as a single figure, but as a system you can watch, question, and draw conclusions from — chart by chart.</p>
+  <p class="kicker">Permian data briefing · EIA STEO</p>
+  <h1 class="display" id="t-hero">The Permian, read as a system.</h1>
+  <p class="lede">The Permian Basin produces about <b id="h-crude">6.9</b> million barrels of crude a day — roughly <b><span id="share">50</span>% of all U.S. crude</b>. This briefing reads that number the way a data analyst would: not as a single figure, but as a set of linked series you can check chart by chart. It describes what the data shows; it does not assign causes.</p>
   <div class="herofig">
     <div id="c-hero" class="chart" style="height:clamp(280px,44vw,320px)"></div>
-    <div class="cap">Permian crude oil production, monthly. Shaded region = EIA forecast.</div>
+    <div class="cap">Permian crude oil production, monthly. <span class="k-est">Orange band</span> = latest actual months, flagged as estimates · grey band = EIA forecast.</div>
   </div>
 </div></section>
 
@@ -143,24 +144,24 @@
   <section class="chapter reveal"><div class="wrap">
     <span class="num">01 · THE SCALE</span>
     <h2>One basin, a national share of the supply.</h2>
-    <p class="prose">Straddling West Texas and New Mexico, the Permian is the single largest source of U.S. crude. Its shale and tight formations alone deliver a growing volume of oil — and the shape of that growth is the first thing to read.</p>
+    <p class="prose">Straddling West Texas and New Mexico, the Permian is the largest single region for U.S. crude in EIA data. Tight (shale) formations account for <b id="p-tight">most</b> of its crude output. The shape of the production line is the first thing to read.</p>
     <div class="stat">
       <div><div class="v" id="s-crude">—</div><div class="l">Crude oil · M bbl/d</div></div>
       <div><div class="v" id="s-tight">—</div><div class="l">Tight oil · M bbl/d</div></div>
       <div><div class="v">~<span id="share2">50</span>%</div><div class="l">of U.S. crude (EIA)</div></div>
     </div>
     <figure><div id="c-oil" class="chart"></div>
-      <figcaption>Regional crude and tight-oil production. Forecast shaded.</figcaption></figure>
+      <figcaption>Regional crude and tight-oil production. Estimate months in orange, forecast in grey.</figcaption></figure>
     <div class="read">
-      <div class="line"><span class="tag look">Read the chart</span><p>Follow the slope of the crude line across a decade. A rising line that hasn't flattened means growth is still intact; the shaded tail is where actual data ends and EIA's forecast begins.</p></div>
+      <div class="line"><span class="tag look">Read the chart</span><p>Follow the slope of the crude line across a decade. A line still rising means output is above earlier levels; a flattening line means growth has slowed. The orange band marks recent months that can still be revised; the grey tail is where actual data ends and EIA's forecast begins.</p></div>
       <div class="line"><span class="tag out">The data shows</span><p id="d-scale">—</p></div>
     </div>
   </div></section>
 
   <section class="chapter reveal"><div class="wrap">
     <span class="num">02 · THE EFFICIENCY</span>
-    <h2>More oil from fewer rigs, over the long run.</h2>
-    <p class="prose">The story of modern shale is efficiency. Longer laterals, better completions, and smarter targeting mean operators pull more barrels from each rig every year. The proof is in how two lines move relative to each other.</p>
+    <h2 id="t-eff">Rigs and output: together or apart?</h2>
+    <p class="prose">The simplest efficiency ratio in this data is output per rig: crude production divided by active rigs. The EIA series show <em>whether</em> that ratio rises or falls; they do not say <em>why</em>. Lateral length, completion design, rig mix and well location are all possible drivers that this data cannot separate.</p>
     <div class="stat">
       <div><div class="v" id="s-rigs">—</div><div class="l">Active rigs</div></div>
       <div><div class="v" id="s-rigs-yoy">—</div><div class="l">Rigs · year/year</div></div>
@@ -169,15 +170,15 @@
     <figure><div id="c-eff" class="chart"></div>
       <figcaption>Active rigs (left axis) vs. crude production (right axis).</figcaption></figure>
     <div class="read">
-      <div class="line"><span class="tag look">Read the chart</span><p>Watch the two lines pull apart. When the rig line (left) turns down but the crude line (right) holds or climbs, activity and output have decoupled — that gap <em>is</em> the efficiency gain.</p></div>
+      <div class="line"><span class="tag look">Read the chart</span><p>Watch the two lines pull apart. When the rig line (left) turns down but the crude line (right) holds or climbs, output per rig is rising. That gap is a ratio, not an explanation.</p></div>
       <div class="line"><span class="tag out">The data shows</span><p id="d-eff">—</p></div>
     </div>
   </div></section>
 
   <section class="chapter reveal"><div class="wrap">
     <span class="num">03 · THE ENGINE</span>
-    <h2>Running hard, just to stand still.</h2>
-    <p class="prose">Shale wells decline fast — a fresh well can lose more than half its output in its first year. So every month the basin must add enough new-well production to <em>replace</em> the natural decline of everything drilled before it. This chart takes that tension apart.</p>
+    <h2 id="t-engine">New wells against base decline.</h2>
+    <p class="prose">The EIA splits each month's production change into two parts: what new wells add, and what the existing base of wells loses. The net change is the sum of the two. Production grows only when additions exceed the base decline, which this chart takes apart. Base decline is currently <b id="p-decl">—</b> of production per month.</p>
     <div class="stat">
       <div><div class="v" id="s-newwell">—</div><div class="l">New-well add · k bbl/d</div></div>
       <div><div class="v down" id="s-decline">—</div><div class="l">Base decline · k bbl/d</div></div>
@@ -193,8 +194,8 @@
 
   <section class="chapter reveal"><div class="wrap">
     <span class="num">04 · THE INVENTORY</span>
-    <h2>The pipeline of future barrels.</h2>
-    <p class="prose">Between drilling and production sits a buffer: wells drilled but not yet completed — the DUC inventory. It is the basin's shock absorber, a reserve of near-ready supply operators bring online when prices justify it.</p>
+    <h2 id="t-duc">Drilled, not yet completed.</h2>
+    <p class="prose">Between drilling and production sits a stock of wells drilled but not yet completed: the DUC inventory. Its level moves with the gap between wells drilled and wells completed each month. The data shows that gap; it does not show which wells are completed, or why.</p>
     <div class="stat">
       <div><div class="v" id="s-ducs">—</div><div class="l">DUC inventory · wells</div></div>
       <div><div class="v" id="s-drilled">—</div><div class="l">Drilled · wells/mo</div></div>
@@ -210,16 +211,25 @@
 
 </main>
 
+<section class="watch" id="watch" aria-labelledby="watch-title"><div class="wrap">
+  <span class="num">05 · WHAT TO WATCH</span>
+  <h2 id="watch-title">Rules at or near their threshold.</h2>
+  <p class="sub" id="w-sub">These come from the dashboard's Energy Intelligence module: fixed, configurable rules checked against actual months, with how often each one held in history. They flag what to watch, not what will happen.</p>
+  <ul class="wlist" id="w-list"><li><div class="dt">intelligence.js not loaded.</div></li></ul>
+  <p class="more"><a href="index.html#intelligence">All rules, evidence and history in the dashboard →</a></p>
+</div></section>
+
 <section class="close"><div class="wrap">
   <h2>Why this reading matters.</h2>
   <p>Energy independence and the resilience of critical infrastructure are national priorities for the United States. Faster, more transparent, reproducible production analytics — built on the same public data operators and regulators rely on — support better decisions on resource allocation, transport capacity, and supply continuity. Benefits that reach well beyond any single company.</p>
   <p style="margin-top:14px">Every figure here is generated automatically from official data: no manual downloads, no cherry-picked windows. The same pipeline can be pointed at any U.S. basin.</p>
-  <p class="method"><b style="color:#c8d4de">Method.</b> Source: U.S. Energy Information Administration, Short-Term Energy Outlook (STEO), via the EIA API v2. Monthly, basin/region granularity; values past the latest actual month are EIA forecasts (shaded). Recent months are EIA estimates and can be revised. Crude &amp; tight oil in million bbl/day; new-well and base-change series in thousand bbl/day. Well-level decline curves, water cut, and gas-oil ratio require well-level data (Texas RRC / New Mexico OCD) and are out of scope at this granularity. Built with Python (ETL) and Plotly. Visits are measured with PostHog, without cookies or session recording.</p>
+  <p class="method"><b style="color:#c8d4de">Method.</b> Source: U.S. Energy Information Administration, Short-Term Energy Outlook (STEO), via the EIA API v2. Monthly, basin/region granularity; values past the latest actual month are EIA forecasts (grey band). The <span id="m-est">3 most recent</span> actual months are flagged as estimates (orange band). This is a conservative convention of this project, not an EIA label: those months are the most likely to be revised. Crude &amp; tight oil in million bbl/day; new-well and base-change series in thousand bbl/day. Well-level decline curves, water cut, and gas-oil ratio require well-level data (Texas RRC / New Mexico OCD) and are out of scope at this granularity. Built with Python (ETL) and Plotly. Visits are measured with PostHog, without cookies or session recording.</p>
   <p class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">Claudio Julián Butassi
     <span>Energy &amp; Data Analytics · github.com/chavobutassi</span></p>
 </div></section>
 
 <script src="data.js"></script>
+<script src="intelligence.js"></script>
 <script>
 (function(){
   var main=document.querySelector('main');
@@ -236,6 +246,11 @@
   function html(id,t){var e=document.getElementById(id); if(e)e.innerHTML=t;}
   function pct(v){return (v==null)?'n/a':(v>=0?'+':'')+v.toFixed(1)+'%';}
   function b(t){return '<b>'+t+'</b>';}
+  var meta=window.PERMIAN.meta||{};
+  var estFrom=meta.estimate_from||null, idxEst=estFrom?x.indexOf(estFrom):-1;
+  function isEst(i){return i>=0 && (rows[i].data_status==='estimate' || (idxEst>=0 && i>=idxEst && i<=idxHist));}
+  // Period label for a value: "2026-11, estimate" when the month is flagged as an estimate.
+  function when(i){return i<0?'':' ('+x[i].slice(0,7)+(isEst(i)?', estimate':'')+')';}
 
   var crude=lastHist('crude_oil_prod'), tight=lastHist('tight_oil_prod'),
       rigs=lastHist('active_rigs'), nw=lastHist('newwell_oil_prod'),
@@ -244,6 +259,16 @@
   var crudeY=yoyv('crude_oil_prod'), rigsY=yoyv('active_rigs');
 
   set('b-updated', upd?upd.slice(0,7):'—');
+  if(meta.generated_at) set('b-gen', new Date(meta.generated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}));
+  if(idxEst>=0) set('m-est', (idxHist-idxEst+1)+' most recent ('+x[idxEst].slice(0,7)+' to '+x[idxHist].slice(0,7)+')');
+  if(crude.v!=null && tight.v!=null && crude.i===tight.i && crude.v>0)
+    set('p-tight', Math.round(tight.v/crude.v*100)+'%');
+  if(dec.v!=null && crude.v!=null && dec.i===crude.i && crude.v>0)
+    set('p-decl', (Math.abs(dec.v)/(crude.v*1000)*100).toFixed(1)+'%');
+
+  // ---- data-conditional titles (neutral defaults stay in the HTML if a condition can't be evaluated) ----
+  if(crudeY!=null)
+    set('t-hero', crudeY>0?'Permian output is above last year\u2019s level.':'Permian output is not above last year\u2019s level.');
   set('h-crude', num(crude.v,1));
   if(window.PERMIAN.share_pct!=null){ set('share', window.PERMIAN.share_pct); set('share2', window.PERMIAN.share_pct); }
   set('s-crude', num(crude.v,2)); set('s-tight', num(tight.v,2));
@@ -255,7 +280,7 @@
 
   // ---- "The data shows" — deduced conclusions ----
   if(crude.v!=null)
-    html('d-scale','Crude sits at '+b(num(crude.v,1)+' M bbl/d')+
+    html('d-scale','Crude sits at '+b(num(crude.v,1)+' M bbl/d')+when(crude.i)+
       (crudeY!=null?', '+b(pct(crudeY))+' over the year'+(crudeY>0?' — higher than a year earlier.':' — not higher than a year earlier.'):'.'));
   if(rigsY!=null && crudeY!=null){
     var pk=0; for(var j=1;j<=idxHist;j++){ if((rows[j].active_rigs||0)>(rows[pk].active_rigs||0)) pk=j; }
@@ -264,31 +289,73 @@
     var shortRun='Last 12 months: rigs '+b(pct(rigsY))+', crude '+b(pct(crudeY))+
       (rigsY>crudeY?' — rigs grew faster than output, so this year alone does not show an efficiency gain.'
                    :' — output grew faster than the rig count.');
-    html('d-eff',longRun+shortRun);
+    html('d-eff',longRun+shortRun+' Latest month'+when(rigs.i)+'.');
+    var rigsDown=rigs.v<rows[pk].active_rigs, crudeUp=crude.v>rows[pk].crude_oil_prod;
+    set('t-eff', rigsDown&&crudeUp?'Fewer rigs than at the peak, more oil.'
+               :(rigsDown?'Fewer rigs and less oil than at the rig peak.':'Rigs and output: together or apart?'));
   }
   if(net.v!=null && dec.v!=null)
     html('d-engine','Net stands at '+b(num(net.v,0)+' k bbl/d')+'. New wells are '+
       (net.v>=0?'still outrunning':'no longer offsetting')+' a base decline of '+
-      b(num(Math.abs(dec.v),0)+' k bbl/d')+'.');
+      b(num(Math.abs(dec.v),0)+' k bbl/d')+when(net.i)+'.');
+  if(net.v!=null && dec.v!=null && dec.v!==0){
+    var ratio=net.v/Math.abs(dec.v);
+    set('t-engine', net.v<0?'Base decline is outrunning new wells.'
+                  :(ratio<0.05?'New wells only just outrun base decline.':'New wells are outrunning base decline.'));
+  }
   if(duc.v!=null && dr.v!=null && cp.v!=null){
     var building = dr.v>cp.v;
     var ducY=yoyv('ducs');
     html('d-duc','Inventory is at '+b(num(duc.v,0)+' wells')+
       (ducY!=null?', '+b(pct(ducY))+' over 12 months':'')+'. In the latest month, drilling ('+b(num(dr.v,0))+
       '/mo) '+(building?'outpaced':'trailed')+' completions ('+b(num(cp.v,0))+'/mo), so the buffer '+
-      (building?'grew.':'shrank.'));
+      (building?'grew.':'shrank.')+' Latest month'+when(duc.i)+'.');
+    if(ducY!=null) set('t-duc', ducY>=0?'The DUC inventory is larger than a year ago.':'The DUC inventory is smaller than a year ago.');
   }
+
+  // ---- what to watch: triggered / near rules from the Energy Intelligence module ----
+  (function(){
+    var I=window.PERMIAN_INTEL, ul=document.getElementById('w-list'); if(!ul)return;
+    if(!I||!I.alerts){ ul.innerHTML='<li><div class="dt">The intelligence file (intelligence.js) is missing. See the dashboard.</div></li>'; return; }
+    function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function sg(v,d){return (v>0?'+':(v<0?'\u2212':''))+Math.abs(v).toFixed(d);}
+    function now(a){var v=a.value,u=a.unit; if(v==null)return '—';
+      if(u==='%')return sg(v,1)+'%'; if(u==='z')return 'z '+sg(v,2); if(u==='percentile')return Math.floor(v)+'th percentile';
+      if(a.rule&&a.rule.type==='streak')return num(v,0)+' months'; return num(v,1)+(u?' '+esc(u):'');}
+    var list=I.alerts.filter(function(a){return a.status==='triggered'||a.status==='near';})
+      .sort(function(p,q){return (p.status==='triggered'?0:1)-(q.status==='triggered'?0:1);});
+    var stale=meta.data_fingerprint&&I.data_fingerprint&&meta.data_fingerprint!==I.data_fingerprint;
+    var sub=document.getElementById('w-sub');
+    if(sub) sub.innerHTML=(stale?'<span class="stale">Built from a different data version than the charts above. </span>':'')+
+      sub.innerHTML+' Actual data through <b>'+esc(I.last_actual)+'</b> · '+I.summary.alerts.triggered+' triggered · '+I.summary.alerts.near+' near · '+I.alerts.length+' rules.'+(idxEst>=0?' Months from '+x[idxEst].slice(0,7)+' on are estimates and can be revised.':'');
+    if(!list.length){ ul.innerHTML='<li><div class="dt">No rule is triggered or near its threshold in the latest actual month.</div></li>'; return; }
+    ul.innerHTML=list.map(function(a){
+      var h=a.history||{}, hit=a.status==='triggered';
+      var hist=h.months_evaluable?' Held in '+h.months_met+' of '+h.months_evaluable+' months since '+esc(h.from)+'.':'';
+      return '<li class="'+(hit?'hit':'near')+'"><div class="st">'+(hit?'TRIGGERED':'NEAR THRESHOLD')+' · '+esc(a.topic_label).toUpperCase()+'</div>'+
+        '<div class="nm">'+esc(a.name)+'</div>'+
+        '<div class="dt">Now '+now(a)+' ('+esc(a.period)+'). Rule: '+esc(a.condition)+'.'+hist+'</div>'+
+        '<a href="index.html#intelligence">Evidence in the dashboard →</a></li>';
+    }).join('');
+  })();
 
   // ---- charts ----
   var OIL='#c47d1a',GAS='#0d7d7d',DEC='#b3261e',NAVY='#16324f';
-  function shapes(dark){ var s=[]; if(upd && idxHist<x.length-1){
+  function shapes(dark){ var s=[];
+    if(idxEst>=0 && idxEst<=idxHist)
+      s.push({type:'rect',xref:'x',yref:'paper',x0:x[idxEst],x1:x[idxHist],y0:0,y1:1,
+        fillcolor:'#e0a84e',opacity:dark?0.12:0.13,line:{width:0}});
+    if(upd && idxHist<x.length-1){
     s.push({type:'rect',xref:'x',yref:'paper',x0:x[idxHist],x1:x[x.length-1],y0:0,y1:1,
       fillcolor:dark?'#ffffff':'#8a97a3',opacity:dark?0.06:0.10,line:{width:0}});
     s.push({type:'line',xref:'x',yref:'paper',x0:x[idxHist],x1:x[idxHist],y0:0,y1:1,
       line:{color:dark?'rgba(255,255,255,.4)':'#8a97a3',width:1,dash:'dot'}});} return s; }
-  function annForecast(dark){ if(!(upd&&idxHist<x.length-1))return []; return [{
+  function annForecast(dark){ var a=[];
+    if(idxEst>=0 && idxEst<=idxHist) a.push({x:x[idxEst],y:0,xref:'x',yref:'paper',text:'est.',showarrow:false,xanchor:'left',yanchor:'bottom',
+      font:{size:10,color:dark?'#e0a84e':'#a0650f',family:'IBM Plex Mono,monospace'}});
+    if(!(upd&&idxHist<x.length-1))return a; return a.concat([{
     x:x[idxHist],y:1,xref:'x',yref:'paper',text:'forecast →',showarrow:false,xanchor:'left',yanchor:'top',
-    font:{size:10,color:dark?'#93a6b6':'#8a97a3',family:'IBM Plex Mono,monospace'}}]; }
+    font:{size:10,color:dark?'#93a6b6':'#8a97a3',family:'IBM Plex Mono,monospace'}}]); }
   function annVal(k,dark,suffix){ var l=lastHist(k); if(l.i<0)return []; return [{
     x:x[l.i],y:l.v,xref:'x',yref:'y',text:num(l.v,suffix.d)+(suffix.t||''),showarrow:true,arrowhead:0,ax:-34,ay:-22,
     font:{size:10.5,color:dark?'#fff':'#16324f',family:'IBM Plex Mono,monospace'},
