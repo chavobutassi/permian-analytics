@@ -71,6 +71,15 @@ The `.env` file holds the API key and is excluded from version control via `.git
 
 Every refresh runs `quality.py` before anything is published: one record per month, continuous calendar, key series present, no gaps in the actual series, plausible ranges and units, Permian share of U.S. crude in a sane band, the net-change identity, data freshness, and a clean actual/forecast boundary. If a check fails, `etl.py` writes nothing new and the last good data stay live (the run turns red only when those data are stale). The result of each check is published in `docs/data.js` (`meta.checks`) and shown in the dashboard's *Data sources & methodology* section, which also defines every indicator and formula (MoM/YoY, share, output per rig, net oil change, DUC cover, WTI margin, lag correlation).
 
+## Deep analytics (Phase 2)
+
+`docs/analytics.html` adds an advanced layer on top of the same EIA data: production history (level, MoM, YoY, 12-month average, cumulative volume), output per rig, a lagged rigs/price/output relationship explorer, base decline and incremental output, DUC inventory and cover, price economics with an adjustable breakeven, year overlays and period A-vs-B comparisons. One global From/To/forecast filter drives every chart, table and statistic; statistics use actual months only.
+
+- `docs/indicators.js` is the registry: every indicator has formula, unit, period, source and a status (**observed** EIA actual, **derived** from observed, **estimate** EIA model estimate or built on one, **scenario** adjustable assumption). The page renders its catalog from it.
+- `docs/analytics-core.js` holds the pure calculation functions (no DOM).
+- `validate_analytics.py` checks them before each release: unit tests of the core against hand-computed values, then every series, lag correlation, regression, KPI, cumulative volume and period average the page shows against an independent pandas/numpy calculation (`python validate_analytics.py`, needs node, pandas, numpy and playwright).
+- Correlations are shown as association over overlapping periods, never as cause. EIA's new-well, legacy-change and DUC series are estimates and are labelled as such.
+
 ## Roadmap
 
 - **v2 — well-level analytics:** integrate Texas RRC and New Mexico OCD data for true per-well decline curves, water cut, and GOR.

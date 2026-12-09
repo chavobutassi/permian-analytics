@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permian Deep Analytics — Production, Productivity, Decline, DUC and Economics</title>
+<meta name="description" content="Advanced Permian analysis from official EIA data: production history, MoM and YoY, output per rig, rigs vs output, base decline, incremental output, DUC inventory and price economics. Every indicator documents formula, unit, period, source and status.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/analytics.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Permian Deep Analytics">
+<meta property="og:description" content="Production history, output per rig, rigs vs output, base decline, incremental output, DUC inventory and price economics — each indicator with formula, unit, period, source and status.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/analytics.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#050f15">
+<style>
+  .tg{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;vertical-align:middle}
+  .tg.observed{color:#6fd3a6;background:rgba(76,195,138,.13)}
+  .tg.derived{color:var(--blue);background:rgba(93,182,240,.13)}
+  .tg.estimate{color:var(--oil);background:rgba(242,163,58,.14)}
+  .tg.scenario{color:#c3a9ff;background:rgba(160,130,240,.15)}
+  .legend-tags{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:10px 0 0}
+  .legend-tags span.i{display:inline-flex;gap:6px;align-items:center}
+  .winfo{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.7}
+  .winfo b{color:var(--soft);font-weight:600}
+  .btn{font:inherit;font-size:12.5px;font-weight:600;padding:7px 13px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--soft);cursor:pointer}
+  .btn:hover{color:#fff;border-color:#2d5873}
+  .kpi .v small{font-size:13px;color:var(--muted);font-weight:500}
+  .kpi .read{margin-top:8px}
+  .panel .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 4px}
+  .panel .fm{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#6f8798}
+  .stat{font-size:12.5px;color:var(--soft);padding:4px 4px 10px;max-width:100ch}
+  .stat b{color:#fff}
+  .warn{border-left:3px solid var(--oil);background:rgba(242,163,58,.07);padding:10px 14px;border-radius:0 8px 8px 0;color:var(--soft);font-size:13px;margin:6px 0 12px;max-width:100ch}
+  .warn b{color:#fff}
+  .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 10px}
+  @media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .strip>div{background:var(--bg2);border:1px solid var(--hair);border-radius:10px;padding:9px 12px}
+  .strip .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .strip .v{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums}
+  .ctl{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:4px 0 8px}
+  .ctl label.t{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .ctl input[type=range]{width:min(260px,70vw);accent-color:var(--oil)}
+  .ctl .val{font-family:"IBM Plex Mono",monospace;font-weight:600;color:#fff;margin-left:8px}
+  .chips2{display:flex;gap:6px;flex-wrap:wrap}
+  .chips2 button{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
+  .chips2 button.on{background:rgba(242,163,58,.16);border-color:var(--oil);color:#fff}
+  .tbl-wrap{overflow-x:auto}
+  table.f{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+  table.f td{padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td:first-child{color:#fff;font-weight:600}
+  table.f td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.f th.n{text-align:right}
+  table.f code{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:#ffd9a0}
+  table.f tr.grp td{background:var(--bg2);color:var(--oil);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .checks{list-style:none;padding:0;margin:0}
+  .checks li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--hair);font-size:13px;color:var(--soft)}
+  .checks li:last-child{border-bottom:0}
+  .checks .s{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;min-width:42px}
+  .checks .s.pass{color:var(--pos)}.checks .s.info{color:var(--blue)}.checks .s.fail{color:var(--decline)}
+  .checks .d{color:var(--muted);font-size:12px;display:block}
+  .rules{margin:0;padding-left:18px;color:var(--soft);font-size:13px}.rules li{margin:0 0 7px}.rules b{color:#fff}
+  .empty{padding:36px 12px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="platform"><div class="wrap in">
+  <a class="brand" href="index.html" aria-label="Permian Energy Intelligence — home"><img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics"></a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Dashboard</a>
+    <a href="analytics.html" aria-current="page">Analytics</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html">3D diorama</a>
+  </nav>
+</div></header>
+<div class="wrap status"><span class="live"><span class="dot"></span>EIA STEO · actual through <b id="updated">—</b> · refreshed <b id="gen">—</b></span></div>
+
+<div class="wrap">
+  <section class="hero" id="main">
+    <p class="kicker">Energy Intelligence Platform · Deep analytics</p>
+    <h1>Permian <span style="color:var(--oil)">Deep Analytics</span></h1>
+    <p class="lede">Production history, productivity per rig, the rigs–output relationship, base decline, incremental output, DUC inventory and price economics. Every indicator lists its <b>formula, unit, period and source</b>, and is tagged as observed, derived, estimate or scenario.</p>
+    <div class="legend-tags" aria-label="Status legend">
+      <span class="i"><span class="tg observed">Observed</span> EIA actual series</span>
+      <span class="i"><span class="tg derived">Derived</span> calculated from observed</span>
+      <span class="i"><span class="tg estimate">Estimate</span> EIA model estimate or built on one</span>
+      <span class="i"><span class="tg scenario">Scenario</span> adjustable assumption or proxy</span>
+    </div>
+  </section>
+</div>
+
+<nav class="subnav" aria-label="Sections"><div class="wrap" id="subnav">
+  <a href="#summary">Window summary</a><a href="#history">Production history</a><a href="#productivity">Productivity per rig</a>
+  <a href="#relation">Rigs vs output</a><a href="#decline">Decline &amp; incremental</a><a href="#duc">DUC inventory</a>
+  <a href="#economics">Economics</a><a href="#compare">Comparisons</a><a href="#catalog">Indicators &amp; validation</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="ctrl"><label for="from">From</label><select id="from"></select></div>
+    <div class="ctrl"><label for="to">To</label><select id="to"></select></div>
+    <label class="chk"><input type="checkbox" id="fc" checked> Show EIA forecast</label>
+    <div class="ctrl"><button class="btn" id="reset" type="button">Reset filters</button></div>
+  </div>
+  <p class="winfo" id="winfo"></p>
+
+  <section class="blk" id="summary">
+    <div class="sec-h"><span class="n">01</span><h2>Window summary</h2></div>
+    <p class="sec-d">Statistics for the months you selected. They use <b>actual months only</b>; forecast months are shown in charts (shaded) but never enter a statistic. Hover a card for its formula.</p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="blk" id="history">
+    <div class="sec-h"><span class="n">02</span><h2>Historical production</h2></div>
+    <p class="sec-d">Level, month-on-month and year-on-year change, trailing average and cumulative volume.</p>
+    <div class="grid">
+      <div class="panel wide">
+        <div class="ph">
+          <div><h3 id="hist-title">Crude oil production</h3><div class="sub" id="hist-sub"></div></div>
+          <div class="seg" id="serseg" role="group" aria-label="Series"><button data-s="crude_oil_prod" class="on">Crude oil</button><button data-s="tight_oil_prod">Tight oil</button><button data-s="shale_gas_prod">Shale gas</button></div>
+          <div class="seg" id="viewseg" role="group" aria-label="View"><button data-v="level" class="on">Level + 12-mo avg</button><button data-v="growth">MoM &amp; YoY</button></div>
+        </div>
+        <div class="meta" id="hist-meta"></div>
+        <div id="c-hist" class="chart tall"></div>
+      </div>
+      <div class="panel wide">
+        <h3>Cumulative volume by calendar year</h3>
+        <div class="meta" id="vol-meta"></div>
+        <div class="tbl-wrap"><table class="f" id="t-vol"><thead><tr><th>Year</th><th class="n">Actual months</th><th class="n" id="vol-h1">Average rate</th><th class="n" id="vol-h2">Volume</th><th class="n">Avg vs prior year</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="productivity">
+    <div class="sec-h"><span class="n">03</span><h2>Productivity per rig</h2></div>
+    <p class="sec-d">How much basin output stands behind each active rig, and how that compares with rigs and output over the same window.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="ph"><div><h3>Output per active rig</h3><div class="sub">Crude ÷ rigs · actual months · k bbl/d per rig</div></div></div>
+        <div class="meta"><span class="tg derived">Derived</span><span class="tg estimate">EIA new-well per rig: Estimate</span><span class="fm">crude · 1000 ÷ rigs</span></div>
+        <div id="c-perrig" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div><h3>Rigs, output and output per rig</h3><div class="sub">Indexed: first month of the window = 100</div></div></div>
+        <div class="meta"><span class="tg derived">Derived</span><span class="fm">(x_t ÷ x_start) · 100</span></div>
+        <div id="c-index" class="chart"></div>
+      </div>
+    </div>
+    <p class="stat" id="prod-note"></p>
+  </section>
+
+  <section class="blk" id="relation">
+    <div class="sec-h"><span class="n">04</span><h2>Rigs and production</h2></div>
+    <p class="sec-d">Do changes in one series line up with later changes in another? Explore the lag. This is a statistical association, not a causal test.</p>
+    <div class="warn"><b>Read with care.</b> Year-on-year windows overlap month to month, which inflates r; the effective number of independent observations is roughly n ÷ 12. Price, completions, DUC drawdown, takeaway capacity and operator budgets all move together and are not controlled for. A high r does not show that one variable drives the other.</div>
+    <div class="grid">
+      <div class="panel wide">
+        <div class="ph">
+          <div><h3 id="rel-title">Rigs → crude output</h3><div class="sub" id="rel-sub"></div></div>
+          <div class="seg" id="pairseg" role="group" aria-label="Pair"><button data-p="rigs_crude" class="on">Rigs → Crude</button><button data-p="wti_rigs">WTI → Rigs</button><button data-p="rigs_nw">Rigs → New-well oil</button></div>
+        </div>
+        <div class="ctl">
+          <div><label class="t" for="lag">Lag (months)<span class="val" id="lag-v">—</span></label><input type="range" id="lag" min="0" max="12" step="1" value="0"></div>
+          <div><button class="btn" id="lag-best" type="button">Use best lag</button></div>
+        </div>
+        <div class="strip" id="rel-strip"></div>
+        <div class="grid" style="padding:0">
+          <div><div class="sub" style="padding-left:4px">Scatter of YoY changes (colour: older → newer)</div><div id="c-scatter" class="chart"></div></div>
+          <div><div class="sub" style="padding-left:4px">Correlation by lag (selected lag highlighted)</div><div id="c-lagprof" class="chart"></div></div>
+        </div>
+        <p class="stat" id="rel-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="decline">
+    <div class="sec-h"><span class="n">05</span><h2>Decline and incremental production</h2></div>
+    <p class="sec-d">How much the existing base loses each month, how much new wells add, and how EIA's decomposition compares with the change in the reported output series. Basin-level only: there are no well-level decline curves here.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="ph"><div><h3>Base decline rate</h3><div class="sub">% of prior-month output lost by legacy wells</div></div></div>
+        <div class="meta"><span class="tg estimate">Estimate</span><span class="fm">−existing_change ÷ (crude_(t−1) · 1000) · 100</span></div>
+        <div id="c-decl" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div><h3>New wells vs base decline</h3><div class="sub">k bbl/d per month · ratio on right axis</div></div></div>
+        <div class="meta"><span class="tg estimate">Estimate</span><span class="fm">replacement = newwell ÷ |existing_change|</span></div>
+        <div id="c-repl" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div><h3>12-month incremental output</h3><div class="sub">Observed change in the series vs the sum of EIA's monthly net change · k bbl/d</div></div></div>
+        <div class="meta"><span class="tg derived">Observed Δ: Derived</span><span class="tg estimate">EIA net: Estimate</span></div>
+        <div id="c-inc" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div><h3>Monthly decomposition residual</h3><div class="sub">EIA net change minus observed monthly change · k bbl/d</div></div></div>
+        <div class="meta"><span class="tg estimate">Estimate</span><span class="fm">net_t − (crude_t − crude_(t−1)) · 1000</span></div>
+        <div id="c-resid" class="chart"></div>
+      </div>
+    </div>
+    <p class="stat" id="decl-note"></p>
+  </section>
+
+  <section class="blk" id="duc">
+    <div class="sec-h"><span class="n">06</span><h2>DUC inventory</h2></div>
+    <p class="sec-d">Wells drilled but not yet completed: the buffer between drilling and production. EIA estimates these figures; they are not a direct count.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="ph"><div><h3>Inventory and cover</h3><div class="sub">DUC wells (left) · months of completions (right)</div></div></div>
+        <div class="meta"><span class="tg estimate">Estimate</span><span class="fm">cover = ducs ÷ new_wells_completed</span></div>
+        <div id="c-duc" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div><h3>Drilled, completed and net change</h3><div class="sub">Wells per month</div></div></div>
+        <div class="meta"><span class="tg estimate">Estimate</span><span class="fm">Δducs = ducs_t − ducs_(t−1)</span></div>
+        <div id="c-flow" class="chart"></div>
+      </div>
+    </div>
+    <p class="stat" id="duc-note"></p>
+  </section>
+
+  <section class="blk" id="economics">
+    <div class="sec-h"><span class="n">07</span><h2>Petroleum economics</h2></div>
+    <p class="sec-d">WTI against a breakeven you can adjust, and an indicative value of crude output. These are scenario tools built on a national price; they are not Permian operator margins.</p>
+    <div class="ctl">
+      <div><label class="t" for="be">Breakeven scenario (US$/bbl)<span class="val" id="be-v">—</span></label><input type="range" id="be" min="40" max="100" step="1" value="67"></div>
+      <div><button class="btn" id="be-reset" type="button">Reset to survey value</button></div>
+    </div>
+    <p class="stat" style="padding-top:0">Default $67 is the Dallas Fed Energy Survey (Q1 2026) average for a new Permian well. It is one current number, applied to the whole window, and individual firms differ.</p>
+    <div class="strip" id="eco-strip"></div>
+    <div class="grid">
+      <div class="panel">
+        <div class="ph"><div><h3>WTI vs breakeven</h3><div class="sub">US$/bbl</div></div></div>
+        <div class="meta"><span class="tg observed">WTI: Observed</span><span class="tg scenario">Breakeven: Scenario</span></div>
+        <div id="c-wti" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div><h3>Margin over breakeven</h3><div class="sub">US$/bbl · green above, red below</div></div></div>
+        <div class="meta"><span class="tg scenario">Scenario</span><span class="fm">wti − breakeven</span></div>
+        <div id="c-margin" class="chart"></div>
+      </div>
+      <div class="panel wide">
+        <div class="ph"><div><h3>Indicative gross value of Permian crude output</h3><div class="sub">US$ billion per month at the WTI price of the month</div></div></div>
+        <div class="meta"><span class="tg scenario">Scenario</span><span class="fm">crude · days · wti ÷ 1000</span></div>
+        <div id="c-gross" class="chart"></div>
+        <p class="stat">A proxy for scale only. It ignores price differentials, hedges, royalties, costs and non-crude revenue, so it is not revenue or profit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="compare">
+    <div class="sec-h"><span class="n">08</span><h2>Comparisons</h2></div>
+    <p class="sec-d">Compare years month by month, and compare two periods side by side. Actual months only.</p>
+    <div class="grid">
+      <div class="panel wide">
+        <div class="ph">
+          <div><h3>Year-over-year overlay</h3><div class="sub" id="ov-sub"></div></div>
+          <div class="seg" id="ovseg" role="group" aria-label="Metric"><button data-o="crude" class="on">Crude</button><button data-o="rigs">Rigs</button><button data-o="perrig">Output / rig</button><button data-o="ducs">DUC</button><button data-o="wti">WTI</button><button data-o="decl">Base decline</button></div>
+        </div>
+        <div class="meta" id="ov-meta"></div>
+        <div class="chips2" id="ov-years" role="group" aria-label="Years"></div>
+        <div id="c-overlay" class="chart tall"></div>
+      </div>
+      <div class="panel wide">
+        <div class="ph"><div><h3>Period A vs period B</h3><div class="sub">Averages over actual months in each period</div></div></div>
+        <div class="ctl">
+          <div><label class="t">Period A</label><select id="af" aria-label="A from"></select> <select id="at" aria-label="A to"></select></div>
+          <div><label class="t">Period B</label><select id="bf" aria-label="B from"></select> <select id="bt" aria-label="B to"></select></div>
+        </div>
+        <div class="tbl-wrap"><table class="f" id="t-ab"><thead><tr><th>Indicator</th><th>Status</th><th class="n">Unit</th><th class="n">A</th><th class="n">B</th><th class="n">B − A</th><th class="n">B vs A %</th></tr></thead><tbody></tbody></table></div>
+        <div id="c-ab" class="chart short" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="catalog">
+    <div class="sec-h"><span class="n">09</span><h2>Indicators and validation</h2></div>
+    <p class="sec-d">Formula, unit, period, source and status for every indicator on this page, plus consistency checks computed live from the loaded data.</p>
+    <div class="grid">
+      <div class="panel wide">
+        <h3>Live consistency checks</h3>
+        <ul class="checks" id="vchecks"></ul>
+      </div>
+      <div class="panel wide">
+        <h3>Reading rules</h3>
+        <ul class="rules">
+          <li><b>Observed vs estimate.</b> EIA publishes rigs, production and price as actual historical series (recent months can be revised). New-well production, legacy change, DUCs and wells drilled or completed are EIA estimates and are tagged as such, as is anything calculated from them.</li>
+          <li><b>Forecast months</b> are the EIA's own projections. They are shaded in charts and excluded from every statistic and from the correlation analysis.</li>
+          <li><b>Correlation is not causation.</b> Lagged correlations describe association over overlapping periods and are sensitive to the window you pick.</li>
+          <li><b>Ratios of totals</b> (output per rig) are not marginal productivity. EIA's own per-rig indicator is a fixed ratio with a two-month lag and is not output per completed well.</li>
+          <li><b>Scenario tools</b> (breakeven, margin, gross value) depend on assumptions you can change and use a national price series.</li>
+        </ul>
+      </div>
+      <div class="panel wide">
+        <h3>Indicator catalog</h3>
+        <div class="tbl-wrap"><table class="f" id="t-cat"><thead><tr><th>Indicator</th><th>Status</th><th>Formula</th><th>Unit</th><th>Period</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <b>Source:</b> U.S. Energy Information Administration, <a href="https://www.eia.gov/outlooks/steo/">Short-Term Energy Outlook</a> via the EIA API v2, and the EIA <a href="https://www.eia.gov/petroleum/drilling/">Drilling Productivity Report</a> method for new-well, legacy-change and DUC estimates. Breakeven: Dallas Fed Energy Survey, Q1 2026 (survey average). Calculations run in your browser from <code>data.js</code> using <code>analytics-core.js</code>; the same functions are checked offline against an independent pandas calculation before each release. Not investment advice. Visits are measured with PostHog, without cookies or session recording.
+    <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="indicators.js"></script>
+<script src="analytics-core.js"></script>
+<script>
+(function(){
+  var main=document.getElementById('main');
+  if(!window.PERMIAN||!window.PA){main.insertAdjacentHTML('beforeend','<p class="empty">data.js not found — run export_web.py.</p>');return;}
+  var PA=window.PA, P=window.PERMIAN, rows=P.rows, N=rows.length;
+  var X=rows.map(function(r){return r.period;});
+  function col(k){return rows.map(function(r){return r[k]==null?null:r[k];});}
+  var ia=P.updated?X.indexOf(P.updated):-1; if(ia<0)ia=N-1;
+  var BE0=(window.BREAKEVEN&&window.BREAKEVEN.value)||67;
+
+  var BLUE='#5db6f0',OIL='#f2a33a',GAS='#34c3b0',DEC='#ef6b5f',POS='#4cc38a',VIO='#c3a9ff',INK='#b9c9d6',GRID='rgba(255,255,255,.08)';
+  var cfg={displayModeBar:false,responsive:true};
+
+  /* ---------- series ---------- */
+  var S={crude:col('crude_oil_prod'),tight:col('tight_oil_prod'),gas:col('shale_gas_prod'),rigs:col('active_rigs'),
+         wti:col('wti'),ducs:col('ducs'),drl:col('new_wells_drilled'),cmp:col('new_wells_completed'),
+         nw:col('newwell_oil_prod'),ex:col('existing_oil_change'),net:col('net_oil_change'),nwpr:col('newwell_oil_per_rig')};
+  function act(a){return a.map(function(v,i){return i<=ia?v:null;});}
+  var perRig=S.crude.map(function(c,i){return i<=ia&&PA.isNum(c)&&PA.isNum(S.rigs[i])&&S.rigs[i]>0?c*1000/S.rigs[i]:null;});
+  var declPct=S.ex.map(function(e,i){return i>=1&&i<=ia?PA.declinePct(e,S.crude[i-1]):null;});
+  var repl=S.nw.map(function(n,i){return i<=ia&&PA.isNum(n)&&PA.isNum(S.ex[i])&&S.ex[i]!==0?n/Math.abs(S.ex[i]):null;});
+  var dCrude=S.crude.map(function(c,i){return i>=1&&i<=ia&&PA.isNum(c)&&PA.isNum(S.crude[i-1])?(c-S.crude[i-1])*1000:null;});
+  var dCrude12=S.crude.map(function(c,i){return i>=12&&i<=ia&&PA.isNum(c)&&PA.isNum(S.crude[i-12])?(c-S.crude[i-12])*1000:null;});
+  var sumNet12=S.net.map(function(_,i){if(i<11||i>ia)return null;var s=0;for(var k=i-11;k<=i;k++){if(!PA.isNum(S.net[k]))return null;s+=S.net[k];}return s;});
+  var resid=S.net.map(function(n,i){return PA.isNum(n)&&PA.isNum(dCrude[i])?n-dCrude[i]:null;});
+  var cover=S.ducs.map(function(d,i){return i<=ia&&PA.isNum(d)&&PA.isNum(S.cmp[i])&&S.cmp[i]>0?d/S.cmp[i]:null;});
+  var dDuc=S.ducs.map(function(d,i){return i<=ia?PA.diff(S.ducs,i):null;});
+  var YOY={crude:PA.yoyArr(S.crude),rigs:PA.yoyArr(S.rigs),wti:PA.yoyArr(S.wti),nw:PA.yoyArr(S.nw)};
+
+  /* ---------- helpers ---------- */
+  function $(id){return document.getElementById(id);}
+  function setTxt(id,t){var e=$(id);if(e)e.textContent=t;}
+  function f(v,d){return PA.isNum(v)?Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';}
+  function sg(v,d){return PA.isNum(v)?(v>0?'+':(v<0?'−':''))+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';}
+  function ym(i){return i>=0&&i<N?X[i].slice(0,7):'—';}
+  function reg(id){for(var k=0;k<window.INDICATORS.length;k++)if(window.INDICATORS[k].id===id)return window.INDICATORS[k];return null;}
+  function tag(s){var m=window.INDICATOR_STATUS[s];return '<span class="tg '+s+'" title="'+m.hint+'">'+m.label+'</span>';}
+  function tip(id){var r=reg(id);return r?r.name+' — '+r.formula+' ['+r.unit+']':'';}
+  function chip(v,suffix,d){if(!PA.isNum(v))return '';var c=v>0.05?'up':(v<-0.05?'down':'flat');return '<span class="chip '+c+'">'+(v>0?'▲ ':(v<0?'▼ ':''))+f(Math.abs(v),d==null?1:d)+suffix+'</span>';}
+  var years=[];X.forEach(function(p){var y=+p.slice(0,4);if(years.indexOf(y)<0)years.push(y);});
+  var lastActY=+X[ia].slice(0,4), lastFullY=X[ia].slice(5,7)==='12'?lastActY:lastActY-1;
+
+  var state={from:2018,to:years[years.length-1],fc:true,ser:'crude_oil_prod',view:'level',pair:'rigs_crude',lag:null,be:BE0,ov:'crude',ovYears:null,
+             A:{f:lastFullY-1,t:lastFullY-1},B:{f:lastFullY,t:lastFullY}};
+  var DEF={from:state.from,to:state.to,fc:true};
+
+  function win(){
+    var i0=0;for(var i=0;i<N;i++){if(+X[i].slice(0,4)>=state.from){i0=i;break;}}
+    var i1=N-1;for(var j=N-1;j>=0;j--){if(+X[j].slice(0,4)<=state.to){i1=j;break;}}
+    var iA=Math.min(i1,ia);
+    return {i0:i0,i1:i1,iA:iA,iE:state.fc?i1:iA,hasAct:iA>=i0};
+  }
+  function lastIdx(a,i0,i1){for(var i=i1;i>=i0;i--)if(PA.isNum(a[i]))return i;return -1;}
+  function firstIdx(a,i0,i1){for(var i=i0;i<=i1;i++)if(PA.isNum(a[i]))return i;return -1;}
+  function slice(a,w){return a.slice(w.i0,w.iE+1);}
+
+  /* ---------- layout ---------- */
+  function shapes(w){
+    var s=[];if(state.fc&&ia<w.iE&&ia>=w.i0){
+      s.push({type:'rect',xref:'x',yref:'paper',x0:X[ia],x1:X[w.iE],y0:0,y1:1,fillcolor:'#ffffff',opacity:.06,line:{width:0},layer:'below'});
+      s.push({type:'line',xref:'x',yref:'paper',x0:X[ia],x1:X[ia],y0:0,y1:1,line:{color:'rgba(255,255,255,.4)',width:1,dash:'dot'}});}
+    return s;}
+  function anns(w){return (state.fc&&ia<w.iE&&ia>=w.i0)?[{x:X[ia],y:1,xref:'x',yref:'paper',text:'EIA forecast →',showarrow:false,xanchor:'left',yanchor:'top',font:{size:10,color:'#8da4b5',family:'IBM Plex Mono,monospace'}}]:[];}
+  function L(w,extra){
+    var o={margin:{l:54,r:50,t:22,b:30},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+      font:{family:'IBM Plex Mono,monospace',size:11,color:INK},legend:{orientation:'h',y:1.18,x:0,font:{size:10.5}},hovermode:'x unified',
+      xaxis:{gridcolor:GRID,zeroline:false,range:[X[w.i0],X[w.iE]]},yaxis:{gridcolor:GRID,zeroline:false},shapes:shapes(w),annotations:anns(w)};
+    for(var k in extra){if(k==='shapes'){o.shapes=o.shapes.concat(extra[k]);}else if(k==='annotations'){o.annotations=o.annotations.concat(extra[k]);}else if(typeof extra[k]==='object'&&!Array.isArray(extra[k])&&o[k]&&typeof o[k]==='object'){o[k]=Object.assign({},o[k],extra[k]);}else{o[k]=extra[k];}}
+    return o;}
+  function yt(t){return {title:{text:t,font:{size:10.5}}};}
+  function y2(t,extra){return Object.assign({title:{text:t,font:{size:10.5}},overlaying:'y',side:'right',gridcolor:'rgba(0,0,0,0)',zeroline:false},extra||{});}
+  function ln(name,xv,yv,color,o){return Object.assign({x:xv,y:yv,name:name,mode:'lines',line:{color:color,width:2},connectgaps:false},o||{});}
+  function plot(id,data,layout){var el=$(id);if(!el)return;Plotly.react(el,data,layout,cfg);}
+  function noAct(id,msg){var el=$(id);if(el){Plotly.purge(el);el.innerHTML='<div class="empty">'+(msg||'No actual months in this window. Pick a window that includes months up to '+ym(ia)+'.')+'</div>';}}
+  function ready(id){var el=$(id);if(el&&el.querySelector('.empty')){el.innerHTML='';}}
+
+  /* ---------- 01 window summary ---------- */
+  function renderSummary(w){
+    var el=$('kpis');
+    if(!w.hasAct){el.innerHTML='<div class="empty" style="grid-column:1/-1">No actual months in this window.</div>';return;}
+    var i0=w.i0,iA=w.iA,iS=firstIdx(S.crude,i0,iA);
+    var avg=function(a){return PA.mean(a.slice(i0,iA+1));};
+    var avgC=avg(act(S.crude)),pk=-1,tr=-1;
+    for(var i=i0;i<=iA;i++){if(PA.isNum(S.crude[i])){if(pk<0||S.crude[i]>S.crude[pk])pk=i;if(tr<0||S.crude[i]<S.crude[tr])tr=i;}}
+    var months=iA-iS,tot=PA.pct(S.crude[iA],S.crude[iS]),cg=PA.cagr(S.crude[iS],S.crude[iA],months);
+    var iR=firstIdx(S.rigs,i0,iA),rg=PA.pct(S.rigs[lastIdx(S.rigs,i0,iA)],S.rigs[iR]);
+    var iP=firstIdx(perRig,i0,iA),iPe=lastIdx(perRig,i0,iA),pr=PA.pct(perRig[iPe],perRig[iP]);
+    var dec=avg(declPct),cv=avg(cover);
+    var mAvg=PA.mean(S.wti.slice(i0,iA+1).map(function(v){return PA.isNum(v)?v-state.be:null;}));
+    var abv=aboveShare(i0,iA);
+    var inc=PA.isNum(S.crude[iA])&&PA.isNum(S.crude[iS])?(S.crude[iA]-S.crude[iS])*1000:null;
+    var cards=[
+      {c:'oil',l:'Crude oil, average',id:'crude_oil_prod',s:'observed',v:f(avgC,2),u:'M bbl/d',chips:'<span class="chip flat">peak '+f(S.crude[pk],2)+' · '+ym(pk)+'</span><span class="chip flat">low '+f(S.crude[tr],2)+' · '+ym(tr)+'</span>',r:'Mean of actual monthly values in the window.'},
+      {c:'oil',l:'Growth, compound annual',id:'cagr',s:'derived',v:f(cg,1),u:'% / yr',chips:chip(tot,'% total',1),r:ym(iS)+' → '+ym(iA)+' ('+months+' months). Start and end months only; it hides what happens in between.'},
+      {c:'blue',l:'Incremental output',id:'dcrude12',s:'derived',v:sg(inc,0),u:'k bbl/d',chips:'',r:'Crude in '+ym(iA)+' minus crude in '+ym(iS)+'.'},
+      {c:'blue',l:'Active rigs, average',id:'active_rigs',s:'observed',v:f(avg(act(S.rigs)),0),u:'rigs',chips:chip(rg,'% first→last',1),r:'Mean of actual monthly rig counts.'},
+      {c:'gas',l:'Output per rig, average',id:'perrig',s:'derived',v:f(avg(perRig),1),u:'k bbl/d per rig',chips:chip(pr,'% first→last',1),r:'A ratio of totals, not marginal productivity.'},
+      {c:'oil',l:'Base decline, average',id:'decline',s:'estimate',v:f(dec,1),u:'% / month',chips:'<span class="chip flat">≈ '+f(PA.annualize(dec),0)+'% / yr at that pace</span>',r:'Share of prior-month output lost by legacy wells (EIA estimate).'},
+      {c:'gas',l:'DUC cover, average',id:'cover',s:'estimate',v:f(cv,1),u:'months',chips:'<span class="chip flat">now '+f(cover[lastIdx(cover,i0,iA)],1)+'</span>',r:'DUC inventory ÷ monthly completions (EIA estimates).'},
+      {c:'blue',l:'WTI margin, average',id:'margin',s:'scenario',v:sg(mAvg,0),u:'$/bbl',chips:'<span class="chip flat">'+f(abv,0)+'% of months positive</span>',r:'Against a $'+state.be+' breakeven scenario (change it in section 07).'}
+    ];
+    el.innerHTML=cards.map(function(c){return '<div class="kpi '+c.c+'" title="'+tip(c.id).replace(/"/g,'&quot;')+'"><div class="top"><span class="l">'+c.l+'</span>'+tag(c.s)+'</div><div class="vrow"><span class="v">'+c.v+'</span><span class="u">'+c.u+'</span></div><div class="chips">'+c.chips+'</div><p class="read">'+c.r+'</p></div>';}).join('');
+  }
+  function aboveShare(i0,iA){var n=0,k=0;for(var i=i0;i<=iA;i++){if(PA.isNum(S.wti[i])){n++;if(S.wti[i]>state.be)k++;}}return n?k/n*100:null;}
+
+  /* ---------- 02 history ---------- */
+  var SER={crude_oil_prod:{k:'crude',name:'Crude oil production',unit:'M bbl/d',vol:'M bbl',d:2,color:OIL,id:'crude_oil_prod',s:'observed'},
+           tight_oil_prod:{k:'tight',name:'Tight oil production',unit:'M bbl/d',vol:'M bbl',d:2,color:BLUE,id:'tight_oil_prod',s:'observed'},
+           shale_gas_prod:{k:'gas',name:'Shale gas production',unit:'Bcf/d',vol:'Bcf',d:1,color:GAS,id:'shale_gas_prod',s:'observed'}};
+  function renderHistory(w){
+    var m=SER[state.ser],a=S[m.k];
+    setTxt('hist-title',m.name);
+    setTxt('hist-sub',(state.view==='level'?'Level and 12-month trailing average · ':'Month-on-month and year-on-year change · ')+m.unit);
+    $('hist-meta').innerHTML=tag(m.s)+' '+(state.view==='level'?tag('derived')+' <span class="fm">12-mo avg = mean(x_(t−11)…x_t)</span>':tag('derived')+' <span class="fm">MoM (x_t ÷ x_(t−1) − 1)·100 · YoY (x_t ÷ x_(t−12) − 1)·100</span>')+' <span class="fm">Monthly · '+reg(m.id).source+' · '+reg(m.id).formula+'</span>';
+    var xs=slice(X,w),lay;
+    if(state.view==='level'){
+      var r12=a.map(function(_,i){return i<=ia?PA.rolling(a,i,12):null;});
+      plot('c-hist',[ln(m.name,xs,slice(a,w),m.color,{fill:'tozeroy',fillcolor:m.color+'1a'}),ln('12-month average (derived)',xs,slice(r12,w),'#ffffff',{line:{color:'#fff',width:1.6,dash:'dash'}})],
+        L(w,{yaxis:yt(m.unit)}));
+    }else{
+      var mo=a.map(function(_,i){return PA.mom(a,i);}),yy=a.map(function(_,i){return PA.yoy(a,i);});
+      plot('c-hist',[{x:xs,y:slice(mo,w),name:'MoM %',type:'bar',marker:{color:slice(mo,w).map(function(v){return v==null?'rgba(0,0,0,0)':(v>=0?'rgba(52,195,176,.65)':'rgba(239,107,95,.65)');})}},
+                     ln('YoY %',xs,slice(yy,w),'#fff',{line:{color:'#fff',width:2}})],
+        L(w,{yaxis:yt('% change'),barmode:'overlay'}));
+    }
+    renderVolume(w,m);
+  }
+  function renderVolume(w,m){
+    var a=S[m.k];setTxt('vol-h1','Average rate ('+m.unit+')');setTxt('vol-h2','Volume ('+m.vol+')');
+    $('vol-meta').innerHTML=tag('derived')+' <span class="fm">Σ rate_m · days_m over actual months · years with fewer than 12 actual months are partial</span>';
+    var tb=document.querySelector('#t-vol tbody'),out=[],prev=null;
+    for(var y=state.from;y<=state.to;y++){
+      var vs=[],mo=0,vol=0;
+      for(var i=0;i<=ia;i++){if(+X[i].slice(0,4)===y&&PA.isNum(a[i])){mo++;vs.push(a[i]);vol+=PA.volume(a[i],PA.daysInMonth(X[i]));}}
+      if(!mo){continue;}
+      var av=PA.mean(vs),full=mo===12,ch=(full&&prev&&prev.full)?PA.pct(av,prev.av):null;
+      out.push('<tr><td>'+y+(full?'':' <span class="tg estimate" title="Fewer than 12 actual months">partial</span>')+'</td><td class="n">'+mo+'</td><td class="n">'+f(av,m.d)+'</td><td class="n">'+f(vol,m.d===2?0:0)+'</td><td class="n">'+(ch==null?'—':sg(ch,1)+'%')+'</td></tr>');
+      prev={av:av,full:full};
+    }
+    tb.innerHTML=out.length?out.join(''):'<tr><td colspan="5" class="empty">No actual months in this window.</td></tr>';
+  }
+
+  /* ---------- 03 productivity ---------- */
+  function renderProductivity(w){
+    if(!w.hasAct){noAct('c-perrig');noAct('c-index');setTxt('prod-note','');return;}
+    ready('c-perrig');ready('c-index');
+    var wa=Object.assign({},w,{iE:w.iA}),xs=slice(X,wa),r12=perRig.map(function(_,i){return PA.rolling(perRig,i,12);});
+    plot('c-perrig',[ln('Output per rig (derived)',xs,slice(perRig,wa),OIL),ln('12-month average',xs,slice(r12,wa),'#fff',{line:{color:'#fff',width:1.4,dash:'dash'}}),
+      ln('EIA new-well oil per rig (estimate)',xs,slice(S.nwpr,wa),BLUE,{yaxis:'y2',line:{color:BLUE,width:1.4,dash:'dot'}})],
+      L(wa,{yaxis:yt('k bbl/d per rig'),yaxis2:y2('EIA new-well per rig'),shapes:[],annotations:[]}));
+    var b=-1;for(var i=w.i0;i<=w.iA;i++){if(PA.isNum(S.crude[i])&&PA.isNum(S.rigs[i])&&PA.isNum(perRig[i])){b=i;break;}}
+    if(b<0){noAct('c-index','Not enough data in this window.');return;}
+    function idx(a){return a.map(function(v,i){return i>=b&&i<=w.iA&&PA.isNum(v)?v/a[b]*100:null;});}
+    plot('c-index',[ln('Active rigs',xs,slice(idx(S.rigs),wa),BLUE),ln('Crude output',xs,slice(idx(S.crude),wa),OIL),ln('Output per rig',xs,slice(idx(perRig),wa),GAS,{line:{color:GAS,width:2,dash:'dash'}})],
+      L(wa,{yaxis:yt('index (start = 100)'),shapes:[{type:'line',xref:'paper',yref:'y',x0:0,x1:1,y0:100,y1:100,line:{color:'rgba(255,255,255,.3)',width:1,dash:'dot'}}],annotations:[]}));
+    var iE=w.iA,rgC=PA.pct(S.rigs[iE],S.rigs[b]),crC=PA.pct(S.crude[iE],S.crude[b]),ppC=PA.pct(perRig[iE],perRig[b]);
+    setTxt('prod-note','From '+ym(b)+' to '+ym(iE)+': rigs '+sg(rgC,1)+'%, crude '+sg(crC,1)+'%, output per rig '+sg(ppC,1)+'%. Output per rig is crude ÷ rigs, so it rises whenever output grows faster than rigs. It does not say that any one rig became more productive. EIA’s own per-rig indicator (dotted) is a fixed ratio of estimated new-well production to the rig count lagged two months, and EIA states it is not production per completed well.');
+  }
+
+  /* ---------- 04 relation ---------- */
+  var PAIRS={rigs_crude:{lead:'rigs',follow:'crude',t:'Rigs → crude output',x:'Rigs YoY %',y:'Crude YoY %',fs:'derived'},
+             wti_rigs:{lead:'wti',follow:'rigs',t:'WTI → active rigs',x:'WTI YoY %',y:'Rigs YoY %',fs:'derived'},
+             rigs_nw:{lead:'rigs',follow:'nw',t:'Rigs → new-well oil production (estimate)',x:'Rigs YoY %',y:'New-well oil YoY %',fs:'estimate'}};
+  var MINN=24;
+  function renderRelation(w){
+    var pr=PAIRS[state.pair];setTxt('rel-title',pr.t);
+    if(!w.hasAct){noAct('c-scatter');noAct('c-lagprof');$('rel-strip').innerHTML='';setTxt('rel-note','');return;}
+    ready('c-scatter');ready('c-lagprof');
+    var prof=PA.lagProfile(YOY[pr.lead],YOY[pr.follow],w.i0,w.iA,12,MINN),best=null;
+    prof.forEach(function(p){if(PA.isNum(p.r)&&(!best||p.r>best.r))best=p;});
+    var lag=state.lag==null?(best?best.lag:0):state.lag;$('lag').value=lag;setTxt('lag-v',lag+(lag===1?' month':' months'));
+    var pp=PA.pairs(YOY[pr.lead],YOY[pr.follow],lag,w.i0,w.iA),reg_=PA.linreg(pp.x,pp.y);
+    setTxt('rel-sub','YoY % of the leading series at t − '+lag+' against YoY % of the following series at t · '+ym(w.i0)+' → '+ym(w.iA));
+    if(pp.x.length<MINN||!reg_){
+      $('rel-strip').innerHTML='<div style="grid-column:1/-1"><div class="l">Not enough data</div><div class="v" style="font-size:14px;font-weight:500;color:var(--soft)">'+pp.x.length+' paired months in this window; at least '+MINN+' are needed. Widen the From–To filter.</div></div>';
+      noAct('c-scatter','Window too short for a correlation (needs '+MINN+' paired months).');noAct('c-lagprof','Window too short for a correlation.');setTxt('rel-note','');return;}
+    $('rel-strip').innerHTML=[['Correlation r',f(reg_.r,2)],['Slope (pp per pp)',f(reg_.slope,2)],['Paired months n',reg_.n+''],['Effective n ≈ n ÷ 12',f(reg_.n/12,1)]].map(function(a){return '<div><div class="l">'+a[0]+'</div><div class="v">'+a[1]+'</div></div>';}).join('');
+    var xr=[Math.min.apply(null,pp.x),Math.max.apply(null,pp.x)];
+    plot('c-scatter',[{x:pp.x,y:pp.y,mode:'markers',type:'scatter',name:'Months',text:pp.idx.map(ym),hovertemplate:'%{text}<br>x %{x:.1f}% · y %{y:.1f}%<extra></extra>',
+        marker:{size:7,color:pp.idx,colorscale:[[0,GAS],[1,OIL]],opacity:.85,colorbar:{thickness:8,len:.5,tickvals:[pp.idx[0],pp.idx[pp.idx.length-1]],ticktext:[ym(pp.idx[0]),ym(pp.idx[pp.idx.length-1])],tickfont:{size:9,color:INK}}}},
+        {x:xr,y:xr.map(function(v){return reg_.intercept+reg_.slope*v;}),mode:'lines',name:'Fitted line',line:{color:'#fff',width:1.6,dash:'dash'},hoverinfo:'skip'}],
+      {margin:{l:54,r:20,t:14,b:42},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'IBM Plex Mono,monospace',size:11,color:INK},showlegend:false,hovermode:'closest',
+       xaxis:{title:{text:pr.x+' (t − '+lag+')',font:{size:10.5}},gridcolor:GRID,zerolinecolor:'rgba(255,255,255,.25)'},yaxis:{title:{text:pr.y+' (t)',font:{size:10.5}},gridcolor:GRID,zerolinecolor:'rgba(255,255,255,.25)'}});
+    plot('c-lagprof',[{x:prof.map(function(p){return p.lag;}),y:prof.map(function(p){return p.r;}),type:'bar',name:'r',
+        marker:{color:prof.map(function(p){return p.lag===lag?OIL:'rgba(93,182,240,.55)';})},hovertemplate:'lag %{x} months<br>r = %{y:.2f}<extra></extra>'}],
+      {margin:{l:50,r:16,t:14,b:42},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'IBM Plex Mono,monospace',size:11,color:INK},showlegend:false,
+       xaxis:{title:{text:'lag (months)',font:{size:10.5}},dtick:1,gridcolor:'rgba(0,0,0,0)'},yaxis:{title:{text:'Pearson r',font:{size:10.5}},range:[-1,1],gridcolor:GRID,zerolinecolor:'rgba(255,255,255,.25)'}});
+    setTxt('rel-note','In this window, YoY changes in the leading series at t − '+lag+' line up with the following series at t with r = '+f(reg_.r,2)+' (n = '+reg_.n+', effective n ≈ '+f(reg_.n/12,0)+'). '+(best?'The strongest lag in this window is '+best.lag+' months (r = '+f(best.r,2)+'); lags next to it are usually close, so do not read the best lag as a precise delay. ':'')+'Selecting the lag after seeing the data flatters r. This is an association over overlapping periods; it does not show that one variable causes the other.');
+  }
+
+  /* ---------- 05 decline & incremental ---------- */
+  function renderDecline(w){
+    if(!w.hasAct){['c-decl','c-repl','c-inc','c-resid'].forEach(function(i){noAct(i);});setTxt('decl-note','');return;}
+    ['c-decl','c-repl','c-inc','c-resid'].forEach(ready);
+    var wa=Object.assign({},w,{iE:w.iA}),xs=slice(X,wa),r12=declPct.map(function(_,i){return PA.rolling(declPct,i,12);});
+    var base={shapes:[],annotations:[]};
+    plot('c-decl',[ln('Monthly base decline %',xs,slice(declPct,wa),DEC),ln('12-month average',xs,slice(r12,wa),'#fff',{line:{color:'#fff',width:1.4,dash:'dash'}})],L(wa,Object.assign({yaxis:yt('% of prior-month output')},base)));
+    plot('c-repl',[{x:xs,y:slice(S.nw,wa),name:'New wells (+)',type:'bar',marker:{color:'rgba(52,195,176,.7)'}},{x:xs,y:slice(S.ex,wa),name:'Base decline (−)',type:'bar',marker:{color:'rgba(239,107,95,.7)'}},
+      ln('Replacement ratio',xs,slice(repl,wa),'#fff',{yaxis:'y2',line:{color:'#fff',width:1.8}})],
+      L(wa,Object.assign({barmode:'relative',yaxis:yt('k bbl/d per month'),yaxis2:y2('ratio (1 = break-even)',{rangemode:'tozero'}),shapes:[{type:'line',xref:'paper',yref:'y2',x0:0,x1:1,y0:1,y1:1,line:{color:'rgba(255,255,255,.35)',width:1,dash:'dot'}}],annotations:[]},{})));
+    plot('c-inc',[ln('Observed 12-month change (derived)',xs,slice(dCrude12,wa),OIL),ln('Sum of EIA net change, 12 months (estimate)',xs,slice(sumNet12,wa),BLUE,{line:{color:BLUE,width:2,dash:'dash'}})],L(wa,Object.assign({yaxis:yt('k bbl/d')},base)));
+    plot('c-resid',[{x:xs,y:slice(resid,wa),type:'bar',name:'Residual',marker:{color:slice(resid,wa).map(function(v){return v==null?'rgba(0,0,0,0)':(v>=0?'rgba(242,163,58,.7)':'rgba(93,182,240,.7)');})}}],L(wa,Object.assign({yaxis:yt('k bbl/d'),showlegend:false},base)));
+    var rs=[],same=0,cnt=0;for(var i=w.i0;i<=w.iA;i++){if(PA.isNum(resid[i])){rs.push(Math.abs(resid[i]));if(PA.isNum(S.net[i])&&PA.isNum(dCrude[i])){cnt++;if((S.net[i]>=0)===(dCrude[i]>=0))same++;}}}
+    var iL=lastIdx(sumNet12,w.i0,w.iA),dec=PA.mean(declPct.slice(w.i0,w.iA+1)),rr=PA.mean(repl.slice(w.i0,w.iA+1));
+    var a12=[],b12=[],ad12=[];for(var q=w.i0;q<=w.iA;q++){if(PA.isNum(sumNet12[q])&&PA.isNum(dCrude12[q])){a12.push(sumNet12[q]);b12.push(dCrude12[q]);ad12.push(Math.abs(sumNet12[q]-dCrude12[q]));}}
+    var r12c=PA.pearson(a12,b12);
+    setTxt('decl-note','Base decline averages '+f(dec,1)+'% of prior-month output per month in this window (≈ '+f(PA.annualize(dec),0)+'% a year if that pace held for 12 months, which is an illustration, not a forecast). New wells replace on average '+f(rr,2)+' times the monthly base loss. EIA’s decomposition is noisy month to month (mean absolute residual '+f(PA.mean(rs),0)+' k bbl/d; signs agree in '+f(cnt?same/cnt*100:null,0)+'% of months) but tracks the 12-month change much more closely (r = '+f(r12c,2)+', mean absolute gap '+f(PA.mean(ad12),0)+' k bbl/d'+(iL>=0?'; to '+ym(iL)+': observed '+sg(dCrude12[iL],0)+' k bbl/d, decomposition '+sg(sumNet12[iL],0)+' k bbl/d':'')+'). Neither closes exactly, so treat the decomposition as an EIA estimate, not as a measured split of production. All figures are basin-level; they are not well-level decline curves.');
+  }
+
+  /* ---------- 06 DUC ---------- */
+  function renderDuc(w){
+    if(!w.hasAct){noAct('c-duc');noAct('c-flow');setTxt('duc-note','');return;}
+    ready('c-duc');ready('c-flow');
+    var wa=Object.assign({},w,{iE:w.iA}),xs=slice(X,wa),base={shapes:[],annotations:[]};
+    plot('c-duc',[ln('DUC inventory',xs,slice(S.ducs,wa),GAS,{fill:'tozeroy',fillcolor:'rgba(52,195,176,.1)'}),ln('Cover (months)',xs,slice(cover,wa),'#fff',{yaxis:'y2',line:{color:'#fff',width:1.5}})],
+      L(wa,Object.assign({yaxis:yt('DUC wells'),yaxis2:y2('months of completions',{rangemode:'tozero'})},base)));
+    plot('c-flow',[{x:xs,y:slice(S.drl,wa),name:'Drilled',type:'bar',marker:{color:'rgba(93,182,240,.65)'}},{x:xs,y:slice(S.cmp,wa),name:'Completed',type:'bar',marker:{color:'rgba(242,163,58,.65)'}},
+      ln('Δ inventory',xs,slice(dDuc,wa),'#fff',{yaxis:'y2',line:{color:'#fff',width:1.5}})],
+      L(wa,Object.assign({barmode:'group',yaxis:yt('wells / month'),yaxis2:y2('Δ DUC wells')},base)));
+    var iL=lastIdx(S.ducs,w.i0,w.iA),pk=iL,tr=iL;for(var i=w.i0;i<=w.iA;i++){if(PA.isNum(S.ducs[i])){if(S.ducs[i]>S.ducs[pk])pk=i;if(S.ducs[i]<S.ducs[tr])tr=i;}}
+    var run=0;for(var k=iL;k>w.i0&&PA.isNum(dDuc[k])&&dDuc[k]>0;k--)run++;
+    setTxt('duc-note','Inventory in '+ym(iL)+': '+f(S.ducs[iL],0)+' wells ('+f(cover[iL],1)+' months of completions), '+sg(PA.yoy(S.ducs,iL),1)+'% year on year'+(run>0?', built in each of the last '+run+' month'+(run>1?'s':''):'')+'. In this window it peaked at '+f(S.ducs[pk],0)+' ('+ym(pk)+') and bottomed at '+f(S.ducs[tr],0)+' ('+ym(tr)+'). A thinner buffer leaves less room to raise completions without drilling more; the data do not show why operators built or drew it.');
+  }
+
+  /* ---------- 07 economics ---------- */
+  function renderEconomics(w){
+    setTxt('be-v','$'+state.be);$('be').value=state.be;
+    var xs=slice(X,w),be=state.be;
+    var margin=S.wti.map(function(v){return PA.isNum(v)?v-be:null;});
+    var gross=S.crude.map(function(c,i){return PA.grossValueB(c,S.wti[i],PA.daysInMonth(X[i]));});
+    plot('c-wti',[ln('WTI',xs,slice(S.wti,w),OIL),ln('Breakeven (scenario)',xs,xs.map(function(){return be;}),VIO,{line:{color:VIO,width:1.6,dash:'dash'}})],L(w,{yaxis:yt('US$/bbl')}));
+    var mw=slice(margin,w);
+    plot('c-margin',[{x:xs,y:mw,type:'bar',name:'Margin',marker:{color:mw.map(function(v){return v==null?'rgba(0,0,0,0)':(v>=0?'rgba(76,195,138,.7)':'rgba(239,107,95,.75)');})}}],L(w,{yaxis:yt('US$/bbl'),showlegend:false}));
+    var gw=slice(gross,w);
+    plot('c-gross',[{x:xs,y:gw,type:'bar',name:'Gross value',marker:{color:gw.map(function(v,i){return w.i0+i>ia?'rgba(242,163,58,.35)':'rgba(242,163,58,.8)';})}}],L(w,{yaxis:yt('US$ billion / month'),showlegend:false}));
+    var st=$('eco-strip');
+    if(!w.hasAct){st.innerHTML='';return;}
+    var iL=lastIdx(S.wti,w.i0,w.iA),ab=aboveShare(w.i0,w.iA),gAvg=PA.mean(gross.slice(w.i0,w.iA+1).map(function(v,i){return w.i0+i<=ia?v:null;}));
+    st.innerHTML=[['WTI, '+ym(iL),'$'+f(S.wti[iL],2)],['Margin vs $'+be,sg(margin[iL],2)+' $/bbl'],['Months with margin > 0',f(ab,0)+'%'],['Avg gross value',(PA.isNum(gAvg)?'$'+f(gAvg,1)+' B / mo':'—')]].map(function(a){return '<div><div class="l">'+a[0]+'</div><div class="v">'+a[1]+'</div></div>';}).join('');
+  }
+
+  /* ---------- 08 comparisons ---------- */
+  var OV={crude:{n:'Crude oil',u:'M bbl/d',a:S.crude,d:2,id:'crude_oil_prod',s:'observed'},rigs:{n:'Active rigs',u:'rigs',a:S.rigs,d:0,id:'active_rigs',s:'observed'},
+          perrig:{n:'Output per rig',u:'k bbl/d per rig',a:perRig,d:1,id:'perrig',s:'derived'},ducs:{n:'DUC inventory',u:'wells',a:S.ducs,d:0,id:'ducs',s:'estimate'},
+          wti:{n:'WTI',u:'US$/bbl',a:S.wti,d:1,id:'wti',s:'observed'},decl:{n:'Base decline',u:'% of prior-month output',a:declPct,d:1,id:'decline',s:'estimate'}};
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function yearsInWin(){var o=[];for(var y=state.from;y<=state.to;y++){var has=false;for(var i=0;i<=ia;i++){if(+X[i].slice(0,4)===y){has=true;break;}}if(has)o.push(y);}return o;}
+  function renderOverlay(w){
+    var m=OV[state.ov],ys=yearsInWin();
+    if(!state.ovYears)state.ovYears=ys.slice(-4);
+    state.ovYears=state.ovYears.filter(function(y){return ys.indexOf(y)>=0;});
+    if(!state.ovYears.length)state.ovYears=ys.slice(-4);
+    $('ov-years').innerHTML=ys.map(function(y){return '<button type="button" data-y="'+y+'" class="'+(state.ovYears.indexOf(y)>=0?'on':'')+'" aria-pressed="'+(state.ovYears.indexOf(y)>=0)+'">'+y+'</button>';}).join('');
+    Array.prototype.forEach.call($('ov-years').querySelectorAll('button'),function(b){b.onclick=function(){var y=+b.getAttribute('data-y'),k=state.ovYears.indexOf(y);if(k>=0){if(state.ovYears.length>1)state.ovYears.splice(k,1);}else state.ovYears.push(y);renderOverlay(win());};});
+    setTxt('ov-sub',m.n+' by month · '+m.u+' · actual months only');
+    $('ov-meta').innerHTML=tag(m.s)+' <span class="fm">'+reg(m.id).formula+' · Monthly · '+reg(m.id).source+'</span>';
+    var pal=[OIL,BLUE,GAS,'#fff',VIO,DEC,POS,'#ffd479'],data=[];
+    state.ovYears.slice().sort().forEach(function(y,k){var v=MON.map(function(_,mi){var i=X.indexOf(y+'-'+(mi<9?'0':'')+(mi+1)+'-01');return i>=0&&i<=ia&&PA.isNum(m.a[i])?m.a[i]:null;});
+      data.push({x:MON,y:v,name:String(y),mode:'lines+markers',line:{color:pal[k%pal.length],width:2},marker:{size:5},connectgaps:false});});
+    plot('c-overlay',data,{margin:{l:54,r:20,t:22,b:30},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'IBM Plex Mono,monospace',size:11,color:INK},legend:{orientation:'h',y:1.12,x:0},hovermode:'x unified',
+      xaxis:{gridcolor:GRID,zeroline:false},yaxis:Object.assign({gridcolor:GRID,zeroline:false},yt(m.u))});
+  }
+  var ABM=[['Crude oil','crude_oil_prod','M bbl/d',S.crude,2],['Active rigs','active_rigs','rigs',S.rigs,0],['Output per rig','perrig','k bbl/d per rig',perRig,1],['New-well oil production','newwell_oil_prod','k bbl/d',S.nw,0],
+           ['Base decline rate','decline','% of prior-month output',declPct,2],['DUC inventory','ducs','wells',S.ducs,0],['DUC cover','cover','months',cover,1],['WTI','wti','US$/bbl',S.wti,1]];
+  function periodAvg(a,pf,pt){var v=[];for(var i=0;i<=ia;i++){var y=+X[i].slice(0,4);if(y>=pf&&y<=pt&&PA.isNum(a[i]))v.push(a[i]);}return v.length?PA.mean(v):null;}
+  function renderAB(){
+    var A=state.A,B=state.B,tb=document.querySelector('#t-ab tbody'),lab=[],pc=[];
+    tb.innerHTML=ABM.map(function(r){var a=periodAvg(r[3],A.f,A.t),b=periodAvg(r[3],B.f,B.t),d=PA.isNum(a)&&PA.isNum(b)?b-a:null,p=PA.pct(b,a),s=reg(r[1]).status;
+      if(PA.isNum(p)){lab.push(r[0]);pc.push(p);}
+      return '<tr><td>'+r[0]+'</td><td>'+tag(s)+'</td><td class="n">'+r[2]+'</td><td class="n">'+f(a,r[4])+'</td><td class="n">'+f(b,r[4])+'</td><td class="n">'+sg(d,r[4])+'</td><td class="n">'+(PA.isNum(p)?sg(p,1)+'%':'—')+'</td></tr>';}).join('');
+    plot('c-ab',[{x:pc,y:lab,type:'bar',orientation:'h',marker:{color:pc.map(function(v){return v>=0?'rgba(52,195,176,.75)':'rgba(239,107,95,.75)';})},hovertemplate:'%{y}: %{x:.1f}%<extra></extra>'}],
+      {margin:{l:150,r:20,t:8,b:34},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'IBM Plex Mono,monospace',size:11,color:INK},showlegend:false,
+       xaxis:{title:{text:'B vs A, %',font:{size:10.5}},gridcolor:GRID,zerolinecolor:'rgba(255,255,255,.3)'},yaxis:{automargin:true,autorange:'reversed'}});
+  }
+
+  /* ---------- 09 catalog + validation ---------- */
+  function renderCatalog(){
+    var tb=document.querySelector('#t-cat tbody'),g='',h='';
+    var firstA=X[firstIdx(S.crude,0,N-1)].slice(0,7);
+    window.INDICATORS.forEach(function(r){
+      if(r.group!==g){g=r.group;h+='<tr class="grp"><td colspan="6">'+g+'</td></tr>';}
+      var per=r.cover==='af'?'Monthly · '+firstA+' → '+ym(ia)+' actual, EIA forecast to '+ym(N-1):(r.cover==='a'?'Monthly · '+firstA+' → '+ym(ia)+' actual':'Monthly · follows the From–To window (actual months)');
+      h+='<tr><td>'+r.name+(r.note?'<div class="sub" style="font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px">'+r.note+'</div>':'')+'</td><td>'+tag(r.status)+'</td><td><code>'+r.formula+'</code></td><td>'+r.unit+'</td><td>'+per+'</td><td>'+r.source+'</td></tr>';});
+    tb.innerHTML=h;
+    // live checks over all actual months
+    var mx=0,mxNet=0,k=0,same=0,rs=[],nDuc=0,miss=0;
+    for(var i=1;i<=ia;i++){
+      if(PA.isNum(dDuc[i])&&PA.isNum(S.drl[i])&&PA.isNum(S.cmp[i])){mx=Math.max(mx,Math.abs(dDuc[i]-(S.drl[i]-S.cmp[i])));nDuc++;}
+      if(PA.isNum(S.net[i])&&PA.isNum(S.nw[i])&&PA.isNum(S.ex[i]))mxNet=Math.max(mxNet,Math.abs(S.net[i]-(S.nw[i]+S.ex[i])));
+      if(PA.isNum(resid[i])){rs.push(Math.abs(resid[i]));k++;if((S.net[i]>=0)===(dCrude[i]>=0))same++;}
+    }
+    ['crude','rigs','wti','ducs','nw','ex'].forEach(function(key){for(var i=0;i<=ia;i++){if(!PA.isNum(S[key][i])){miss++;}}});
+    var ck=[
+      [mx<=1?'pass':'fail','Δ DUC = drilled − completed','largest gap '+f(mx,0)+' well over '+nDuc+' months (tolerance ±1 for rounding)'],
+      [mxNet<=0.001?'pass':'fail','Net change = new wells + base change','largest difference '+f(mxNet,4)+' k bbl/d'],
+      [miss===0?'pass':'fail','No gaps in the actual series','6 series checked through '+ym(ia)+(miss?' — '+miss+' missing values':'')],
+      ['info','EIA decomposition vs observed monthly change','monthly: mean absolute residual '+f(PA.mean(rs),0)+' k bbl/d, same sign in '+f(k?same/k*100:null,0)+'% of '+k+' months; over 12 months the two track closely but not exactly. The decomposition is an EIA estimate.'],
+      ['info','Forecast excluded from statistics','last actual month '+ym(ia)+'; '+(N-1-ia)+' forecast months shaded and never used in a statistic or correlation']
+    ];
+    $('vchecks').innerHTML=ck.map(function(c){return '<li><span class="s '+c[0]+'">'+c[0].toUpperCase()+'</span><span>'+c[1]+'<span class="d">'+c[2]+'</span></span></li>';}).join('');
+    window.__PA_CHECKS=ck;
+  }
+
+  /* ---------- window info + render ---------- */
+  function renderInfo(w){
+    setTxt('updated',P.updated?P.updated.slice(0,7):'—');
+    if(P.meta&&P.meta.generated_at){setTxt('gen',new Date(P.meta.generated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}));}
+    var nAct=w.hasAct?w.iA-w.i0+1:0;
+    $('winfo').innerHTML='Window <b>'+ym(w.i0)+' → '+ym(w.i1)+'</b> · actual months <b>'+(w.hasAct?ym(w.i0)+' → '+ym(w.iA)+' ('+nAct+')':'none')+'</b> · EIA forecast <b>'+(w.i1>ia?(w.i1-Math.max(ia,w.i0-1))+((w.i1-Math.max(ia,w.i0-1))===1?' month':' months')+(state.fc?' shown (shaded)':' hidden'):'none in window')+'</b> · statistics use actual months only';
+  }
+  function renderAll(){
+    var w=win();renderInfo(w);renderSummary(w);renderHistory(w);renderProductivity(w);renderRelation(w);renderDecline(w);renderDuc(w);renderEconomics(w);renderOverlay(w);renderAB();
+  }
+
+  /* ---------- controls ---------- */
+  function fillYears(ids,sel){ids.forEach(function(id,k){var s=$(id);s.innerHTML=years.map(function(y){return '<option value="'+y+'">'+y+'</option>';}).join('');s.value=sel[k];});}
+  fillYears(['from','to'],[state.from,state.to]);
+  var abYears=years.filter(function(y){return y<=lastActY;});
+  ['af','at','bf','bt'].forEach(function(id){$(id).innerHTML=abYears.map(function(y){return '<option value="'+y+'">'+y+'</option>';}).join('');});
+  $('af').value=state.A.f;$('at').value=state.A.t;$('bf').value=state.B.f;$('bt').value=state.B.t;
+  $('from').onchange=function(){state.from=+this.value;if(state.from>state.to){state.to=state.from;$('to').value=state.to;}state.lag=null;renderAll();};
+  $('to').onchange=function(){state.to=+this.value;if(state.to<state.from){state.from=state.to;$('from').value=state.from;}state.lag=null;renderAll();};
+  $('fc').onchange=function(){state.fc=this.checked;renderAll();};
+  $('reset').onclick=function(){state.from=DEF.from;state.to=DEF.to;state.fc=true;state.lag=null;$('from').value=state.from;$('to').value=state.to;$('fc').checked=true;renderAll();};
+  function seg(id,attr,fn){var bs=$(id).querySelectorAll('button');Array.prototype.forEach.call(bs,function(b){b.onclick=function(){Array.prototype.forEach.call(bs,function(x){x.classList.remove('on');});b.classList.add('on');fn(b.getAttribute(attr));};});}
+  seg('serseg','data-s',function(v){state.ser=v;renderHistory(win());});
+  seg('viewseg','data-v',function(v){state.view=v;renderHistory(win());});
+  seg('pairseg','data-p',function(v){state.pair=v;state.lag=null;renderRelation(win());});
+  seg('ovseg','data-o',function(v){state.ov=v;renderOverlay(win());});
+  $('lag').oninput=function(){state.lag=+this.value;renderRelation(win());};
+  $('lag-best').onclick=function(){state.lag=null;renderRelation(win());};
+  $('be').oninput=function(){state.be=+this.value;var w=win();renderSummary(w);renderEconomics(w);};
+  $('be-reset').onclick=function(){state.be=BE0;var w=win();renderSummary(w);renderEconomics(w);};
+  function abSet(k,key,id){$(id).onchange=function(){state[k][key]=+this.value;if(state[k].f>state[k].t){var o=key==='f'?'t':'f';state[k][o]=state[k][key];$(k==='A'?(o==='t'?'at':'af'):(o==='t'?'bt':'bf')).value=state[k][o];}renderAB();};}
+  abSet('A','f','af');abSet('A','t','at');abSet('B','f','bf');abSet('B','t','bt');
+
+  var links=document.querySelectorAll('#subnav a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Array.prototype.forEach.call(links,function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-35% 0px -60% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('section.blk'),function(s){io.observe(s);});
+  }
+
+  renderCatalog();renderAll();
+  window.__ANALYTICS={ABM:ABM,periodAvg:periodAvg,state:state,win:win,S:S,perRig:perRig,declPct:declPct,repl:repl,dCrude:dCrude,dCrude12:dCrude12,sumNet12:sumNet12,resid:resid,cover:cover,dDuc:dDuc,YOY:YOY,ia:ia,X:X,PA:PA};
+  window.__analyticsReady=true;
+})();
+</script>
+</body>
+</html>

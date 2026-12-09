@@ -69,3 +69,12 @@ Data model, ETL, quality checks, formulas, new indicators, new pages, replacing 
 - Charts share one palette (blue #5db6f0 / oil #f2a33a / gas #34c3b0 / decline #ef6b5f) with dark gridlines; wells map gets a **Dark** basemap (default) next to Light/Satellite/Hybrid; density colour scale retuned for dark.
 - KPI component reused on `wells` (same card, accent top line); mobile 2-up grid without overflow; horizontal colour bar on phones.
 - Not changed: data, ETL, quality checks, formulas, filters, chart content, automation workflow, analytics.
+
+## 8. Phase 2 changes (implemented)
+- New page `docs/analytics.html` (tab "Analytics" on every page), `docs/analytics-core.js`, `docs/indicators.js`, `validate_analytics.py`. `export_web.py` now also exports the EIA series `newwell_oil_per_rig` (already in the CSV). No change to ETL, quality checks or the weekly workflow.
+- Findings that shaped the design (verified on the data, 154 actual months):
+  - `net_oil_change` (EIA decomposition) does **not** equal the month-to-month change in reported crude (monthly mean absolute gap 69 k bbl/d, same sign in 74% of months), although the 12-month sums track closely. The page shows both and the residual instead of treating them as the same quantity.
+  - Δ DUC equals drilled − completed within ±1 well (rounding).
+  - EIA's `newwell_oil_per_rig` is a fixed ratio with the rig count lagged two months, so it differs ~2% from new-well oil ÷ same-month rigs; it is shown as an EIA estimate, not recomputed.
+  - EIA documents rig productivity, legacy change and DUCs as estimates; those series are tagged *Estimate*.
+- Validation: 78/78 checks pass (core unit tests; series, lag profiles, regressions, KPIs, volumes, period averages against pandas).
