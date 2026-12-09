@@ -1,11 +1,32 @@
 {
-  "generado_en": "2026-12-09T16:08:40+00:00",
+  "generado_en": "2026-12-09T17:13:24+00:00",
+  "data_fingerprint": "0ebb82579f9a1920",
   "fuente": "EIA API v2 — Short-Term Energy Outlook (STEO)",
+  "run_id": "48358397028",
+  "code_version": "4d85de9e825a",
   "series": 17,
   "filas": 168,
   "periodo_min": "2014-01",
   "periodo_max": "2027-12",
   "ultimo_mes_real": "2026-11",
+  "estado_datos": {
+    "actual": {
+      "from": "2014-01",
+      "to": "2026-08",
+      "months": 152
+    },
+    "estimate": {
+      "from": "2026-09",
+      "to": "2026-11",
+      "months": 3
+    },
+    "forecast": {
+      "from": "2026-12",
+      "to": "2027-12",
+      "months": 13
+    },
+    "convencion": "forecast: months after the last month with active_rigs (EIA forecast). estimate: the 3 most recent actual months — a conservative convention, not an EIA label: survey-based monthly reports lag ~2 months and STEO fills those months with estimates. actual: earlier months."
+  },
   "unidades": {
     "crude_oil_prod": "M bbl/d",
     "us_crude_prod": "M bbl/d",
@@ -27,6 +48,346 @@
     "completion_ratio": "ratio",
     "net_oil_change": "k bbl/d"
   },
+  "linaje": [
+    {
+      "column": "crude_oil_prod",
+      "eia_series": "COPRPM",
+      "description": "Crude Oil Production: Permian",
+      "unit_expected": "M bbl/d",
+      "unit_reported": "million barrels per day",
+      "rows": 168,
+      "period_min": "2014-01",
+      "period_max": "2027-12",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "91fa9ee30dc022ff"
+    },
+    {
+      "column": "us_crude_prod",
+      "eia_series": "COPRPUS",
+      "description": "U.S. Crude Oil Production",
+      "unit_expected": "M bbl/d",
+      "unit_reported": "million barrels per day",
+      "rows": 168,
+      "period_min": "2014-01",
+      "period_max": "2027-12",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "239171488ddc2642"
+    },
+    {
+      "column": "tight_oil_prod",
+      "eia_series": "TOPRPM",
+      "description": "Tight oil production from Permian formations",
+      "unit_expected": "M bbl/d",
+      "unit_reported": "million barrels per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "412598e7c3015900"
+    },
+    {
+      "column": "shale_gas_prod",
+      "eia_series": "SNGPRPM",
+      "description": "Shale natural gas production from Permian formations",
+      "unit_expected": "Bcf/d",
+      "unit_reported": "billion cubic feet per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "10bddf9143911c9b"
+    },
+    {
+      "column": "gas_marketed_prod",
+      "eia_series": "NGMPPM",
+      "description": "Natural Gas Permian Marketed Production",
+      "unit_expected": "Bcf/d",
+      "unit_reported": "billion cubic feet per day",
+      "rows": 168,
+      "period_min": "2014-01",
+      "period_max": "2027-12",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "e2cae6ba79262652"
+    },
+    {
+      "column": "active_rigs",
+      "eia_series": "RIGSPM",
+      "description": "Permian Active Rigs",
+      "unit_expected": "rigs",
+      "unit_reported": null,
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "2458970313e976ae"
+    },
+    {
+      "column": "new_wells_drilled",
+      "eia_series": "NWDPM",
+      "description": "Permian New Wells Drilled",
+      "unit_expected": "pozos/mes",
+      "unit_reported": null,
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "15604a5f705d7761"
+    },
+    {
+      "column": "new_wells_completed",
+      "eia_series": "NWCPM",
+      "description": "Permian New Wells Completed",
+      "unit_expected": "pozos/mes",
+      "unit_reported": null,
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "c2a0045953d42c67"
+    },
+    {
+      "column": "wells_drilled_per_rig",
+      "eia_series": "NWRPM",
+      "description": "Permian New Wells Drilled Per Rig",
+      "unit_expected": "pozos/rig",
+      "unit_reported": null,
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "758292eff54788d5"
+    },
+    {
+      "column": "ducs",
+      "eia_series": "DUCSPM",
+      "description": "Permian Drilled but Uncompleted Wells ",
+      "unit_expected": "pozos",
+      "unit_reported": null,
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "84b0555e961a8e99"
+    },
+    {
+      "column": "newwell_oil_prod",
+      "eia_series": "CONWPM",
+      "description": "Permian New-wells Oil Production, One-year Trend",
+      "unit_expected": "k bbl/d",
+      "unit_reported": "thousand barrels per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "93afc899d6f8a0e3"
+    },
+    {
+      "column": "newwell_oil_per_rig",
+      "eia_series": "CONWRPM",
+      "description": "Permian New-wells Oil Production Per Rig, One-year Trend",
+      "unit_expected": "k bbl/d",
+      "unit_reported": "thousand barrels per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "c3cab8f8a09db214"
+    },
+    {
+      "column": "existing_oil_change",
+      "eia_series": "COEOPPM",
+      "description": "Permian Existing Oil Production Change, One-year Trend",
+      "unit_expected": "k bbl/d",
+      "unit_reported": "thousand barrels per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "a926a79022a5effd"
+    },
+    {
+      "column": "newwell_gas_prod",
+      "eia_series": "NGNWPM",
+      "description": "Permian New-wells Gas Production, One-year Trend",
+      "unit_expected": "MMcf/d",
+      "unit_reported": "million cubic feet per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "ffb530b15c175553"
+    },
+    {
+      "column": "newwell_gas_per_rig",
+      "eia_series": "NGNWRPM",
+      "description": "Permian New-wells Gas Production Per Rig, One-year Trend",
+      "unit_expected": "MMcf/d",
+      "unit_reported": "million cubic feet per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "9bb54c1b4e810e34"
+    },
+    {
+      "column": "existing_gas_change",
+      "eia_series": "NGEOPPM",
+      "description": "Permian Existing Gas Production Change, One-year Trend",
+      "unit_expected": "MMcf/d",
+      "unit_reported": "million cubic feet per day",
+      "rows": 155,
+      "period_min": "2014-01",
+      "period_max": "2026-11",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "cdd9a891857b33d6"
+    },
+    {
+      "column": "wti",
+      "eia_series": "WTIPUUS",
+      "description": "West Texas Intermediate Crude Oil Price",
+      "unit_expected": "US$/bbl",
+      "unit_reported": "dollars per barrel",
+      "rows": 168,
+      "period_min": "2014-01",
+      "period_max": "2027-12",
+      "source": "api",
+      "attempts": 1,
+      "duplicates_dropped": 0,
+      "non_numeric": 0,
+      "payload_sha256": "ec6ecef523ee23f0"
+    },
+    {
+      "column": "completion_ratio",
+      "derived_from": "round(new_wells_completed / new_wells_drilled, 3)",
+      "unit_expected": "ratio"
+    },
+    {
+      "column": "net_oil_change",
+      "derived_from": "newwell_oil_prod + existing_oil_change",
+      "unit_expected": "k bbl/d"
+    },
+    {
+      "column": "data_status",
+      "derived_from": "quality.estado_datos(): actual / estimate / forecast",
+      "unit_expected": null
+    }
+  ],
+  "transformaciones": [
+    {
+      "step": "extract_merge",
+      "rows_in": null,
+      "rows_out": 168,
+      "columns": [
+        "crude_oil_prod",
+        "us_crude_prod",
+        "tight_oil_prod",
+        "shale_gas_prod",
+        "gas_marketed_prod",
+        "active_rigs",
+        "new_wells_drilled",
+        "new_wells_completed",
+        "wells_drilled_per_rig",
+        "ducs",
+        "newwell_oil_prod",
+        "newwell_oil_per_rig",
+        "existing_oil_change",
+        "newwell_gas_prod",
+        "newwell_gas_per_rig",
+        "existing_gas_change",
+        "wti"
+      ],
+      "detail": "17 STEO series outer-joined on period"
+    },
+    {
+      "step": "normalize_period",
+      "rows_in": 168,
+      "rows_out": 168,
+      "columns": [
+        "period"
+      ],
+      "detail": "YYYY-MM → first day of month (timestamp)"
+    },
+    {
+      "step": "derive",
+      "rows_in": 168,
+      "rows_out": 168,
+      "columns": [
+        "completion_ratio"
+      ],
+      "detail": "round(new_wells_completed / new_wells_drilled, 3)"
+    },
+    {
+      "step": "derive",
+      "rows_in": 168,
+      "rows_out": 168,
+      "columns": [
+        "net_oil_change"
+      ],
+      "detail": "newwell_oil_prod + existing_oil_change"
+    },
+    {
+      "step": "classify",
+      "rows_in": 168,
+      "rows_out": 168,
+      "columns": [
+        "data_status"
+      ],
+      "detail": "forecast = after the last month with active_rigs; estimate = the 3 most recent actual months; actual = earlier",
+      "counts": {
+        "actual": 152,
+        "forecast": 13,
+        "estimate": 3
+      }
+    }
+  ],
   "calidad": [
     {
       "columna": "crude_oil_prod",
@@ -254,6 +615,36 @@
       "nombre": "Forecast kept separate from actuals",
       "estado": "pass",
       "detalle": "13 month(s) of EIA forecast from 2026-12"
+    },
+    {
+      "id": "esquema",
+      "nombre": "Board schema and types",
+      "estado": "pass",
+      "detalle": "19 known numeric columns, monthly periods"
+    },
+    {
+      "id": "temporal",
+      "nombre": "Temporal consistency (actual ≤ last complete month, no activity forecasts)",
+      "estado": "pass",
+      "detalle": "actual through 2026-11 < current month 2026-12; activity series end at the boundary"
+    },
+    {
+      "id": "anomalias",
+      "nombre": "No extreme monthly jumps in recent actual months",
+      "estado": "pass",
+      "detalle": "8 series, last 3 months within robust |z| < 6"
+    },
+    {
+      "id": "unidades",
+      "nombre": "Source units unchanged",
+      "estado": "pass",
+      "detalle": "reference recorded for 12 series in this run"
+    },
+    {
+      "id": "revisiones",
+      "nombre": "Revisions vs. previous published version",
+      "estado": "pass",
+      "detalle": "no overlapping values changed"
     }
   ]
 }

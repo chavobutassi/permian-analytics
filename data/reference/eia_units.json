@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-09T17:13:24+00:00",
+  "note": "Units reported by the EIA API at first recording. A change fails the 'unidades' check; update this file only after reviewing the source.",
+  "units": {
+    "COPRPM": "million barrels per day",
+    "COPRPUS": "million barrels per day",
+    "TOPRPM": "million barrels per day",
+    "SNGPRPM": "billion cubic feet per day",
+    "NGMPPM": "billion cubic feet per day",
+    "CONWPM": "thousand barrels per day",
+    "CONWRPM": "thousand barrels per day",
+    "COEOPPM": "thousand barrels per day",
+    "NGNWPM": "million cubic feet per day",
+    "NGNWRPM": "million cubic feet per day",
+    "NGEOPPM": "million cubic feet per day",
+    "WTIPUUS": "dollars per barrel"
+  }
+}

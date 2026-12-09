@@ -1,0 +1,10 @@
+{
+  "last_attempt": "2026-12-09T17:13:24+00:00",
+  "last_attempt_outcome": "published",
+  "last_attempt_reason": "168 rows, checks pass",
+  "last_attempt_run_id": "48358397028",
+  "last_success": "2026-12-09T17:13:24+00:00",
+  "last_success_run_id": "48358397028",
+  "last_actual_month": "2026-11",
+  "data_fingerprint": "0ebb82579f9a1920"
+}
