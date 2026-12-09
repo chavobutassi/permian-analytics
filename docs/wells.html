@@ -20,76 +20,46 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#050f15">
 <style>
-  :root{--canvas:#f4f6f8;--card:#fff;--border:#e2e7ec;--ink:#1a2733;--muted:#64707c;
-    --navy:#16324f;--oil:#c47d1a;--gas:#0d7d7d;--pos:#0d7d3f}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
-  .mono{font-family:"IBM Plex Mono",monospace}
-  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
-  .pagenav{background:#16324f}
-  .pagenav .wrap{display:flex;gap:4px}
-  .pagenav a{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#9fb3c4;text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent}
-  .pagenav a:hover{color:#fff}.pagenav a.active{color:#fff;border-bottom-color:#c47d1a}
-  header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
-  header img{height:30px;width:auto;display:block}
-  .live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--pos)}
-  .hero{padding:24px 0 4px}
-  .hero h1{font-family:Archivo,sans-serif;color:var(--navy);font-size:clamp(23px,3.3vw,33px);margin:0 0 8px;letter-spacing:-.01em}
-  .hero .lede{max-width:78ch;color:var(--muted);font-size:15px;margin:0}.hero .lede b{color:var(--ink);font-weight:600}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 20px}
-  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 15px;border-left:3px solid var(--oil)}
-  .kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
-  .kpi .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:26px;margin:7px 0 2px}
-  .kpi .u{font-size:11px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:20px}
-  @media(max-width:900px){.grid{grid-template-columns:1fr}}
-  .panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 14px 8px}
+  .hero .lede b{color:#fff}
   .panel.wide{grid-column:1 / -1}
-  .panel .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .panel h3{font-family:Archivo,sans-serif;font-size:15px;margin:0 0 2px;color:var(--navy)}
-  .panel .sub{font-size:12px;color:var(--muted);margin-bottom:6px}
-  .chart{width:100%;height:300px}.chart.tall{height:460px}
-  .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:#fff}
-  .seg button{font:inherit;font-size:12.5px;padding:6px 12px;border:0;background:#fff;color:var(--muted);cursor:pointer}
-  .seg button.on{background:var(--navy);color:#fff;font-weight:600}
-  .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6;max-width:94ch}.note b{color:var(--ink)}
-  footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:18px 0 40px;line-height:1.7}
-  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}footer .sig img{height:26px}
+  .panel.map{margin-bottom:16px}
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:22px}}
 </style>
 </head>
 <body>
-  <nav class="pagenav"><div class="wrap">
-    <a href="index.html">Dashboard</a>
-    <a href="briefing.html">Briefing</a>
-    <a href="wells.html" class="active">Wells map</a>
-    <a href="diorama.html">3D diorama</a>
-  </div></nav>
-
-  <header><div class="wrap in">
-    <img src="logo-primary.svg" alt="Claudio Butassi — Energy & Data Analytics">
-    <span class="live"><span class="dot"></span>FracFocus · <b class="mono" id="live-n" style="color:var(--ink)">—</b> wells</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="platform"><div class="wrap in">
+    <a class="brand" href="index.html" aria-label="Permian Energy Intelligence — home"><img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics"></a>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html">Dashboard</a>
+      <a href="briefing.html">Briefing</a>
+      <a href="wells.html" aria-current="page">Wells map</a>
+      <a href="diorama.html">3D diorama</a>
+    </nav>
   </div></header>
+  <div class="wrap status"><span class="live"><span class="dot"></span>FracFocus · <b class="mono" id="live-n">—</b> wells</span></div>
 
   <div class="wrap">
-    <section class="hero">
+    <section class="hero" id="main">
+      <p class="kicker">Energy Intelligence Platform · Well footprint</p>
       <h1>Permian Wells — the real footprint</h1>
       <p class="lede">Hydraulically fractured wells disclosed in 26 Permian counties (24 in Texas, 2 in New Mexico) — <b id="h-n">—</b> wells with coordinates, mapped by density, ranked by operator. Source: the public <b>FracFocus</b> chemical-disclosure registry, snapshot built September 2026.</p>
     </section>
 
     <section class="kpis" id="kpis"></section>
 
-    <section class="panel wide">
+    <section class="panel wide map">
       <div class="ph">
         <div>
           <h3>Well density across the basin</h3>
           <div class="sub">Every disclosed well, binned to a ~5 km grid · hover for well counts · zoom and pan</div>
         </div>
         <div class="seg" id="baseseg" role="group" aria-label="Basemap">
-          <button data-b="light" class="on">Light</button>
+          <button data-b="dark" class="on">Dark</button>
+          <button data-b="light">Light</button>
           <button data-b="satellite">Satellite</button>
           <button data-b="hybrid">Hybrid</button>
         </div>
@@ -115,8 +85,8 @@
     <div class="note" id="note"></div>
 
     <footer>
-      <b>Source:</b> FracFocus chemical-disclosure registry (public). Each record is a hydraulically-fractured well with real surface coordinates, operator, county and job date. This view is <b>well count and location</b>, not production volume; per-well production and decline curves come from state regulators (Texas RRC / New Mexico OCD) in a later phase. Basemaps © Esri and its data providers (light gray canvas; satellite imagery © Esri, Maxar, Earthstar Geographics). Built with Python (automated ETL) and Plotly. Visits are measured with PostHog, without cookies or session recording.
-      <div class="sig"><img src="logo-primary.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+      <b>Source:</b> FracFocus chemical-disclosure registry (public). Each record is a hydraulically-fractured well with real surface coordinates, operator, county and job date. This view is <b>well count and location</b>, not production volume; per-well production and decline curves come from state regulators (Texas RRC / New Mexico OCD) in a later phase. Basemaps © Esri and its data providers (dark and light gray canvas; satellite imagery © Esri, Maxar, Earthstar Geographics). Built with Python (automated ETL) and Plotly. Visits are measured with PostHog, without cookies or session recording.
+      <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
     </footer>
   </div>
 
@@ -125,7 +95,7 @@
 (function(){
   var D = window.PERMIAN_WELLS;
   if(!D){document.getElementById('kpis').innerHTML='<p>wells_web.js not found — run etl_v2.py.</p>';return;}
-  var NAVY='#16324f',OIL='#c47d1a',GAS='#0d7d7d';
+  var BLUE='#5db6f0',OIL='#f2a33a',GAS='#34c3b0',INK='#b9c9d6',GRID='rgba(255,255,255,.08)';
   var cfg={displayModeBar:false,responsive:true};
   function n(v){return v==null?'—':Number(v).toLocaleString('en-US');}
   function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
@@ -133,21 +103,26 @@
   set('live-n', n(D.kpis.total_wells)); set('h-n', n(D.kpis.total_wells));
 
   var kp=[
-    {l:'Wells',v:n(D.kpis.total_wells),u:'fractured, disclosed'},
-    {l:'Operators',v:n(D.kpis.operators),u:'companies'},
-    {l:'Counties',v:n(D.kpis.counties),u:'TX + NM'},
-    {l:'Period',v:D.kpis.first_year+'–'+D.kpis.last_year,u:'disclosure years'}
+    {l:'Wells',c:'oil',v:n(D.kpis.total_wells),u:'fractured, disclosed'},
+    {l:'Operators',c:'blue',v:n(D.kpis.operators),u:'companies'},
+    {l:'Counties',c:'gas',v:n(D.kpis.counties),u:'TX + NM'},
+    {l:'Period',c:'blue',v:D.kpis.first_year+'–'+D.kpis.last_year,u:'disclosure years'}
   ];
   document.getElementById('kpis').innerHTML=kp.map(function(x){
-    return '<div class="kpi"><div class="l">'+x.l+'</div><div class="v">'+x.v+'</div><div class="u">'+x.u+'</div></div>';
+    return '<div class="kpi '+x.c+'"><div class="top"><span class="l">'+x.l+'</span></div><div class="vrow"><span class="v">'+x.v+'</span><span class="u">'+x.u+'</span></div></div>';
   }).join('');
 
   // ---- basemaps (Esri raster tiles, no token needed) ----
   var ESRI_IMG='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   var ESRI_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
   var ESRI_GRAY='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  var ESRI_DARK='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  var ESRI_DARK_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
   var ESRI_GRAY_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
   var BASEMAPS={
+    dark:{style:{version:8,sources:{},layers:[{id:'bg-dark',type:'background',paint:{'background-color':'#0a1a24'}}]},layers:[
+      {sourcetype:'raster',source:[ESRI_DARK],below:'traces'},
+      {sourcetype:'raster',source:[ESRI_DARK_REF],below:'traces'}]},
     light:{style:'white-bg',layers:[
       {sourcetype:'raster',source:[ESRI_GRAY],below:'traces'},
       {sourcetype:'raster',source:[ESRI_GRAY_REF],below:'traces'}]},
@@ -165,16 +140,16 @@
     lon:g.map(function(c){return c.lon;}),
     z:g.map(function(c){return c.n;}),
     radius:12,
-    colorscale:[[0,'rgba(13,125,125,0)'],[0.25,'rgba(13,125,125,0.55)'],[0.6,'rgba(196,125,26,0.85)'],[1,'rgba(122,62,0,0.96)']],
-    colorbar:{title:{text:'wells / cell',font:{size:11}},thickness:12},
+    colorscale:[[0,'rgba(52,195,176,0)'],[0.25,'rgba(52,195,176,0.55)'],[0.6,'rgba(242,163,58,0.88)'],[1,'rgba(255,226,170,0.98)']],
+    colorbar:(window.innerWidth<560?{orientation:'h',title:{text:'wells / cell',font:{size:10,color:INK}},tickfont:{color:INK},thickness:9,len:.7,x:.5,y:.03,yanchor:'bottom'}:{title:{text:'wells / cell',font:{size:11,color:INK}},tickfont:{color:INK},thickness:12}),
     hovertemplate:'%{z} wells<extra></extra>'
   }];
   function mapLayout(bm){
     return {margin:{l:0,r:0,t:0,b:0},
       mapbox:{style:bm.style,layers:bm.layers,center:{lat:D.center.lat,lon:D.center.lon},zoom:5.6},
-      font:{family:'IBM Plex Mono,monospace',size:11}};
+      font:{family:'IBM Plex Mono,monospace',size:11,color:INK},paper_bgcolor:'rgba(0,0,0,0)'};
   }
-  Plotly.newPlot('c-map',mapData,mapLayout(BASEMAPS.light),cfg);
+  Plotly.newPlot('c-map',mapData,mapLayout(BASEMAPS.dark),cfg);
 
   Array.prototype.forEach.call(document.querySelectorAll('#baseseg button'),function(btn){
     btn.onclick=function(){
@@ -191,10 +166,10 @@
     type:'bar',orientation:'h',
     y:ops.map(function(o){return o.operator.length>26?o.operator.slice(0,26)+'…':o.operator;}),
     x:ops.map(function(o){return o.wells;}),
-    marker:{color:NAVY},hovertemplate:'%{x:,} wells<extra>%{y}</extra>'
+    marker:{color:BLUE},hovertemplate:'%{x:,} wells<extra>%{y}</extra>'
   }],{margin:{l:180,r:16,t:8,b:28},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
-     font:{family:'IBM Plex Mono,monospace',size:11,color:'#3a4652'},
-     xaxis:{gridcolor:'#eaeef2',title:{text:'wells',font:{size:11}}},yaxis:{automargin:true}},cfg);
+     font:{family:'IBM Plex Mono,monospace',size:11,color:INK},
+     xaxis:{gridcolor:GRID,zeroline:false,title:{text:'wells',font:{size:11}}},yaxis:{automargin:true}},cfg);
 
   // ---- wells per year ----
   var by=D.by_year;
@@ -202,8 +177,8 @@
     type:'bar',x:by.map(function(r){return r.year;}),y:by.map(function(r){return r.wells;}),
     marker:{color:OIL},hovertemplate:'%{y:,} wells<extra>%{x}</extra>'
   }],{margin:{l:52,r:16,t:8,b:30},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
-     font:{family:'IBM Plex Mono,monospace',size:11,color:'#3a4652'},
-     xaxis:{gridcolor:'#eaeef2'},yaxis:{gridcolor:'#eaeef2',title:{text:'wells / year',font:{size:11}}}},cfg);
+     font:{family:'IBM Plex Mono,monospace',size:11,color:INK},
+     xaxis:{gridcolor:GRID,zeroline:false},yaxis:{gridcolor:GRID,zeroline:false,title:{text:'wells / year',font:{size:11}}}},cfg);
 
   // ---- by county ----
   var co=D.by_county.slice(0,10).slice().reverse();
@@ -213,8 +188,8 @@
     x:co.map(function(r){return r.wells;}),
     marker:{color:GAS},hovertemplate:'%{x:,} wells<extra>%{y}</extra>'
   }],{margin:{l:140,r:16,t:8,b:28},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
-     font:{family:'IBM Plex Mono,monospace',size:11,color:'#3a4652'},
-     xaxis:{gridcolor:'#eaeef2',title:{text:'wells',font:{size:11}}},yaxis:{automargin:true}},cfg);
+     font:{family:'IBM Plex Mono,monospace',size:11,color:INK},
+     xaxis:{gridcolor:GRID,zeroline:false,title:{text:'wells',font:{size:11}}},yaxis:{automargin:true}},cfg);
 
   document.getElementById('note').innerHTML =
     'The map bins all '+n(D.kpis.total_wells)+' wells into ~5 km cells, so it shows the full set of disclosed wells in those counties rather than a sample. '+

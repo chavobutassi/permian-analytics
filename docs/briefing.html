@@ -22,113 +22,77 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#050f15">
 <style>
-  :root{
-    --ink:#10161d; --navy:#16324f; --navy2:#0d2136; --steel:#eef1f4; --paper:#fff;
-    --oil:#c47d1a; --gas:#0d7d7d; --decline:#b3261e; --muted:#5c6773; --hair:#dde3e8;
-    --pad:clamp(16px,4vw,26px);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--steel);color:var(--ink);
-    font-family:Newsreader,Georgia,serif;font-size:clamp(16px,1.1vw,18px);line-height:1.62;-webkit-font-smoothing:antialiased}
+  :root{--pad:clamp(16px,4vw,26px)}
+  body{font-family:Newsreader,Georgia,serif;font-size:clamp(16px,1.1vw,18px);line-height:1.62;-webkit-font-smoothing:antialiased}
   .display{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.02}
-  .wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-
-  /* sticky bar */
-  .bar{position:sticky;top:0;z-index:20;background:rgba(13,33,54,.94);color:#fff;
-    backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.1)}
-  .bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-  .bar img{height:clamp(22px,4.4vw,28px);width:auto;display:block}
-  .bar .live{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,2.4vw,11px);color:#9fb3c4;
-    display:flex;align-items:center;gap:7px;white-space:nowrap}
-  .dot{width:7px;height:7px;border-radius:50%;background:#38b26a;animation:pulse 2.4s infinite;flex:none}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,178,106,.5)}70%{box-shadow:0 0 0 7px rgba(56,178,106,0)}100%{box-shadow:0 0 0 0 rgba(56,178,106,0)}}
+  .wrap{max-width:1160px;padding-left:var(--pad);padding-right:var(--pad)}
+  .status{padding-top:8px}
 
   /* hero */
-  .hero{background:linear-gradient(160deg,#16324f 0%,#0d2136 100%);color:#fff;
-    padding-top:clamp(48px,8vw,80px);padding-bottom:clamp(40px,6vw,60px)}
-  .kicker{font-family:"IBM Plex Mono",monospace;font-size:clamp(11px,2.6vw,12px);letter-spacing:.2em;
-    text-transform:uppercase;color:#e0a84e;margin:0 0 clamp(14px,3vw,20px)}
-  .hero h1{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.98;
-    font-size:clamp(34px,8vw,74px);margin:0;max-width:16ch}
-  .hero .lede{font-size:clamp(17px,3.4vw,23px);color:#c8d4de;max-width:60ch;margin:clamp(16px,3vw,24px) 0 0}
+  .hero{padding:clamp(36px,6vw,64px) 0 clamp(36px,5vw,52px);background:linear-gradient(160deg,#0f2f43 0%,#07141c 78%);border-bottom:1px solid var(--hair);margin-top:10px}
+  .hero .kicker{font-size:clamp(11px,2.6vw,12px);letter-spacing:.2em;margin:0 0 clamp(14px,3vw,20px)}
+  .hero h1{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.98;font-size:clamp(34px,8vw,72px);margin:0;max-width:16ch;color:#fff}
+  .hero .lede{font-size:clamp(17px,3.4vw,22px);color:var(--soft);max-width:60ch;margin:clamp(16px,3vw,24px) 0 0}
   .hero .lede b{color:#fff;font-weight:500}
-  .herofig{margin-top:clamp(26px,5vw,40px);background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 12px 6px}
-  .herofig .cap{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,2.4vw,11px);color:#8fa3b4;padding:0 6px 8px}
+  .herofig{margin-top:clamp(26px,5vw,40px);background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:14px;padding:14px 12px 6px}
+  .herofig .cap{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,2.4vw,11px);color:var(--muted);padding:0 6px 8px}
 
   /* chapters */
-  .chapter{padding-top:clamp(48px,8vw,72px);padding-bottom:clamp(48px,8vw,72px);border-bottom:1px solid var(--hair)}
-  .chapter:last-of-type{border-bottom:none}
-  .num{font-family:"IBM Plex Mono",monospace;font-size:clamp(12px,2.8vw,13px);color:var(--oil);
-    letter-spacing:.14em;font-weight:600}
-  .chapter h2{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;
-    font-size:clamp(26px,6vw,44px);margin:10px 0 0;max-width:20ch;color:var(--navy);line-height:1.04}
-  .prose{max-width:66ch;margin:16px 0 0;color:#25313d}
-  .prose .hl{background:linear-gradient(transparent 62%,rgba(196,125,26,.22) 0);padding:0 1px;font-weight:500}
+  .chapter{padding-top:clamp(44px,7vw,68px);padding-bottom:clamp(44px,7vw,68px);border-bottom:1px solid var(--hair)}
+  .num{font-family:"IBM Plex Mono",monospace;font-size:clamp(12px,2.8vw,13px);color:var(--oil);letter-spacing:.14em;font-weight:600}
+  .chapter h2{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,6vw,42px);margin:10px 0 0;max-width:20ch;color:#fff;line-height:1.04}
+  .prose{max-width:66ch;margin:16px 0 0;color:var(--soft)}
 
-  .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 4px;padding:18px 0;
-    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  @media(max-width:560px){.stat{grid-template-columns:repeat(3,1fr);gap:8px}}
-  .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(20px,5.5vw,30px);color:var(--ink);line-height:1}
+  .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 4px;padding:18px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(20px,5.5vw,30px);color:#fff;line-height:1}
   .stat .l{font-size:clamp(11px,2.6vw,13px);color:var(--muted);margin-top:6px;font-family:Archivo,sans-serif;line-height:1.2}
-  .up{color:#0d7d3f}.down{color:var(--decline)}
+  @media(max-width:560px){.stat{gap:8px}}
+  .up{color:var(--pos)!important}.down{color:var(--decline)!important}
 
-  figure{margin:26px 0 0;background:var(--paper);border:1px solid var(--hair);
-    border-radius:14px;padding:clamp(10px,2.5vw,16px) clamp(8px,2vw,16px) 8px;box-shadow:0 1px 3px rgba(16,22,29,.04)}
+  figure{margin:26px 0 0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:clamp(10px,2.5vw,16px) clamp(8px,2vw,16px) 8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
   figure figcaption{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,2.4vw,11.5px);color:var(--muted);padding:8px 4px 0}
   .chart{width:100%;height:clamp(300px,52vw,380px)}
 
-  /* analyst read/deduce device */
+  /* analyst read / data-shows device */
   .read{margin-top:20px;display:grid;gap:10px}
   .read .line{display:flex;gap:12px;align-items:flex-start;font-size:clamp(14px,2.9vw,16px)}
-  .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.05em;
-    text-transform:uppercase;padding:3px 8px;border-radius:5px;white-space:nowrap;flex:none;margin-top:2px}
-  .tag.look{background:#e7edf2;color:var(--navy)}
-  .tag.out{background:rgba(196,125,26,.14);color:#8a560f}
-  .read .line p{margin:0;color:#25313d}
-  .read .line p b{font-weight:600;color:var(--ink)}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:5px;white-space:nowrap;flex:none;margin-top:2px}
+  .tag.look{background:rgba(93,182,240,.14);color:var(--blue)}
+  .tag.out{background:rgba(242,163,58,.14);color:var(--oil)}
+  .read .line p{margin:0;color:var(--soft)}
+  .read .line p b{font-weight:600;color:#fff}
 
   /* closing */
-  .close{background:var(--navy2);color:#fff;padding-top:clamp(48px,7vw,64px);padding-bottom:clamp(52px,8vw,72px)}
-  .close h2{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em;
-    font-size:clamp(24px,5vw,40px);margin:0 0 18px;color:#fff}
-  .close p{color:#c8d4de;max-width:66ch}
-  .close a{color:#e0a84e}
-  .method{font-family:"IBM Plex Mono",monospace;font-size:clamp(11px,2.5vw,12.5px);color:#93a6b6;
-    margin-top:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;max-width:72ch;line-height:1.7}
+  .close{background:var(--bg2);border-top:1px solid var(--hair);padding-top:clamp(44px,7vw,64px);padding-bottom:clamp(48px,8vw,72px)}
+  .close h2{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em;font-size:clamp(24px,5vw,38px);margin:0 0 18px;color:#fff}
+  .close p{color:var(--soft);max-width:66ch}
+  .method{font-family:"IBM Plex Mono",monospace;font-size:clamp(11px,2.5vw,12.5px);color:var(--muted);margin-top:26px;border-top:1px solid var(--hair);padding-top:18px;max-width:72ch;line-height:1.7}
   .sig img{height:34px;width:auto;display:block;margin-bottom:14px}
   .sig{font-family:Archivo,sans-serif;font-weight:700;margin-top:28px;color:#fff}
-  .sig span{display:block;font-weight:400;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#93a6b6;margin-top:6px}
+  .sig span{display:block;font-weight:400;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:6px}
 
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
-  .pagenav{position:sticky;top:0;z-index:30;background:#0d2136;border-bottom:1px solid rgba(255,255,255,.1)}
-  .pagenav .wrap{display:flex;gap:4px}
-  .pagenav a{font-family:Archivo,sans-serif;font-size:13px;font-weight:700;color:#93a6b6;
-    text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent}
-  .pagenav a:hover{color:#fff}
-  .pagenav a.active{color:#fff;border-bottom-color:#e0a84e}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-  <nav class="pagenav"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="platform"><div class="wrap in">
+  <a class="brand" href="index.html" aria-label="Permian Energy Intelligence — home"><img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics"></a>
+  <nav class="tabs" aria-label="Pages">
     <a href="index.html">Dashboard</a>
-    <a href="briefing.html" class="active">Briefing</a>
+    <a href="briefing.html" aria-current="page">Briefing</a>
     <a href="wells.html">Wells map</a>
     <a href="diorama.html">3D diorama</a>
-  </div></nav>
+  </nav>
+</div></header>
+<div class="wrap status"><span class="live"><span class="dot"></span>EIA data · actual through <b id="b-updated">—</b></span></div>
 
-
-<div class="bar"><div class="wrap in">
-  <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
-  <span class="live"><span class="dot"></span>EIA data · actual through <b style="color:#fff;font-weight:600" id="b-updated">—</b></span>
-</div></div>
-
-<section class="hero"><div class="wrap">
+<section class="hero" id="main"><div class="wrap">
   <p class="kicker">Energy Intelligence Briefing</p>
   <h1 class="display">America's oil engine doesn't idle.</h1>
   <p class="lede">The Permian Basin produces about <b id="h-crude">6.9</b> million barrels of crude a day — roughly <b><span id="share">50</span>% of all U.S. crude</b>. This briefing reads that number the way a data analyst would: not as a single figure, but as a system you can watch, question, and draw conclusions from — chart by chart.</p>
@@ -186,7 +150,7 @@
     <figure><div id="c-dec" class="chart"></div>
       <figcaption>New-well additions (+) vs. base decline (−), with the net line.</figcaption></figure>
     <div class="read">
-      <div class="line"><span class="tag look">Read the chart</span><p>Teal bars are what new wells add; red bars are what the existing base loses. Track the navy net line against the zero baseline — above zero, the basin grows; below, it shrinks.</p></div>
+      <div class="line"><span class="tag look">Read the chart</span><p>Teal bars are what new wells add; red bars are what the existing base loses. Track the blue net line against the zero baseline — above zero, the basin grows; below, it shrinks.</p></div>
       <div class="line"><span class="tag out">The data shows</span><p id="d-engine">—</p></div>
     </div>
   </div></section>
@@ -280,7 +244,7 @@
   }
 
   // ---- charts ----
-  var OIL='#c47d1a',GAS='#0d7d7d',DEC='#b3261e',NAVY='#16324f';
+  var OIL='#f2a33a',GAS='#34c3b0',DEC='#ef6b5f',NAVY='#5db6f0';
   function shapes(dark){ var s=[]; if(upd && idxHist<x.length-1){
     s.push({type:'rect',xref:'x',yref:'paper',x0:x[idxHist],x1:x[x.length-1],y0:0,y1:1,
       fillcolor:dark?'#ffffff':'#8a97a3',opacity:dark?0.06:0.10,line:{width:0}});
@@ -292,8 +256,8 @@
   function annVal(k,dark,suffix){ var l=lastHist(k); if(l.i<0)return []; return [{
     x:x[l.i],y:l.v,xref:'x',yref:'y',text:num(l.v,suffix.d)+(suffix.t||''),showarrow:true,arrowhead:0,ax:-34,ay:-22,
     font:{size:10.5,color:dark?'#fff':'#16324f',family:'IBM Plex Mono,monospace'},
-    arrowcolor:dark?'#e0a84e':'#c47d1a',bgcolor:dark?'rgba(13,33,54,.75)':'rgba(255,255,255,.9)',
-    bordercolor:dark?'#e0a84e':'#c47d1a',borderpad:3}]; }
+    arrowcolor:dark?'#f2a33a':'#c47d1a',bgcolor:dark?'rgba(13,33,54,.75)':'rgba(255,255,255,.9)',
+    bordercolor:dark?'#f2a33a':'#c47d1a',borderpad:3}]; }
   function fc(dark,ann){ return {
     margin:{l:50,r:50,t:14,b:28}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
     font:{family:'IBM Plex Mono,monospace',size:11,color:dark?'#c8d4de':'#25313d'},
@@ -304,31 +268,31 @@
   var cfg={displayModeBar:false,responsive:true};
 
   Plotly.newPlot('c-hero',[
-    {x:x,y:col('crude_oil_prod'),name:'Crude oil',mode:'lines',line:{color:'#e0a84e',width:2.6},fill:'tozeroy',fillcolor:'rgba(224,168,78,.08)',connectgaps:false}
+    {x:x,y:col('crude_oil_prod'),name:'Crude oil',mode:'lines',line:{color:'#f2a33a',width:2.6},fill:'tozeroy',fillcolor:'rgba(242,163,58,.10)',connectgaps:false}
   ],Object.assign(fc(true,annVal('crude_oil_prod',true,{d:1,t:' M bbl/d'})),{yaxis:yax('M bbl/d',true),showlegend:false}),cfg);
 
   Plotly.newPlot('c-oil',[
     {x:x,y:col('crude_oil_prod'),name:'Crude oil',mode:'lines',line:{color:NAVY,width:2.4},connectgaps:false},
     {x:x,y:col('tight_oil_prod'),name:'Tight oil',mode:'lines',line:{color:GAS,width:1.4,dash:'dash'},connectgaps:false}
-  ],Object.assign(fc(false,annVal('crude_oil_prod',false,{d:1})),{yaxis:yax('Million bbl/day',false)}),cfg);
+  ],Object.assign(fc(true,annVal('crude_oil_prod',true,{d:1})),{yaxis:yax('Million bbl/day',true)}),cfg);
 
   Plotly.newPlot('c-eff',[
     {x:x,y:col('active_rigs'),name:'Active rigs',mode:'lines',line:{color:NAVY,width:2},connectgaps:false},
     {x:x,y:col('crude_oil_prod'),name:'Crude oil',yaxis:'y2',mode:'lines',line:{color:OIL,width:2},connectgaps:false}
-  ],Object.assign(fc(false),{yaxis:yax('Active rigs',false),
+  ],Object.assign(fc(true),{yaxis:yax('Active rigs',true),
      yaxis2:{title:{text:'Crude (M bbl/d)',font:{size:10.5}},overlaying:'y',side:'right',gridcolor:'rgba(0,0,0,0)',zeroline:false}}),cfg);
 
   Plotly.newPlot('c-dec',[
     {x:x,y:col('newwell_oil_prod'),name:'New wells (+)',type:'bar',marker:{color:GAS}},
     {x:x,y:col('existing_oil_change'),name:'Base decline (−)',type:'bar',marker:{color:DEC}},
     {x:x,y:col('net_oil_change'),name:'Net',mode:'lines',line:{color:NAVY,width:2}}
-  ],Object.assign(fc(false),{barmode:'relative',yaxis:yax('Thousand bbl/day',false)}),cfg);
+  ],Object.assign(fc(true),{barmode:'relative',yaxis:yax('Thousand bbl/day',true)}),cfg);
 
   Plotly.newPlot('c-duc',[
     {x:x,y:col('ducs'),name:'DUC inventory',mode:'lines',line:{color:GAS,width:2.2},connectgaps:false},
     {x:x,y:col('new_wells_drilled'),name:'Drilled',yaxis:'y2',mode:'lines',line:{color:NAVY,width:1.2},connectgaps:false},
     {x:x,y:col('new_wells_completed'),name:'Completed',yaxis:'y2',mode:'lines',line:{color:OIL,width:1.2},connectgaps:false}
-  ],Object.assign(fc(false),{yaxis:yax('DUC wells',false),
+  ],Object.assign(fc(true),{yaxis:yax('DUC wells',true),
      yaxis2:{title:{text:'Wells / month',font:{size:10.5}},overlaying:'y',side:'right',gridcolor:'rgba(0,0,0,0)',zeroline:false}}),cfg);
 
   var ids=['c-oil','c-eff','c-dec','c-duc'];
