@@ -1,0 +1,109 @@
+/* Permian Energy Intelligence — shared design system (dark corporate)
+   Loaded by every page. Page-specific rules stay inline in each HTML file.
+   Tokens: --bg/--card/--border surfaces · --ink/--soft/--muted text · --oil/--gas/--blue/--decline/--pos data colours. */
+  :root{
+    --bg:#07141c; --bg2:#0a1a24; --card:#0e2230; --card2:#112a3b; --border:#1c3a4d; --hair:#16303f;
+    --ink:#e8eef3; --muted:#8da4b5; --soft:#b9c9d6;
+    --blue:#5db6f0; --oil:#f2a33a; --gas:#34c3b0; --decline:#ef6b5f; --pos:#4cc38a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 52px)}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--oil)}
+
+/* ---------- platform bar: brand + page tabs (one component for every page) ---------- */
+:root{--bar-h:56px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--oil);color:#1a1205;padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{left:12px}
+.platform{position:sticky;top:0;z-index:40;background:rgba(5,15,21,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.platform .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar-h)}
+.platform .brand{display:flex;align-items:center;flex:none}
+.platform .brand img{height:28px;width:auto;display:block}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-size:13px;font-weight:600;color:#7f97a8;text-decoration:none;padding:9px 14px;border-radius:8px;white-space:nowrap;transition:background .15s,color .15s}
+.tabs a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tabs a[aria-current="page"]{color:#fff;background:rgba(242,163,58,.14);box-shadow:inset 0 -2px 0 var(--oil)}
+@media(max-width:760px){
+  :root{--bar-h:0px}
+  .platform{position:static}
+  .platform .in{flex-direction:column;align-items:stretch;gap:2px;padding:10px 0 6px}
+  .platform .brand{padding:0 2px}
+  .tabs{max-width:100%}
+}
+.status{padding-top:10px;padding-bottom:0}
+.live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pos);animation:pulse 2.4s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.5)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+  .hero{padding:18px 0 6px}
+  .hero h1{font-family:Archivo,sans-serif;font-size:clamp(25px,3.6vw,38px);line-height:1.06;margin:0 0 10px;letter-spacing:-.01em}
+  .hero h1 span{color:var(--oil)}
+  .hero .lede{max-width:78ch;color:var(--soft);font-size:15px;margin:0}
+  .hero .lede b{color:#fff;font-weight:600}
+  .toolbar{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;padding:18px 0 4px}
+  .ctrl label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:6px}
+  select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--ink);cursor:pointer;min-width:88px}
+  select:focus-visible,.seg button:focus-visible,.chk input:focus-visible{outline:2px solid var(--oil);outline-offset:1px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:var(--card)}
+  .seg button{font:inherit;font-size:13px;padding:7px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--oil);color:#1a1205;font-weight:700}
+  .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);cursor:pointer;padding-bottom:7px}
+  .chk input{width:16px;height:16px;accent-color:var(--oil);cursor:pointer}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 8px}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:12px;padding:15px 16px 14px;
+    transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
+  .kpi:hover{border-color:#2d5873;transform:translateY(-1px)}
+  @media(prefers-reduced-motion:reduce){.kpi{transition:none}.kpi:hover{transform:none}}
+  .kpi .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .kpi .ref{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#6f8798;white-space:nowrap}
+  .kpi .vrow{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
+  .kpi .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:30px;line-height:1}
+  .kpi .u{font-size:12px;color:var(--muted)}
+  .kpi.oil .v{color:#ffd9a0}.kpi.gas .v{color:#a6efe4}.kpi.blue .v{color:#bfe3fa}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .chip small{font-weight:500;opacity:.75;margin-left:3px;font-size:10px}
+  .chip.up{color:var(--pos);background:rgba(76,195,138,.12)}
+  .chip.down{color:var(--decline);background:rgba(239,107,95,.12)}
+  .chip.flat{color:var(--muted);background:rgba(141,164,181,.12)}
+  .spark{width:100%;height:34px;display:block;margin:2px 0 8px}
+  .kpi .read{font-size:12.5px;color:var(--soft);margin:auto 0 0;line-height:1.5;border-top:1px solid var(--hair);padding-top:9px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 0 6px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 14px 8px;min-width:0}
+  .panel .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px;flex-wrap:wrap}
+  .panel h3{font-family:Archivo,sans-serif;font-size:15px;margin:0;color:#fff}
+  .panel .sub{font-size:12px;color:var(--muted)}
+  .panel.wide{grid-column:1 / -1}
+  .panel .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .chart{width:100%;height:300px}.chart.tall{height:380px}.chart.short{height:230px}
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:18px}
+  footer b{color:var(--soft)}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+  .js-plotly-plot .plotly .modebar{display:none!important}
+
+/* ---------- shared additions ---------- */
+.mono,.kpi .v,.live,.chip,.hud .v{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--oil);outline-offset:2px;border-radius:4px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oil);margin:0 0 8px}
+.kpi.oil{border-top:2px solid var(--oil)}.kpi.gas{border-top:2px solid var(--gas)}.kpi.blue{border-top:2px solid var(--blue)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.65;max-width:96ch}.note b{color:var(--soft)}
+.panel{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.18)}
+@media(max-width:560px){
+  .chart{height:260px}.chart.tall{height:340px}
+  .hero h1{font-size:clamp(24px,7.4vw,30px)}
+  .kpi .v{font-size:27px}
+}
+@media print{.platform,.subnav,.toolbar{display:none}body{background:#fff;color:#000}}
+
+.kpi{min-width:0}.kpi .vrow{flex-wrap:wrap}

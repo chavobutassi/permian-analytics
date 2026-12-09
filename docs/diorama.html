@@ -18,25 +18,11 @@
 <script src="analytics.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#050f15">
 <style>
-  :root{--canvas:#f4f6f8;--card:#fff;--border:#e2e7ec;--ink:#1a2733;--muted:#64707c;--navy:#16324f;--oil:#c47d1a;--pos:#0d7d3f}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
-  .mono{font-family:"IBM Plex Mono",monospace}
-  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
-  .pagenav{background:#16324f}
-  .pagenav .wrap{display:flex;gap:4px;overflow-x:auto}
-  .pagenav a{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#9fb3c4;text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent;white-space:nowrap}
-  .pagenav a:hover{color:#fff}.pagenav a.active{color:#fff;border-bottom-color:#c47d1a}
-  header{background:#fff;border-bottom:1px solid var(--border)}
-  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
-  header img{height:30px;width:auto;display:block}
-  .live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--pos)}
-  .hero{padding:24px 0 14px}
-  .hero h1{font-family:Archivo,sans-serif;color:var(--navy);font-size:clamp(23px,3.3vw,33px);margin:0 0 8px;letter-spacing:-.01em}
-  .hero .lede{max-width:80ch;color:var(--muted);font-size:15px;margin:0}.hero .lede b{color:var(--ink);font-weight:600}
-  .stage{position:relative;background:#0e2236;border-radius:12px;overflow:hidden;border:1px solid #0b1b2b;height:clamp(420px,68vh,640px)}
+  .hero .lede b{color:#fff}
+  .stage{position:relative;background:#0a1c2b;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.25);height:clamp(420px,68vh,640px)}
   #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
   #gl:active{cursor:grabbing}
   .hud{position:absolute;left:12px;top:12px;display:grid;grid-template-columns:repeat(2,auto);gap:6px 18px;
@@ -54,27 +40,26 @@
   .ctrl .ends{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#93a6b6;white-space:nowrap}
   @media(max-width:640px){.legend{display:none}.ctrl .ends{display:none}.hud .v{font-size:15px}}
   .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:#cfd9e2}
-  .note{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.65;max-width:100ch}.note b{color:var(--ink)}
-  footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:18px 0 40px;line-height:1.7;margin-top:22px}
-  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}footer .sig img{height:26px}
+  .note{margin:14px 0 0}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-  <nav class="pagenav"><div class="wrap">
-    <a href="index.html">Dashboard</a>
-    <a href="briefing.html">Briefing</a>
-    <a href="wells.html">Wells map</a>
-    <a href="diorama.html" class="active">3D diorama</a>
-  </div></nav>
-
-  <header><div class="wrap in">
-    <img src="logo-primary.svg" alt="Claudio Butassi — Energy & Data Analytics">
-    <span class="live"><span class="dot"></span>FracFocus + EIA · <b class="mono" id="live-n" style="color:var(--ink)">—</b> wells</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="platform"><div class="wrap in">
+    <a class="brand" href="index.html" aria-label="Permian Energy Intelligence — home"><img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics"></a>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html">Dashboard</a>
+      <a href="briefing.html">Briefing</a>
+      <a href="wells.html">Wells map</a>
+      <a href="diorama.html" aria-current="page">3D diorama</a>
+    </nav>
   </div></header>
+  <div class="wrap status"><span class="live"><span class="dot"></span>FracFocus + EIA · <b class="mono" id="live-n">—</b> wells</span></div>
 
   <div class="wrap">
-    <section class="hero">
+    <section class="hero" id="main">
+      <p class="kicker">Energy Intelligence Platform · 3D footprint</p>
       <h1>Permian Diorama — the basin in 3D</h1>
       <p class="lede">Each column is a ~5 km cell; its height is the number of <b>fractured wells disclosed there</b> (real FracFocus coordinates). Drag to rotate, scroll or pinch to zoom, and press <b>Play</b> to watch the EIA's monthly <b>rig count</b> and <b>drilled-but-uncompleted (DUC) inventory</b> change over time.</p>
     </section>
@@ -106,7 +91,7 @@
 
     <footer>
       <b>Sources:</b> FracFocus chemical-disclosure registry; U.S. Energy Information Administration (STEO, via API v2). Built with Python (ETL) and Three.js. Visits are measured with PostHog, without cookies or session recording.
-      <div class="sig"><img src="logo-primary.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+      <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
     </footer>
   </div>
 
