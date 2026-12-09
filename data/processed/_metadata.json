@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-08T19:09:53+00:00",
+  "generado_en": "2026-12-09T16:08:40+00:00",
   "fuente": "EIA API v2 — Short-Term Energy Outlook (STEO)",
   "series": 17,
   "filas": 168,
@@ -198,6 +198,62 @@
       "nulos": 13,
       "min": -89.553,
       "max": 103.493
+    }
+  ],
+  "controles": [
+    {
+      "id": "duplicados",
+      "nombre": "One record per month",
+      "estado": "pass",
+      "detalle": "168 months, no repeats"
+    },
+    {
+      "id": "fechas",
+      "nombre": "Continuous monthly calendar",
+      "estado": "pass",
+      "detalle": "2014-01 → 2027-12"
+    },
+    {
+      "id": "series",
+      "nombre": "Key series present",
+      "estado": "pass",
+      "detalle": "7 of 7"
+    },
+    {
+      "id": "nulos",
+      "nombre": "No gaps in the actual series",
+      "estado": "pass",
+      "detalle": "7 complete series through 2026-11"
+    },
+    {
+      "id": "rangos",
+      "nombre": "Plausible values and units",
+      "estado": "pass",
+      "detalle": "14 columns within range"
+    },
+    {
+      "id": "participacion",
+      "nombre": "Permian share of U.S. crude plausible",
+      "estado": "pass",
+      "detalle": "48.6% in 2026-11"
+    },
+    {
+      "id": "neto",
+      "nombre": "Net = new wells + base change",
+      "estado": "pass",
+      "detalle": "max error 0.0000 k bbl/d"
+    },
+    {
+      "id": "frescura",
+      "nombre": "Data freshness",
+      "estado": "pass",
+      "detalle": "latest actual month 2026-11 (about 7 days since month end)"
+    },
+    {
+      "id": "pronostico",
+      "nombre": "Forecast kept separate from actuals",
+      "estado": "pass",
+      "detalle": "13 month(s) of EIA forecast from 2026-12"
     }
   ]
 }
