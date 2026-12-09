@@ -6,7 +6,7 @@
   var ph=window.posthog=window.posthog||[];
   if(ph.__SV)return;
   ph.__SV=1;
-  ph._i=[['phc_qXSfeA6gDY94hrVT5Cimq6jPRN6JyBrh2ehJWqkjYYcD',{
+  ph._i=[['phc_u2QXLQZxZmLRDVfHpDeCJLz8n7NSY2TpMSahV8Vw645p',{
     api_host:'https://us.i.posthog.com',
     persistence:'memory',
     person_profiles:'identified_only',
