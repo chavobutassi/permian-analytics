@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permian Diorama — 3D footprint</title>
+<meta name="description" content="A 3D diorama of the Permian Basin: real fractured-well density from FracFocus, with rigs and drilled-but-uncompleted wells from the EIA, month by month.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/diorama.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Permian Diorama — 3D footprint">
+<meta property="og:description" content="Real well density from FracFocus in 3D, with rigs and DUC inventory from the EIA, month by month.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/diorama.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--canvas:#f4f6f8;--card:#fff;--border:#e2e7ec;--ink:#1a2733;--muted:#64707c;--navy:#16324f;--oil:#c47d1a;--pos:#0d7d3f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  .pagenav{background:#16324f}
+  .pagenav .wrap{display:flex;gap:4px;overflow-x:auto}
+  .pagenav a{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#9fb3c4;text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent;white-space:nowrap}
+  .pagenav a:hover{color:#fff}.pagenav a.active{color:#fff;border-bottom-color:#c47d1a}
+  header{background:#fff;border-bottom:1px solid var(--border)}
+  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+  header img{height:30px;width:auto;display:block}
+  .live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--pos)}
+  .hero{padding:24px 0 14px}
+  .hero h1{font-family:Archivo,sans-serif;color:var(--navy);font-size:clamp(23px,3.3vw,33px);margin:0 0 8px;letter-spacing:-.01em}
+  .hero .lede{max-width:80ch;color:var(--muted);font-size:15px;margin:0}.hero .lede b{color:var(--ink);font-weight:600}
+  .stage{position:relative;background:#0e2236;border-radius:12px;overflow:hidden;border:1px solid #0b1b2b;height:clamp(420px,68vh,640px)}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+  .hud{position:absolute;left:12px;top:12px;display:grid;grid-template-columns:repeat(2,auto);gap:6px 18px;
+    background:rgba(10,24,38,.72);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;color:#e8eef4;backdrop-filter:blur(4px)}
+  .hud .m{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#e0a84e;font-weight:600}
+  .hud .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#93a6b6}
+  .hud .v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600}
+  .legend{position:absolute;right:12px;top:12px;max-width:230px;background:rgba(10,24,38,.72);border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;padding:10px 12px;color:#cfd9e2;font-size:11.5px;line-height:1.55}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .ctrl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;
+    background:rgba(10,24,38,.78);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;color:#e8eef4}
+  .ctrl button{font:inherit;font-size:12.5px;font-weight:600;border:0;border-radius:6px;padding:6px 12px;background:#c47d1a;color:#fff;cursor:pointer;min-width:64px}
+  .ctrl input[type=range]{flex:1;accent-color:#e0a84e;min-width:0}
+  .ctrl .ends{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#93a6b6;white-space:nowrap}
+  @media(max-width:640px){.legend{display:none}.ctrl .ends{display:none}.hud .v{font-size:15px}}
+  .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:#cfd9e2}
+  .note{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.65;max-width:100ch}.note b{color:var(--ink)}
+  footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:18px 0 40px;line-height:1.7;margin-top:22px}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}footer .sig img{height:26px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="index.html">Dashboard</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html" class="active">3D diorama</a>
+  </div></nav>
+
+  <header><div class="wrap in">
+    <img src="logo-primary.svg" alt="Claudio Butassi — Energy & Data Analytics">
+    <span class="live"><span class="dot"></span>FracFocus + EIA · <b class="mono" id="live-n" style="color:var(--ink)">—</b> wells</span>
+  </div></header>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Permian Diorama — the basin in 3D</h1>
+      <p class="lede">Each column is a ~5 km cell; its height is the number of <b>fractured wells disclosed there</b> (real FracFocus coordinates). Drag to rotate, scroll or pinch to zoom, and press <b>Play</b> to watch the EIA's monthly <b>rig count</b> and <b>drilled-but-uncompleted (DUC) inventory</b> change over time.</p>
+    </section>
+
+    <section class="stage" id="stage" aria-label="Interactive 3D diorama of the Permian Basin">
+      <canvas id="gl"></canvas>
+      <div class="hud" id="hud">
+        <div class="m" id="h-month">—</div>
+        <div><div class="l">Active rigs</div><div class="v" id="h-rigs">—</div></div>
+        <div><div class="l">DUC wells</div><div class="v" id="h-duc">—</div></div>
+        <div><div class="l">Crude, M bbl/d</div><div class="v" id="h-crude">—</div></div>
+        <div><div class="l">WTI, $/bbl</div><div class="v" id="h-wti">—</div></div>
+      </div>
+      <div class="legend">
+        <div><i style="background:#2f6f9f"></i><i style="background:#e0a84e;margin-left:-4px"></i>Column height and color = fractured wells in the cell</div>
+        <div style="margin-top:4px"><i style="background:#ffd479"></i>Derrick = 1 active rig (illustrative position)</div>
+        <div style="margin-top:4px"><i style="background:#8fb8d6"></i>Tank = 25 DUC wells (illustrative position)</div>
+      </div>
+      <div class="ctrl">
+        <button id="play" type="button">Play</button>
+        <span class="ends" id="t0">—</span>
+        <input id="slider" type="range" min="0" max="0" value="0" aria-label="Month">
+        <span class="ends" id="t1">—</span>
+      </div>
+      <div class="fallback" id="fb">The 3D view needs WebGL and access to the Three.js library. Try another browser, or see the 2D <a href="wells.html" style="color:#e0a84e;margin-left:4px">wells map</a>.</div>
+    </section>
+
+    <p class="note"><b>How to read it.</b> The terrain is <b>real</b>: the position and count of every fractured well come from the public FracFocus registry (snapshot built September 2026), binned to a grid. The derricks and tanks are <b>illustrative</b>: the EIA publishes rigs and DUCs per region and month, not per well, so their count is exact for each month but their placement on the map is only a visual convention (weighted toward dense cells). Well counts cover disclosed wells from 2010 to 2026 and are not production. Rig and DUC series: EIA Short-Term Energy Outlook, actual months only.</p>
+
+    <footer>
+      <b>Sources:</b> FracFocus chemical-disclosure registry; U.S. Energy Information Administration (STEO, via API v2). Built with Python (ETL) and Three.js. Visits are measured with PostHog, without cookies or session recording.
+      <div class="sig"><img src="logo-primary.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+    </footer>
+  </div>
+
+<script src="data.js"></script>
+<script src="wells_web.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const W = window.PERMIAN_WELLS, P = window.PERMIAN;
+const fail = () => { $('fb').style.display = 'flex'; $('hud').style.display = 'none'; document.querySelector('.ctrl').style.display = 'none'; };
+$('live-n').textContent = W.kpis.total_wells.toLocaleString('en-US');
+
+// ---- data -------------------------------------------------------------
+const months = P.rows.filter(r => r.active_rigs != null && r.ducs != null && r.period >= '2014-01-01');
+const fmtMonth = p => new Date(p + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const slider = $('slider');
+slider.max = months.length - 1; slider.value = months.length - 1;
+$('t0').textContent = fmtMonth(months[0].period); $('t1').textContent = fmtMonth(months[months.length - 1].period);
+
+// ---- renderer ---------------------------------------------------------
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true });
+} catch (e) { fail(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x0e2236);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0e2236, 420, 900);
+const camera = new THREE.PerspectiveCamera(42, 1, 1, 2000);
+camera.position.set(-170, 190, 270);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 60; controls.maxDistance = 650;
+controls.target.set(0, 0, 0);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.35;
+renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; });
+
+scene.add(new THREE.HemisphereLight(0xbfd6ea, 0x1a2c3f, 1.05));
+const sun = new THREE.DirectionalLight(0xfff0d6, 1.1); sun.position.set(-150, 260, 120); scene.add(sun);
+
+// ---- terrain: one column per grid cell --------------------------------
+const lat0 = W.center.lat, lon0 = W.center.lon, kx = 111.32 * Math.cos(lat0 * Math.PI / 180), kz = 110.57;
+const cells = W.grid.map(c => ({ x: (c.lon - lon0) * kx, z: -(c.lat - lat0) * kz, n: c.n }));
+const maxN = Math.max(...cells.map(c => c.n));
+const SIZE = 4.5, HMAX = 46;
+const colGeo = new THREE.BoxGeometry(SIZE, 1, SIZE); colGeo.translate(0, 0.5, 0);
+const cols = new THREE.InstancedMesh(colGeo, new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0.05 }), cells.length);
+const m4 = new THREE.Matrix4(), col = new THREE.Color(), c0 = new THREE.Color(0x2f6f9f), c1 = new THREE.Color(0xe0a84e);
+cells.forEach((c, i) => {
+  const t = Math.sqrt(c.n / maxN), h = Math.max(0.6, HMAX * Math.pow(c.n / maxN, 0.6));
+  m4.compose(new THREE.Vector3(c.x, 0, c.z), new THREE.Quaternion(), new THREE.Vector3(1, h, 1));
+  cols.setMatrixAt(i, m4); cols.setColorAt(i, col.copy(c0).lerp(c1, Math.min(1, t * 1.15)));
+});
+scene.add(cols);
+
+const xs = cells.map(c => c.x), zs = cells.map(c => c.z);
+const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+const spanX = Math.max(...xs) - Math.min(...xs) + 40, spanZ = Math.max(...zs) - Math.min(...zs) + 40;
+const base = new THREE.Mesh(new THREE.BoxGeometry(spanX, 3, spanZ), new THREE.MeshStandardMaterial({ color: 0x15304a, roughness: 0.9 }));
+base.position.set(cx, -1.6, cz); scene.add(base);
+const grid = new THREE.GridHelper(Math.max(spanX, spanZ), 24, 0x2c4a66, 0x1f3a54); grid.position.set(cx, 0.05, cz); scene.add(grid);
+controls.target.set(cx, 8, cz); camera.position.set(cx - 190, 190, cz + 250);
+
+// ---- derricks (rigs) and tanks (DUC): fixed positions, count follows data
+function rng(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const R = rng(20261209);
+const cum = []; let acc = 0; cells.forEach(c => { acc += c.n; cum.push(acc); });
+const pickCell = () => { const r = R() * acc; let lo = 0, hi = cum.length - 1; while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] < r) lo = mid + 1; else hi = mid; } return cells[lo]; };
+const heightAt = c => Math.max(0.6, HMAX * Math.pow(c.n / maxN, 0.6));
+const maxRigs = Math.max(...months.map(m => m.active_rigs)), maxDuc = Math.max(...months.map(m => m.ducs));
+const RIGS = Math.ceil(maxRigs), TANKS = Math.ceil(maxDuc / 25);
+const spots = n => Array.from({ length: n }, () => { const c = pickCell(); return { x: c.x + (R() - .5) * 3, z: c.z + (R() - .5) * 3, y: heightAt(c) }; });
+const rigSpots = spots(RIGS), tankSpots = spots(TANKS);
+
+const mastGeo = new THREE.CylinderGeometry(0.35, 1.1, 14, 4); mastGeo.translate(0, 7, 0);
+const rigs = new THREE.InstancedMesh(mastGeo, new THREE.MeshStandardMaterial({ color: 0xffd479, emissive: 0x6b4a10, roughness: 0.5 }), RIGS);
+const tankGeo = new THREE.CylinderGeometry(1.7, 1.7, 3.2, 14); tankGeo.translate(0, 1.6, 0);
+const tanks = new THREE.InstancedMesh(tankGeo, new THREE.MeshStandardMaterial({ color: 0x8fb8d6, roughness: 0.45, metalness: 0.2 }), TANKS);
+scene.add(rigs, tanks);
+function place(mesh, list, count) {
+  const id = new THREE.Matrix4();
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    id.compose(new THREE.Vector3(s.x, s.y, s.z), new THREE.Quaternion(), i < count ? new THREE.Vector3(1, 1, 1) : new THREE.Vector3(0, 0, 0));
+    mesh.setMatrixAt(i, id);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+}
+
+// ---- month state ------------------------------------------------------
+function setMonth(i) {
+  const m = months[i];
+  $('h-month').textContent = fmtMonth(m.period);
+  $('h-rigs').textContent = Math.round(m.active_rigs);
+  $('h-duc').textContent = Math.round(m.ducs).toLocaleString('en-US');
+  $('h-crude').textContent = m.crude_oil_prod != null ? m.crude_oil_prod.toFixed(2) : '—';
+  $('h-wti').textContent = m.wti != null ? '$' + m.wti.toFixed(0) : '—';
+  place(rigs, rigSpots, Math.round(m.active_rigs));
+  place(tanks, tankSpots, Math.round(m.ducs / 25));
+}
+setMonth(months.length - 1);
+slider.addEventListener('input', () => { stop(); setMonth(+slider.value); });
+
+let timer = null;
+const play = $('play');
+function stop() { if (timer) { clearInterval(timer); timer = null; } play.textContent = 'Play'; }
+play.addEventListener('click', () => {
+  if (timer) { stop(); return; }
+  if (+slider.value >= months.length - 1) slider.value = 0;
+  play.textContent = 'Pause';
+  timer = setInterval(() => {
+    const v = +slider.value + 1;
+    if (v > months.length - 1) { stop(); return; }
+    slider.value = v; setMonth(v);
+  }, 140);
+});
+
+// ---- loop -------------------------------------------------------------
+function resize() {
+  const s = $('stage'), w = s.clientWidth, h = s.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 72 : 42; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+window.__dioramaReady = true;
+</script>
+</body>
+</html>
