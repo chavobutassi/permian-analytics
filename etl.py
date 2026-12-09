@@ -11,37 +11,60 @@ valores posteriores al último mes real son PRONÓSTICO de la EIA.
 
 Flujo
 -----
-    extraer()      Descarga las series del STEO (con caché local en data/raw/).
-    transformar()  Normaliza el período y calcula métricas derivadas.
-    validar()      Control de calidad por serie (cobertura, nulos, rango).
-    guardar()      Persiste el tablero ancho + metadata reproducible.
+    extraer()      Descarga las series del STEO (reintentos solo ante fallas
+                   transitorias; caché local en data/raw/ con vencimiento) y
+                   valida el esquema de cada respuesta (períodos, valores,
+                   seriesId, duplicados, unidades declaradas).
+    transformar()  Normaliza el período, calcula métricas derivadas y marca el
+                   estado de cada mes: actual / estimate / forecast.
+    validar()      Perfil por serie (cobertura, nulos, rango).
+    controles      quality.controles(): esquema, duplicados, calendario, nulos,
+                   rangos, unidades, consistencia temporal, anomalías y revisiones
+                   contra la versión publicada. Si alguno falla no se publica nada.
+    guardar()      Escritura atómica del tablero + metadata con linaje completo.
 
 Salida
 ------
     data/processed/permian.csv       Tablero ancho (lo consume export_web.py).
     data/processed/permian.parquet   Mismo tablero, columnar.
-    data/processed/_metadata.json    Trazabilidad de la corrida.
+    data/processed/_metadata.json    Trazabilidad de la última publicación:
+                                     linaje por serie, transformaciones, controles.
+    data/processed/last_update.json  Último intento y última publicación exitosa.
+    data/processed/run_log.jsonl     Historial de corridas (también las fallidas).
+    data/reference/eia_units.json    Unidades declaradas por la EIA (referencia fija).
+    logs/etl.log                     Log detallado de la corrida (no se versiona).
+
+Credenciales
+------------
+La clave EIA_API_KEY se lee del entorno (.env local o secreto de GitHub). Nunca se
+escribe en logs, caché, metadata ni mensajes de error: todo texto que pueda contener
+la URL de la API pasa por _redactar().
 
 Uso
 ---
-    pip install requests pandas python-dotenv pyarrow tqdm
+    pip install -r requirements.txt
     echo "EIA_API_KEY=tu_clave" > .env          # clave gratuita: eia.gov/opendata
-    python etl.py                                # (borrá data/raw para forzar rebaja)
+    python etl.py                                # usa la caché si tiene < CACHE_TTL_HORAS
+    ETL_FORCE_REFRESH=1 python etl.py            # ignora la caché
 """
 
 from __future__ import annotations
 
-import os
-import sys
+import hashlib
 import json
-import time
 import logging
+import os
+import random
+import re
+import subprocess
+import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-import requests
 import pandas as pd
+import requests
 from dotenv import load_dotenv
 
 import quality
@@ -54,12 +77,7 @@ except ImportError:                    # pragma: no cover
 
 # ─── CONFIGURACIÓN ───────────────────────────────────────────────────────────
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s  %(levelname)-8s  %(message)s",
-    datefmt="%H:%M:%S",
-)
-log = logging.getLogger(__name__)
+log = logging.getLogger("etl")
 
 load_dotenv()
 
@@ -69,8 +87,19 @@ START = "2014-01"                      # el shale de la Permian despega ~2014
 
 CARPETA_CACHE  = Path("data/raw")
 CARPETA_OUTPUT = Path("data/processed")
+CARPETA_REF    = Path("data/reference")
+CARPETA_LOGS   = Path("logs")
+UNIDADES_REF   = CARPETA_REF / "eia_units.json"
+RUN_LOG        = CARPETA_OUTPUT / "run_log.jsonl"
+LAST_UPDATE    = CARPETA_OUTPUT / "last_update.json"
+RUN_LOG_MAX    = 500                   # corridas que se conservan en el historial
+
 UMBRAL_OBSOLETO_DIAS = 10              # si los datos superan esto sin refresco, se alerta
-INTENTOS = 4                           # reintentos de la API de la EIA
+CACHE_TTL_HORAS = 20                   # una caché más vieja se vuelve a bajar
+INTENTOS = 4                           # intentos por serie ante fallas transitorias
+BACKOFF_BASE = 10                      # segundos; espera = base · 2^(intento−1) + jitter
+BACKOFF_MAX = 90
+REINTENTABLES = {408, 425, 429, 500, 502, 503, 504}   # HTTP que vale la pena reintentar
 HEADERS = {                            # UA de navegador: algunos WAF cortan el de requests
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"),
@@ -124,74 +153,284 @@ UNIDADES: dict[str, str] = {
     "wti": "US$/bbl", "completion_ratio": "ratio", "net_oil_change": "k bbl/d",
 }
 
+# ─── ERRORES Y REGISTRO DE LA CORRIDA ────────────────────────────────────────
+
+class EIAError(Exception):
+    """Falla al obtener una serie. `transitoria` = vale la pena reintentar más tarde."""
+
+    def __init__(self, msg: str, transitoria: bool = True):
+        super().__init__(msg)
+        self.transitoria = transitoria
+
+
+class EsquemaError(Exception):
+    """La respuesta de la API no tiene la forma esperada: no se puede usar."""
+
+
+_PATRON_CLAVE = re.compile(r"(api_key=)[^&\s'\"]+", re.IGNORECASE)
+
+
+def _redactar(texto: object) -> str:
+    """Quita la clave de cualquier texto (URLs de requests, mensajes de error)."""
+    t = str(texto)
+    t = _PATRON_CLAVE.sub(r"\1REDACTED", t)
+    key = os.getenv("EIA_API_KEY")
+    if key and len(key) >= 6:
+        t = t.replace(key, "REDACTED")
+    return t
+
+
+def _sin_secretos(obj):
+    """Copia de un payload sin campos que puedan llevar la clave (la EIA devuelve los parámetros)."""
+    if isinstance(obj, dict):
+        return {k: _sin_secretos(v) for k, v in obj.items() if k.lower() not in ("api_key", "apikey")}
+    if isinstance(obj, list):
+        return [_sin_secretos(v) for v in obj]
+    return obj
+
+
+def _ahora() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _git_sha() -> Optional[str]:
+    sha = os.getenv("GITHUB_SHA")
+    if sha:
+        return sha[:12]
+    try:
+        return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], capture_output=True,
+                              text=True, timeout=5).stdout.strip() or None
+    except Exception:
+        return None
+
+
+class Corrida:
+    """Junta lo que pasa en la corrida y lo deja en run_log.jsonl y last_update.json,
+    tanto si se publica como si se conservan los datos anteriores."""
+
+    def __init__(self) -> None:
+        self.reg = {
+            "run_id": os.getenv("GITHUB_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S"),
+            "trigger": os.getenv("GITHUB_EVENT_NAME") or "local",
+            "code_version": _git_sha(),
+            "started_at": _ahora(),
+            "series": {},
+        }
+
+    def serie(self, sid: str, **info) -> None:
+        self.reg["series"].setdefault(sid, {}).update(info)
+
+    def cerrar(self, resultado: str, motivo: str, **extra) -> dict:
+        """resultado: published | kept_previous | failed."""
+        self.reg.update(extra, outcome=resultado, reason=motivo, finished_at=_ahora())
+        CARPETA_OUTPUT.mkdir(parents=True, exist_ok=True)
+        lineas = RUN_LOG.read_text(encoding="utf-8").splitlines() if RUN_LOG.exists() else []
+        lineas.append(json.dumps(self.reg, ensure_ascii=False, sort_keys=True))
+        _escribir_atomico(RUN_LOG, "\n".join(lineas[-RUN_LOG_MAX:]) + "\n")
+
+        previo = _leer_json(LAST_UPDATE) or {}
+        lu = {
+            "last_attempt": self.reg["finished_at"],
+            "last_attempt_outcome": resultado,
+            "last_attempt_reason": motivo,
+            "last_attempt_run_id": self.reg["run_id"],
+            "last_success": self.reg["finished_at"] if resultado == "published" else previo.get("last_success"),
+            "last_success_run_id": self.reg["run_id"] if resultado == "published" else previo.get("last_success_run_id"),
+            "last_actual_month": extra.get("last_actual") or previo.get("last_actual_month"),
+            "data_fingerprint": extra.get("fingerprint") or previo.get("data_fingerprint"),
+        }
+        _escribir_atomico(LAST_UPDATE, json.dumps(lu, ensure_ascii=False, indent=2) + "\n")
+        log.info("Registro de corrida: %s — %s", resultado, motivo)
+        return self.reg
+
+
+def _leer_json(p: Path) -> Optional[dict]:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _escribir_atomico(destino: Path, texto: str) -> None:
+    """Escribe a un temporal y lo renombra: un corte a mitad nunca deja un archivo a medias."""
+    tmp = destino.with_suffix(destino.suffix + ".tmp")
+    tmp.write_text(texto, encoding="utf-8")
+    os.replace(tmp, destino)
+
+
 # ─── EXTRACCIÓN ──────────────────────────────────────────────────────────────
 
 def _api_key() -> str:
     """Lee la clave de la EIA de forma perezosa (permite importar el módulo sin ella)."""
     key = os.getenv("EIA_API_KEY")
     if not key:
-        sys.exit("Falta EIA_API_KEY en .env (clave gratuita en eia.gov/opendata).")
+        raise EIAError("Falta EIA_API_KEY en .env o en los secretos del repositorio "
+                       "(clave gratuita en eia.gov/opendata).", transitoria=False)
     return key
 
 
-def _fetch_serie(series_id: str, columna: str) -> pd.DataFrame:
+def _espera(intento: int, retry_after: Optional[str]) -> float:
+    if retry_after:
+        try:
+            return min(float(retry_after), BACKOFF_MAX)
+        except ValueError:
+            pass
+    return min(BACKOFF_BASE * 2 ** (intento - 1), BACKOFF_MAX) + random.uniform(0, 3)
+
+
+def _descargar(series_id: str, corrida: Optional[Corrida] = None) -> dict:
+    """GET a la API con reintentos solo ante fallas transitorias (timeout, conexión, 429, 5xx).
+
+    Un 4xx distinto de 408/425/429 (clave inválida, parámetro mal formado) no se arregla
+    reintentando: se corta enseguida con un error no transitorio.
+    """
+    params = {
+        "api_key": _api_key(),
+        "frequency": "monthly",
+        "data[0]": "value",
+        "facets[seriesId][]": series_id,
+        "start": START,
+        "sort[0][column]": "period",
+        "sort[0][direction]": "asc",
+        "length": 5000,
+    }
+    ultimo = "sin intentos"
+    for intento in range(1, INTENTOS + 1):
+        retry_after = None
+        try:
+            r = requests.get(f"{BASE}/{RUTA}/", params=params, timeout=(20, 120), headers=HEADERS)
+            if r.status_code >= 400:
+                retry_after = r.headers.get("Retry-After")
+                if r.status_code not in REINTENTABLES:
+                    raise EIAError(f"{series_id}: HTTP {r.status_code} (no se reintenta: revisar clave o parámetros)",
+                                   transitoria=False)
+                raise requests.HTTPError(f"HTTP {r.status_code}")
+            try:
+                payload = r.json()
+            except ValueError:
+                raise requests.RequestException("la respuesta no es JSON")
+            if corrida:
+                corrida.serie(series_id, attempts=intento)
+            return payload
+        except EIAError:
+            if corrida:
+                corrida.serie(series_id, attempts=intento)
+            raise
+        except requests.RequestException as e:
+            ultimo = _redactar(f"{type(e).__name__}: {e}")
+            log.warning("  · %s intento %d/%d falló (%s)", series_id, intento, INTENTOS, ultimo)
+            if corrida:
+                corrida.serie(series_id, attempts=intento, last_error=ultimo)
+            if intento < INTENTOS:
+                time.sleep(_espera(intento, retry_after))
+    raise EIAError(f"EIA no respondió para {series_id} tras {INTENTOS} intentos: {ultimo}", transitoria=True)
+
+
+def validar_payload(payload: dict, series_id: str, columna: str) -> tuple[pd.DataFrame, dict]:
+    """Valida el esquema de una respuesta del STEO y la convierte en [period, <columna>].
+
+    Fatal (EsquemaError): falta response.data, períodos que no son YYYY-MM, filas de otra
+    serie, o un mismo mes con dos valores distintos. Se informa (no frena): duplicados
+    exactos (se descartan), valores no numéricos (quedan nulos) y la unidad declarada.
+    """
+    if not isinstance(payload, dict) or not isinstance(payload.get("response"), dict):
+        raise EsquemaError(f"{series_id}: la respuesta no tiene el bloque 'response'")
+    resp = payload["response"]
+    filas = resp.get("data")
+    if not isinstance(filas, list):
+        raise EsquemaError(f"{series_id}: 'response.data' no es una lista")
+    info = {"rows_received": len(filas), "warnings": [_redactar(w) for w in (resp.get("warnings") or [])]}
+    if not filas:
+        info.update(rows=0, unit=None, description=None)
+        return pd.DataFrame(columns=["period", columna]), info
+
+    df = pd.DataFrame(filas)
+    faltan = {"period", "value"} - set(df.columns)
+    if faltan:
+        raise EsquemaError(f"{series_id}: faltan campos {sorted(faltan)}")
+    df["period"] = df["period"].astype(str)
+    malos = df.loc[~df["period"].str.fullmatch(r"\d{4}-\d{2}"), "period"]
+    if len(malos):
+        raise EsquemaError(f"{series_id}: {len(malos)} período(s) no mensuales, p. ej. {malos.iloc[0]!r}")
+    if "seriesId" in df.columns:
+        otras = set(df["seriesId"].astype(str)) - {series_id}
+        if otras:
+            raise EsquemaError(f"{series_id}: la respuesta trae otras series: {sorted(otras)}")
+    total = resp.get("total")
+    try:
+        if total is not None and int(total) > len(filas):
+            raise EsquemaError(f"{series_id}: respuesta paginada ({len(filas)} de {total} filas)")
+    except (TypeError, ValueError):
+        pass
+
+    df["value"] = pd.to_numeric(df["value"], errors="coerce")
+    info["non_numeric"] = int(df["value"].isna().sum())
+    exactos = int(df.duplicated(["period", "value"]).sum())
+    df = df.drop_duplicates(["period", "value"])
+    conflictos = df.loc[df["period"].duplicated(keep=False), "period"].unique()
+    if len(conflictos):
+        raise EsquemaError(f"{series_id}: {len(conflictos)} mes(es) con valores distintos, p. ej. {conflictos[0]}")
+    info["duplicates_dropped"] = exactos
+    unidades = sorted(set(df["unit"].dropna().astype(str))) if "unit" in df.columns else []
+    if len(unidades) > 1:
+        raise EsquemaError(f"{series_id}: más de una unidad en la misma serie: {unidades}")
+    info["unit"] = unidades[0] if unidades else None
+    if "seriesDescription" in df.columns and df["seriesDescription"].notna().any():
+        info["description"] = str(df["seriesDescription"].dropna().iloc[0])
+    info["rows"] = len(df)
+    info["period_min"], info["period_max"] = df["period"].min(), df["period"].max()
+    out = df[["period", "value"]].rename(columns={"value": columna}).sort_values("period")
+    return out.reset_index(drop=True), info
+
+
+def _fetch_serie(series_id: str, columna: str, corrida: Optional[Corrida] = None) -> pd.DataFrame:
     """Devuelve una serie mensual del STEO como DataFrame [period, <columna>].
 
-    Cachea la respuesta cruda en data/raw/<series_id>.json para no repegar la API.
+    Usa data/raw/<series_id>.json si tiene menos de CACHE_TTL_HORAS y ETL_FORCE_REFRESH
+    no está activo. La caché se guarda solo si la respuesta pasa la validación de
+    esquema, y sin los parámetros de la consulta, para que la clave nunca quede en disco.
     """
     cache = CARPETA_CACHE / f"{series_id}.json"
-    if cache.exists():
-        payload = json.loads(cache.read_text())
+    forzar = os.getenv("ETL_FORCE_REFRESH", "").lower() in ("1", "true", "yes")
+    fresca = cache.exists() and (time.time() - cache.stat().st_mtime) < CACHE_TTL_HORAS * 3600
+    if fresca and not forzar:
+        payload = json.loads(cache.read_text(encoding="utf-8"))
+        origen = "cache"
     else:
-        params = {
-            "api_key": _api_key(),
-            "frequency": "monthly",
-            "data[0]": "value",
-            "facets[seriesId][]": series_id,
-            "start": START,
-            "sort[0][column]": "period",
-            "sort[0][direction]": "asc",
-            "length": 5000,
-        }
-        payload = None
-        ultimo_error: Optional[Exception] = None
-        for intento in range(1, INTENTOS + 1):
-            try:
-                r = requests.get(f"{BASE}/{RUTA}/", params=params,
-                                 timeout=(20, 120), headers=HEADERS)
-                r.raise_for_status()
-                payload = r.json()
-                break
-            except requests.RequestException as e:
-                ultimo_error = e
-                log.info("  · %s intento %d/%d falló (%s)", series_id, intento,
-                         INTENTOS, type(e).__name__)
-                if intento < INTENTOS:
-                    time.sleep(10 * intento)
-        if payload is None:
-            raise requests.RequestException(
-                f"EIA no respondió para {series_id}: {ultimo_error}")
-        cache.write_text(json.dumps(payload))
-
-    filas = payload.get("response", {}).get("data", [])
-    if not filas:
+        payload = _sin_secretos(_descargar(series_id, corrida))
+        if isinstance(payload.get("response"), dict):
+            payload["response"].pop("request", None)
+        origen = "api"
+    texto = json.dumps(payload, sort_keys=True).encode("utf-8")
+    df, info = validar_payload(payload, series_id, columna)
+    if origen == "api":
+        cache.write_text(json.dumps(payload), encoding="utf-8")
+    info.update(source=origen, payload_sha256=hashlib.sha256(texto).hexdigest()[:16], column=columna)
+    if corrida:
+        corrida.serie(series_id, **info)
+    for w in info.get("warnings", []):
+        log.warning("  %s: aviso de la API: %s", series_id, w)
+    if info.get("duplicates_dropped"):
+        log.warning("  %s: %d fila(s) duplicadas descartadas", series_id, info["duplicates_dropped"])
+    if info.get("non_numeric"):
+        log.warning("  %s: %d valor(es) no numéricos quedaron nulos", series_id, info["non_numeric"])
+    if not info["rows"]:
         log.warning("%s (%s): la API no devolvió datos", series_id, columna)
-        return pd.DataFrame(columns=["period", columna])
-
-    df = pd.DataFrame(filas)[["period", "value"]].rename(columns={"value": columna})
-    df[columna] = pd.to_numeric(df[columna], errors="coerce")
     return df
 
 
-def _salir_segun_antiguedad() -> None:
-    """Decide el código de salida cuando la EIA no respondió.
+def _salir_segun_antiguedad(corrida: Corrida, motivo: str, forzar_error: bool = False) -> None:
+    """Cierra la corrida sin publicar y decide el código de salida.
 
     Sale 0 (silencioso; el dashboard sigue con los últimos datos buenos) si el
     último refresco exitoso es reciente; sale 1 (la corrida queda en rojo y
-    GitHub avisa) si los datos ya superan UMBRAL_OBSOLETO_DIAS días. Así una
-    caída puntual de la API no dispara falsas alarmas, pero un atraso real sí.
+    GitHub avisa) si los datos ya superan UMBRAL_OBSOLETO_DIAS días, o si el
+    problema no se arregla solo (forzar_error: clave inválida, esquema roto,
+    controles fallidos). Así una caída puntual de la API no dispara falsas
+    alarmas, pero un atraso real o un error de configuración sí.
     """
     meta = CARPETA_OUTPUT / "_metadata.json"
+    edad = None
     try:
         ts = json.loads(meta.read_text(encoding="utf-8")).get("generado_en")
         ultimo = datetime.fromisoformat(ts)
@@ -200,68 +439,95 @@ def _salir_segun_antiguedad() -> None:
         edad = (datetime.now(timezone.utc) - ultimo).days
     except Exception as exc:
         log.error("⛔ No se pudo leer la antigüedad de los datos (%s): se alerta por las dudas.", exc)
+    obsoleto = edad is None or edad >= UMBRAL_OBSOLETO_DIAS
+    falla = forzar_error or obsoleto
+    corrida.cerrar("failed" if falla else "kept_previous", motivo, data_age_days=edad)
+    if forzar_error:
+        log.error("⛔ %s. Se conservan los datos publicados y la corrida falla para alertar.", motivo)
         sys.exit(1)
-    if edad >= UMBRAL_OBSOLETO_DIAS:
-        log.error("⛔ Datos obsoletos: %d días sin refresco exitoso (umbral %d). "
+    if obsoleto:
+        log.error("⛔ Datos obsoletos: %s días sin refresco exitoso (umbral %d). "
                   "Se falla a propósito para alertar.", edad, UMBRAL_OBSOLETO_DIAS)
         sys.exit(1)
-    log.warning("EIA no disponible, pero los datos tienen %d día(s) (< %d): "
-                "se conservan y la corrida termina OK.", edad, UMBRAL_OBSOLETO_DIAS)
+    log.warning("%s, pero los datos tienen %d día(s) (< %d): se conservan y la corrida termina OK.",
+                motivo, edad, UMBRAL_OBSOLETO_DIAS)
     sys.exit(0)
 
 
-def extraer() -> pd.DataFrame:
+def extraer(corrida: Corrida) -> pd.DataFrame:
     """Descarga y une todas las series de SERIES en un tablero ancho por período.
 
-    Si la EIA no responde (tras los reintentos de _fetch_serie), no se escribe
-    un tablero parcial: se conservan los datos publicados y se decide alertar
-    según su antigüedad.
+    Si la EIA no responde (tras los reintentos), o una respuesta no pasa la validación
+    de esquema, no se escribe un tablero parcial: se conservan los datos publicados.
     """
     log.info("EXTRACCIÓN — %d series del STEO Permian (%s → hoy)", len(SERIES), START)
     tablero: Optional[pd.DataFrame] = None
     for sid, col in tqdm(SERIES.items(), desc="Series", unit="serie"):
         try:
-            df = _fetch_serie(sid, col)
-        except requests.RequestException as e:
-            log.warning("No se pudo traer la serie %s: %s", sid, e)
-            _salir_segun_antiguedad()          # conserva datos; sale 0 o 1 según antigüedad
+            df = _fetch_serie(sid, col, corrida)
+        except EIAError as e:
+            msg = _redactar(e)
+            corrida.serie(sid, error=msg)
+            log.warning("No se pudo traer la serie %s: %s", sid, msg)
+            _salir_segun_antiguedad(corrida, f"EIA no disponible ({sid})" if e.transitoria
+                                    else f"Error no transitorio de la API ({sid}): {msg}",
+                                    forzar_error=not e.transitoria)
+        except EsquemaError as e:
+            corrida.serie(sid, error=str(e))
+            _salir_segun_antiguedad(corrida, f"Esquema inesperado en la respuesta: {e}", forzar_error=True)
         tablero = df if tablero is None else tablero.merge(df, on="period", how="outer")
     if tablero is None or tablero.empty:
-        log.warning("Extracción vacía desde la EIA.")
-        _salir_segun_antiguedad()
+        _salir_segun_antiguedad(corrida, "Extracción vacía desde la EIA")
     return tablero.sort_values("period").reset_index(drop=True)
 
 # ─── TRANSFORMACIÓN ──────────────────────────────────────────────────────────
 
-def transformar(df: pd.DataFrame) -> pd.DataFrame:
-    """Normaliza el período a fecha y agrega las métricas derivadas del tablero."""
+def transformar(df: pd.DataFrame, pasos: Optional[list] = None) -> pd.DataFrame:
+    """Normaliza el período, agrega métricas derivadas y el estado de cada mes.
+
+    Cada paso queda en `pasos` (filas antes/después, columnas tocadas, fórmula).
+    """
+    pasos = pasos if pasos is not None else []
     log.info("TRANSFORMACIÓN — normalizando período y derivando métricas")
     df = df.copy()
+    n0 = len(df)
     df["period"] = pd.PeriodIndex(df["period"].astype(str), freq="M").to_timestamp()
+    pasos.append({"step": "normalize_period", "rows_in": n0, "rows_out": len(df), "columns": ["period"],
+                  "detail": "YYYY-MM → first day of month (timestamp)"})
 
     # Ratio de completación: porción de lo perforado que efectivamente se completa.
     if {"new_wells_completed", "new_wells_drilled"} <= set(df.columns):
-        df["completion_ratio"] = (
-            df["new_wells_completed"] / df["new_wells_drilled"]
-        ).round(3)
+        df["completion_ratio"] = (df["new_wells_completed"] / df["new_wells_drilled"]).round(3)
+        pasos.append({"step": "derive", "rows_in": len(df), "rows_out": len(df), "columns": ["completion_ratio"],
+                      "detail": "round(new_wells_completed / new_wells_drilled, 3)"})
         log.info("  + completion_ratio")
 
     # Balance neto de petróleo: pozos nuevos (+) contra declinación de la base (−).
     # Positivo ⇒ los pozos nuevos superan la caída natural y la cuenca crece.
     if {"newwell_oil_prod", "existing_oil_change"} <= set(df.columns):
         df["net_oil_change"] = df["newwell_oil_prod"] + df["existing_oil_change"]
+        pasos.append({"step": "derive", "rows_in": len(df), "rows_out": len(df), "columns": ["net_oil_change"],
+                      "detail": "newwell_oil_prod + existing_oil_change"})
         log.info("  + net_oil_change (pozos nuevos + cambio de base)")
 
+    # Estado de cada mes: actual / estimate / forecast (ver quality.estado_datos).
+    df["data_status"] = quality.estado_datos(df)
+    cuenta = df["data_status"].value_counts().to_dict()
+    pasos.append({"step": "classify", "rows_in": len(df), "rows_out": len(df), "columns": ["data_status"],
+                  "detail": (f"forecast = after the last month with active_rigs; estimate = the "
+                             f"{quality.MESES_ESTIMADOS} most recent actual months; actual = earlier"),
+                  "counts": cuenta})
+    log.info("  + data_status %s", cuenta)
     return df
 
 # ─── VALIDACIÓN / CALIDAD ────────────────────────────────────────────────────
 
 def validar(df: pd.DataFrame) -> pd.DataFrame:
-    """Control de calidad por columna: cobertura, nulos, rango. Registra avisos."""
-    log.info("VALIDACIÓN — control de calidad por serie")
+    """Perfil por columna: cobertura, nulos, rango. Registra avisos."""
+    log.info("VALIDACIÓN — perfil por serie")
     filas = []
     for col in df.columns:
-        if col == "period":
+        if col in ("period", "data_status"):
             continue
         s = df[col]
         no_nulos = int(s.notna().sum())
@@ -292,62 +558,148 @@ def _ultimo_mes_real(df: pd.DataFrame) -> Optional[str]:
     return None
 
 
-def generar_metadata(df: pd.DataFrame, calidad: pd.DataFrame,
-                     chequeos: Optional[list] = None) -> None:
-    """Escribe _metadata.json con la trazabilidad de la corrida (fuente, rango, calidad)."""
+def _linaje(corrida: Corrida) -> list[dict]:
+    """Origen de cada columna: serie EIA, unidad declarada y esperada, filas, caché o API, hash."""
+    out = []
+    for sid, col in SERIES.items():
+        i = corrida.reg["series"].get(sid, {})
+        out.append({"column": col, "eia_series": sid, "description": i.get("description"),
+                    "unit_expected": UNIDADES.get(col), "unit_reported": i.get("unit"),
+                    "rows": i.get("rows"), "period_min": i.get("period_min"), "period_max": i.get("period_max"),
+                    "source": i.get("source"), "attempts": i.get("attempts"),
+                    "duplicates_dropped": i.get("duplicates_dropped"), "non_numeric": i.get("non_numeric"),
+                    "payload_sha256": i.get("payload_sha256")})
+    for col, f in (("completion_ratio", "round(new_wells_completed / new_wells_drilled, 3)"),
+                   ("net_oil_change", "newwell_oil_prod + existing_oil_change"),
+                   ("data_status", "quality.estado_datos(): actual / estimate / forecast")):
+        out.append({"column": col, "derived_from": f, "unit_expected": UNIDADES.get(col)})
+    return out
+
+
+def generar_metadata(df: pd.DataFrame, calidad: pd.DataFrame, chequeos: Optional[list] = None,
+                     corrida: Optional[Corrida] = None, pasos: Optional[list] = None,
+                     huella: Optional[str] = None) -> dict:
+    """Escribe _metadata.json con la trazabilidad de la publicación (fuente, rango, linaje, calidad)."""
+    est = df.get("data_status")
+    def _rango(e):
+        if est is None or not (est == e).any():
+            return None
+        p = df.loc[est == e, "period"]
+        return {"from": p.min().strftime("%Y-%m"), "to": p.max().strftime("%Y-%m"), "months": int(len(p))}
     meta = {
-        "generado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generado_en": _ahora(),
+        "data_fingerprint": huella,
         "fuente": "EIA API v2 — Short-Term Energy Outlook (STEO)",
+        "run_id": corrida.reg["run_id"] if corrida else None,
+        "code_version": corrida.reg["code_version"] if corrida else _git_sha(),
         "series": len(SERIES),
         "filas": len(df),
         "periodo_min": df["period"].min().strftime("%Y-%m"),
         "periodo_max": df["period"].max().strftime("%Y-%m"),
         "ultimo_mes_real": _ultimo_mes_real(df),
+        "estado_datos": {
+            "actual": _rango("actual"), "estimate": _rango("estimate"), "forecast": _rango("forecast"),
+            "convencion": (f"forecast: months after the last month with active_rigs (EIA forecast). "
+                           f"estimate: the {quality.MESES_ESTIMADOS} most recent actual months — a conservative "
+                           f"convention, not an EIA label: survey-based monthly reports lag ~2 months and "
+                           f"STEO fills those months with estimates. actual: earlier months."),
+        },
         "unidades": UNIDADES,
+        "linaje": _linaje(corrida) if corrida else [],
+        "transformaciones": pasos or [],
         "calidad": calidad.to_dict(orient="records"),
         "controles": chequeos or [],
     }
-    (CARPETA_OUTPUT / "_metadata.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    _escribir_atomico(CARPETA_OUTPUT / "_metadata.json", json.dumps(meta, ensure_ascii=False, indent=2))
     log.info("  + _metadata.json (último mes real: %s)", meta["ultimo_mes_real"])
+    return meta
 
 
-def guardar(df: pd.DataFrame, calidad: pd.DataFrame, chequeos: Optional[list] = None) -> None:
-    """Persiste el tablero ancho (csv + parquet) y la metadata reproducible."""
+def guardar(df: pd.DataFrame, calidad: pd.DataFrame, chequeos: Optional[list] = None,
+            corrida: Optional[Corrida] = None, pasos: Optional[list] = None) -> dict:
+    """Persiste el tablero ancho (csv + parquet, escritura atómica) y la metadata reproducible."""
     csv = CARPETA_OUTPUT / "permian.csv"
-    df.to_csv(csv, index=False)
+    _escribir_atomico(csv, df.to_csv(index=False))
+    # La huella se calcula sobre el CSV escrito, que es lo que leen export_web.py e intelligence.py
+    # (releer floats puede variar en 1 ULP y cambiar un redondeo).
+    from intelligence import fingerprint
+    huella = fingerprint(pd.read_csv(csv))
     try:
-        df.to_parquet(CARPETA_OUTPUT / "permian.parquet", index=False)
+        pq = CARPETA_OUTPUT / "permian.parquet"
+        tmp = pq.with_suffix(".parquet.tmp")
+        df.to_parquet(tmp, index=False)
+        os.replace(tmp, pq)
+        # El parquet debe ser el mismo tablero que el CSV.
+        back = pd.read_parquet(pq)
+        if back.shape != df.shape or list(back.columns) != list(df.columns):
+            log.warning("parquet y CSV difieren en forma (%s vs %s)", back.shape, df.shape)
     except Exception as e:                                   # pragma: no cover
         log.warning("no se pudo escribir parquet (%s); queda el CSV", e)
-    generar_metadata(df, calidad, chequeos)
+    meta = generar_metadata(df, calidad, chequeos, corrida, pasos, huella)
     log.info("PERSISTENCIA — %d filas → %s", len(df), csv)
+    return meta
 
 # ─── ORQUESTACIÓN ────────────────────────────────────────────────────────────
 
-def main() -> None:
-    CARPETA_CACHE.mkdir(parents=True, exist_ok=True)
-    CARPETA_OUTPUT.mkdir(parents=True, exist_ok=True)
+def configurar_logs() -> None:
+    """Consola + logs/etl.log (archivo no versionado; el workflow lo sube como artefacto)."""
+    CARPETA_LOGS.mkdir(parents=True, exist_ok=True)
+    fmt = logging.Formatter("%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
+    root = logging.getLogger()
+    root.setLevel(logging.INFO)
+    for h in list(root.handlers):
+        root.removeHandler(h)
+    for h in (logging.StreamHandler(sys.stdout), logging.FileHandler(CARPETA_LOGS / "etl.log", encoding="utf-8")):
+        h.setFormatter(fmt)
+        root.addHandler(h)
+    logging.getLogger("urllib3").setLevel(logging.WARNING)   # sus logs incluyen la URL con la clave
 
-    df = extraer()
-    df = transformar(df)
+
+def main() -> None:
+    configurar_logs()
+    for c in (CARPETA_CACHE, CARPETA_OUTPUT, CARPETA_REF):
+        c.mkdir(parents=True, exist_ok=True)
+    corrida = Corrida()
+
+    df = extraer(corrida)
+    pasos = [{"step": "extract_merge", "rows_in": None, "rows_out": len(df),
+              "columns": list(SERIES.values()), "detail": f"{len(SERIES)} STEO series outer-joined on period"}]
+    df = transformar(df, pasos)
     calidad = validar(df)
 
+    # Referencias para los controles: versión publicada anterior y unidades fijadas.
+    csv_prev = CARPETA_OUTPUT / "permian.csv"
+    previo = pd.read_csv(csv_prev, parse_dates=["period"]) if csv_prev.exists() else None
+    unidades = {sid: i["unit"] for sid, i in corrida.reg["series"].items() if i.get("unit")}
+    ref = (_leer_json(UNIDADES_REF) or {}).get("units")
+
     # Controles de integridad: si algo está roto NO se escribe nada nuevo; se
-    # conservan los últimos datos buenos y se alerta según su antigüedad.
-    chequeos = quality.controles(df)
+    # conservan los últimos datos buenos y la corrida falla para alertar.
+    chequeos = quality.controles(df, previo=previo, unidades=unidades, unidades_ref=ref)
     for c in chequeos:
         nivel = {"pass": logging.INFO, "warn": logging.WARNING, "fail": logging.ERROR}[c["estado"]]
         log.log(nivel, "  control %-5s %s — %s", c["estado"], c["nombre"], c["detalle"])
-    if quality.resumen(chequeos) == "fail":
-        log.error("⛔ Los controles de calidad fallaron: no se publican datos nuevos.")
-        _salir_segun_antiguedad()
+    resumen = quality.resumen(chequeos)
+    corrida.reg["checks"] = {"status": resumen, "fail": [c["id"] for c in chequeos if c["estado"] == "fail"],
+                             "warn": [c["id"] for c in chequeos if c["estado"] == "warn"]}
+    if resumen == "fail":
+        _salir_segun_antiguedad(corrida, "Los controles de calidad fallaron: "
+                                + ", ".join(corrida.reg["checks"]["fail"]), forzar_error=True)
 
-    guardar(df, calidad, chequeos)
+    meta = guardar(df, calidad, chequeos, corrida, pasos)
+    if unidades and not ref:
+        _escribir_atomico(UNIDADES_REF, json.dumps(
+            {"recorded_at": _ahora(), "note": "Units reported by the EIA API at first recording. "
+             "A change fails the 'unidades' check; update this file only after reviewing the source.",
+             "units": unidades}, ensure_ascii=False, indent=2) + "\n")
+        log.info("  + %s (referencia de unidades fijada)", UNIDADES_REF)
 
-    cols = [c for c in ["period", "crude_oil_prod", "active_rigs", "ducs"] if c in df.columns]
-    log.info("Listo. Últimas filas:\n%s", df[cols].tail(6).to_string(index=False))
+    corrida.cerrar("published", f"{len(df)} rows, checks {resumen}", rows=len(df),
+                   last_actual=_ultimo_mes_real(df), fingerprint=meta["data_fingerprint"])
+
+    cols = [c for c in ["period", "crude_oil_prod", "active_rigs", "ducs", "data_status"] if c in df.columns]
+    log.info("Listo. Últimas filas reales:\n%s",
+             df.loc[df["data_status"] != "forecast", cols].tail(6).to_string(index=False))
 
 
 if __name__ == "__main__":

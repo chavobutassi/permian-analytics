@@ -1,0 +1,3261 @@
+{
+ "module": "Energy Intelligence",
+ "version": "1.0",
+ "generated_at": "2026-12-09T16:47:24+00:00",
+ "data_generated_at": "2026-12-09T16:08:40+00:00",
+ "data_fingerprint": "d3c1258401a484dd",
+ "last_actual": "2026-11",
+ "forecast_from": "2026-12",
+ "history_from": "2014-01",
+ "source": "EIA API v2 — Short-Term Energy Outlook (STEO)",
+ "config": {
+  "version": 1,
+  "breakeven": {
+   "value": 67,
+   "label": "Dallas Fed Energy Survey, Q1 2026",
+   "url": "https://www.dallasfed.org/research/surveys/des/2026/2601",
+   "_doc": "Survey average breakeven for a new Permian well, US$/bbl. Updated by hand once a year."
+  },
+  "history": {
+   "since": "2014-01",
+   "zscore_window_months": 36,
+   "_doc": "Percentiles and base rates use actual months from `since` on. Z-scores compare the latest monthly change with the previous `zscore_window_months` changes."
+  },
+  "relevance": {
+   "z_unusual": 2.0,
+   "extreme_min_months": 24,
+   "streak_min_months": 3,
+   "yoy_gap_pp": 1.0,
+   "net_thin_pct": 10,
+   "revision_pct": 0.5,
+   "revision_abs": 5,
+   "revision_months": 12,
+   "_doc": "When a change is reported as relevant: |z| >= z_unusual; highest/lowest in at least extreme_min_months; a run of streak_min_months; y/y growth gaps above yoy_gap_pp points; net growth under net_thin_pct % of base decline. Revisions: level series moving >= revision_pct %, or change series (k bbl/d) moving >= revision_abs, in the last revision_months actual months."
+  },
+  "association": {
+   "since": "2022-01",
+   "max_lag_months": 12,
+   "min_obs": 24,
+   "min_abs_r": 0.3,
+   "near_best_r": 0.02,
+   "pairs": [
+    {
+     "lead": "rigs",
+     "follow": "crude",
+     "label": "rig count → crude production"
+    },
+    {
+     "lead": "wti",
+     "follow": "rigs",
+     "label": "WTI price → rig count"
+    }
+   ],
+   "_doc": "Pearson r between y/y change of `lead` at t−L and y/y change of `follow` at t. Reported only when |r| >= min_abs_r with at least min_obs months. Association, never cause."
+  },
+  "alert_rules": 19
+ },
+ "guardrails": [
+  "Only actual months are analysed; EIA forecast months are excluded from every calculation.",
+  "This module produces no forecasts of its own.",
+  "Correlations are reported as associations with r, n and lag; they are not evidence of cause.",
+  "Interpretations are limited to arithmetic identities between series and readings the data itself can test; the data does not record why operators act.",
+  "Thresholds are working levels set in intelligence_config.json, not industry standards.",
+  "Recent actual months are EIA estimates and can be revised."
+ ],
+ "summary": {
+  "alerts": {
+   "triggered": 4,
+   "near": 5,
+   "clear": 10,
+   "unavailable": 0
+  },
+  "shows": 12,
+  "means": 6,
+  "watch": 11
+ },
+ "shows": [
+  {
+   "topic": "production",
+   "topic_label": "Production",
+   "text": "<b>Crude 6.86 M bbl/d</b> in 2026-11: +0.2% m/m, +0.9% y/y; last 3 months +0.3% vs. the 3 before. Share of U.S. crude 48.6% (−0.2 pts y/y).",
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "mom_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2026-10",
+     "ref_value": 6.8493,
+     "result": 0.2281,
+     "result_unit": "%"
+    },
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.9009,
+     "result_unit": "%"
+    },
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "avg3_pct",
+     "period": "2026-09…2026-11",
+     "value": 6.8482,
+     "ref_period": "2026-06…2026-08",
+     "ref_value": 6.825,
+     "result": 0.34,
+     "result_unit": "%"
+    },
+    {
+     "metric": "share_us",
+     "label": "Share of U.S. crude",
+     "series": "crude_oil_prod / us_crude_prod",
+     "unit": "%",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 48.6474,
+     "ref_period": "2025-11",
+     "ref_value": 48.8532,
+     "result": -0.2058,
+     "result_unit": "pts"
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-1"
+  },
+  {
+   "topic": "production",
+   "topic_label": "Production",
+   "text": "<b>Shale gas 24.6 Bcf/d</b>: +10.0% y/y against crude +0.9% y/y.",
+   "evidence": [
+    {
+     "metric": "gas",
+     "label": "Shale gas production",
+     "series": "shale_gas_prod",
+     "unit": "Bcf/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 24.615,
+     "ref_period": "2025-11",
+     "ref_value": 22.379,
+     "result": 9.9915,
+     "result_unit": "%"
+    },
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.9009,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-2"
+  },
+  {
+   "topic": "production",
+   "topic_label": "Production",
+   "text": "<b>Crude oil production</b> at 6.86 M bbl/d is the highest actual month since the series starts (2014-01).",
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 6.8649
+    },
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 6.8649,
+     "result": 100.0,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "extreme",
+   "salience": 2,
+   "id": "show-3"
+  },
+  {
+   "topic": "production",
+   "topic_label": "Production",
+   "text": "<b>Shale gas production</b> at 24.6 Bcf/d is the highest actual month since the series starts (2014-01).",
+   "evidence": [
+    {
+     "metric": "gas",
+     "label": "Shale gas production",
+     "series": "shale_gas_prod",
+     "unit": "Bcf/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 24.615
+    },
+    {
+     "metric": "gas",
+     "label": "Shale gas production",
+     "series": "shale_gas_prod",
+     "unit": "Bcf/d",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 24.615,
+     "result": 100.0,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "extreme",
+   "salience": 2,
+   "id": "show-4"
+  },
+  {
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "text": "<b>Rigs 276</b>: +3.5 m/m, +9.2% y/y; up 9 months in a row. Wells drilled 526/mo (+17.9% y/y), completed 508/mo (−4.5% y/y).",
+   "evidence": [
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "mom_abs",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2026-10",
+     "ref_value": 272.0,
+     "result": 3.5,
+     "result_unit": "rigs"
+    },
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2025-11",
+     "ref_value": 252.25,
+     "result": 9.217,
+     "result_unit": "%"
+    },
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "streak",
+     "period": "2026-11",
+     "value": 275.5,
+     "result": 9.0,
+     "result_unit": "months"
+    },
+    {
+     "metric": "drilled",
+     "label": "Wells drilled",
+     "series": "new_wells_drilled",
+     "unit": "wells/mo",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 526.0,
+     "ref_period": "2025-11",
+     "ref_value": 446.0,
+     "result": 17.9372,
+     "result_unit": "%"
+    },
+    {
+     "metric": "completed",
+     "label": "Wells completed",
+     "series": "new_wells_completed",
+     "unit": "wells/mo",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 508.0,
+     "ref_period": "2025-11",
+     "ref_value": 532.0,
+     "result": -4.5113,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-5"
+  },
+  {
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "text": "<b>Wells drilled</b> at 526 wells/mo is the highest since 2023-04 (43 months).",
+   "evidence": [
+    {
+     "metric": "drilled",
+     "label": "Wells drilled",
+     "series": "new_wells_drilled",
+     "unit": "wells/mo",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 526.0
+    },
+    {
+     "metric": "drilled",
+     "label": "Wells drilled",
+     "series": "new_wells_drilled",
+     "unit": "wells/mo",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 526.0,
+     "result": 77.4194,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "extreme",
+   "salience": 2,
+   "id": "show-6"
+  },
+  {
+   "topic": "productivity",
+   "topic_label": "Productivity",
+   "text": "<b>Output per rig 24.9 k bbl/d</b>: −7.6% y/y. New-well oil per rig 1.89 k bbl/d (+8.4% y/y). Wells drilled per rig 1.91/mo (+8.0% y/y).",
+   "evidence": [
+    {
+     "metric": "out_per_rig",
+     "label": "Output per rig",
+     "series": "crude_oil_prod / active_rigs",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 24.9179,
+     "ref_period": "2025-11",
+     "ref_value": 26.9716,
+     "result": -7.6143,
+     "result_unit": "%"
+    },
+    {
+     "metric": "newwell_per_rig",
+     "label": "New-well oil per rig",
+     "series": "newwell_oil_per_rig",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 1.8859,
+     "ref_period": "2025-11",
+     "ref_value": 1.7394,
+     "result": 8.4187,
+     "result_unit": "%"
+    },
+    {
+     "metric": "wells_per_rig",
+     "label": "Wells drilled per rig",
+     "series": "wells_drilled_per_rig",
+     "unit": "wells/rig/mo",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 1.9093,
+     "ref_period": "2025-11",
+     "ref_value": 1.7681,
+     "result": 7.986,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-7"
+  },
+  {
+   "topic": "productivity",
+   "topic_label": "Productivity",
+   "text": "<b>Wells drilled per rig</b> at 1.91 wells/rig/mo is the highest actual month since the series starts (2014-01).",
+   "evidence": [
+    {
+     "metric": "wells_per_rig",
+     "label": "Wells drilled per rig",
+     "series": "wells_drilled_per_rig",
+     "unit": "wells/rig/mo",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 1.9093
+    },
+    {
+     "metric": "wells_per_rig",
+     "label": "Wells drilled per rig",
+     "series": "wells_drilled_per_rig",
+     "unit": "wells/rig/mo",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 1.9093,
+     "result": 100.0,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "extreme",
+   "salience": 2,
+   "id": "show-8"
+  },
+  {
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "text": "<b>New wells add 507 k bbl/d</b> against a base decline of 486 k bbl/d; net +20 k bbl/d (+30 vs. a year earlier). The base loses 7.08% of output per month (+0.46 pts y/y).",
+   "evidence": [
+    {
+     "metric": "newwell_add",
+     "label": "New-well oil additions",
+     "series": "newwell_oil_prod",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 506.8244
+    },
+    {
+     "metric": "base_decline",
+     "label": "Base decline",
+     "series": "existing_oil_change",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 486.3455
+    },
+    {
+     "metric": "net_change",
+     "label": "Net oil change",
+     "series": "net_oil_change",
+     "unit": "k bbl/d",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 20.4789,
+     "ref_period": "2025-11",
+     "ref_value": -9.4566,
+     "result": 29.9354,
+     "result_unit": "k bbl/d"
+    },
+    {
+     "metric": "decline_rate",
+     "label": "Base decline rate",
+     "series": "existing_oil_change / crude_oil_prod",
+     "unit": "% of output / mo",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 7.0845,
+     "ref_period": "2025-11",
+     "ref_value": 6.6264,
+     "result": 0.4581,
+     "result_unit": "% of output / mo"
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-9"
+  },
+  {
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "text": "<b>Base decline</b> at 486 k bbl/d is the highest actual month since the series starts (2014-01).",
+   "evidence": [
+    {
+     "metric": "base_decline",
+     "label": "Base decline",
+     "series": "existing_oil_change",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 486.3455
+    },
+    {
+     "metric": "base_decline",
+     "label": "Base decline",
+     "series": "existing_oil_change",
+     "unit": "k bbl/d",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 486.3455,
+     "result": 100.0,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "extreme",
+   "salience": 2,
+   "id": "show-10"
+  },
+  {
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "text": "<b>DUC inventory 871 wells</b>: +18 m/m, −16.2% y/y; built 5 months in a row. Cover 1.7 months of completions (−0.2 y/y).",
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "mom_abs",
+     "period": "2026-11",
+     "value": 871.0,
+     "ref_period": "2026-10",
+     "ref_value": 853.0,
+     "result": 18.0,
+     "result_unit": "wells"
+    },
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 871.0,
+     "ref_period": "2025-11",
+     "ref_value": 1039.0,
+     "result": -16.1694,
+     "result_unit": "%"
+    },
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "streak",
+     "period": "2026-11",
+     "value": 871.0,
+     "result": 5.0,
+     "result_unit": "months"
+    },
+    {
+     "metric": "duc_cover",
+     "label": "DUC cover",
+     "series": "ducs / new_wells_completed",
+     "unit": "months",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 1.7146,
+     "ref_period": "2025-11",
+     "ref_value": 1.953,
+     "result": -0.2384,
+     "result_unit": "months"
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-11"
+  },
+  {
+   "topic": "price",
+   "topic_label": "WTI price",
+   "text": "<b>WTI $89.37</b>: −12.4% m/m, +48.8% y/y; $22 above the $67 survey breakeven.",
+   "evidence": [
+    {
+     "metric": "wti",
+     "label": "WTI spot",
+     "series": "wti",
+     "unit": "$/bbl",
+     "stat": "mom_pct",
+     "period": "2026-11",
+     "value": 89.37,
+     "ref_period": "2026-10",
+     "ref_value": 102.07,
+     "result": -12.4424,
+     "result_unit": "%"
+    },
+    {
+     "metric": "wti",
+     "label": "WTI spot",
+     "series": "wti",
+     "unit": "$/bbl",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 89.37,
+     "ref_period": "2025-11",
+     "ref_value": 60.06,
+     "result": 48.8012,
+     "result_unit": "%"
+    },
+    {
+     "metric": "wti_margin",
+     "label": "WTI margin vs. breakeven",
+     "series": "wti − breakeven",
+     "unit": "$/bbl",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 22.37
+    }
+   ],
+   "kind": "headline",
+   "salience": 1,
+   "id": "show-12"
+  }
+ ],
+ "means": [
+  {
+   "topic": "productivity",
+   "topic_label": "Productivity",
+   "text": "Over 12 months the rig count (+9.2%) grew faster than output (+0.9%), so output per rig fell 7.6% by construction. Output per rig divides the whole producing base by today's rigs, so it can move against new-well productivity: new-well oil per rig changed +8.4% y/y while the base decline those additions must offset changed +7.9% y/y.",
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.9009,
+     "result_unit": "%"
+    },
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2025-11",
+     "ref_value": 252.25,
+     "result": 9.217,
+     "result_unit": "%"
+    },
+    {
+     "metric": "out_per_rig",
+     "label": "Output per rig",
+     "series": "crude_oil_prod / active_rigs",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 24.9179,
+     "ref_period": "2025-11",
+     "ref_value": 26.9716,
+     "result": -7.6143,
+     "result_unit": "%"
+    },
+    {
+     "metric": "newwell_per_rig",
+     "label": "New-well oil per rig",
+     "series": "newwell_oil_per_rig",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 1.8859,
+     "ref_period": "2025-11",
+     "ref_value": 1.7394,
+     "result": 8.4187,
+     "result_unit": "%"
+    },
+    {
+     "metric": "base_decline",
+     "label": "Base decline",
+     "series": "existing_oil_change",
+     "unit": "k bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 486.3455,
+     "ref_period": "2025-11",
+     "ref_value": 450.8347,
+     "result": 7.8767,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "arithmetic",
+   "id": "mean-1"
+  },
+  {
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "text": "From 2022-01 to 2026-11, year-on-year rig changes line up best with crude changes 5 months later (r = 0.80, n = 59; lags of 4–6 months fit nearly as well). That is consistent with the drill-then-complete sequence, but it is an association on overlapping 12-month windows, which inflate r; it does not show that rigs caused the output change.",
+   "evidence": [
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2025-11",
+     "ref_value": 252.25,
+     "result": 9.217,
+     "result_unit": "%"
+    },
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.9009,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "association",
+   "stat": {
+    "r": 0.798,
+    "n": 59,
+    "lag": 5,
+    "from": "2022-01",
+    "to": "2026-11"
+   },
+   "id": "mean-2"
+  },
+  {
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "text": "Net growth (+20 k bbl/d) is 4.2% of the base decline. A 4.0% drop in new-well additions, with the decline unchanged, would bring net to zero (arithmetic, not a projection). Because net is a small difference between two large flows, modest revisions to either can change its sign.",
+   "evidence": [
+    {
+     "metric": "newwell_add",
+     "label": "New-well oil additions",
+     "series": "newwell_oil_prod",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 506.8244
+    },
+    {
+     "metric": "base_decline",
+     "label": "Base decline",
+     "series": "existing_oil_change",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 486.3455
+    },
+    {
+     "metric": "net_change",
+     "label": "Net oil change",
+     "series": "net_oil_change",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 20.4789
+    }
+   ],
+   "kind": "arithmetic",
+   "id": "mean-3"
+  },
+  {
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "text": "The base decline changed +36 k bbl/d over 12 months. Splitting decline = rate × output: +4 k bbl/d comes from a larger producing base and +31 k bbl/d from a higher decline rate (6.63% → 7.08% per month). The current rate sits at the 90th percentile of actual months since 2014-01. The aggregate series cannot say which wells or vintages drive the rate.",
+   "evidence": [
+    {
+     "metric": "base_decline",
+     "label": "Base decline",
+     "series": "existing_oil_change",
+     "unit": "k bbl/d",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 486.3455,
+     "ref_period": "2025-11",
+     "ref_value": 450.8347,
+     "result": 35.5108,
+     "result_unit": "k bbl/d"
+    },
+    {
+     "metric": "decline_rate",
+     "label": "Base decline rate",
+     "series": "existing_oil_change / crude_oil_prod",
+     "unit": "% of output / mo",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 7.0845,
+     "ref_period": "2025-11",
+     "ref_value": 6.6264,
+     "result": 0.4581,
+     "result_unit": "% of output / mo"
+    },
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.0613,
+     "result_unit": "M bbl/d"
+    },
+    {
+     "metric": "decline_rate",
+     "label": "Base decline rate",
+     "series": "existing_oil_change / crude_oil_prod",
+     "unit": "% of output / mo",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 7.0845,
+     "result": 89.6774,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "arithmetic",
+   "id": "mean-4"
+  },
+  {
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "text": "Over the last 12 months 5,689 wells were drilled and 5,858 completed (−169); the DUC inventory moved −168 wells. The inventory is the buffer between the two flows. At the latest completion pace the buffer equals 1.7 months of completions (12th percentile of history). The data does not record why operators built or drew the inventory.",
+   "evidence": [
+    {
+     "metric": "drilled",
+     "label": "Wells drilled",
+     "series": "new_wells_drilled",
+     "unit": "wells/mo",
+     "stat": "sum_12m",
+     "period": "2025-12…2026-11",
+     "value": 5689.0
+    },
+    {
+     "metric": "completed",
+     "label": "Wells completed",
+     "series": "new_wells_completed",
+     "unit": "wells/mo",
+     "stat": "sum_12m",
+     "period": "2025-12…2026-11",
+     "value": 5858.0
+    },
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "yoy_abs",
+     "period": "2026-11",
+     "value": 871.0,
+     "ref_period": "2025-11",
+     "ref_value": 1039.0,
+     "result": -168.0,
+     "result_unit": "wells"
+    },
+    {
+     "metric": "duc_cover",
+     "label": "DUC cover",
+     "series": "ducs / new_wells_completed",
+     "unit": "months",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 1.7146,
+     "result": 11.6129,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "arithmetic",
+   "id": "mean-5"
+  },
+  {
+   "topic": "price",
+   "topic_label": "WTI price",
+   "text": "WTI has been at or above the $67 survey breakeven for 9 months (margin now +22 $/bbl). The breakeven is a survey average (Dallas Fed Energy Survey, Q1 2026); individual operators differ, so the margin describes the average respondent, not every well. From 2022-01 to 2026-11, y/y rig changes line up best with y/y WTI changes 8 months earlier (r = 0.92, n = 59): an association, not proof that price drives rigs.",
+   "evidence": [
+    {
+     "metric": "wti_margin",
+     "label": "WTI margin vs. breakeven",
+     "series": "wti − breakeven",
+     "unit": "$/bbl",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 22.37
+    },
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2025-11",
+     "ref_value": 252.25,
+     "result": 9.217,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "association",
+   "id": "mean-6"
+  }
+ ],
+ "watch": [
+  {
+   "topic": "productivity",
+   "topic_label": "Productivity",
+   "text": "<b>Output per rig down 5% or more y/y</b> — triggered. Rule: Output per rig y/y <= -5%. Now −7.6% (2026-11). Met in 36 of 143 actual months since 2015-01; met for each of the last 2 months; before this run, last met 2022-12.",
+   "evidence": [
+    {
+     "metric": "out_per_rig",
+     "label": "Output per rig",
+     "series": "crude_oil_prod / active_rigs",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 24.9179,
+     "ref_period": "2025-11",
+     "ref_value": 26.9716,
+     "result": -7.6143,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "output_per_rig_drop",
+   "status": "triggered",
+   "severity": "watch",
+   "id": "watch-1"
+  },
+  {
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "text": "<b>Net growth under 5% of base decline</b> — triggered. Rule: Net change as % of base decline < 5 %. Now +4.2% (2026-11). Met in 37 of 155 actual months since 2014-01; met for each of the last 15 months; before this run, last met 2025-03.",
+   "evidence": [
+    {
+     "metric": "net_to_decline",
+     "label": "Net change as % of base decline",
+     "series": "net_oil_change / existing_oil_change",
+     "unit": "%",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 4.2108
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "net_change_thin",
+   "status": "triggered",
+   "severity": "watch",
+   "id": "watch-2"
+  },
+  {
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "text": "<b>DUC inventory in the bottom 10% of its history</b> — triggered. Rule: DUC inventory: historical percentile <= 10. Now 9th percentile (2026-11). Met in 16 of 155 actual months since 2014-01; met for each of the last 16 months.",
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 871.0,
+     "result": 9.6774,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "duc_low_history",
+   "status": "triggered",
+   "severity": "watch",
+   "id": "watch-3"
+  },
+  {
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "text": "<b>Three or more monthly DUC builds in a row</b> — triggered. Rule: DUC inventory: 3+ monthly rises in a row. Now 5 months (2026-11). Met in 51 of 155 actual months since 2014-01; met for each of the last 3 months; before this run, last met 2020-07.",
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "streak",
+     "period": "2026-11",
+     "value": 871.0,
+     "result": 5.0,
+     "result_unit": "months"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "duc_build_run",
+   "status": "triggered",
+   "severity": "info",
+   "id": "watch-4"
+  },
+  {
+   "topic": "production",
+   "topic_label": "Production",
+   "text": "<b>Crude output below its year-earlier level</b> — close to its threshold. Rule: Crude oil production y/y < 0%. Now +0.9% (2026-11). Met in 9 of 143 actual months since 2015-01; last met 2021-03.",
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.9009,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "crude_yoy_negative",
+   "status": "near",
+   "severity": "alert",
+   "id": "watch-5"
+  },
+  {
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "text": "<b>DUC inventory below 1.5 months of completions</b> — close to its threshold. Rule: DUC cover < 1.5 months. Now 1.7 months (2026-11). Met in 7 of 155 actual months since 2014-01; last met 2014-07.",
+   "evidence": [
+    {
+     "metric": "duc_cover",
+     "label": "DUC cover",
+     "series": "ducs / new_wells_completed",
+     "unit": "months",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 1.7146
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "duc_cover_low",
+   "status": "near",
+   "severity": "alert",
+   "id": "watch-6"
+  },
+  {
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "text": "<b>Rig count 10% or more away from a year earlier</b> — close to its threshold. Rule: Active rigs y/y |change| >= 10%. Now +9.2% (2026-11). Met in 109 of 143 actual months since 2015-01; last met 2026-05.",
+   "evidence": [
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2025-11",
+     "ref_value": 252.25,
+     "result": 9.217,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "rigs_yoy_swing",
+   "status": "near",
+   "severity": "watch",
+   "id": "watch-7"
+  },
+  {
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "text": "<b>Base decline rate in the top 10% of its history</b> — close to its threshold. Rule: Base decline rate: historical percentile >= 90. Now 89th percentile (2026-11). Met in 44 of 155 actual months since 2014-01; last met 2026-01.",
+   "evidence": [
+    {
+     "metric": "decline_rate",
+     "label": "Base decline rate",
+     "series": "existing_oil_change / crude_oil_prod",
+     "unit": "% of output / mo",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 7.0845,
+     "result": 89.6774,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "decline_rate_high",
+   "status": "near",
+   "severity": "watch",
+   "id": "watch-8"
+  },
+  {
+   "topic": "price",
+   "topic_label": "WTI price",
+   "text": "<b>WTI moved 15% or more in a month</b> — close to its threshold. Rule: WTI spot m/m |change| >= 15%. Now −12.4% (2026-11). Met in 14 of 154 actual months since 2014-02; last met 2026-09.",
+   "evidence": [
+    {
+     "metric": "wti",
+     "label": "WTI spot",
+     "series": "wti",
+     "unit": "$/bbl",
+     "stat": "mom_pct",
+     "period": "2026-11",
+     "value": 89.37,
+     "ref_period": "2026-10",
+     "ref_value": 102.07,
+     "result": -12.4424,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "alert",
+   "alert_id": "wti_mom_swing",
+   "status": "near",
+   "severity": "watch",
+   "id": "watch-9"
+  },
+  {
+   "topic": "data",
+   "topic_label": "Data",
+   "text": "<b>EIA revisions</b> since the previous data version (actual through 2026-10): ducs in 11 months (largest 2026-02: 922.00 → 951.00, +3.1%); newwell_oil_per_rig in 10 months (largest 2026-10: 1.91 → 1.88, −1.6%); net_oil_change in 7 months (largest 2026-03: -24.17 → -14.84, +9.3); new_wells_completed in 5 months (largest 2026-03: 482.00 → 493.00, +2.3%); 4 more series. Readings for those months on this page use the revised values.",
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "ducs",
+     "series": "ducs",
+     "unit": "",
+     "stat": "revision",
+     "period": "2026-02",
+     "value": 951.0,
+     "ref_value": 922.0,
+     "ref_period": "previous version",
+     "result": 3.15,
+     "result_unit": "%"
+    },
+    {
+     "metric": "newwell_oil_per_rig",
+     "label": "newwell_oil_per_rig",
+     "series": "newwell_oil_per_rig",
+     "unit": "",
+     "stat": "revision",
+     "period": "2026-10",
+     "value": 1.8825,
+     "ref_value": 1.9141,
+     "ref_period": "previous version",
+     "result": -1.65,
+     "result_unit": "%"
+    },
+    {
+     "metric": "net_oil_change",
+     "label": "net_oil_change",
+     "series": "net_oil_change",
+     "unit": "",
+     "stat": "revision",
+     "period": "2026-03",
+     "value": -14.839,
+     "ref_value": -24.1662,
+     "ref_period": "previous version",
+     "result": 9.3272,
+     "result_unit": "abs"
+    },
+    {
+     "metric": "new_wells_completed",
+     "label": "new_wells_completed",
+     "series": "new_wells_completed",
+     "unit": "",
+     "stat": "revision",
+     "period": "2026-03",
+     "value": 493.0,
+     "ref_value": 482.0,
+     "ref_period": "previous version",
+     "result": 2.28,
+     "result_unit": "%"
+    }
+   ],
+   "kind": "revision",
+   "id": "watch-10"
+  },
+  {
+   "topic": "data",
+   "topic_label": "Data",
+   "text": "<b>Next EIA STEO release:</b> a first actual estimate for 2026-12 and possible revisions to recent months. Every block on this page recalculates when it arrives.",
+   "evidence": [
+    {
+     "metric": "last_actual",
+     "label": "Latest actual month",
+     "series": "active_rigs",
+     "unit": "",
+     "stat": "boundary",
+     "period": "2026-11",
+     "value": null
+    }
+   ],
+   "kind": "data_event",
+   "id": "watch-11"
+  }
+ ],
+ "alerts": [
+  {
+   "id": "output_per_rig_drop",
+   "name": "Output per rig down 5% or more y/y",
+   "topic": "productivity",
+   "topic_label": "Productivity",
+   "severity": "watch",
+   "rule": {
+    "id": "output_per_rig_drop",
+    "topic": "productivity",
+    "severity": "watch",
+    "metric": "out_per_rig",
+    "type": "threshold",
+    "stat": "yoy_pct",
+    "op": "<=",
+    "value": -5,
+    "near": 2,
+    "name": "Output per rig down 5% or more y/y"
+   },
+   "period": "2026-11",
+   "status": "triggered",
+   "condition": "Output per rig y/y <= -5%",
+   "value": -7.6143,
+   "unit": "%",
+   "threshold": -5,
+   "history": {
+    "months_met": 36,
+    "months_evaluable": 143,
+    "rate_pct": 25.2,
+    "from": "2015-01",
+    "current_run": 2,
+    "last_before": "2022-12"
+   },
+   "evidence": [
+    {
+     "metric": "out_per_rig",
+     "label": "Output per rig",
+     "series": "crude_oil_prod / active_rigs",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 24.9179,
+     "ref_period": "2025-11",
+     "ref_value": 26.9716,
+     "result": -7.6143,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "net_change_thin",
+   "name": "Net growth under 5% of base decline",
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "severity": "watch",
+   "rule": {
+    "id": "net_change_thin",
+    "topic": "decline",
+    "severity": "watch",
+    "metric": "net_to_decline",
+    "type": "threshold",
+    "stat": "value",
+    "op": "<",
+    "value": 5,
+    "name": "Net growth under 5% of base decline"
+   },
+   "period": "2026-11",
+   "status": "triggered",
+   "condition": "Net change as % of base decline < 5 %",
+   "value": 4.2108,
+   "unit": "%",
+   "threshold": 5,
+   "history": {
+    "months_met": 37,
+    "months_evaluable": 155,
+    "rate_pct": 23.9,
+    "from": "2014-01",
+    "current_run": 15,
+    "last_before": "2025-03"
+   },
+   "evidence": [
+    {
+     "metric": "net_to_decline",
+     "label": "Net change as % of base decline",
+     "series": "net_oil_change / existing_oil_change",
+     "unit": "%",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 4.2108
+    }
+   ]
+  },
+  {
+   "id": "duc_low_history",
+   "name": "DUC inventory in the bottom 10% of its history",
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "severity": "watch",
+   "rule": {
+    "id": "duc_low_history",
+    "topic": "duc",
+    "severity": "watch",
+    "metric": "ducs",
+    "type": "percentile",
+    "op": "<=",
+    "value": 10,
+    "near": 10,
+    "name": "DUC inventory in the bottom 10% of its history"
+   },
+   "period": "2026-11",
+   "status": "triggered",
+   "condition": "DUC inventory: historical percentile <= 10",
+   "value": 9.6774,
+   "unit": "percentile",
+   "threshold": 10,
+   "history": {
+    "months_met": 16,
+    "months_evaluable": 155,
+    "rate_pct": 10.3,
+    "from": "2014-01",
+    "current_run": 16,
+    "last_before": null
+   },
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 871.0,
+     "result": 9.6774,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ]
+  },
+  {
+   "id": "duc_build_run",
+   "name": "Three or more monthly DUC builds in a row",
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "severity": "info",
+   "rule": {
+    "id": "duc_build_run",
+    "topic": "duc",
+    "severity": "info",
+    "metric": "ducs",
+    "type": "streak",
+    "direction": "up",
+    "value": 3,
+    "name": "Three or more monthly DUC builds in a row"
+   },
+   "period": "2026-11",
+   "status": "triggered",
+   "condition": "DUC inventory: 3+ monthly rises in a row",
+   "value": 5.0,
+   "unit": "months",
+   "threshold": 3,
+   "history": {
+    "months_met": 51,
+    "months_evaluable": 155,
+    "rate_pct": 32.9,
+    "from": "2014-01",
+    "current_run": 3,
+    "last_before": "2020-07"
+   },
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "streak",
+     "period": "2026-11",
+     "value": 871.0,
+     "result": 5.0,
+     "result_unit": "months"
+    }
+   ]
+  },
+  {
+   "id": "crude_yoy_negative",
+   "name": "Crude output below its year-earlier level",
+   "topic": "production",
+   "topic_label": "Production",
+   "severity": "alert",
+   "rule": {
+    "id": "crude_yoy_negative",
+    "topic": "production",
+    "severity": "alert",
+    "metric": "crude",
+    "type": "threshold",
+    "stat": "yoy_pct",
+    "op": "<",
+    "value": 0,
+    "near": 1,
+    "name": "Crude output below its year-earlier level"
+   },
+   "period": "2026-11",
+   "status": "near",
+   "condition": "Crude oil production y/y < 0%",
+   "value": 0.9009,
+   "unit": "%",
+   "threshold": 0,
+   "history": {
+    "months_met": 9,
+    "months_evaluable": 143,
+    "rate_pct": 6.3,
+    "from": "2015-01",
+    "current_run": 0,
+    "last_before": "2021-03"
+   },
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2025-11",
+     "ref_value": 6.8036,
+     "result": 0.9009,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "duc_cover_low",
+   "name": "DUC inventory below 1.5 months of completions",
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "severity": "alert",
+   "rule": {
+    "id": "duc_cover_low",
+    "topic": "duc",
+    "severity": "alert",
+    "metric": "duc_cover",
+    "type": "threshold",
+    "stat": "value",
+    "op": "<",
+    "value": 1.5,
+    "near": 0.25,
+    "name": "DUC inventory below 1.5 months of completions"
+   },
+   "period": "2026-11",
+   "status": "near",
+   "condition": "DUC cover < 1.5 months",
+   "value": 1.7146,
+   "unit": "months",
+   "threshold": 1.5,
+   "history": {
+    "months_met": 7,
+    "months_evaluable": 155,
+    "rate_pct": 4.5,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2014-07"
+   },
+   "evidence": [
+    {
+     "metric": "duc_cover",
+     "label": "DUC cover",
+     "series": "ducs / new_wells_completed",
+     "unit": "months",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 1.7146
+    }
+   ]
+  },
+  {
+   "id": "rigs_yoy_swing",
+   "name": "Rig count 10% or more away from a year earlier",
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "severity": "watch",
+   "rule": {
+    "id": "rigs_yoy_swing",
+    "topic": "drilling",
+    "severity": "watch",
+    "metric": "rigs",
+    "type": "threshold",
+    "stat": "yoy_pct",
+    "op": "abs>=",
+    "value": 10,
+    "near": 2,
+    "name": "Rig count 10% or more away from a year earlier"
+   },
+   "period": "2026-11",
+   "status": "near",
+   "condition": "Active rigs y/y |change| >= 10%",
+   "value": 9.217,
+   "unit": "%",
+   "threshold": 10,
+   "history": {
+    "months_met": 109,
+    "months_evaluable": 143,
+    "rate_pct": 76.2,
+    "from": "2015-01",
+    "current_run": 0,
+    "last_before": "2026-05"
+   },
+   "evidence": [
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 275.5,
+     "ref_period": "2025-11",
+     "ref_value": 252.25,
+     "result": 9.217,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "decline_rate_high",
+   "name": "Base decline rate in the top 10% of its history",
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "severity": "watch",
+   "rule": {
+    "id": "decline_rate_high",
+    "topic": "decline",
+    "severity": "watch",
+    "metric": "decline_rate",
+    "type": "percentile",
+    "op": ">=",
+    "value": 90,
+    "near": 10,
+    "name": "Base decline rate in the top 10% of its history"
+   },
+   "period": "2026-11",
+   "status": "near",
+   "condition": "Base decline rate: historical percentile >= 90",
+   "value": 89.6774,
+   "unit": "percentile",
+   "threshold": 90,
+   "history": {
+    "months_met": 44,
+    "months_evaluable": 155,
+    "rate_pct": 28.4,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2026-01"
+   },
+   "evidence": [
+    {
+     "metric": "decline_rate",
+     "label": "Base decline rate",
+     "series": "existing_oil_change / crude_oil_prod",
+     "unit": "% of output / mo",
+     "stat": "pctile",
+     "period": "2026-11",
+     "value": 7.0845,
+     "result": 89.6774,
+     "result_unit": "percentile",
+     "ref_period": "2014-01…2026-11"
+    }
+   ]
+  },
+  {
+   "id": "wti_mom_swing",
+   "name": "WTI moved 15% or more in a month",
+   "topic": "price",
+   "topic_label": "WTI price",
+   "severity": "watch",
+   "rule": {
+    "id": "wti_mom_swing",
+    "topic": "price",
+    "severity": "watch",
+    "metric": "wti",
+    "type": "threshold",
+    "stat": "mom_pct",
+    "op": "abs>=",
+    "value": 15,
+    "near": 5,
+    "name": "WTI moved 15% or more in a month"
+   },
+   "period": "2026-11",
+   "status": "near",
+   "condition": "WTI spot m/m |change| >= 15%",
+   "value": -12.4424,
+   "unit": "%",
+   "threshold": 15,
+   "history": {
+    "months_met": 14,
+    "months_evaluable": 154,
+    "rate_pct": 9.1,
+    "from": "2014-02",
+    "current_run": 0,
+    "last_before": "2026-09"
+   },
+   "evidence": [
+    {
+     "metric": "wti",
+     "label": "WTI spot",
+     "series": "wti",
+     "unit": "$/bbl",
+     "stat": "mom_pct",
+     "period": "2026-11",
+     "value": 89.37,
+     "ref_period": "2026-10",
+     "ref_value": 102.07,
+     "result": -12.4424,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "rigs_decline_run",
+   "name": "Three or more monthly rig declines in a row",
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "severity": "alert",
+   "rule": {
+    "id": "rigs_decline_run",
+    "topic": "drilling",
+    "severity": "alert",
+    "metric": "rigs",
+    "type": "streak",
+    "direction": "down",
+    "value": 3,
+    "name": "Three or more monthly rig declines in a row"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "Active rigs: 3+ monthly falls in a row",
+   "value": 0.0,
+   "unit": "months",
+   "threshold": 3,
+   "history": {
+    "months_met": 39,
+    "months_evaluable": 155,
+    "rate_pct": 25.2,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2026-02"
+   },
+   "evidence": [
+    {
+     "metric": "rigs",
+     "label": "Active rigs",
+     "series": "active_rigs",
+     "unit": "rigs",
+     "stat": "streak",
+     "period": "2026-11",
+     "value": 275.5,
+     "result": 9.0,
+     "result_unit": "months"
+    }
+   ]
+  },
+  {
+   "id": "net_change_negative",
+   "name": "New wells no longer offset base decline (net < 0)",
+   "topic": "decline",
+   "topic_label": "Base decline",
+   "severity": "alert",
+   "rule": {
+    "id": "net_change_negative",
+    "topic": "decline",
+    "severity": "alert",
+    "metric": "net_change",
+    "type": "threshold",
+    "stat": "value",
+    "op": "<",
+    "value": 0,
+    "near": 10,
+    "name": "New wells no longer offset base decline (net < 0)"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "Net oil change < 0 k bbl/d",
+   "value": 20.4789,
+   "unit": "k bbl/d",
+   "threshold": 0,
+   "history": {
+    "months_met": 15,
+    "months_evaluable": 155,
+    "rate_pct": 9.7,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2026-03"
+   },
+   "evidence": [
+    {
+     "metric": "net_change",
+     "label": "Net oil change",
+     "series": "net_oil_change",
+     "unit": "k bbl/d",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 20.4789
+    }
+   ]
+  },
+  {
+   "id": "wti_below_breakeven",
+   "name": "WTI below the survey breakeven",
+   "topic": "price",
+   "topic_label": "WTI price",
+   "severity": "alert",
+   "rule": {
+    "id": "wti_below_breakeven",
+    "topic": "price",
+    "severity": "alert",
+    "metric": "wti_margin",
+    "type": "threshold",
+    "stat": "value",
+    "op": "<",
+    "value": 0,
+    "near": 5,
+    "name": "WTI below the survey breakeven"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "WTI margin vs. breakeven < 0 $/bbl",
+   "value": 22.37,
+   "unit": "$/bbl",
+   "threshold": 0,
+   "history": {
+    "months_met": 81,
+    "months_evaluable": 155,
+    "rate_pct": 52.3,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2026-02"
+   },
+   "evidence": [
+    {
+     "metric": "wti_margin",
+     "label": "WTI margin vs. breakeven",
+     "series": "wti − breakeven",
+     "unit": "$/bbl",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 22.37
+    }
+   ]
+  },
+  {
+   "id": "crude_mom_drop",
+   "name": "Monthly crude drop of 2% or more",
+   "topic": "production",
+   "topic_label": "Production",
+   "severity": "watch",
+   "rule": {
+    "id": "crude_mom_drop",
+    "topic": "production",
+    "severity": "watch",
+    "metric": "crude",
+    "type": "threshold",
+    "stat": "mom_pct",
+    "op": "<=",
+    "value": -2,
+    "near": 1,
+    "name": "Monthly crude drop of 2% or more"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "Crude oil production m/m <= -2%",
+   "value": 0.2281,
+   "unit": "%",
+   "threshold": -2,
+   "history": {
+    "months_met": 9,
+    "months_evaluable": 154,
+    "rate_pct": 5.8,
+    "from": "2014-02",
+    "current_run": 0,
+    "last_before": "2026-01"
+   },
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "mom_pct",
+     "period": "2026-11",
+     "value": 6.8649,
+     "ref_period": "2026-10",
+     "ref_value": 6.8493,
+     "result": 0.2281,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "crude_mom_unusual",
+   "name": "Unusual monthly crude move vs. recent history",
+   "topic": "production",
+   "topic_label": "Production",
+   "severity": "watch",
+   "rule": {
+    "id": "crude_mom_unusual",
+    "topic": "production",
+    "severity": "watch",
+    "metric": "crude",
+    "type": "zscore",
+    "value": 2,
+    "name": "Unusual monthly crude move vs. recent history"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "Crude oil production: |z| of the monthly change ≥ 2 (vs. previous 36 months)",
+   "value": -0.0778,
+   "unit": "z",
+   "threshold": 2,
+   "history": {
+    "months_met": 8,
+    "months_evaluable": 136,
+    "rate_pct": 5.9,
+    "from": "2015-08",
+    "current_run": 0,
+    "last_before": "2026-02"
+   },
+   "evidence": [
+    {
+     "metric": "crude",
+     "label": "Crude oil production",
+     "series": "crude_oil_prod",
+     "unit": "M bbl/d",
+     "stat": "z_mom",
+     "period": "2026-11",
+     "value": 6.8649,
+     "result": -0.0778,
+     "result_unit": "z",
+     "ref_period": "2023-11…2026-10"
+    }
+   ]
+  },
+  {
+   "id": "completions_yoy_drop",
+   "name": "Well completions down 10% or more y/y",
+   "topic": "drilling",
+   "topic_label": "Drilling activity",
+   "severity": "watch",
+   "rule": {
+    "id": "completions_yoy_drop",
+    "topic": "drilling",
+    "severity": "watch",
+    "metric": "completed",
+    "type": "threshold",
+    "stat": "yoy_pct",
+    "op": "<=",
+    "value": -10,
+    "near": 3,
+    "name": "Well completions down 10% or more y/y"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "Wells completed y/y <= -10%",
+   "value": -4.5113,
+   "unit": "%",
+   "threshold": -10,
+   "history": {
+    "months_met": 43,
+    "months_evaluable": 143,
+    "rate_pct": 30.1,
+    "from": "2015-01",
+    "current_run": 0,
+    "last_before": "2026-08"
+   },
+   "evidence": [
+    {
+     "metric": "completed",
+     "label": "Wells completed",
+     "series": "new_wells_completed",
+     "unit": "wells/mo",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 508.0,
+     "ref_period": "2025-11",
+     "ref_value": 532.0,
+     "result": -4.5113,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "newwell_per_rig_drop",
+   "name": "New-well output per rig down 5% or more y/y",
+   "topic": "productivity",
+   "topic_label": "Productivity",
+   "severity": "watch",
+   "rule": {
+    "id": "newwell_per_rig_drop",
+    "topic": "productivity",
+    "severity": "watch",
+    "metric": "newwell_per_rig",
+    "type": "threshold",
+    "stat": "yoy_pct",
+    "op": "<=",
+    "value": -5,
+    "near": 2,
+    "name": "New-well output per rig down 5% or more y/y"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "New-well oil per rig y/y <= -5%",
+   "value": 8.4187,
+   "unit": "%",
+   "threshold": -5,
+   "history": {
+    "months_met": 29,
+    "months_evaluable": 143,
+    "rate_pct": 20.3,
+    "from": "2015-01",
+    "current_run": 0,
+    "last_before": "2023-05"
+   },
+   "evidence": [
+    {
+     "metric": "newwell_per_rig",
+     "label": "New-well oil per rig",
+     "series": "newwell_oil_per_rig",
+     "unit": "k bbl/d per rig",
+     "stat": "yoy_pct",
+     "period": "2026-11",
+     "value": 1.8859,
+     "ref_period": "2025-11",
+     "ref_value": 1.7394,
+     "result": 8.4187,
+     "result_unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "duc_draw_run",
+   "name": "Three or more monthly DUC draws in a row",
+   "topic": "duc",
+   "topic_label": "DUC inventory",
+   "severity": "watch",
+   "rule": {
+    "id": "duc_draw_run",
+    "topic": "duc",
+    "severity": "watch",
+    "metric": "ducs",
+    "type": "streak",
+    "direction": "down",
+    "value": 3,
+    "name": "Three or more monthly DUC draws in a row"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "DUC inventory: 3+ monthly falls in a row",
+   "value": 0.0,
+   "unit": "months",
+   "threshold": 3,
+   "history": {
+    "months_met": 48,
+    "months_evaluable": 155,
+    "rate_pct": 31.0,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2026-06"
+   },
+   "evidence": [
+    {
+     "metric": "ducs",
+     "label": "DUC inventory",
+     "series": "ducs",
+     "unit": "wells",
+     "stat": "streak",
+     "period": "2026-11",
+     "value": 871.0,
+     "result": 5.0,
+     "result_unit": "months"
+    }
+   ]
+  },
+  {
+   "id": "wti_margin_thin",
+   "name": "WTI within $10 of the survey breakeven",
+   "topic": "price",
+   "topic_label": "WTI price",
+   "severity": "watch",
+   "rule": {
+    "id": "wti_margin_thin",
+    "topic": "price",
+    "severity": "watch",
+    "metric": "wti_margin",
+    "type": "threshold",
+    "stat": "value",
+    "op": "<",
+    "value": 10,
+    "near": 5,
+    "name": "WTI within $10 of the survey breakeven"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "WTI margin vs. breakeven < 10 $/bbl",
+   "value": 22.37,
+   "unit": "$/bbl",
+   "threshold": 10,
+   "history": {
+    "months_met": 111,
+    "months_evaluable": 155,
+    "rate_pct": 71.6,
+    "from": "2014-01",
+    "current_run": 0,
+    "last_before": "2026-02"
+   },
+   "evidence": [
+    {
+     "metric": "wti_margin",
+     "label": "WTI margin vs. breakeven",
+     "series": "wti − breakeven",
+     "unit": "$/bbl",
+     "stat": "value",
+     "period": "2026-11",
+     "value": 22.37
+    }
+   ]
+  },
+  {
+   "id": "wti_mom_unusual",
+   "name": "Unusual monthly WTI move vs. recent history",
+   "topic": "price",
+   "topic_label": "WTI price",
+   "severity": "watch",
+   "rule": {
+    "id": "wti_mom_unusual",
+    "topic": "price",
+    "severity": "watch",
+    "metric": "wti",
+    "type": "zscore",
+    "value": 2,
+    "name": "Unusual monthly WTI move vs. recent history"
+   },
+   "period": "2026-11",
+   "status": "clear",
+   "condition": "WTI spot: |z| of the monthly change ≥ 2 (vs. previous 36 months)",
+   "value": -1.3933,
+   "unit": "z",
+   "threshold": 2,
+   "history": {
+    "months_met": 7,
+    "months_evaluable": 136,
+    "rate_pct": 5.1,
+    "from": "2015-08",
+    "current_run": 0,
+    "last_before": "2026-06"
+   },
+   "evidence": [
+    {
+     "metric": "wti",
+     "label": "WTI spot",
+     "series": "wti",
+     "unit": "$/bbl",
+     "stat": "z_mom",
+     "period": "2026-11",
+     "value": 89.37,
+     "result": -1.3933,
+     "result_unit": "z",
+     "ref_period": "2023-11…2026-10"
+    }
+   ]
+  }
+ ],
+ "associations": {
+  "rigs→crude": {
+   "lag": 5,
+   "r": 0.7981127510564415,
+   "n": 59,
+   "from": "2022-01",
+   "to": "2026-11",
+   "lag_lo": 4,
+   "lag_hi": 6,
+   "significant": true,
+   "label": "rig count → crude production"
+  },
+  "wti→rigs": {
+   "lag": 8,
+   "r": 0.9231622629685325,
+   "n": 59,
+   "from": "2022-01",
+   "to": "2026-11",
+   "lag_lo": 6,
+   "lag_hi": 8,
+   "significant": true,
+   "label": "WTI price → rig count"
+  }
+ },
+ "metrics": {
+  "crude": {
+   "label": "Crude oil production",
+   "topic": "production",
+   "unit": "M bbl/d",
+   "formula": "crude_oil_prod (EIA COPRPM)",
+   "series": "crude_oil_prod",
+   "period": "2026-11",
+   "value": 6.8649,
+   "mom_abs": 0.0156,
+   "mom_pct": 0.2281,
+   "yoy_abs": 0.0613,
+   "yoy_pct": 0.9009,
+   "avg3_pct": 0.34,
+   "streak": 2.0,
+   "pctile": 100.0,
+   "z_mom": -0.0778,
+   "extreme": {
+    "kind": "high",
+    "record": true,
+    "since": null,
+    "months": 154,
+    "history_from": "2014-01"
+   }
+  },
+  "share_us": {
+   "label": "Share of U.S. crude",
+   "topic": "production",
+   "unit": "%",
+   "formula": "crude_oil_prod ÷ us_crude_prod · 100",
+   "series": "crude_oil_prod / us_crude_prod",
+   "period": "2026-11",
+   "value": 48.6474,
+   "mom_abs": -0.8877,
+   "mom_pct": -1.7921,
+   "yoy_abs": -0.2058,
+   "yoy_pct": -0.4214,
+   "avg3_pct": -0.0098,
+   "streak": -1.0,
+   "pctile": 92.9032,
+   "z_mom": -1.8925,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  },
+  "gas": {
+   "label": "Shale gas production",
+   "topic": "production",
+   "unit": "Bcf/d",
+   "formula": "shale_gas_prod (EIA SNGPRPM)",
+   "series": "shale_gas_prod",
+   "period": "2026-11",
+   "value": 24.615,
+   "mom_abs": 0.263,
+   "mom_pct": 1.08,
+   "yoy_abs": 2.236,
+   "yoy_pct": 9.9915,
+   "avg3_pct": 2.4413,
+   "streak": 1.0,
+   "pctile": 100.0,
+   "z_mom": 0.0688,
+   "extreme": {
+    "kind": "high",
+    "record": true,
+    "since": null,
+    "months": 154,
+    "history_from": "2014-01"
+   }
+  },
+  "rigs": {
+   "label": "Active rigs",
+   "topic": "drilling",
+   "unit": "rigs",
+   "formula": "active_rigs (EIA RIGSPM)",
+   "series": "active_rigs",
+   "period": "2026-11",
+   "value": 275.5,
+   "mom_abs": 3.5,
+   "mom_pct": 1.2868,
+   "yoy_abs": 23.25,
+   "yoy_pct": 9.217,
+   "avg3_pct": 4.5068,
+   "streak": 9.0,
+   "pctile": 37.4194,
+   "z_mom": 0.9787,
+   "extreme": {
+    "kind": "low",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  },
+  "drilled": {
+   "label": "Wells drilled",
+   "topic": "drilling",
+   "unit": "wells/mo",
+   "formula": "new_wells_drilled",
+   "series": "new_wells_drilled",
+   "period": "2026-11",
+   "value": 526.0,
+   "mom_abs": 10.0,
+   "mom_pct": 1.938,
+   "yoy_abs": 80.0,
+   "yoy_pct": 17.9372,
+   "avg3_pct": 5.802,
+   "streak": 9.0,
+   "pctile": 77.4194,
+   "z_mom": 1.0307,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2023-04",
+    "months": 43,
+    "history_from": "2014-01"
+   }
+  },
+  "completed": {
+   "label": "Wells completed",
+   "topic": "drilling",
+   "unit": "wells/mo",
+   "formula": "new_wells_completed",
+   "series": "new_wells_completed",
+   "period": "2026-11",
+   "value": 508.0,
+   "mom_abs": 8.0,
+   "mom_pct": 1.6,
+   "yoy_abs": -24.0,
+   "yoy_pct": -4.5113,
+   "avg3_pct": 2.2495,
+   "streak": 4.0,
+   "pctile": 69.6774,
+   "z_mom": 0.1433,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2025-11",
+    "months": 12,
+    "history_from": "2014-01"
+   }
+  },
+  "out_per_rig": {
+   "label": "Output per rig",
+   "topic": "productivity",
+   "unit": "k bbl/d per rig",
+   "formula": "crude_oil_prod · 1000 ÷ active_rigs (ratio of totals)",
+   "series": "crude_oil_prod / active_rigs",
+   "period": "2026-11",
+   "value": 24.9179,
+   "mom_abs": -0.2632,
+   "mom_pct": -1.0452,
+   "yoy_abs": -2.0537,
+   "yoy_pct": -7.6143,
+   "avg3_pct": -3.9968,
+   "streak": -4.0,
+   "pctile": 85.1613,
+   "z_mom": -0.6586,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  },
+  "newwell_per_rig": {
+   "label": "New-well oil per rig",
+   "topic": "productivity",
+   "unit": "k bbl/d per rig",
+   "formula": "newwell_oil_per_rig (EIA)",
+   "series": "newwell_oil_per_rig",
+   "period": "2026-11",
+   "value": 1.8859,
+   "mom_abs": 0.0034,
+   "mom_pct": 0.1807,
+   "yoy_abs": 0.1464,
+   "yoy_pct": 8.4187,
+   "avg3_pct": -1.4295,
+   "streak": 1.0,
+   "pctile": 95.4839,
+   "z_mom": -0.4309,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2026-09",
+    "months": 2,
+    "history_from": "2014-01"
+   }
+  },
+  "wells_per_rig": {
+   "label": "Wells drilled per rig",
+   "topic": "productivity",
+   "unit": "wells/rig/mo",
+   "formula": "wells_drilled_per_rig (EIA)",
+   "series": "wells_drilled_per_rig",
+   "period": "2026-11",
+   "value": 1.9093,
+   "mom_abs": 0.0122,
+   "mom_pct": 0.6431,
+   "yoy_abs": 0.1412,
+   "yoy_pct": 7.986,
+   "avg3_pct": 1.2441,
+   "streak": 26.0,
+   "pctile": 100.0,
+   "z_mom": -0.0188,
+   "extreme": {
+    "kind": "high",
+    "record": true,
+    "since": null,
+    "months": 154,
+    "history_from": "2014-01"
+   }
+  },
+  "newwell_add": {
+   "label": "New-well oil additions",
+   "topic": "decline",
+   "unit": "k bbl/d",
+   "formula": "newwell_oil_prod (EIA CONWPM)",
+   "series": "newwell_oil_prod",
+   "period": "2026-11",
+   "value": 506.8244,
+   "mom_abs": 7.0323,
+   "mom_pct": 1.407,
+   "yoy_abs": 65.4463,
+   "yoy_pct": 14.8277,
+   "avg3_pct": 4.8734,
+   "streak": 9.0,
+   "pctile": 100.0,
+   "z_mom": 0.7675,
+   "extreme": {
+    "kind": "high",
+    "record": true,
+    "since": null,
+    "months": 154,
+    "history_from": "2014-01"
+   }
+  },
+  "base_decline": {
+   "label": "Base decline",
+   "topic": "decline",
+   "unit": "k bbl/d",
+   "formula": "−existing_oil_change (EIA COEOPPM), shown as a positive loss",
+   "series": "existing_oil_change",
+   "period": "2026-11",
+   "value": 486.3455,
+   "mom_abs": 7.4986,
+   "mom_pct": 1.566,
+   "yoy_abs": 35.5108,
+   "yoy_pct": 7.8767,
+   "avg3_pct": 5.1964,
+   "streak": 6.0,
+   "pctile": 100.0,
+   "z_mom": 0.9457,
+   "extreme": {
+    "kind": "high",
+    "record": true,
+    "since": null,
+    "months": 154,
+    "history_from": "2014-01"
+   }
+  },
+  "decline_rate": {
+   "label": "Base decline rate",
+   "topic": "decline",
+   "unit": "% of output / mo",
+   "formula": "−existing_oil_change ÷ (crude_oil_prod · 1000) · 100",
+   "series": "existing_oil_change / crude_oil_prod",
+   "period": "2026-11",
+   "value": 7.0845,
+   "mom_abs": 0.0933,
+   "mom_pct": 1.3349,
+   "yoy_abs": 0.4581,
+   "yoy_pct": 6.9135,
+   "avg3_pct": 4.8401,
+   "streak": 6.0,
+   "pctile": 89.6774,
+   "z_mom": 0.5523,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2026-01",
+    "months": 10,
+    "history_from": "2014-01"
+   }
+  },
+  "net_change": {
+   "label": "Net oil change",
+   "topic": "decline",
+   "unit": "k bbl/d",
+   "formula": "newwell_oil_prod + existing_oil_change",
+   "series": "net_oil_change",
+   "period": "2026-11",
+   "value": 20.4789,
+   "mom_abs": -0.4664,
+   "mom_pct": -2.2266,
+   "yoy_abs": 29.9354,
+   "yoy_pct": -316.5573,
+   "avg3_pct": -2.0352,
+   "streak": -2.0,
+   "pctile": 30.3226,
+   "z_mom": 0.0262,
+   "extreme": {
+    "kind": "low",
+    "record": false,
+    "since": "2026-05",
+    "months": 6,
+    "history_from": "2014-01"
+   }
+  },
+  "net_to_decline": {
+   "label": "Net change as % of base decline",
+   "topic": "decline",
+   "unit": "%",
+   "formula": "net_oil_change ÷ −existing_oil_change · 100",
+   "series": "net_oil_change / existing_oil_change",
+   "period": "2026-11",
+   "value": 4.2108,
+   "mom_abs": -0.1633,
+   "mom_pct": -3.7341,
+   "yoy_abs": 6.3083,
+   "yoy_pct": -300.7452,
+   "avg3_pct": -6.8996,
+   "streak": -5.0,
+   "pctile": 20.0,
+   "z_mom": 0.0142,
+   "extreme": {
+    "kind": "low",
+    "record": false,
+    "since": "2026-05",
+    "months": 6,
+    "history_from": "2014-01"
+   }
+  },
+  "ducs": {
+   "label": "DUC inventory",
+   "topic": "duc",
+   "unit": "wells",
+   "formula": "ducs (EIA DUCSPM)",
+   "series": "ducs",
+   "period": "2026-11",
+   "value": 871.0,
+   "mom_abs": 18.0,
+   "mom_pct": 2.1102,
+   "yoy_abs": -168.0,
+   "yoy_pct": -16.1694,
+   "avg3_pct": 5.2177,
+   "streak": 5.0,
+   "pctile": 9.6774,
+   "z_mom": 1.6361,
+   "extreme": {
+    "kind": "low",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  },
+  "duc_cover": {
+   "label": "DUC cover",
+   "topic": "duc",
+   "unit": "months",
+   "formula": "ducs ÷ new_wells_completed",
+   "series": "ducs / new_wells_completed",
+   "period": "2026-11",
+   "value": 1.7146,
+   "mom_abs": 0.0086,
+   "mom_pct": 0.5022,
+   "yoy_abs": -0.2384,
+   "yoy_pct": -12.2089,
+   "avg3_pct": 2.8881,
+   "streak": 5.0,
+   "pctile": 11.6129,
+   "z_mom": 0.1746,
+   "extreme": {
+    "kind": "low",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  },
+  "wti": {
+   "label": "WTI spot",
+   "topic": "price",
+   "unit": "$/bbl",
+   "formula": "wti (EIA WTIPUUS)",
+   "series": "wti",
+   "period": "2026-11",
+   "value": 89.37,
+   "mom_abs": -12.7,
+   "mom_pct": -12.4424,
+   "yoy_abs": 29.31,
+   "yoy_pct": 48.8012,
+   "avg3_pct": 15.8847,
+   "streak": -1.0,
+   "pctile": 85.8065,
+   "z_mom": -1.3933,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  },
+  "wti_margin": {
+   "label": "WTI margin vs. breakeven",
+   "topic": "price",
+   "unit": "$/bbl",
+   "formula": "wti − 67 (survey breakeven)",
+   "series": "wti − breakeven",
+   "period": "2026-11",
+   "value": 22.37,
+   "mom_abs": -12.7,
+   "mom_pct": -36.2133,
+   "yoy_abs": 29.31,
+   "yoy_pct": -422.3343,
+   "avg3_pct": 82.1673,
+   "streak": -1.0,
+   "pctile": 85.8065,
+   "z_mom": -1.858,
+   "extreme": {
+    "kind": "high",
+    "record": false,
+    "since": "2026-10",
+    "months": 1,
+    "history_from": "2014-01"
+   }
+  }
+ },
+ "revisions": {
+  "baseline_last_actual": "2026-10",
+  "new_actual_months": [
+   "2026-11"
+  ],
+  "items": [
+   {
+    "series": "ducs",
+    "period": "2026-02",
+    "old": 922.0,
+    "new": 951.0,
+    "delta": 29.0,
+    "delta_pct": 3.15
+   },
+   {
+    "series": "ducs",
+    "period": "2026-01",
+    "old": 965.0,
+    "new": 993.0,
+    "delta": 28.0,
+    "delta_pct": 2.9
+   },
+   {
+    "series": "ducs",
+    "period": "2026-09",
+    "old": 815.0,
+    "new": 837.0,
+    "delta": 22.0,
+    "delta_pct": 2.7
+   },
+   {
+    "series": "ducs",
+    "period": "2026-10",
+    "old": 831.0,
+    "new": 853.0,
+    "delta": 22.0,
+    "delta_pct": 2.65
+   },
+   {
+    "series": "ducs",
+    "period": "2026-08",
+    "old": 800.0,
+    "new": 821.0,
+    "delta": 21.0,
+    "delta_pct": 2.63
+   },
+   {
+    "series": "ducs",
+    "period": "2026-06",
+    "old": 786.0,
+    "new": 806.0,
+    "delta": 20.0,
+    "delta_pct": 2.54
+   },
+   {
+    "series": "ducs",
+    "period": "2026-07",
+    "old": 787.0,
+    "new": 807.0,
+    "delta": 20.0,
+    "delta_pct": 2.54
+   },
+   {
+    "series": "ducs",
+    "period": "2026-05",
+    "old": 802.0,
+    "new": 822.0,
+    "delta": 20.0,
+    "delta_pct": 2.49
+   },
+   {
+    "series": "ducs",
+    "period": "2025-12",
+    "old": 967.0,
+    "new": 991.0,
+    "delta": 24.0,
+    "delta_pct": 2.48
+   },
+   {
+    "series": "new_wells_completed",
+    "period": "2026-03",
+    "old": 482.0,
+    "new": 493.0,
+    "delta": 11.0,
+    "delta_pct": 2.28
+   },
+   {
+    "series": "ducs",
+    "period": "2026-03",
+    "old": 883.0,
+    "new": 902.0,
+    "delta": 19.0,
+    "delta_pct": 2.15
+   },
+   {
+    "series": "ducs",
+    "period": "2026-04",
+    "old": 829.0,
+    "new": 843.0,
+    "delta": 14.0,
+    "delta_pct": 1.69
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-10",
+    "old": 1.9141,
+    "new": 1.8825,
+    "delta": -0.0317,
+    "delta_pct": -1.65
+   },
+   {
+    "series": "shale_gas_prod",
+    "period": "2026-10",
+    "old": 24.691,
+    "new": 24.352,
+    "delta": -0.339,
+    "delta_pct": -1.37
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-02",
+    "old": 1.7298,
+    "new": 1.7503,
+    "delta": 0.0205,
+    "delta_pct": 1.18
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-03",
+    "old": 1.7691,
+    "new": 1.7892,
+    "delta": 0.0201,
+    "delta_pct": 1.14
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-09",
+    "old": 1.9246,
+    "new": 1.9026,
+    "delta": -0.022,
+    "delta_pct": -1.14
+   },
+   {
+    "series": "new_wells_completed",
+    "period": "2026-01",
+    "old": 444.0,
+    "new": 439.0,
+    "delta": -5.0,
+    "delta_pct": -1.13
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-01",
+    "old": 1.7066,
+    "new": 1.7246,
+    "delta": 0.0181,
+    "delta_pct": 1.06
+   },
+   {
+    "series": "new_wells_completed",
+    "period": "2026-05",
+    "old": 485.0,
+    "new": 480.0,
+    "delta": -5.0,
+    "delta_pct": -1.03
+   },
+   {
+    "series": "new_wells_completed",
+    "period": "2026-04",
+    "old": 500.0,
+    "new": 505.0,
+    "delta": 5.0,
+    "delta_pct": 1.0
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-04",
+    "old": 1.844,
+    "new": 1.8614,
+    "delta": 0.0175,
+    "delta_pct": 0.95
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2026-03",
+    "old": -24.1662,
+    "new": -14.839,
+    "delta": 9.3272,
+    "delta_pct": null
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2026-02",
+    "old": -29.9141,
+    "new": -20.5971,
+    "delta": 9.3169,
+    "delta_pct": null
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2026-01",
+    "old": -27.8328,
+    "new": -18.8916,
+    "delta": 8.9412,
+    "delta_pct": null
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2026-06",
+    "old": 13.2884,
+    "new": 22.1271,
+    "delta": 8.8386,
+    "delta_pct": null
+   },
+   {
+    "series": "shale_gas_prod",
+    "period": "2026-09",
+    "old": 24.642,
+    "new": 24.425,
+    "delta": -0.217,
+    "delta_pct": -0.88
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2026-04",
+    "old": -7.9848,
+    "new": 0.5762,
+    "delta": 8.561,
+    "delta_pct": null
+   },
+   {
+    "series": "newwell_oil_prod",
+    "period": "2026-10",
+    "old": 508.1993,
+    "new": 499.7921,
+    "delta": -8.4072,
+    "delta_pct": null
+   },
+   {
+    "series": "wti",
+    "period": "2026-10",
+    "old": 102.93,
+    "new": 102.07,
+    "delta": -0.86,
+    "delta_pct": -0.84
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2025-12",
+    "old": 1.7294,
+    "new": 1.7437,
+    "delta": 0.0143,
+    "delta_pct": 0.83
+   },
+   {
+    "series": "shale_gas_prod",
+    "period": "2026-07",
+    "old": 24.134,
+    "new": 23.936,
+    "delta": -0.198,
+    "delta_pct": -0.82
+   },
+   {
+    "series": "shale_gas_prod",
+    "period": "2026-08",
+    "old": 24.544,
+    "new": 24.348,
+    "delta": -0.196,
+    "delta_pct": -0.8
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2025-12",
+    "old": -23.1372,
+    "new": -15.3355,
+    "delta": 7.8017,
+    "delta_pct": null
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-05",
+    "old": 1.8799,
+    "new": 1.893,
+    "delta": 0.0131,
+    "delta_pct": 0.7
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-06",
+    "old": 1.9242,
+    "new": 1.9368,
+    "delta": 0.0126,
+    "delta_pct": 0.66
+   },
+   {
+    "series": "net_oil_change",
+    "period": "2026-05",
+    "old": 9.1867,
+    "new": 15.6758,
+    "delta": 6.4891,
+    "delta_pct": null
+   },
+   {
+    "series": "shale_gas_prod",
+    "period": "2026-04",
+    "old": 22.856,
+    "new": 22.712,
+    "delta": -0.144,
+    "delta_pct": -0.63
+   },
+   {
+    "series": "new_wells_completed",
+    "period": "2025-12",
+    "old": 497.0,
+    "new": 494.0,
+    "delta": -3.0,
+    "delta_pct": -0.6
+   },
+   {
+    "series": "newwell_oil_per_rig",
+    "period": "2026-08",
+    "old": 1.8974,
+    "new": 1.8864,
+    "delta": -0.011,
+    "delta_pct": -0.58
+   },
+   {
+    "series": "existing_oil_change",
+    "period": "2026-06",
+    "old": -452.3594,
+    "new": -446.5767,
+    "delta": 5.7828,
+    "delta_pct": null
+   },
+   {
+    "series": "newwell_oil_prod",
+    "period": "2026-09",
+    "old": 498.08,
+    "new": 492.3975,
+    "delta": -5.6825,
+    "delta_pct": null
+   },
+   {
+    "series": "existing_oil_change",
+    "period": "2026-10",
+    "old": -483.9483,
+    "new": -478.8469,
+    "delta": 5.1014,
+    "delta_pct": null
+   },
+   {
+    "series": "newwell_oil_prod",
+    "period": "2026-02",
+    "old": 429.4304,
+    "new": 434.5146,
+    "delta": 5.0842,
+    "delta_pct": null
+   }
+  ]
+ },
+ "snapshot": {
+  "crude_oil_prod": {
+   "2025-12": 6.718208,
+   "2026-01": 6.36167,
+   "2026-02": 6.79059,
+   "2026-03": 6.752905,
+   "2026-04": 6.841823,
+   "2026-05": 6.863427,
+   "2026-06": 6.790903,
+   "2026-07": 6.853029,
+   "2026-08": 6.831115,
+   "2026-09": 6.830503,
+   "2026-10": 6.849271,
+   "2026-11": 6.864892
+  },
+  "us_crude_prod": {
+   "2025-12": 13.809601,
+   "2026-01": 13.304875,
+   "2026-02": 13.710508,
+   "2026-03": 13.725603,
+   "2026-04": 13.981377,
+   "2026-05": 13.810826,
+   "2026-06": 13.865222,
+   "2026-07": 13.944495,
+   "2026-08": 13.971265,
+   "2026-09": 13.991131,
+   "2026-10": 13.827112,
+   "2026-11": 14.111538
+  },
+  "shale_gas_prod": {
+   "2025-12": 22.576,
+   "2026-01": 21.536,
+   "2026-02": 22.723,
+   "2026-03": 22.797,
+   "2026-04": 22.712,
+   "2026-05": 23.226,
+   "2026-06": 23.359,
+   "2026-07": 23.936,
+   "2026-08": 24.348,
+   "2026-09": 24.425,
+   "2026-10": 24.352,
+   "2026-11": 24.615
+  },
+  "active_rigs": {
+   "2025-12": 248.25,
+   "2026-01": 244.2,
+   "2026-02": 239.5,
+   "2026-03": 241.5,
+   "2026-04": 242.0,
+   "2026-05": 246.8,
+   "2026-06": 256.75,
+   "2026-07": 258.8,
+   "2026-08": 265.5,
+   "2026-09": 268.75,
+   "2026-10": 272.0,
+   "2026-11": 275.5
+  },
+  "new_wells_drilled": {
+   "2025-12": 446.0,
+   "2026-01": 442.0,
+   "2026-02": 437.0,
+   "2026-03": 444.0,
+   "2026-04": 446.0,
+   "2026-05": 459.0,
+   "2026-06": 479.0,
+   "2026-07": 485.0,
+   "2026-08": 501.0,
+   "2026-09": 508.0,
+   "2026-10": 516.0,
+   "2026-11": 526.0
+  },
+  "new_wells_completed": {
+   "2025-12": 494.0,
+   "2026-01": 439.0,
+   "2026-02": 480.0,
+   "2026-03": 493.0,
+   "2026-04": 505.0,
+   "2026-05": 480.0,
+   "2026-06": 495.0,
+   "2026-07": 484.0,
+   "2026-08": 488.0,
+   "2026-09": 492.0,
+   "2026-10": 500.0,
+   "2026-11": 508.0
+  },
+  "wells_drilled_per_rig": {
+   "2025-12": 1.7966,
+   "2026-01": 1.81,
+   "2026-02": 1.8246,
+   "2026-03": 1.8385,
+   "2026-04": 1.843,
+   "2026-05": 1.8598,
+   "2026-06": 1.8656,
+   "2026-07": 1.874,
+   "2026-08": 1.887,
+   "2026-09": 1.8902,
+   "2026-10": 1.8971,
+   "2026-11": 1.9093
+  },
+  "ducs": {
+   "2025-12": 991.0,
+   "2026-01": 993.0,
+   "2026-02": 951.0,
+   "2026-03": 902.0,
+   "2026-04": 843.0,
+   "2026-05": 822.0,
+   "2026-06": 806.0,
+   "2026-07": 807.0,
+   "2026-08": 821.0,
+   "2026-09": 837.0,
+   "2026-10": 853.0,
+   "2026-11": 871.0
+  },
+  "newwell_oil_prod": {
+   "2025-12": 436.963702,
+   "2026-01": 435.040956,
+   "2026-02": 434.514617,
+   "2026-03": 436.921119,
+   "2026-04": 445.817044,
+   "2026-05": 457.15942,
+   "2026-06": 468.703758,
+   "2026-07": 476.311872,
+   "2026-08": 484.340829,
+   "2026-09": 492.397534,
+   "2026-10": 499.792117,
+   "2026-11": 506.824375
+  },
+  "newwell_oil_per_rig": {
+   "2025-12": 1.74367,
+   "2026-01": 1.724642,
+   "2026-02": 1.750311,
+   "2026-03": 1.789194,
+   "2026-04": 1.861449,
+   "2026-05": 1.893,
+   "2026-06": 1.936792,
+   "2026-07": 1.929951,
+   "2026-08": 1.88643,
+   "2026-09": 1.902618,
+   "2026-10": 1.882456,
+   "2026-11": 1.885858
+  },
+  "existing_oil_change": {
+   "2025-12": -452.29923,
+   "2026-01": -453.932531,
+   "2026-02": -455.11176,
+   "2026-03": -451.760099,
+   "2026-04": -445.240844,
+   "2026-05": -441.483632,
+   "2026-06": -446.576673,
+   "2026-07": -455.469312,
+   "2026-08": -463.456292,
+   "2026-09": -471.267002,
+   "2026-10": -478.846881,
+   "2026-11": -486.345513
+  },
+  "net_oil_change": {
+   "2025-12": -15.335529,
+   "2026-01": -18.891575,
+   "2026-02": -20.597144,
+   "2026-03": -14.83898,
+   "2026-04": 0.5762,
+   "2026-05": 15.675787,
+   "2026-06": 22.127085,
+   "2026-07": 20.84256,
+   "2026-08": 20.884537,
+   "2026-09": 21.130532,
+   "2026-10": 20.945236,
+   "2026-11": 20.478861
+  },
+  "wti": {
+   "2025-12": 57.97,
+   "2026-01": 60.04,
+   "2026-02": 64.51,
+   "2026-03": 91.38,
+   "2026-04": 100.32,
+   "2026-05": 102.13,
+   "2026-06": 84.81,
+   "2026-07": 80.46,
+   "2026-08": 83.9,
+   "2026-09": 97.31,
+   "2026-10": 102.07,
+   "2026-11": 89.37
+  }
+ },
+ "baseline": {
+  "last_actual": "2026-10",
+  "snapshot": {
+   "crude_oil_prod": {
+    "2025-11": 6.801578,
+    "2025-12": 6.716747,
+    "2026-01": 6.359663,
+    "2026-02": 6.790244,
+    "2026-03": 6.752973,
+    "2026-04": 6.84603,
+    "2026-05": 6.853875,
+    "2026-06": 6.782346,
+    "2026-07": 6.847976,
+    "2026-08": 6.821978,
+    "2026-09": 6.837389,
+    "2026-10": 6.88128
+   },
+   "us_crude_prod": {
+    "2025-11": 13.92661,
+    "2025-12": 13.809601,
+    "2026-01": 13.304875,
+    "2026-02": 13.710508,
+    "2026-03": 13.725603,
+    "2026-04": 13.981377,
+    "2026-05": 13.810826,
+    "2026-06": 13.865222,
+    "2026-07": 13.946031,
+    "2026-08": 13.964686,
+    "2026-09": 14.008933,
+    "2026-10": 13.80884
+   },
+   "shale_gas_prod": {
+    "2025-11": 22.359,
+    "2025-12": 22.554,
+    "2026-01": 21.532,
+    "2026-02": 22.699,
+    "2026-03": 22.766,
+    "2026-04": 22.856,
+    "2026-05": 23.307,
+    "2026-06": 23.273,
+    "2026-07": 24.134,
+    "2026-08": 24.544,
+    "2026-09": 24.642,
+    "2026-10": 24.691
+   },
+   "active_rigs": {
+    "2025-11": 252.25,
+    "2025-12": 248.25,
+    "2026-01": 244.2,
+    "2026-02": 239.5,
+    "2026-03": 241.5,
+    "2026-04": 242.0,
+    "2026-05": 246.8,
+    "2026-06": 256.75,
+    "2026-07": 258.8,
+    "2026-08": 265.5,
+    "2026-09": 268.75,
+    "2026-10": 272.0
+   },
+   "new_wells_drilled": {
+    "2025-11": 446.0,
+    "2025-12": 446.0,
+    "2026-01": 441.0,
+    "2026-02": 437.0,
+    "2026-03": 443.0,
+    "2026-04": 446.0,
+    "2026-05": 458.0,
+    "2026-06": 479.0,
+    "2026-07": 485.0,
+    "2026-08": 501.0,
+    "2026-09": 507.0,
+    "2026-10": 516.0
+   },
+   "new_wells_completed": {
+    "2025-11": 525.0,
+    "2025-12": 497.0,
+    "2026-01": 444.0,
+    "2026-02": 480.0,
+    "2026-03": 482.0,
+    "2026-04": 500.0,
+    "2026-05": 485.0,
+    "2026-06": 495.0,
+    "2026-07": 484.0,
+    "2026-08": 488.0,
+    "2026-09": 492.0,
+    "2026-10": 500.0
+   },
+   "wells_drilled_per_rig": {
+    "2025-11": 1.7681,
+    "2025-12": 1.7966,
+    "2026-01": 1.8059,
+    "2026-02": 1.8246,
+    "2026-03": 1.8344,
+    "2026-04": 1.843,
+    "2026-05": 1.8558,
+    "2026-06": 1.8656,
+    "2026-07": 1.874,
+    "2026-08": 1.887,
+    "2026-09": 1.8865,
+    "2026-10": 1.8971
+   },
+   "ducs": {
+    "2025-11": 1019.0,
+    "2025-12": 967.0,
+    "2026-01": 965.0,
+    "2026-02": 922.0,
+    "2026-03": 883.0,
+    "2026-04": 829.0,
+    "2026-05": 802.0,
+    "2026-06": 786.0,
+    "2026-07": 787.0,
+    "2026-08": 800.0,
+    "2026-09": 815.0,
+    "2026-10": 831.0
+   },
+   "newwell_oil_prod": {
+    "2025-11": 438.85148,
+    "2025-12": 433.384218,
+    "2026-01": 430.483543,
+    "2026-02": 429.430377,
+    "2026-03": 432.009438,
+    "2026-04": 441.631627,
+    "2026-05": 453.99523,
+    "2026-06": 465.647886,
+    "2026-07": 476.216254,
+    "2026-08": 487.164733,
+    "2026-09": 498.079984,
+    "2026-10": 508.199289
+   },
+   "newwell_oil_per_rig": {
+    "2025-11": 1.729464,
+    "2025-12": 1.729386,
+    "2026-01": 1.706575,
+    "2026-02": 1.72983,
+    "2026-03": 1.76908,
+    "2026-04": 1.843973,
+    "2026-05": 1.879897,
+    "2026-06": 1.924165,
+    "2026-07": 1.929563,
+    "2026-08": 1.897428,
+    "2026-09": 1.924575,
+    "2026-10": 1.914122
+   },
+   "existing_oil_change": {
+    "2025-11": -454.316363,
+    "2025-12": -456.52141,
+    "2026-01": -458.316339,
+    "2026-02": -459.344448,
+    "2026-03": -456.175636,
+    "2026-04": -449.616384,
+    "2026-05": -444.808494,
+    "2026-06": -452.359446,
+    "2026-07": -459.590083,
+    "2026-08": -467.35761,
+    "2026-09": -475.560719,
+    "2026-10": -483.948307
+   },
+   "net_oil_change": {
+    "2025-11": -15.464883,
+    "2025-12": -23.137192,
+    "2026-01": -27.832795,
+    "2026-02": -29.914071,
+    "2026-03": -24.166198,
+    "2026-04": -7.984757,
+    "2026-05": 9.186736,
+    "2026-06": 13.28844,
+    "2026-07": 16.626171,
+    "2026-08": 19.807124,
+    "2026-09": 22.519266,
+    "2026-10": 24.250982
+   },
+   "wti": {
+    "2025-11": 60.06,
+    "2025-12": 57.97,
+    "2026-01": 60.04,
+    "2026-02": 64.51,
+    "2026-03": 91.38,
+    "2026-04": 100.32,
+    "2026-05": 102.13,
+    "2026-06": 84.81,
+    "2026-07": 80.46,
+    "2026-08": 83.9,
+    "2026-09": 97.31,
+    "2026-10": 102.93
+   }
+  }
+ }
+}

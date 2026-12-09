@@ -24,6 +24,7 @@ This project is a public demonstration of the data methods behind my proposed U.
 - **Efficiency analysis** — production against active rig count, showing how the basin grows output with fewer rigs.
 - **New wells vs. base decline** — the central shale dynamic: new-well additions offsetting the natural decline of existing wells, with the resulting net change.
 - **Drilled-but-uncompleted (DUC) inventory** alongside drilling and completion pace.
+- **Energy Intelligence** — an automated reading in three blocks (*What the data shows*, *What it could mean*, *What to watch*) plus configurable alerts. See below.
 
 ## Data source
 
@@ -43,23 +44,44 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 etl.py           →  extracts the 17 series (with caching) → data/processed/permian.csv
 analysis.py      →  KPIs + charts (PNG) for quick inspection
 export_web.py    →  writes docs/data.js for the dashboard
+intelligence.py  →  Energy Intelligence (run by export_web.py) → docs/intelligence.js
 docs/index.html  →  self-contained Plotly dashboard (GitHub Pages)
 ```
 
+## Energy Intelligence
+
+`intelligence.py` reads the processed board and writes `docs/intelligence.js` (rendered by `docs/intel.js`) and `data/processed/intelligence.json`. It runs inside `export_web.py`, so it is rebuilt on every weekly refresh; each output carries a fingerprint of the data it was built from, and the dashboard flags a mismatch with the charts.
+
+- **What the data shows** — per topic (production, drilling activity, productivity, base decline, DUC inventory, WTI): latest level, m/m, y/y and 3-month changes, runs of rises/falls, historical extremes ("highest since 2023-04"), and moves that are unusual against the previous 36 monthly changes (|z| ≥ 2).
+- **What it could mean** — limited to three kinds of statement, each labelled: *arithmetic* (identities between series, e.g. net = new-well additions + base change; decline = rate × output split into size and rate effects), *association* (lagged correlations with r, n and period, never presented as cause), and *data caveats* (an unusual month in a recent EIA estimate may be revised; no cause assigned).
+- **What to watch** — alert rules that are triggered or near their threshold, each with how often the same rule held historically and when it last did; EIA revisions since the previous data version; and the next release.
+- **Alerts** — 19 rules of four types (threshold, run, historical percentile, z-score) defined in `intelligence_config.json`, where the breakeven price and every relevance threshold also live. Edit the file and re-run `python intelligence.py`.
+- **Guardrails** — only actual months are used (EIA forecast months never enter a calculation); the module produces no forecasts; every statement lists its evidence (series, period, value, reference period, result).
+
+Tests: `python -m pytest tests/`.
+
 ## Automation
 
-A GitHub Actions workflow refreshes the data every Monday and commits the result. The Dallas Fed breakeven price is a survey figure updated by hand once a year. The wells map (FracFocus) is a manual snapshot.
+A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs every Monday and on demand:
+
+1. installs pinned dependency ranges (`requirements-dev.txt`) and runs the test suite: if the pipeline code is broken, nothing is touched;
+2. runs `etl.py` (EIA API, retries only on transient errors) and `export_web.py` (dashboard data + Energy Intelligence);
+3. writes a job summary (`pipeline_report.py`), commits the data with push retries, and uploads the run log as an artifact;
+4. **verifies the GitHub Pages deployment**: it polls the live site until it serves exactly the `data.js` just committed (up to 10 minutes) and fails otherwise;
+5. fails the run when the ETL could not publish for a reason that needs attention (stale data, bad key, schema change, failed checks), after recording the attempt.
+
+The EIA key lives only in the `EIA_API_KEY` repository secret (or a local `.env`, which is git-ignored); the pipeline strips it from logs, error messages and cached responses. The Dallas Fed breakeven price is a survey figure updated by hand once a year. The wells map (FracFocus) is a manual snapshot. See [DATA_ENGINEERING.md](DATA_ENGINEERING.md) for the full data contract and audit.
 
 ## Run it yourself
 
 ```bash
 # 1. Get a free EIA API key at https://www.eia.gov/opendata/
 # 2. Create a .env file with:  EIA_API_KEY=your_key
-# 3. Install dependencies
-pip install requests pandas numpy matplotlib python-dotenv pyarrow
+# 3. Install dependencies (add matplotlib for analysis.py)
+pip install -r requirements-dev.txt
 
 # 4. Run the pipeline
-python etl.py          # download data
+python etl.py          # download data (ETL_FORCE_REFRESH=1 ignores the 20-hour cache)
 python analysis.py     # KPIs + charts
 python export_web.py   # build dashboard data
 # open docs/index.html (or serve docs/ with: python -m http.server)
@@ -69,7 +91,9 @@ The `.env` file holds the API key and is excluded from version control via `.git
 
 ## Data quality and indicators
 
-Every refresh runs `quality.py` before anything is published: one record per month, continuous calendar, key series present, no gaps in the actual series, plausible ranges and units, Permian share of U.S. crude in a sane band, the net-change identity, data freshness, and a clean actual/forecast boundary. If a check fails, `etl.py` writes nothing new and the last good data stay live (the run turns red only when those data are stale). The result of each check is published in `docs/data.js` (`meta.checks`) and shown in the dashboard's *Data sources & methodology* section, which also defines every indicator and formula (MoM/YoY, share, output per rig, net oil change, DUC cover, WTI margin, lag correlation).
+Every API response is schema-validated (monthly periods, numeric values, the requested series only, no conflicting duplicates, no truncated pages, a single declared unit). Then every refresh runs 14 checks in `quality.py` before anything is published: one record per month, continuous calendar, key series present, no gaps in the actual series, plausible ranges, Permian share of U.S. crude in a sane band, the net-change identity, data freshness, a clean actual/forecast boundary, board schema and types, temporal consistency, extreme monthly jumps, EIA units against the recorded reference (`data/reference/eia_units.json`), and revisions against the previously published version. If a check fails, `etl.py` writes nothing new and the last good data stay live.
+
+Each month is labelled `actual`, `estimate` (the 3 most recent actual months, a conservative convention because the EIA does not flag estimates in the API) or `forecast` (EIA STEO, after the last month with rig data), in the `data_status` column and in the charts. Every run, including failed ones, is recorded in `data/processed/run_log.jsonl` and `last_update.json`; `_metadata.json` holds the per-series lineage (EIA series, reported unit, rows, attempts, payload hash) and each transformation step. The result of each check is published in `docs/data.js` (`meta.checks`) and shown in the dashboard's *Data sources & methodology* section, which also defines every indicator and formula (MoM/YoY, share, output per rig, net oil change, DUC cover, WTI margin, lag correlation).
 
 ## Roadmap
 
@@ -87,6 +111,6 @@ Proyecto de analítica automatizada sobre la producción de petróleo y gas de l
 
 **Dashboard en vivo:** https://chavobutassi.github.io/permian-analytics/
 
-**Cómo correrlo:** conseguir una API key gratis en eia.gov/opendata, ponerla en un archivo `.env`, instalar dependencias (`pip install requests pandas numpy matplotlib python-dotenv pyarrow`) y correr en orden `etl.py` → `analysis.py` → `export_web.py`, y abrir `docs/index.html`.
+**Cómo correrlo:** conseguir una API key gratis en eia.gov/opendata, ponerla en un archivo `.env`, instalar dependencias (`pip install -r requirements-dev.txt`, más matplotlib para `analysis.py`) y correr en orden `etl.py` → `analysis.py` → `export_web.py`, y abrir `docs/index.html`.
 
 **Alcance:** los datos del STEO son mensuales y a nivel cuenca; las curvas de declinación por pozo, el water cut y el GOR necesitan datos por pozo (Texas RRC / Nuevo México OCD) y quedan para la v2.
