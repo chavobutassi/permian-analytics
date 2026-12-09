@@ -17,7 +17,7 @@
     if(e.value!=null)s+=' = '+n(e.value)+(e.unit&&e.stat!=='revision'?' '+esc(e.unit):'');
     if(e.ref_period){s+=' vs. '+esc(e.ref_period)+(e.ref_value!=null?' = '+n(e.ref_value):'');}
     if(e.result!=null){
-      var u=e.result_unit, r=u==='%'?sg(e.result,1)+'%':(u==='z'?'z '+sg(e.result,2):(u==='percentile'?n(e.result,0)+'th pct':(u==='months'?n(Math.abs(e.result),0)+' mo run':sg(e.result)+(u&&u!=='abs'?' '+esc(u):'')))));
+      var u=e.result_unit, r=u==='%'?sg(e.result,1)+'%':(u==='z'?'z '+sg(e.result,2):(u==='percentile'?n(e.result,0)+'th pct':(u==='months'?n(Math.abs(e.result),0)+' mo run':sg(e.result)+(u&&u!=='abs'?' '+esc(u):''))));
       s+=' → '+r;
     }
     return '<span class="ev">'+s+'</span>';
