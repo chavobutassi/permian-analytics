@@ -44,6 +44,8 @@ import requests
 import pandas as pd
 from dotenv import load_dotenv
 
+import quality
+
 try:                                   # barra de progreso opcional (como Vaca Muerta)
     from tqdm import tqdm
 except ImportError:                    # pragma: no cover
@@ -290,7 +292,8 @@ def _ultimo_mes_real(df: pd.DataFrame) -> Optional[str]:
     return None
 
 
-def generar_metadata(df: pd.DataFrame, calidad: pd.DataFrame) -> None:
+def generar_metadata(df: pd.DataFrame, calidad: pd.DataFrame,
+                     chequeos: Optional[list] = None) -> None:
     """Escribe _metadata.json con la trazabilidad de la corrida (fuente, rango, calidad)."""
     meta = {
         "generado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -302,6 +305,7 @@ def generar_metadata(df: pd.DataFrame, calidad: pd.DataFrame) -> None:
         "ultimo_mes_real": _ultimo_mes_real(df),
         "unidades": UNIDADES,
         "calidad": calidad.to_dict(orient="records"),
+        "controles": chequeos or [],
     }
     (CARPETA_OUTPUT / "_metadata.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -309,7 +313,7 @@ def generar_metadata(df: pd.DataFrame, calidad: pd.DataFrame) -> None:
     log.info("  + _metadata.json (último mes real: %s)", meta["ultimo_mes_real"])
 
 
-def guardar(df: pd.DataFrame, calidad: pd.DataFrame) -> None:
+def guardar(df: pd.DataFrame, calidad: pd.DataFrame, chequeos: Optional[list] = None) -> None:
     """Persiste el tablero ancho (csv + parquet) y la metadata reproducible."""
     csv = CARPETA_OUTPUT / "permian.csv"
     df.to_csv(csv, index=False)
@@ -317,7 +321,7 @@ def guardar(df: pd.DataFrame, calidad: pd.DataFrame) -> None:
         df.to_parquet(CARPETA_OUTPUT / "permian.parquet", index=False)
     except Exception as e:                                   # pragma: no cover
         log.warning("no se pudo escribir parquet (%s); queda el CSV", e)
-    generar_metadata(df, calidad)
+    generar_metadata(df, calidad, chequeos)
     log.info("PERSISTENCIA — %d filas → %s", len(df), csv)
 
 # ─── ORQUESTACIÓN ────────────────────────────────────────────────────────────
@@ -329,7 +333,18 @@ def main() -> None:
     df = extraer()
     df = transformar(df)
     calidad = validar(df)
-    guardar(df, calidad)
+
+    # Controles de integridad: si algo está roto NO se escribe nada nuevo; se
+    # conservan los últimos datos buenos y se alerta según su antigüedad.
+    chequeos = quality.controles(df)
+    for c in chequeos:
+        nivel = {"pass": logging.INFO, "warn": logging.WARNING, "fail": logging.ERROR}[c["estado"]]
+        log.log(nivel, "  control %-5s %s — %s", c["estado"], c["nombre"], c["detalle"])
+    if quality.resumen(chequeos) == "fail":
+        log.error("⛔ Los controles de calidad fallaron: no se publican datos nuevos.")
+        _salir_segun_antiguedad()
+
+    guardar(df, calidad, chequeos)
 
     cols = [c for c in ["period", "crude_oil_prod", "active_rigs", "ducs"] if c in df.columns]
     log.info("Listo. Últimas filas:\n%s", df[cols].tail(6).to_string(index=False))

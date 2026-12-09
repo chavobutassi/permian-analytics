@@ -67,6 +67,10 @@ python export_web.py   # build dashboard data
 
 The `.env` file holds the API key and is excluded from version control via `.gitignore`.
 
+## Data quality and indicators
+
+Every refresh runs `quality.py` before anything is published: one record per month, continuous calendar, key series present, no gaps in the actual series, plausible ranges and units, Permian share of U.S. crude in a sane band, the net-change identity, data freshness, and a clean actual/forecast boundary. If a check fails, `etl.py` writes nothing new and the last good data stay live (the run turns red only when those data are stale). The result of each check is published in `docs/data.js` (`meta.checks`) and shown in the dashboard's *Data sources & methodology* section, which also defines every indicator and formula (MoM/YoY, share, output per rig, net oil change, DUC cover, WTI margin, lag correlation).
+
 ## Roadmap
 
 - **v2 — well-level analytics:** integrate Texas RRC and New Mexico OCD data for true per-well decline curves, water cut, and GOR.
