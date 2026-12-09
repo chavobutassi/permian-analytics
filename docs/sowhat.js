@@ -5,6 +5,7 @@
   if(!box||!P)return;
   // Update once a year, after the Dallas Fed Q1 survey.
   var BE={value:67,label:'Dallas Fed Energy Survey, Q1 2026'};
+  window.BREAKEVEN=BE;   // shared with index.html (margin KPI, chart line, intelligence)
   var rows=P.rows, end=rows.map(function(r){return r.period;}).indexOf(P.updated);
   if(end<12)return;
   var cur=rows[end], prevM=rows[end-1], prevY=rows[end-12], month=P.updated.slice(0,7);

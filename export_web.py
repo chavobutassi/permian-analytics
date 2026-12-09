@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 import pandas as pd
 
+import quality
+
 SRC = Path("data/processed/permian.csv")
 OUT_DIR = Path("docs")
 OUT_DIR.mkdir(exist_ok=True)
@@ -80,8 +82,25 @@ def main():
     rows = [{k: (None if pd.isna(v) else v) for k, v in r.items()}
             for r in df.to_dict(orient="records")]
 
+    # Trazabilidad: cuándo se generó, qué es real y qué es pronóstico, y el estado de los controles.
+    gen = None
+    mp = Path("data/processed/_metadata.json")
+    if mp.exists():
+        gen = json.loads(mp.read_text(encoding="utf-8")).get("generado_en")
+    full = pd.read_csv(SRC, parse_dates=["period"])
+    chequeos = quality.controles(full)
+    fc_from = None
+    if updated:
+        fut = [r["period"] for r in rows if r["period"] > updated]
+        fc_from = fut[0] if fut else None
+    meta = {"generated_at": gen, "last_actual": updated, "forecast_from": fc_from,
+            "source": "EIA API v2 — Short-Term Energy Outlook (STEO)",
+            "checks_status": quality.resumen(chequeos),
+            "checks": [{"name": c["nombre"], "status": c["estado"], "detail": c["detalle"]}
+                       for c in chequeos]}
+
     payload = {"updated": updated, "share_pct": share_pct,
-               "crude_latest": crude_latest, "rows": rows}
+               "crude_latest": crude_latest, "meta": meta, "rows": rows}
     OUT.write_text("window.PERMIAN = " + json.dumps(payload) + ";", encoding="utf-8")
     _actualizar_readme(share_pct, crude_latest)
     print(f"OK — {len(rows)} filas -> {OUT}  (último histórico: {updated}; "
