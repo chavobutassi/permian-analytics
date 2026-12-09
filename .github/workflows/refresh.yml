@@ -51,6 +51,16 @@ jobs:
       - name: Exportar datos web + Energy Intelligence
         run: python export_web.py
 
+      # Comparativo internacional: lee los CSV publicados por vaca-muerta-analytics.
+      # Si esa fuente falla, conserva el último comparativo bueno (código 0) y no frena
+      # la publicación del Permian; solo devuelve 1 si no hay ningún comparativo para mostrar.
+      - name: Comparativo internacional (Permian vs Vaca Muerta)
+        id: intl
+        run: |
+          set +e
+          python international.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       - name: Resumen del pipeline
         if: always()
         run: python pipeline_report.py >> "$GITHUB_STEP_SUMMARY"
@@ -64,7 +74,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "chore: refresco semanal de datos EIA"
+          git commit -m "chore: refresco semanal de datos EIA y comparativo internacional"
           for i in 1 2 3 4; do
             if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "push rechazado (intento $i); rebase sobre el remoto"
@@ -107,6 +117,11 @@ jobs:
         if: steps.push.outputs.pushed == 'true' && github.ref_name != github.event.repository.default_branch
         run: |
           echo "ℹ️ Run on branch \`${GITHUB_REF_NAME}\`: data committed to the branch; GitHub Pages serves the default branch, so the deployment check was skipped." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Resultado del comparativo internacional
+        if: steps.intl.outputs.code != '0'
+        run: |
+          echo "::warning::international.py terminó con código ${{ steps.intl.outputs.code }}: no hay comparativo Permian vs Vaca Muerta publicado. Ver el resumen."
 
       - name: Resultado del ETL
         if: steps.etl.outputs.code != '0'

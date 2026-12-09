@@ -20,8 +20,32 @@ EIA API v2 (STEO, 17 series)
        record      run_log.jsonl + last_update.json (also when nothing is published)
   └─ export_web.py → docs/data.js (rows + status + checks + last update)
        └─ intelligence.py → docs/intelligence.js
+  └─ international.py → docs/international.js (Permian vs Vaca Muerta, see below)
   └─ GitHub Actions commits → GitHub Pages serves docs/ → workflow verifies the served data.js
 ```
+
+## International comparison (`international.py`)
+
+```
+data/processed/permian.csv ──────────────────────────────┐
+raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/
+  01_vm_produccion_mensual.csv · 06_vm_nuevos_pozos.csv · _metadata.json
+  extract     GET with retries on timeout / connection / 408 / 425 / 429 / 5xx, other 4xx fail fast;
+              falls back to the local cache of the last download (data/raw/vaca_muerta) when available
+  checks      schema · nulls · duplicates · negatives · dates · continuity (last 36 months) ·
+              freshness (warn > 150 days) · unit plausibility · ±50% monthly jumps · spikes in wells
+              brought online (warn) · revisions vs previous version (warn ≥ 5%) · history length
+  transform   company rows → monthly totals · oil m³ → kb/d · gas thousand m³ → Bcf/d ·
+              wells brought online from 2012 (left-censoring at the 2006 start) ·
+              latest 3 months "provisional"
+  build       Permian forecast months dropped · rolling, growth and ratio metrics · findings with evidence
+  load        atomic writes: international_monthly.csv · international.json · docs/international.js
+  record      international_log.jsonl (also when nothing is published)
+```
+
+- A failed check or an unreachable source keeps the previous `international.json` (outcome `kept_previous`, shown on the page). The script exits 1 only when there is no comparison to show at all, and that never stops the Permian publication.
+- `fingerprints.permian` uses the same fingerprint as `data.js`; the page warns if they differ. `generated_at` changes only when either input changes.
+- The data fingerprint rounds to 9 and then to 6 decimals. Different pandas versions can parse the same CSV value 1 ULP apart, and a single rounding then gave different fingerprints locally and in CI.
 
 ## Actual, estimate, forecast
 

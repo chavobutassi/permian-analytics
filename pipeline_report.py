@@ -61,7 +61,29 @@ def report() -> str:
         out += ["### Recent runs", "", "| Finished | Trigger | Outcome | Reason |", "|---|---|---|---|"]
         out += [f"| {r.get('finished_at')} | {r.get('trigger')} | {r.get('outcome')} | {r.get('reason')} |" for r in runs[-8:][::-1]]
         out.append("")
+    out += _international()
     return "\n".join(out)
+
+
+def _international() -> list[str]:
+    """Permian vs Vaca Muerta comparison (international.py)."""
+    it = _json(P / "international.json")
+    if not it:
+        return []
+    la = it.get("last_attempt") or {}
+    icon = {"published": "✅", "kept_previous": "⏸️", "failed": "⛔"}.get(la.get("outcome"), "•")
+    src = it.get("vm_source") or {}
+    b = it.get("basins") or {}
+    out = ["## International comparison (Permian vs Vaca Muerta)", "", "| | |", "|---|---|",
+           f"| Last attempt | {icon} {la.get('at', '—')} — {la.get('outcome', '—')}: {la.get('reason', '—')} |",
+           f"| Built | {it.get('generated_at', '—')} |",
+           f"| Latest months | Permian {b.get('permian', {}).get('latest', '—')} · Vaca Muerta {b.get('vaca_muerta', {}).get('latest', '—')} |",
+           f"| Vaca Muerta source | {src.get('origin', '—')} · pipeline run {src.get('pipeline_run_utc', '—')} |",
+           f"| Data versions | `{(it.get('fingerprints') or {}).get('permian', '—')}` / `{(it.get('fingerprints') or {}).get('vaca_muerta', '—')}` |", ""]
+    sym = {"pass": "✅", "warn": "⚠️", "fail": "⛔"}
+    out += ["| | Vaca Muerta input check | Detail |", "|---|---|---|"]
+    out += [f"| {sym.get(c['status'], c['status'])} | {c['check']} | {c['detail']} |" for c in it.get("checks") or []]
+    return out + [""]
 
 
 if __name__ == "__main__":
