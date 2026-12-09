@@ -1,4 +1,5 @@
 """The dashboard's scripts must at least parse: a syntax error blanks whole sections silently."""
+import json
 import re
 import shutil
 import subprocess
@@ -23,8 +24,46 @@ def test_js_files_parse(js, tmp_path):
     _check((ROOT / "docs" / js).read_text(encoding="utf-8"), tmp_path, js)
 
 
-@pytest.mark.parametrize("page", sorted(p.name for p in (ROOT / "docs").glob("*.html")))
+SCRIPT = re.compile(r"<script(?P<attrs>\s[^>]*)?>(?P<code>.*?)</script>", re.S)
+PAGES = sorted(p.name for p in (ROOT / "docs").glob("*.html"))
+
+
+def _inline_scripts(html: str):
+    """(kind, code) for every inline script: classic, module or importmap; external ones skipped."""
+    for m in SCRIPT.finditer(html):
+        attrs = m.group("attrs") or ""
+        if re.search(r"\bsrc\s*=", attrs):
+            continue
+        t = re.search(r"""type\s*=\s*["']?([\w/-]+)""", attrs)
+        yield (t.group(1).lower() if t else "classic"), m.group("code")
+
+
+@pytest.mark.parametrize("page", PAGES)
 def test_inline_scripts_parse(page, tmp_path):
     html = (ROOT / "docs" / page).read_text(encoding="utf-8")
-    for i, code in enumerate(re.findall(r"<script>(.*?)</script>", html, re.S)):
-        _check(code, tmp_path, f"{page}.{i}.js")
+    for i, (kind, code) in enumerate(_inline_scripts(html)):
+        if kind == "importmap":
+            json.loads(code)
+        elif kind == "module":
+            _check(code, tmp_path, f"{page}.{i}.mjs")
+        elif kind in ("classic", "text/javascript"):
+            _check(code, tmp_path, f"{page}.{i}.js")
+
+
+def test_module_scripts_are_covered():
+    """The diorama runs in a <script type="module">: make sure the extractor actually sees it."""
+    html = (ROOT / "docs" / "diorama.html").read_text(encoding="utf-8")
+    assert any(k == "module" for k, _ in _inline_scripts(html))
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_share_identity(page):
+    """All pages load the shared stylesheet and the same four-item navigation."""
+    html = (ROOT / "docs" / page).read_text(encoding="utf-8")
+    assert 'href="site.css"' in html
+    assert 'class="site-hd"' in html
+    nav = re.search(r'<nav class="pagenav">(.*?)</nav>', html, re.S)
+    assert nav, "missing page navigation"
+    links = re.findall(r'href="([^"]+)"', nav.group(1))
+    assert links == ["index.html", "briefing.html", "wells.html", "diorama.html"]
+    assert len(re.findall(r'class="active"', nav.group(1))) == 1

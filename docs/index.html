@@ -37,18 +37,6 @@
   .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
   a{color:var(--oil)}
 
-  .pagenav{background:#050f15;border-bottom:1px solid var(--hair)}
-  .pagenav .wrap{display:flex;gap:4px;overflow-x:auto}
-  .pagenav a{font-size:13px;font-weight:600;color:#7f97a8;text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent;white-space:nowrap}
-  .pagenav a:hover{color:#fff}.pagenav a.active{color:#fff;border-bottom-color:var(--oil)}
-
-  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
-  header img{height:30px;width:auto;display:block}
-  .live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .live b{color:var(--ink)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--pos);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.5)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
-  @media(prefers-reduced-motion:reduce){.dot{animation:none}}
 
   .hero{padding:18px 0 6px}
   .hero h1{font-family:Archivo,sans-serif;font-size:clamp(25px,3.6vw,38px);line-height:1.06;margin:0 0 10px;letter-spacing:-.01em}
@@ -184,6 +172,7 @@
   footer .sig img{height:26px}
   .js-plotly-plot .plotly .modebar{display:none!important}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
   <nav class="pagenav"><div class="wrap">
@@ -193,7 +182,7 @@
     <a href="diorama.html">3D diorama</a>
   </div></nav>
 
-<header><div class="wrap in">
+<header class="site-hd"><div class="wrap in">
   <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
   <span class="live"><span class="dot"></span>EIA STEO · actual through <b id="updated">—</b> · refreshed <b id="gen">—</b> · last check <b id="att">—</b> · data checks <b id="chk">—</b></span>
 </div></header>

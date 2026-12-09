@@ -24,15 +24,6 @@
   body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
   .mono{font-family:"IBM Plex Mono",monospace}
   .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
-  .pagenav{background:#16324f}
-  .pagenav .wrap{display:flex;gap:4px;overflow-x:auto}
-  .pagenav a{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#9fb3c4;text-decoration:none;padding:11px 16px;border-bottom:2px solid transparent;white-space:nowrap}
-  .pagenav a:hover{color:#fff}.pagenav a.active{color:#fff;border-bottom-color:#c47d1a}
-  header{background:#fff;border-bottom:1px solid var(--border)}
-  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
-  header img{height:30px;width:auto;display:block}
-  .live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--pos)}
   .hero{padding:24px 0 14px}
   .hero h1{font-family:Archivo,sans-serif;color:var(--navy);font-size:clamp(23px,3.3vw,33px);margin:0 0 8px;letter-spacing:-.01em}
   .hero .lede{max-width:80ch;color:var(--muted);font-size:15px;margin:0}.hero .lede b{color:var(--ink);font-weight:600}
@@ -51,6 +42,12 @@
     background:rgba(10,24,38,.78);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;color:#e8eef4}
   .ctrl button{font:inherit;font-size:12.5px;font-weight:600;border:0;border-radius:6px;padding:6px 12px;background:#c47d1a;color:#fff;cursor:pointer;min-width:64px}
   .ctrl input[type=range]{flex:1;accent-color:#e0a84e;min-width:0}
+  .ctrl .trk{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+  .ctrl .trk input{width:100%}
+  .ctrl .estband{position:absolute;bottom:-5px;height:3px;border-radius:2px;background:#e0a84e;opacity:.9;pointer-events:none;display:none}
+  .ctrl .estlbl{position:absolute;bottom:-17px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:#e0a84e;white-space:nowrap;transform:translateX(-100%);pointer-events:none;display:none}
+  .hud .est{display:inline-block;margin-left:8px;padding:1px 6px;border-radius:4px;background:rgba(224,168,78,.18);border:1px solid rgba(224,168,78,.5);
+    font-size:10px;font-weight:600;letter-spacing:.04em;color:#f3c983;vertical-align:1px}
   .ctrl .ends{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#93a6b6;white-space:nowrap}
   @media(max-width:640px){.legend{display:none}.ctrl .ends{display:none}.hud .v{font-size:15px}}
   .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:#cfd9e2}
@@ -59,6 +56,7 @@
   footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}footer .sig img{height:26px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
   <nav class="pagenav"><div class="wrap">
@@ -68,9 +66,9 @@
     <a href="diorama.html" class="active">3D diorama</a>
   </div></nav>
 
-  <header><div class="wrap in">
-    <img src="logo-primary.svg" alt="Claudio Butassi — Energy & Data Analytics">
-    <span class="live"><span class="dot"></span>FracFocus + EIA · <b class="mono" id="live-n" style="color:var(--ink)">—</b> wells</span>
+  <header class="site-hd"><div class="wrap in">
+    <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+    <span class="live"><span class="dot"></span>EIA STEO · actual through <b id="live-u">—</b> · FracFocus snapshot · <b class="mono" id="live-n">—</b> wells</span>
   </div></header>
 
   <div class="wrap">
@@ -82,7 +80,7 @@
     <section class="stage" id="stage" aria-label="Interactive 3D diorama of the Permian Basin">
       <canvas id="gl"></canvas>
       <div class="hud" id="hud">
-        <div class="m" id="h-month">—</div>
+        <div class="m"><span id="h-month">—</span><span class="est" id="h-est" hidden title="Recent month flagged as an estimate: it can still be revised">ESTIMATE</span></div>
         <div><div class="l">Active rigs</div><div class="v" id="h-rigs">—</div></div>
         <div><div class="l">DUC wells</div><div class="v" id="h-duc">—</div></div>
         <div><div class="l">Crude, M bbl/d</div><div class="v" id="h-crude">—</div></div>
@@ -96,13 +94,13 @@
       <div class="ctrl">
         <button id="play" type="button">Play</button>
         <span class="ends" id="t0">—</span>
-        <input id="slider" type="range" min="0" max="0" value="0" aria-label="Month">
+        <span class="trk"><input id="slider" type="range" min="0" max="0" value="0" aria-label="Month"><span class="estband" id="estband"></span><span class="estlbl" id="estlbl">estimate</span></span>
         <span class="ends" id="t1">—</span>
       </div>
       <div class="fallback" id="fb">The 3D view needs WebGL and access to the Three.js library. Try another browser, or see the 2D <a href="wells.html" style="color:#e0a84e;margin-left:4px">wells map</a>.</div>
     </section>
 
-    <p class="note"><b>How to read it.</b> The terrain is <b>real</b>: the position and count of every fractured well come from the public FracFocus registry (snapshot built September 2026), binned to a grid. The derricks and tanks are <b>illustrative</b>: the EIA publishes rigs and DUCs per region and month, not per well, so their count is exact for each month but their placement on the map is only a visual convention (weighted toward dense cells). Well counts cover disclosed wells from 2010 to 2026 and are not production. Rig and DUC series: EIA Short-Term Energy Outlook, actual months only.</p>
+    <p class="note"><b>How to read it.</b> The terrain is <b>real</b>: the position and count of every fractured well come from the public FracFocus registry (snapshot built September 2026), binned to a grid. The derricks and tanks are <b>illustrative</b>: the EIA publishes rigs and DUCs per region and month, not per well, so their count follows the EIA figure for each month but their placement on the map is only a visual convention (weighted toward dense cells). Well counts cover disclosed wells from 2010 to 2026 and are not production. Rig and DUC series: EIA Short-Term Energy Outlook, actual months only (no forecast). The most recent months are flagged as <b>estimates</b> (orange mark on the timeline, label in the panel) and can still be revised.</p>
 
     <footer>
       <b>Sources:</b> FracFocus chemical-disclosure registry; U.S. Energy Information Administration (STEO, via API v2). Built with Python (ETL) and Three.js. Visits are measured with PostHog, without cookies or session recording.
@@ -127,6 +125,20 @@ const fmtMonth = p => new Date(p + 'T00:00:00Z').toLocaleDateString('en-US', { m
 const slider = $('slider');
 slider.max = months.length - 1; slider.value = months.length - 1;
 $('t0').textContent = fmtMonth(months[0].period); $('t1').textContent = fmtMonth(months[months.length - 1].period);
+if (P.updated) $('live-u').textContent = P.updated.slice(0, 7);
+
+// Estimate months: data_status from export_web.py, or meta.estimate_from as a fallback.
+const estFrom = (P.meta || {}).estimate_from || null;
+const isEst = m => m.data_status === 'estimate' || (m.data_status == null && estFrom != null && m.period >= estFrom);
+const firstEst = months.findIndex(isEst);
+if (firstEst >= 0 && months.length > 1) {
+  // Thumb travel is the track width minus the thumb; a small inset keeps the band aligned.
+  const pos = i => 'calc(' + (i / (months.length - 1)) + ' * (100% - 16px) + 8px)';
+  const band = $('estband'), lbl = $('estlbl');
+  band.style.left = 'min(' + pos(firstEst) + ', calc(100% - 14px))'; band.style.right = '8px'; band.style.display = 'block';
+  lbl.style.left = 'calc(100% - 8px)'; lbl.style.display = 'block';
+  band.title = 'Estimate months: ' + fmtMonth(months[firstEst].period) + ' to ' + fmtMonth(months[months.length - 1].period);
+}
 
 // ---- renderer ---------------------------------------------------------
 let renderer;
@@ -202,6 +214,8 @@ function place(mesh, list, count) {
 function setMonth(i) {
   const m = months[i];
   $('h-month').textContent = fmtMonth(m.period);
+  $('h-est').hidden = !isEst(m);
+  slider.setAttribute('aria-valuetext', fmtMonth(m.period) + (isEst(m) ? ', estimate' : ''));
   $('h-rigs').textContent = Math.round(m.active_rigs);
   $('h-duc').textContent = Math.round(m.ducs).toLocaleString('en-US');
   $('h-crude').textContent = m.crude_oil_prod != null ? m.crude_oil_prod.toFixed(2) : '—';
