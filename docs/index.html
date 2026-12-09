@@ -195,7 +195,7 @@
 
 <header><div class="wrap in">
   <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
-  <span class="live"><span class="dot"></span>EIA STEO · actual through <b id="updated">—</b> · refreshed <b id="gen">—</b> · data checks <b id="chk">—</b></span>
+  <span class="live"><span class="dot"></span>EIA STEO · actual through <b id="updated">—</b> · refreshed <b id="gen">—</b> · last check <b id="att">—</b> · data checks <b id="chk">—</b></span>
 </div></header>
 
 <div class="wrap">
@@ -387,6 +387,8 @@
   else set('gen','—');
   var chkTxt=meta.checks_status==='pass'?'✓ '+(meta.checks||[]).length+'/'+(meta.checks||[]).length+' passed':(meta.checks_status==='warn'?'warnings':(meta.checks_status?'failed':'—'));
   set('chk',chkTxt);
+  if(meta.last_attempt){var la=new Date(meta.last_attempt);set('att',la.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})+(meta.last_attempt_outcome&&meta.last_attempt_outcome!=='published'?' ('+meta.last_attempt_outcome.replace('_',' ')+')':''));}
+  else set('att','—');
 
   // ---------- 01 KPI cards ----------
   var peak={v:0,p:''};for(var pi=0;pi<=end;pi++){var rg=rows[pi].active_rigs;if(rg!=null&&rg>peak.v){peak={v:rg,p:rows[pi].period.slice(0,7)};}}
@@ -441,14 +443,22 @@
   function X(v){return v.map(function(r){return r.period;});}
   function C(v,k){return v.map(function(r){return r[k]==null?null:r[k];});}
   function Fn(v,f){return v.map(function(r){var x=f(idxByP[r.period]);return x==null||!isFinite(x)?null:x;});}
+  // Three kinds of month: actual (no band), estimate (light band, see methodology) and EIA forecast (shaded).
+  var estFrom=meta.estimate_from;
+  function estIn(vx){return estFrom&&upd&&vx.length&&vx[0]<=upd&&vx[vx.length-1]>=estFrom;}
   function shapes(vx){
-    if(!(state.fc&&upd&&vx.length&&vx[vx.length-1]>upd&&vx[0]<=upd))return [];
-    return [{type:'rect',xref:'x',yref:'paper',x0:upd,x1:vx[vx.length-1],y0:0,y1:1,fillcolor:'#8da4b5',opacity:0.09,line:{width:0}},
-      {type:'line',xref:'x',yref:'paper',x0:upd,x1:upd,y0:0,y1:1,line:{color:'#8da4b5',width:1,dash:'dot'}}];
+    var out=[];
+    if(estIn(vx)){var e0=estFrom<vx[0]?vx[0]:estFrom;
+      out.push({type:'rect',xref:'x',yref:'paper',x0:e0,x1:upd,y0:0,y1:1,fillcolor:'#f2a33a',opacity:0.06,line:{width:0}});}
+    if(!(state.fc&&upd&&vx.length&&vx[vx.length-1]>upd&&vx[0]<=upd))return out;
+    return out.concat([{type:'rect',xref:'x',yref:'paper',x0:upd,x1:vx[vx.length-1],y0:0,y1:1,fillcolor:'#8da4b5',opacity:0.09,line:{width:0}},
+      {type:'line',xref:'x',yref:'paper',x0:upd,x1:upd,y0:0,y1:1,line:{color:'#8da4b5',width:1,dash:'dot'}}]);
   }
   function anns(vx){
-    if(!(state.fc&&upd&&vx.length&&vx[vx.length-1]>upd&&vx[0]<=upd))return [];
-    return [{x:upd,y:1,xref:'x',yref:'paper',text:'EIA forecast →',showarrow:false,xanchor:'left',yanchor:'top',font:{size:10,color:'#8da4b5',family:'IBM Plex Mono,monospace'}}];
+    var out=[];
+    if(estIn(vx))out.push({x:upd,y:0,xref:'x',yref:'paper',text:'est.',showarrow:false,xanchor:'right',yanchor:'bottom',font:{size:9,color:'#c99a5b',family:'IBM Plex Mono,monospace'}});
+    if(!(state.fc&&upd&&vx.length&&vx[vx.length-1]>upd&&vx[0]<=upd))return out;
+    return out.concat([{x:upd,y:1,xref:'x',yref:'paper',text:'EIA forecast →',showarrow:false,xanchor:'left',yanchor:'top',font:{size:10,color:'#8da4b5',family:'IBM Plex Mono,monospace'}}]);
   }
   function lay(vx,yTitle,extra){
     return Object.assign({
@@ -555,9 +565,10 @@
   (function(){
     var src=document.getElementById('m-src'),L=[];
     L.push('<li><b>Source:</b> U.S. Energy Information Administration, <a href="https://www.eia.gov/outlooks/steo/">Short-Term Energy Outlook</a> (STEO), through the EIA API v2. Monthly, basin-level.</li>');
-    L.push('<li><b>Actual:</b> months through <b>'+(upd?upd.slice(0,7):'—')+'</b> (the last month with rig data). The most recent actual months are EIA estimates and can be revised.</li>');
+    L.push('<li><b>Actual:</b> months through <b>'+(upd?upd.slice(0,7):'—')+'</b> (the last month with rig data).</li>');
+    if(meta.estimate_from)L.push('<li><b>Estimate:</b> <b>'+meta.estimate_from.slice(0,7)+'</b> to <b>'+meta.estimate_to.slice(0,7)+'</b>, lightly shaded in the charts. '+esc(meta.estimate_convention||'')+' These months are the most likely to be revised.</li>');
     L.push('<li><b>Forecast:</b> '+(meta.forecast_from?'from <b>'+meta.forecast_from.slice(0,7)+'</b>, ':'')+'produced by the EIA, shaded in the charts and never mixed into the cards.</li>');
-    L.push('<li><b>Refresh:</b> automated weekly (Mondays) and recorded in the repository. '+(meta.generated_at?'Last run: '+new Date(meta.generated_at).toUTCString().replace(' GMT',' UTC')+'. ':'')+'If the EIA does not respond or a check fails, the last good data stay published.</li>');
+    L.push('<li><b>Refresh:</b> automated weekly (Mondays) and recorded in the repository. '+(meta.generated_at?'Last run: '+new Date(meta.generated_at).toUTCString().replace(' GMT',' UTC')+'. ':'')+'If the EIA does not respond or a check fails, the last good data stay published.'+(meta.last_attempt?' Last check: '+new Date(meta.last_attempt).toUTCString().replace(' GMT',' UTC')+' ('+esc((meta.last_attempt_outcome||'').replace('_',' '))+').':'')+' Every run, including failed ones, is logged in <code>data/processed/run_log.jsonl</code>; per-series lineage is in <code>_metadata.json</code>.</li>');
     src.innerHTML=L.join('');
     var ck=document.getElementById('m-checks'),cs=meta.checks||[];
     ck.innerHTML=cs.length?cs.map(function(c){return '<li><span class="s '+c.status+'">'+c.status.toUpperCase()+'</span><span>'+esc(c.name)+'<span class="d">'+esc(c.detail)+'</span></span></li>';}).join(''):'<li>No check report in this data file.</li>';

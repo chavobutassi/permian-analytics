@@ -1,0 +1,7 @@
+# Pipeline (etl.py → export_web.py → intelligence.py). Ranges keep CI on known major versions.
+requests>=2.31,<3
+pandas>=2.2,<4
+numpy>=1.26,<3
+pyarrow>=15,<25
+python-dotenv>=1.0,<2
+tqdm>=4.66,<5

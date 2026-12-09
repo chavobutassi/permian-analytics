@@ -1,0 +1,96 @@
+# Data engineering & data quality
+
+How data moves from the EIA API to the public dashboard, what is checked on the way, and what was found in the
+December 2026 audit.
+
+## Pipeline
+
+```
+EIA API v2 (STEO, 17 series)
+  └─ etl.py
+       extract     GET per series · retries on timeout / connection / 408 / 425 / 429 / 5xx only
+                   (exponential backoff + jitter, honours Retry-After) · 4xx fails fast
+                   cache data/raw/<id>.json (20 h TTL, key-free, written only after validation)
+       validate    response schema: response.data list · YYYY-MM periods · numeric values ·
+                   only the requested seriesId · exact duplicates dropped, conflicting ones fatal ·
+                   no truncated pages (total > rows) · one declared unit per series
+       transform   period → month start · completion_ratio · net_oil_change · data_status
+       checks      quality.controles() — 14 checks, any "fail" blocks publication
+       load        atomic writes: permian.csv / permian.parquet / _metadata.json
+       record      run_log.jsonl + last_update.json (also when nothing is published)
+  └─ export_web.py → docs/data.js (rows + status + checks + last update)
+       └─ intelligence.py → docs/intelligence.js
+  └─ GitHub Actions commits → GitHub Pages serves docs/ → workflow verifies the served data.js
+```
+
+## Actual, estimate, forecast
+
+| `data_status` | Definition | Source of the rule |
+|---|---|---|
+| `forecast` | months after the last month with `active_rigs` | EIA does not forecast activity series; production and WTI beyond that month are STEO forecasts |
+| `estimate` | the 3 most recent actual months (`quality.MESES_ESTIMADOS`) | a conservative convention, **not an EIA label**: the API does not mark estimates, and survey-based monthly reports (EIA-914 / PSM) lag about two months |
+| `actual` | earlier months | EIA history; still revisable |
+
+DUC counts are derived by the EIA from rig, drilling and completion estimates in every month.
+
+## Quality checks (`quality.py`)
+
+| Check | Fails when | Warns when |
+|---|---|---|
+| One record per month | a period repeats | |
+| Continuous monthly calendar | a month is missing | |
+| Key series present | a key column is absent | |
+| No gaps in the actual series | a key series has nulls up to the last actual month | |
+| Plausible values and units | a value leaves its loose range (unit/column-shift guard) | |
+| Permian share of U.S. crude | share outside 20–80% | |
+| Net = new wells + base change | identity error ≥ 0.01 k bbl/d | |
+| Data freshness | | last actual month older than 75 days |
+| Forecast kept separate | | no forecast months |
+| Board schema and types | unparseable periods, non-numeric columns, unknown `data_status` | unexpected columns |
+| Temporal consistency | last actual month not yet complete; activity series with values after the boundary; crude missing in actual months | |
+| Extreme monthly jumps | | robust z ≥ 6 in the last 3 actual months (8 series) |
+| Source units unchanged | an EIA-declared unit differs from `data/reference/eia_units.json` | |
+| Revisions vs. previous version | published months disappear, the last actual month goes back, or a level series is revised ≥ 30% | revisions ≥ 5% |
+
+Results are stored in `_metadata.json` and published in `docs/data.js` (`meta.checks`, with
+`checks_source: "etl"` when they were computed against the previous version and the EIA units).
+
+## Exit codes and alerts
+
+| Situation | Data | Run |
+|---|---|---|
+| Published | new version | green |
+| EIA unreachable, data < 10 days old | previous kept | green, recorded as `kept_previous` |
+| EIA unreachable, data ≥ 10 days old | previous kept | red |
+| 4xx other than 408/425/429 (bad key, bad request) | previous kept | red at once |
+| Response schema invalid | previous kept | red |
+| Any quality check fails | previous kept | red |
+| Pages does not serve the new `data.js` within 10 min | published | red |
+
+## Traceability
+
+- `_metadata.json` — run id, code version (commit), data fingerprint, per-series lineage (EIA series,
+  description, unit expected/reported, rows, period range, api/cache, attempts, duplicates dropped,
+  non-numeric values, payload SHA-256), transformation steps with row counts, column profile, checks.
+- `run_log.jsonl` — one line per run (last 500), including failures and their reason.
+- `last_update.json` — last attempt vs. last successful publication.
+- `logs/etl.log` — detailed log, uploaded as a workflow artifact (30 days), not versioned.
+- The same fingerprint (`intelligence.fingerprint`) ties `_metadata.json`, `data.js` and `intelligence.js`.
+
+## Audit findings (December 2026)
+
+| Area | Finding | Action |
+|---|---|---|
+| Credentials | The key was never committed; GitHub masked it as `***` in Actions logs, but the ETL logged the full request URL (key included) and EIA responses echo request parameters into the local cache | Key redacted from all messages, `urllib3` logs silenced, cached payloads stripped of request parameters; tests assert the key appears in no output file |
+| Retries | Retried every error, including 4xx that cannot recover; fixed 10/20/30 s waits | Retries only transient errors, exponential backoff with jitter, `Retry-After`; 4xx fails fast and red |
+| Run history | 3 red runs since August 2026 (Aug 10, Aug 31, Oct 19; the October one a 504 before retries existed); failed attempts left no trace in the repo | Every run recorded in `run_log.jsonl` / `last_update.json`; dashboard shows "last check" |
+| Cache | Never expired locally (only CI deleted it) | 20-hour TTL, `ETL_FORCE_REFRESH` |
+| Schema | API responses were not validated; duplicates in a series would have multiplied rows in the merge | `validar_payload()` |
+| Units | Units documented by hand only | EIA-declared units recorded and pinned |
+| Revisions | Revisions and lost history went unnoticed | `revisiones` check |
+| Writes | CSV/metadata written in place | atomic writes; parquet read back and compared |
+| Dependencies | Unpinned inline `pip install` | `requirements.txt` / `requirements-dev.txt` with major-version ranges, pip cache |
+| Workflow | No tests, no concurrency guard, single push attempt, no deployment check | tests gate, concurrency group, 30-min timeout, push retries with rebase, job summary, log artifact, Pages verification |
+| Dashboard scripts | No syntax check; a stray parenthesis in `docs/intel.js` blanked the Energy Intelligence block | `tests/test_web.py` parses every script with Node |
+| Historical files | `charts/01_produccion.png`, `02_actividad.png`, `03_ducs.png` are not produced by any script; all `charts/*.png` date from 2026-08-08 and are not refreshed by CI. `series_permian.txt` is UTF-16. `permian.parquet` is rewritten only by the ETL | Kept as is (not used by the dashboard); listed here for a later clean-up |
+| GitHub Pages | Served from `main` / `docs`. Since August: 41 successful deployments, 3 cancelled (superseded by a newer push) and 1 failure: the 2026-10-05 data commit (`40ca539`) was never deployed, and nothing alerted; the site kept the previous data until the next push a week later | The workflow now checks that Pages serves the committed `data.js` and turns red if not |
