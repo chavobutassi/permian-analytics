@@ -30,7 +30,13 @@ Planned as 1.0.0, the first archived release. Content as of December 2026:
   Eagle Ford, Haynesville and Appalachia on the same EIA STEO regional series, units and
   months; comparative indicators, rankings, an availability matrix, per-basin methodology
   and EIA series IDs, 9 input checks; dataset `us-shale-basins-monthly`.
-- Open data: four datasets in CSV and JSON with stable URLs, a data dictionary,
+- Environmental intelligence (`environment.py`, `environment.html`): TexNet earthquakes by
+  magnitude and sub-basin with Texas injection/disposal well locations as context (no
+  attribution), World Bank GFMR satellite flaring estimates, EPA GHGRP Subpart W methane,
+  CO2 and N2O kept in separate units, maps, comparisons and documented alerts; EIA Permian
+  outline as reference area; per-source fallback; datasets `permian-seismicity-monthly`,
+  `permian-gas-flaring-annual`, `ghgrp-methane-basins-annual`, `permian-methane-sources-annual`.
+- Open data: eight datasets in CSV and JSON with stable URLs, a data dictionary,
   a catalog with fingerprints and SHA-256 checksums, Schema.org Dataset metadata,
   sitemap (`open_data.py`).
 - Weekly Energy Report (`weekly_report.py`, `report_images.py`): HTML/JSON report with

@@ -325,6 +325,278 @@
      "sha256": "10c8fae2df013d9bf8a7a62c064eaaa40cb12b1b60808aa9bb64ffc5a453ff3e"
     }
    }
+  },
+  {
+   "id": "permian-seismicity-monthly",
+   "title": "Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
+   "description": "Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class (2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: the event catalog stays with TexNet.",
+   "version": "45d2effbbd3996e9",
+   "updated": "2026-12-13",
+   "temporal": "2017-01/2026-12",
+   "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas",
+   "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
+   "methodology": "Yearly CSV files from the TexNet catalog API (ML ≥ 1.5), de-duplicated by event ID, assigned to the outline and sub-basins by point-in-polygon on the published epicentre. Details: environment.html and METHODOLOGY.md.",
+   "limitations": [
+    "Area: the EIA Permian Basin outline and sub-basins (2017), not the EIA STEO Permian region (counties) used in the production datasets.",
+    "TexNet's coverage of the New Mexico part of the basin is partial; New Mexico counts are incomplete.",
+    "The magnitude of completeness fell as stations were added; compare ML ≥ 3.0 across years.",
+    "Recent events can be automatic or preliminary and change after review.",
+    "Counts say nothing about cause; no event is attributed to an operation."
+   ],
+   "sources": [
+    {
+     "name": "TexNet Seismic Monitoring Program, Bureau of Economic Geology, The University of Texas at Austin — TexNet Earthquake Catalog",
+     "url": "https://catalog.texnet.beg.utexas.edu/",
+     "terms": "No licence stated. Catalog disclaimer: the Bureau of Economic Geology does not warrant the data and reserves the publication rights; data used in other data sets or maps for distribution or publication must reference the source. This project publishes only derived counts and maps, with the citation; the event list itself is not redistributed."
+    },
+    {
+     "name": "U.S. Energy Information Administration — Permian Basin boundary, structure and tectonic features (December 2017)",
+     "url": "https://www.eia.gov/maps/oil-naturalgas.php",
+     "terms": "Public domain (U.S. Government work)"
+    }
+   ],
+   "keywords": [
+    "Permian Basin",
+    "induced seismicity",
+    "earthquakes",
+    "TexNet",
+    "Delaware Basin",
+    "Midland Basin",
+    "Texas"
+   ],
+   "rows": 120,
+   "columns": [
+    "period",
+    "status",
+    "events_ml2",
+    "events_ml3",
+    "events_ml4",
+    "max_ml",
+    "ml2_cbp",
+    "ml2_delaware",
+    "ml2_midland",
+    "ml2_ozona",
+    "ml2_val_verde",
+    "ml2_outside",
+    "unreviewed_pct"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-permian-seismicity-monthly",
+   "page": "https://chavobutassi.github.io/permian-analytics/environment.html",
+   "files": {
+    "csv": {
+     "path": "data/permian-seismicity-monthly.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.csv",
+     "bytes": 7945,
+     "sha256": "6fefbe6c968a626cac07d6e0132075d45a26b57368f4eb8f40affc146cfe5dd3"
+    },
+    "json": {
+     "path": "data/permian-seismicity-monthly.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.json",
+     "bytes": 30483,
+     "sha256": "cf73c5a04b50663cd8466790e8bb404ededfeb7d1a51eda405dc2ad8af003e7f"
+    }
+   }
+  },
+  {
+   "id": "permian-gas-flaring-annual",
+   "title": "Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)",
+   "description": "Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and indicative ratios to EIA oil and gas production.",
+   "version": "feb72737487657c4",
+   "updated": "2026-12-13",
+   "temporal": "2012/2025",
+   "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico",
+   "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
+   "methodology": "Flare locations of the World Bank file assigned to the outline by point-in-polygon and summed by year. Details: environment.html and METHODOLOGY.md.",
+   "limitations": [
+    "Area: the EIA Permian Basin outline and sub-basins (2017), not the EIA STEO Permian region (counties) used in the production datasets.",
+    "VIIRS estimates can miss small or intermittent flares and are revised when the source updates its method.",
+    "Annual only: the monthly VIIRS Nightfire product requires a data-use licence and is not used.",
+    "Licence of the source: CC BY 4.0 per the World Bank Data Catalog; attribute NOAA, the Payne Institute and the World Bank/GFMR."
+   ],
+   "sources": [
+    {
+     "name": "World Bank Global Flaring and Methane Reduction Partnership (GFMR, formerly GGFR) — Flare volume estimates by individual flare location, 2012–2025",
+     "url": "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data",
+     "terms": "CC BY 4.0 (https://datacatalog.worldbank.org/search/dataset/0037743) Attribution: Flare gas volumes — NOAA, the Payne Institute at the Colorado School of Mines, World Bank/GFMR."
+    },
+    {
+     "name": "U.S. Energy Information Administration — Permian Basin boundary, structure and tectonic features (December 2017)",
+     "url": "https://www.eia.gov/maps/oil-naturalgas.php",
+     "terms": "Public domain (U.S. Government work)"
+    },
+    {
+     "name": "U.S. Energy Information Administration, Short-Term Energy Outlook — Permian region (this project's ETL, permian-monthly)",
+     "url": "https://www.eia.gov/outlooks/steo/",
+     "terms": "Public domain (U.S. Government work)"
+    }
+   ],
+   "keywords": [
+    "Permian Basin",
+    "gas flaring",
+    "VIIRS",
+    "World Bank",
+    "GFMR",
+    "GGFR",
+    "natural gas",
+    "satellite"
+   ],
+   "rows": 14,
+   "columns": [
+    "year",
+    "volume_mcm",
+    "active_sites",
+    "oil_field_share_pct",
+    "us_volume_mcm",
+    "share_us_pct",
+    "oil_mbd",
+    "gas_bcfd",
+    "intensity_m3_per_bbl",
+    "flared_pct_of_marketed_gas",
+    "production_status",
+    "volume_mcm_delaware",
+    "volume_mcm_midland",
+    "volume_mcm_cbp",
+    "volume_mcm_val_verde",
+    "volume_mcm_ozona",
+    "volume_mcm_outside"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-permian-gas-flaring-annual",
+   "page": "https://chavobutassi.github.io/permian-analytics/environment.html",
+   "files": {
+    "csv": {
+     "path": "data/permian-gas-flaring-annual.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.csv",
+     "bytes": 1801,
+     "sha256": "1c3f3522dae6cc24535e5be4d4aa40d3106e39a131f3c423ccb470235f5b4719"
+    },
+    "json": {
+     "path": "data/permian-gas-flaring-annual.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.json",
+     "bytes": 8249,
+     "sha256": "aa939a66180083ca9f9b04838d2827be4f62575331eb64751b09f31f5a574702"
+    }
+   }
+  },
+  {
+   "id": "ghgrp-methane-basins-annual",
+   "title": "Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
+   "description": "Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent.",
+   "version": "d15e0fc865af5451",
+   "updated": "2026-12-13",
+   "temporal": "2015/2023",
+   "spatial": "United States, onshore production basins (AAPG provinces)",
+   "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
+   "methodology": "Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, onshore production segment, summed by year and basin. Details: METHODOLOGY.md.",
+   "limitations": [
+    "Only facilities above 25,000 t CO2e per year report; smaller operators are missing.",
+    "Only the onshore production segment carries a basin; gathering and boosting, processing and transmission are excluded.",
+    "Values are calculated by operators with EPA methods (mostly emission factors), not measured.",
+    "Years before 2015 have no basin and are left out."
+   ],
+   "sources": [
+    {
+     "name": "U.S. Environmental Protection Agency, Greenhouse Gas Reporting Program (GHGRP), Subpart W — Petroleum and Natural Gas Systems, through Envirofacts",
+     "url": "https://www.epa.gov/ghgreporting",
+     "terms": "Public domain (U.S. Government work)"
+    }
+   ],
+   "keywords": [
+    "methane",
+    "greenhouse gas",
+    "EPA",
+    "GHGRP",
+    "Subpart W",
+    "Permian Basin",
+    "oil and gas",
+    "emissions"
+   ],
+   "rows": 344,
+   "columns": [
+    "year",
+    "basin_code",
+    "basin",
+    "facilities",
+    "ch4_t",
+    "co2_t",
+    "n2o_t",
+    "ch4_share_us_pct",
+    "ch4_rank"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-ghgrp-methane-basins-annual",
+   "page": "https://chavobutassi.github.io/permian-analytics/environment.html",
+   "files": {
+    "csv": {
+     "path": "data/ghgrp-methane-basins-annual.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.csv",
+     "bytes": 20611,
+     "sha256": "60943dd70cc13a5e22678ceb495f143207c10e4842372bb62e3f26054acfa682"
+    },
+    "json": {
+     "path": "data/ghgrp-methane-basins-annual.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.json",
+     "bytes": 56767,
+     "sha256": "adf17f513014a276d03b572cff89596b7cc58df1f5289f1000c7c2f566933679"
+    }
+   }
+  },
+  {
+   "id": "permian-methane-sources-annual",
+   "title": "Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
+   "description": "Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source (pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out.",
+   "version": "d15e0fc865af5451",
+   "updated": "2026-12-13",
+   "temporal": "2015/2023",
+   "spatial": "Permian Basin (AAPG province 430), Texas and New Mexico",
+   "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
+   "methodology": "Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, basin 430, summed by year and 40 CFR 98.236 paragraph; the sources add up to the basin total in ghgrp-methane-basins-annual.",
+   "limitations": [
+    "Source labels changed over the years; they are grouped by regulatory paragraph, so a few labels cover renamed categories.",
+    "Values are calculated by operators with EPA methods (mostly emission factors), not measured.",
+    "Only facilities above 25,000 t CO2e per year report."
+   ],
+   "sources": [
+    {
+     "name": "U.S. Environmental Protection Agency, Greenhouse Gas Reporting Program (GHGRP), Subpart W — Petroleum and Natural Gas Systems, through Envirofacts",
+     "url": "https://www.epa.gov/ghgreporting",
+     "terms": "Public domain (U.S. Government work)"
+    }
+   ],
+   "keywords": [
+    "methane",
+    "Permian Basin",
+    "EPA",
+    "GHGRP",
+    "Subpart W",
+    "pneumatic devices",
+    "flaring",
+    "venting"
+   ],
+   "rows": 142,
+   "columns": [
+    "year",
+    "source",
+    "cfr_paragraph",
+    "facilities",
+    "ch4_t",
+    "co2_t",
+    "n2o_t"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-permian-methane-sources-annual",
+   "page": "https://chavobutassi.github.io/permian-analytics/environment.html",
+   "files": {
+    "csv": {
+     "path": "data/permian-methane-sources-annual.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.csv",
+     "bytes": 9531,
+     "sha256": "13ffce97f230db9f7b52b9d852ef4c19744dcc1684749096bcd4c02a3c960df6"
+    },
+    "json": {
+     "path": "data/permian-methane-sources-annual.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json",
+     "bytes": 21602,
+     "sha256": "70780a594caa7ff57e7b801013847fb6a715c4e6a48f3682d06967850a5719a4"
+    }
+   }
   }
  ],
  "dictionary_files": {

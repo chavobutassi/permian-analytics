@@ -65,5 +65,5 @@ def test_pages_share_identity(page):
     nav = re.search(r'<nav class="pagenav">(.*?)</nav>', html, re.S)
     assert nav, "missing page navigation"
     links = re.findall(r'href="([^"]+)"', nav.group(1))
-    assert links == ["index.html", "briefing.html", "wells.html", "diorama.html", "compare.html", "basins.html", "open-data.html", "report.html"]
+    assert links == ["index.html", "briefing.html", "wells.html", "diorama.html", "compare.html", "basins.html", "environment.html", "open-data.html", "report.html"]
     assert len(re.findall(r'class="active"', nav.group(1))) == 1

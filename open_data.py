@@ -52,7 +52,7 @@ DOCS = Path("docs")
 DATA_DIR = DOCS / "data"
 PAGE = DOCS / "open-data.html"
 SUMMARY_PAGES = ["index.html", "briefing.html", "compare.html"]
-SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "basins.html", "open-data.html", "wells.html", "diorama.html"]
+SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "basins.html", "environment.html", "open-data.html", "wells.html", "diorama.html"]
 REPORT_PAGES = ["report.html", "reports/index.html"]  # added to the sitemap when weekly_report.py has published
 
 SRC_EIA = {"name": "U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)",
@@ -419,6 +419,180 @@ def dataset_basins(bas: dict) -> tuple[pd.DataFrame, dict, list]:
     return df, info, vars_
 
 
+FREQ_ENV = ("Rebuilt by the weekly pipeline (Mondays). The source itself is updated {}.")
+SUB_LABELS = {"cbp": "Central Basin Platform", "delaware": "Delaware Basin", "midland": "Midland Basin",
+              "ozona": "Ozona Arch", "val_verde": "Val Verde Basin", "outside": "inside the Permian outline but outside the five EIA sub-basins"}
+
+
+def _env_src(env: dict, sid: str) -> dict:
+    s = next(x for x in env["sources"] if x["id"] == sid)
+    terms = s.get("license") or "No licence stated"
+    if s.get("license_url"):
+        terms += f" ({s['license_url']})"
+    if s.get("terms"):
+        terms += ". " + s["terms"]
+    if s.get("attribution"):
+        terms += " Attribution: " + s["attribution"] + "."
+    return {"name": s["name"], "url": s["url"], "terms": terms}
+
+
+def _env_info(env: dict, comp: str, **kw) -> dict:
+    return {"updated": _date(env.get("generated_at")), "version": (env.get("fingerprints") or {}).get(comp),
+            "page": "environment.html", **kw}
+
+
+ENV_LIMIT_AREA = "Area: the EIA Permian Basin outline and sub-basins (2017), not the EIA STEO Permian region (counties) used in the production datasets."
+
+
+def dataset_env_seismicity(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    """permian-seismicity-monthly: earthquake counts only; the TexNet event list is not redistributed."""
+    df = pd.read_csv(PROC / "env_seismicity_monthly.csv", dtype={"period": str, "status": str})
+    df = _round(df, [c for c in df.columns if c not in ("period", "status")])
+    src = "TexNet Earthquake Catalog (BEG, UT Austin); counts computed by this project (environment.py)"
+    vars_ = [_var("period", "Month, YYYY-MM (origin date of the earthquake, UTC).", "month", src, kind="key"),
+             _var("status", "complete, or partial for the month in progress.", "category", src, kind="derived")]
+    for c, m in (("events_ml2", "2.0"), ("events_ml3", "3.0"), ("events_ml4", "4.0")):
+        vars_.append(_var(c, f"Earthquakes with local magnitude (ML) ≥ {m} located inside the EIA Permian outline.", "events", src,
+                          "Detection improved as TexNet added stations from 2017; small events are undercounted in early years." if m == "2.0" else "",
+                          kind="derived"))
+    vars_.append(_var("max_ml", "Largest local magnitude in the month inside the outline.", "ML", src, kind="derived"))
+    for c in [c for c in df.columns if c.startswith("ml2_")]:
+        k = c[4:]
+        vars_.append(_var(c, f"Earthquakes with ML ≥ 2.0 in {SUB_LABELS.get(k, k)}.", "events", src, kind="derived"))
+    vars_.append(_var("unreviewed_pct", "Share of the month's ML ≥ 2.0 events whose TexNet evaluation status is not 'final' (automatic or preliminary).",
+                      "%", src, kind="derived"))
+    sb = env.get("seismicity") or {}
+    info = _env_info(env, "seismicity",
+        id="permian-seismicity-monthly",
+        title="Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
+        description=("Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class "
+                     "(2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: "
+                     "the event catalog stays with TexNet."),
+        keywords=["Permian Basin", "induced seismicity", "earthquakes", "TexNet", "Delaware Basin", "Midland Basin", "Texas"],
+        sources=[_env_src(env, "texnet"), _env_src(env, "eia_boundary")],
+        spatial="Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas",
+        temporal=f"{df['period'].min()}/{df['period'].max()}",
+        frequency=FREQ_ENV.format("continuously (new events daily; analysts review automatic solutions)"),
+        methodology=("Yearly CSV files from the TexNet catalog API (ML ≥ 1.5), de-duplicated by event ID, assigned to the outline and "
+                     "sub-basins by point-in-polygon on the published epicentre. Details: environment.html and METHODOLOGY.md."),
+        limitations=[ENV_LIMIT_AREA,
+                     "TexNet's coverage of the New Mexico part of the basin is partial; New Mexico counts are incomplete.",
+                     "The magnitude of completeness fell as stations were added; compare ML ≥ 3.0 across years.",
+                     "Recent events can be automatic or preliminary and change after review.",
+                     "Counts say nothing about cause; no event is attributed to an operation."],
+        latest=sb.get("as_of"))
+    return df, info, vars_
+
+
+def dataset_env_flaring(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "env_flaring_annual.csv", dtype={"production_status": str})
+    df = _round(df, [c for c in df.columns if c not in ("year", "active_sites", "production_status")])
+    src = "World Bank GFMR flare volume estimates (NOAA, Payne Institute, VIIRS); sums by this project (environment.py)"
+    eia = "EIA STEO Permian region (permian-monthly), annual average of the 12 months"
+    vars_ = [_var("year", "Calendar year.", "year", src, kind="key"),
+             _var("volume_mcm", "Estimated flared gas at flare locations inside the EIA Permian outline.", "million cubic metres", src,
+                  "Satellite estimate, not a reported volume.", kind="derived"),
+             _var("active_sites", "Flare locations inside the outline with a volume above zero that year.", "locations", src,
+                  "A location can group several nearby flares.", kind="derived"),
+             _var("oil_field_share_pct", "Share of volume_mcm at locations the source classifies as oil fields.", "%", src, kind="derived"),
+             _var("us_volume_mcm", "Estimated flared gas at all U.S. flare locations in the same file.", "million cubic metres", src, kind="derived"),
+             _var("share_us_pct", "volume_mcm ÷ us_volume_mcm.", "%", src, kind="derived"),
+             _var("oil_mbd", "Permian crude oil production, annual average.", "million barrels per day", eia, "Empty before 2014 and for incomplete years."),
+             _var("gas_bcfd", "Permian marketed natural gas production, annual average.", "billion cubic feet per day", eia, "Empty before 2014 and for incomplete years."),
+             _var("intensity_m3_per_bbl", "volume_mcm × 10^6 ÷ (oil_mbd × 10^6 × days in the year): cubic metres flared per barrel of oil.",
+                  "cubic metres per barrel", "Computed by this project", "Indicative: the flare area and the production region are defined differently.", kind="derived"),
+             _var("flared_pct_of_marketed_gas", "Flared gas (converted at 35.3147 cubic feet per cubic metre, per day) ÷ gas_bcfd.", "%",
+                  "Computed by this project", "Indicative: the flare area and the production region are defined differently.", kind="derived"),
+             _var("production_status", "actual, or estimate when the year includes months this project flags as estimates.", "category",
+                  "Computed by this project", kind="derived")]
+    for c in [c for c in df.columns if c.startswith("volume_mcm_")]:
+        k = c[len("volume_mcm_"):]
+        vars_.append(_var(c, f"Estimated flared gas in {SUB_LABELS.get(k, k)}.", "million cubic metres", src, kind="derived"))
+    fb = env.get("flaring") or {}
+    info = _env_info(env, "flaring",
+        id="permian-gas-flaring-annual",
+        title="Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)",
+        description=("Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), "
+                     "summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and "
+                     "indicative ratios to EIA oil and gas production."),
+        keywords=["Permian Basin", "gas flaring", "VIIRS", "World Bank", "GFMR", "GGFR", "natural gas", "satellite"],
+        sources=[_env_src(env, "ggfr"), _env_src(env, "eia_boundary"), _env_src(env, "eia_steo")],
+        spatial="Permian Basin outline (EIA, 2017), Texas and New Mexico",
+        temporal=f"{int(df['year'].min())}/{int(df['year'].max())}",
+        frequency=FREQ_ENV.format("once a year by the World Bank; a new file needs a new address in environment_config.json"),
+        methodology=("Flare locations of the World Bank file assigned to the outline by point-in-polygon and summed by year. "
+                     "Details: environment.html and METHODOLOGY.md."),
+        limitations=[ENV_LIMIT_AREA,
+                     "VIIRS estimates can miss small or intermittent flares and are revised when the source updates its method.",
+                     "Annual only: the monthly VIIRS Nightfire product requires a data-use licence and is not used.",
+                     "Licence of the source: CC BY 4.0 per the World Bank Data Catalog; attribute NOAA, the Payne Institute and the World Bank/GFMR."],
+        latest=str(fb.get("latest_year")))
+    return df, info, vars_
+
+
+def dataset_env_methane_basins(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "env_methane_basins.csv", dtype={"basin_code": str, "basin": str})
+    df = _round(df, ["ch4_t", "co2_t", "n2o_t", "ch4_share_us_pct"])
+    src = "EPA GHGRP Subpart W, onshore petroleum and natural gas production (Envirofacts); sums by this project (environment.py)"
+    vars_ = [_var("year", "Reporting year.", "year", src, kind="key"),
+             _var("basin_code", "AAPG geologic province code reported by the facility (430 = Permian Basin).", "code", src, kind="key"),
+             _var("basin", "Basin name (the most frequent spelling in the latest year it appears).", "text", src),
+             _var("facilities", "Facilities reporting (one operator's wells in one basin).", "facilities", src, kind="derived"),
+             _var("ch4_t", "Reported methane emissions.", "metric tons of CH4", src, "Mostly calculated with emission factors; not measured.", kind="derived"),
+             _var("co2_t", "Reported carbon dioxide emissions.", "metric tons of CO2", src, kind="derived"),
+             _var("n2o_t", "Reported nitrous oxide emissions.", "metric tons of N2O", src, kind="derived"),
+             _var("ch4_share_us_pct", "ch4_t ÷ all basins' CH4 in the onshore production segment that year.", "%", src, kind="derived"),
+             _var("ch4_rank", "Rank of the basin by ch4_t that year (1 = largest).", "rank", src, kind="derived")]
+    mb = env.get("methane") or {}
+    info = _env_info(env, "methane",
+        id="ghgrp-methane-basins-annual",
+        title="Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
+        description=("Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas "
+                     "production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent."),
+        keywords=["methane", "greenhouse gas", "EPA", "GHGRP", "Subpart W", "Permian Basin", "oil and gas", "emissions"],
+        sources=[_env_src(env, "epa_w")],
+        spatial="United States, onshore production basins (AAPG provinces)",
+        temporal=f"{int(df['year'].min())}/{int(df['year'].max())}",
+        frequency=FREQ_ENV.format("once a year by the EPA, about ten months after the reporting year ends"),
+        methodology="Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, onshore production segment, summed by year and basin. Details: METHODOLOGY.md.",
+        limitations=["Only facilities above 25,000 t CO2e per year report; smaller operators are missing.",
+                     "Only the onshore production segment carries a basin; gathering and boosting, processing and transmission are excluded.",
+                     "Values are calculated by operators with EPA methods (mostly emission factors), not measured.",
+                     "Years before 2015 have no basin and are left out."],
+        latest=str(mb.get("latest_year")))
+    return df, info, vars_
+
+
+def dataset_env_methane_sources(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "env_methane_sources.csv", dtype={"source": str, "cfr_paragraph": str})
+    df = _round(df, ["ch4_t", "co2_t", "n2o_t"])
+    src = "EPA GHGRP Subpart W, onshore production, basin 430 (Envirofacts); sums by this project (environment.py)"
+    vars_ = [_var("year", "Reporting year.", "year", src, kind="key"),
+             _var("source", "Emission source, labelled by this project from the 40 CFR 98.236 paragraph.", "category", src, kind="key"),
+             _var("cfr_paragraph", "Paragraph of 40 CFR 98.236 under which the source is reported.", "code", src, kind="key"),
+             _var("facilities", "Permian facilities reporting the source.", "facilities", src, kind="derived"),
+             _var("ch4_t", "Reported methane emissions.", "metric tons of CH4", src, kind="derived"),
+             _var("co2_t", "Reported carbon dioxide emissions.", "metric tons of CO2", src, kind="derived"),
+             _var("n2o_t", "Reported nitrous oxide emissions.", "metric tons of N2O", src, kind="derived")]
+    mb = env.get("methane") or {}
+    info = _env_info(env, "methane",
+        id="permian-methane-sources-annual",
+        title="Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
+        description=("Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source "
+                     "(pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out."),
+        keywords=["methane", "Permian Basin", "EPA", "GHGRP", "Subpart W", "pneumatic devices", "flaring", "venting"],
+        sources=[_env_src(env, "epa_w")],
+        spatial="Permian Basin (AAPG province 430), Texas and New Mexico",
+        temporal=f"{int(df['year'].min())}/{int(df['year'].max())}",
+        frequency=FREQ_ENV.format("once a year by the EPA, about ten months after the reporting year ends"),
+        methodology="Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, basin 430, summed by year and 40 CFR 98.236 paragraph; the sources add up to the basin total in ghgrp-methane-basins-annual.",
+        limitations=["Source labels changed over the years; they are grouped by regulatory paragraph, so a few labels cover renamed categories.",
+                     "Values are calculated by operators with EPA methods (mostly emission factors), not measured.",
+                     "Only facilities above 25,000 t CO2e per year report."],
+        latest=str(mb.get("latest_year")))
+    return df, info, vars_
+
+
 # ───────────────────────────── page, JSON-LD, sitemap ─────────────────────────────
 
 def _jsonld(datasets: list[dict]) -> dict:
@@ -450,7 +624,7 @@ def _jsonld(datasets: list[dict]) -> dict:
         items.append(item)
     return {"@context": "https://schema.org", "@type": "DataCatalog",
             "name": "Permian Analytics open data", "url": BASE_URL + "open-data.html",
-            "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison and five U.S. shale basins, rebuilt by an automated pipeline from official sources.",
+            "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison, five U.S. shale basins and environmental indicators (earthquakes, gas flaring, methane), rebuilt by an automated pipeline from official sources.",
             "creator": AUTHOR, "publisher": AUTHOR, "dataset": items}
 
 
@@ -462,12 +636,13 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     e = html.escape
     nav = "".join(f'    <a href="{h}"{" class=\"active\"" if h == "open-data.html" else ""}>{t}</a>\n'
                   for h, t in [("index.html", "Dashboard"), ("briefing.html", "Briefing"), ("wells.html", "Wells map"),
-                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"),
+                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"), ("environment.html", "Environment"),
                                ("open-data.html", "Open data"), ("report.html", "Weekly report")])
     cards, dicts = [], []
     for d in datasets:
         i, f = d["info"], d["files"]
         srcs = "; ".join(f'<a href="{e(s["url"])}">{e(s["name"])}</a>' for s in i["sources"])
+        terms = " ".join(f"{e(s['name'].split(' — ')[0].split(',')[0])}: {e(s['terms'])}" for s in i["sources"] if s.get("terms"))
         lim = "".join(f"<li>{e(x)}</li>" for x in i["limitations"])
         cards.append(f"""
     <article class="ds" id="{i['id']}">
@@ -486,6 +661,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
         <div><dt>Version</dt><dd class="mono">{e(i['version'] or '—')}</dd></div>
       </dl>
       <p><b>Source:</b> {srcs}.</p>
+      {f'<p><b>Terms of the sources:</b> {terms}</p>' if terms else ''}
       <p><b>Update frequency:</b> {e(i['frequency'])}</p>
       <p><b>Methodology:</b> {e(i['methodology'])}</p>
       <details><summary>Limitations</summary><ul>{lim}</ul></details>
@@ -522,7 +698,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
 <meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
-<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins, rebuilt automatically from official sources.">
+<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison, five U.S. shale basins and Permian earthquakes, gas flaring and methane, rebuilt automatically from official sources.">
 <meta property="og:url" content="{BASE_URL}open-data.html">
 <meta property="og:image" content="{BASE_URL}og.png{og_v}">
 <meta property="og:image:width" content="1200">
@@ -555,9 +731,9 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
   .sec-d{{color:var(--muted);margin:0 0 14px;max-width:90ch}}
   .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}
   @media(max-width:1100px){{.grid{{grid-template-columns:1fr}}}}
-  .ds{{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft)}}
+  .ds{{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft);min-width:0}}
   .ds h3{{font-family:Archivo,sans-serif;font-size:16px;color:#fff;margin:0 0 8px;line-height:1.3}}
-  .ds p{{margin:0 0 8px;font-size:13px}}
+  .ds p{{margin:0 0 8px;font-size:13px;overflow-wrap:anywhere}}
   .ds b{{color:#fff}}
   .ds .desc{{color:var(--soft)}}
   .dl{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0!important}}
@@ -697,6 +873,14 @@ def build() -> dict:
     bas = _read_json(PROC / "basins.json") if (PROC / "basins.json").exists() else None
     if bas and bas.get("basins") and (PROC / "basins_monthly.csv").exists():
         specs.append(dataset_basins(bas))
+    env = _read_json(PROC / "environment.json") if (PROC / "environment.json").exists() else None
+    if env:
+        for comp, path, fn in (("seismicity", "env_seismicity_monthly.csv", dataset_env_seismicity),
+                               ("flaring", "env_flaring_annual.csv", dataset_env_flaring),
+                               ("methane", "env_methane_basins.csv", dataset_env_methane_basins),
+                               ("methane", "env_methane_sources.csv", dataset_env_methane_sources)):
+            if env.get(comp) and (PROC / path).exists():
+                specs.append(fn(env))
 
     datasets, dictionary = [], []
     out: dict[Path, bytes] = {}  # everything is built first and written at the end: no partial publish
@@ -755,6 +939,7 @@ def build() -> dict:
     dates["wells.html"] = wells_date or updated
     dates["compare.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "permian-vs-vaca-muerta-monthly"), updated)
     dates["basins.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "us-shale-basins-monthly"), updated)
+    dates["environment.html"] = max((d["info"]["updated"] for d in datasets if d["info"]["page"] == "environment.html"), default=updated)
     dates["diorama.html"] = max(filter(None, [wells_date, dates["index.html"]]))
     reports = {}
     for f in sorted((DOCS / "reports").glob("*-W*.json"), reverse=True):

@@ -74,6 +74,16 @@ jobs:
           python basins.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Environmental intelligence: sismicidad (TexNet), quema de gas (World Bank GFMR, VIIRS),
+      # metano (EPA GHGRP Subpart W) y ubicaciones de pozos de inyección/disposición (RRC Texas).
+      # Cada fuente es un componente: si una falla, conserva su última versión buena y sigue con las demás.
+      - name: Environmental intelligence (sismicidad, flaring, metano)
+        id: environment
+        run: |
+          set +e
+          python environment.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       # Informe semanal: lee las salidas de los pasos anteriores (no vuelve a correr el ETL).
       # Publica un informe nuevo solo si cambiaron los datos; deja borradores de LinkedIn en reports/
       # para revisión manual (no publica en redes). Si falla, conserva los informes anteriores y lo
@@ -108,7 +118,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "chore: refresco semanal de datos EIA, multicuenca, informe semanal, comparativo internacional y open data"
+          git commit -m "chore: refresco semanal de datos EIA, multicuenca, módulo ambiental, informe semanal, comparativo internacional y open data"
           for i in 1 2 3 4; do
             if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "push rechazado (intento $i); rebase sobre el remoto"
@@ -161,6 +171,11 @@ jobs:
         if: steps.basins.outputs.code != '0'
         run: |
           echo "::warning::basins.py terminó con código ${{ steps.basins.outputs.code }}: no hay módulo multicuenca publicado. Motivo en data/processed/basins_log.jsonl."
+
+      - name: Resultado del módulo ambiental
+        if: steps.environment.outputs.code != '0'
+        run: |
+          echo "::warning::environment.py terminó con código ${{ steps.environment.outputs.code }}: no hay módulo ambiental publicado. Motivo en data/processed/environment_log.jsonl."
 
       - name: Resultado del informe semanal
         if: steps.weekly.outputs.code != '0'

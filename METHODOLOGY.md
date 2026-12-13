@@ -121,6 +121,24 @@ chemical-disclosure registry (26 counties, wells with coordinates). It is not
 refreshed automatically, is not used in any indicator, and is not republished as
 open data.
 
+### 2.5 Environmental sources (Environment page)
+
+Used only by `environment.py` and `environment.html` (§6c). Each source keeps its
+own terms; what this project republishes is listed per source.
+
+| Source | What is used | Licence / terms | Republished here |
+|---|---|---|---|
+| [TexNet Earthquake Catalog](https://catalog.texnet.beg.utexas.edu/), Bureau of Economic Geology, UT Austin | Earthquakes since 2017, ML ≥ 1.5, through the catalog's CSV download (one file per year) | No licence stated. The catalog disclaimer says the Bureau does not warrant the data, reserves the publication rights, and asks that the source be referenced when the data are used in other data sets or maps | Monthly counts (`permian-seismicity-monthly`) and a map of ML ≥ 3.0 events on the page, with the citation. The event list is **not** redistributed |
+| [World Bank GFMR (formerly GGFR)](https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data), flare volume estimates by flare location, 2012–2025 | Annual flared volume per location (VIIRS, NOAA and the Payne Institute) | CC BY 4.0, the licence of the World Bank Data Catalog entry *Global Gas Flaring Database* (dataset 0037743). The 2012–2025 workbook carries no licence statement of its own; the catalog licence is assumed and should be re-checked when the file changes. Attribution: *Flare gas volumes — NOAA, the Payne Institute at the Colorado School of Mines, World Bank/GFMR* | Annual sums inside the Permian outline (`permian-gas-flaring-annual`) and a 0.1° grid on the page |
+| Monthly VIIRS Nightfire (Earth Observation Group, Payne Institute) | **Not used** | Requires a VIIRS Nightfire Data Use License since 10 January 2025 | — |
+| [EPA GHGRP, Subpart W](https://www.epa.gov/ghgreporting), through [Envirofacts](https://www.epa.gov/enviro/greenhouse-gas-restful-data-service) | Tables `EF_W_EMISSIONS_SOURCE_GHG` (onshore petroleum and natural gas production) and `EF_W_FACILITY_OVERVIEW` (Permian) | U.S. Government work, public domain | Sums by basin and year (`ghgrp-methane-basins-annual`) and by emission source for the Permian (`permian-methane-sources-annual`) |
+| [Railroad Commission of Texas, public GIS](https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/4), layer *Injection/Disposal* | Well locations (API number and point) | Public information; no licence statement on the service | Counts per 0.1° cell and per sub-basin on the page only |
+| [EIA, Permian Basin boundary, structure and tectonic features](https://www.eia.gov/maps/oil-naturalgas.php) (December 2017) | Basin outline and five sub-basins (Delaware, Midland, Central Basin Platform, Val Verde, Ozona Arch), stored in `data/reference/permian_boundary.json` with the SHA-256 of the EIA zip | U.S. Government work, public domain | The outline is drawn on the maps |
+
+Not integrated yet: monthly injection volumes (RRC UIC database, H-10 reports),
+which the RRC distributes only as fixed-width files through a file-transfer portal
+that cannot be downloaded unattended; New Mexico injection data (OCD).
+
 ## 3. Processing
 
 1. **Extraction.** One API request per series. Only transient errors are retried.
@@ -249,6 +267,54 @@ Basins are not equivalent: Haynesville and Appalachia are mostly gas and the
 Bakken and Permian mostly oil, so oil-based measures say little about gas basins
 and the reverse. The page shows both products and the gas share for each basin.
 
+## 6c. Environmental intelligence (Environment page)
+
+`environment.py` builds three indicators and one context layer for the Permian
+Basin, each from its own source (§2.5), each in its own unit.
+
+- **Area.** The EIA Permian Basin outline (165,330 km²) and its five sub-basins.
+  Earthquakes, flare locations and injection/disposal wells are assigned by
+  point-in-polygon on their published coordinates. This geological outline is not
+  the EIA STEO *Permian region* (a list of counties) used for production; ratios
+  that combine the two are labelled *indicative*.
+- **Seismicity.** Earthquakes per month by local magnitude (ML ≥ 2.0, 3.0, 4.0) and
+  sub-basin, largest magnitude, share of events not yet reviewed (`final`), rolling
+  12-month totals, the last 12 complete months against the previous 12, and the
+  events of ML ≥ 4.0 in the last 90 days. The month in progress is marked `partial`.
+  Because TexNet added stations from 2017, counts at ML ≥ 2.0 are not comparable
+  across all years; ML ≥ 3.0 is the safer basis for long comparisons.
+- **Injection context.** Locations of injection and disposal wells in Texas (RRC),
+  counted per 0.1° cell and per sub-basin and shown next to the earthquake counts.
+  No ratio, correlation coefficient or model links the two: without volumes,
+  depths, pressures or dates, such a number would suggest more than the data
+  can support.
+- **Flaring.** Annual flared volume (million m³) inside the outline and by sub-basin,
+  number of locations with flaring, share of oil fields, share of all U.S. flaring
+  in the same file, and two indicative ratios: m³ flared per barrel of oil, and
+  flared gas as a percentage of marketed gas (both volumes of gas, converted at
+  35.3147 ft³/m³). Production is the EIA STEO Permian annual average, for complete
+  years only.
+- **Methane.** Reported CH4, CO2 and N2O (metric tons of each gas, **never added
+  into CO2 equivalent**) for the onshore production segment, 2015 onwards (earlier
+  years carry no basin): Permian totals, facilities, share of and rank among all
+  basins, emission sources grouped by 40 CFR 98.236 paragraph, and a coverage
+  indicator: oil reported by the facilities ÷ EIA STEO Permian oil.
+- **Alerts.** Rule-based, with the threshold, the evidence and a statement of what
+  the signal does not mean: earthquake counts up ≥ 25% (watch) or ≥ 50% (alert) in
+  the last 12 months (only when either period has ≥ 20 events); any ML ≥ 4.0 in the
+  last 90 days; share of unreviewed events; flared volume up ≥ 15% year on year;
+  flaring intensity above its five-year median; reported methane up ≥ 15%; age of
+  the methane data. Thresholds are in `environment_config.json`.
+- **Correlation is not causation.** The page shows earthquakes and wells in the same
+  map and table so that readers can see where they coincide. It never attributes an
+  earthquake to a well, an operator or an activity. Many factors that matter
+  (injection volumes and depth, pressure, faults, geology) are not in these data.
+- **Components and checks.** Each source is a separate component with its own checks
+  (fields present, events and locations inside the outline, non-negative values,
+  latest year, emission sources adding up to the basin total, complete paging of the
+  GIS layer). If a source fails, the previous version of that component is kept and
+  shown as such; the other components still update.
+
 ## 7. Publication and reproducibility
 
 - The website and the open datasets are rebuilt by a weekly GitHub Actions
@@ -306,8 +372,15 @@ model. Rules:
    every basin (formation series in particular), and growth and per-rig rankings
    exclude basins with a small base. Barrel-of-oil-equivalent totals are an energy
    convention, not a measure of value.
-10. **Project conventions.** The `estimate` and `provisional` flags, thresholds
+10. **Environmental data.** The basin outline is geological (EIA, 2017) and
+    differs from the production region. TexNet covers New Mexico only partly and
+    its detection threshold fell over time. Injection data are locations only,
+    Texas only, with disposal and enhanced-recovery injection mixed. Flaring is a
+    satellite estimate, annual only. GHGRP methane covers facilities above
+    25,000 t CO2e per year and only the onshore production segment, is calculated
+    rather than measured, and lags by about two years. See §2.5 and §6c.
+11. **Project conventions.** The `estimate` and `provisional` flags, thresholds
    and rules are choices of this project, documented in the configuration files.
-11. **FracFocus coverage.** The wells map covers only wells whose operators
+12. **FracFocus coverage.** The wells map covers only wells whose operators
     disclosed the fracturing job, in 26 counties. It is not a census of
     Permian wells.

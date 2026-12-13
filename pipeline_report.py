@@ -63,6 +63,7 @@ def report() -> str:
         out.append("")
     out += _international()
     out += _basins()
+    out += _environment()
     return "\n".join(out)
 
 
@@ -105,6 +106,32 @@ def _basins() -> list[str]:
     sym = {"pass": "✅", "warn": "⚠️", "fail": "⛔"}
     out += ["| | Input check | Detail |", "|---|---|---|"]
     out += [f"| {sym.get(c['status'], c['status'])} | {c['check']} | {c['detail']} |" for c in bs.get("checks") or []]
+    return out + [""]
+
+
+def _environment() -> list[str]:
+    """Environmental module (environment.py): one row per source component."""
+    env = _json(P / "environment.json")
+    if not env:
+        return []
+    icon = {"published": "✅", "kept_previous": "⏸️", "failed": "⛔"}
+    la = env.get("last_attempt") or {}
+    latest = {"seismicity": (env.get("seismicity") or {}).get("as_of"), "flaring": (env.get("flaring") or {}).get("latest_year"),
+              "methane": (env.get("methane") or {}).get("latest_year"), "injection": None}
+    out = ["## Environmental intelligence (seismicity, flaring, methane)", "",
+           f"Built {env.get('generated_at', '—')} · last attempt {la.get('at', '—')}", "",
+           "| Component | Outcome | Latest period | Version | Reason |", "|---|---|---|---|---|"]
+    for k, c in (env.get("components") or {}).items():
+        out.append(f"| {k} | {icon.get(c.get('outcome'), '•')} {c.get('outcome')} | {latest.get(k) or '—'} | "
+                   f"`{(env.get('fingerprints') or {}).get(k, '—')}` | {c.get('reason') or '—'} |")
+    sym = {"pass": "✅", "warn": "⚠️", "fail": "⛔"}
+    out += ["", "| | Input check | Detail |", "|---|---|---|"]
+    out += [f"| {sym.get(c['status'], c['status'])} | {k}: {c['check']} | {c['detail']} |"
+            for k, cs in (env.get("checks") or {}).items() for c in cs]
+    al = [a for a in env.get("alerts") or [] if a["level"] in ("alert", "watch")]
+    if al:
+        out += ["", "| Alert | Level | Evidence |", "|---|---|---|"]
+        out += [f"| {a['title']} | {a['level']} | {a['evidence']} |" for a in al]
     return out + [""]
 
 

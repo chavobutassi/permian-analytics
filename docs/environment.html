@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental Intelligence — Seismicity, Gas Flaring and Methane in the Permian Basin</title>
+<meta name="description" content="Earthquakes (TexNet), satellite-estimated gas flaring (World Bank GFMR, VIIRS) and reported methane emissions (EPA GHGRP Subpart W) in the Permian Basin: time series, maps, comparisons and documented alerts, with sources, licences and limitations.">
+<link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/environment.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Environmental Intelligence — Permian Basin">
+<meta property="og:description" content="Seismicity, gas flaring and methane in the Permian Basin from public sources, with documented alerts and limits. Correlation is not causation.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/environment.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png?v=325f0038542692c1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<style>
+  :root{
+    --bg:#07141c; --card:#0e2230; --card2:#112a3b; --border:#1c3a4d; --hair:#16303f;
+    --ink:#e8eef3; --muted:#8da4b5; --soft:#b9c9d6;
+    --pm:#f2a33a; --pos:#4cc38a; --decline:#ef6b5f; --info:#5db6f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--pm)}
+
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .hero h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:86ch;margin:0}
+  .lede b{color:#fff;font-weight:600}
+  .status{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  .status b{color:var(--ink)}.status .warn{color:var(--pm);display:block;font-weight:600;margin-bottom:4px}
+  .causal{margin:16px 0 0;padding:10px 14px;border:1px solid #2d5873;border-left:3px solid var(--info);border-radius:8px;background:rgba(93,182,240,.06);color:var(--soft);font-size:13px;max-width:100ch}
+  .causal b{color:#fff}
+
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .toc a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+  .toc a:hover{color:#fff}
+
+  section.blk{padding:30px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--pm);font-weight:600}
+  .sec-h h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 14px;max-width:90ch}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px 0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 14px 8px;min-width:0}
+  .panel.wide{grid-column:1 / -1}
+  .panel .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .panel h3{font-family:Archivo,sans-serif;font-size:15px;margin:0;color:#fff}
+  .panel .sub{font-size:12px;color:var(--muted)}
+  .chart{width:100%;height:320px}.chart.map{height:460px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:var(--card2);flex-wrap:wrap}
+  .seg button{font:inherit;font-size:12.5px;padding:5px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--pm);color:#1a1205;font-weight:700}
+  .seg button:focus-visible{outline:2px solid var(--pm);outline-offset:1px}
+  select.sel{font:inherit;font-size:12.5px;background:var(--card2);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:5px 8px}
+  .note{font-size:12px;color:var(--muted);margin:6px 4px 8px}
+  .ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .kpi .k{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .kpi .v{font-family:Archivo,sans-serif;font-size:26px;color:#fff;margin:4px 0 2px}
+  .kpi .v small{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);font-weight:500}
+  .kpi .d{font-size:12px;color:var(--soft)}
+  .kpi .src{font-size:11px;color:var(--muted);margin-top:6px}
+
+  .alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .al{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;border-left:3px solid #4d6677}
+  .al.alert{border-left-color:var(--decline)}.al.watch{border-left-color:var(--pm)}.al.ok{border-left-color:var(--pos)}.al.info{border-left-color:var(--info)}
+  .al .top{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+  .al h3{font-family:Archivo,sans-serif;font-size:14.5px;margin:0;color:#fff}
+  .lv{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+  .lv.alert{color:var(--decline)}.lv.watch{color:var(--pm)}.lv.ok{color:var(--pos)}.lv.info{color:var(--info)}
+  .al p{margin:6px 0 0;font-size:12.5px;color:var(--soft)}
+  .al .r,.al .c{color:var(--muted);font-size:11.5px}
+
+  .tbl-wrap{overflow-x:auto}
+  table.f{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:bottom}
+  table.f th.r,table.f td.r{text-align:right}
+  table.f td{padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td.num{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--ink);white-space:nowrap}
+  table.f td.na{color:#4d6677;text-align:right}
+  .bn{font-weight:700;white-space:nowrap}
+  .bn i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+  .sid{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9fb4c3}
+
+  .meth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.meth{grid-template-columns:1fr}}
+  .meth .panel{padding:16px 18px}
+  .meth h3{margin-bottom:8px}
+  .meth li,.meth p{color:var(--soft);font-size:13px}
+  .meth ul{margin:0;padding-left:18px}.meth li{margin-bottom:6px}
+  .checks{list-style:none;padding:0!important;margin:0}
+  .checks li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--hair);margin:0}
+  .checks li:last-child{border-bottom:0}
+  .checks .s{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;min-width:38px}
+  .checks .s.pass{color:var(--pos)}.checks .s.warn{color:var(--pm)}.checks .s.fail{color:var(--decline)}
+  .checks .d{color:var(--muted);font-size:12px;display:block}
+  .stale{color:var(--pm);font-size:12px;font-weight:600;margin:0 0 8px}
+
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:22px}
+  footer b{color:var(--soft)}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="index.html">Dashboard</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html">3D diorama</a>
+    <a href="compare.html">Permian vs Vaca Muerta</a>
+    <a href="basins.html">U.S. shale basins</a>
+    <a href="environment.html" class="active">Environment</a>
+    <a href="open-data.html">Open data</a>
+    <a href="report.html">Weekly report</a>
+  </div></nav>
+
+<header class="site-hd"><div class="wrap in">
+  <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+  <span class="live"><span class="dot"></span>Earthquakes to <b id="l-seis">—</b> · flaring <b id="l-flare">—</b> · methane <b id="l-ch4">—</b> · input checks <b id="l-chk">—</b></span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Environmental &amp; operational intelligence · Permian Basin</p>
+    <h1>Environment</h1>
+    <!--ENV_SUMMARY--><noscript><p class="noscript-summary">TexNet recorded 1,367 earthquakes of local magnitude 2.0 or more and 101 of 3.0 or more inside the EIA Permian Basin outline from 2025-12 to 2026-11; satellite-estimated flared gas was 2,825 million cubic metres in 2025 (57% of the U.S. total); onshore production facilities reported 209,903 metric tons of methane to the EPA for 2023. The interactive charts and maps need JavaScript. The data are on the <a href="open-data.html#permian-seismicity-monthly">Open data</a> page (CSV and JSON).</p></noscript><!--/ENV_SUMMARY-->
+    <p class="lede">Three environmental indicators of oil and gas activity in the <b>Permian Basin</b>, each from a public source and each in its own unit: <b>earthquakes</b> recorded by TexNet, <b>gas flaring</b> estimated from satellite observations (World Bank GFMR, VIIRS) and <b>methane</b> emissions reported by operators to the EPA. The area is the EIA's outline of the Permian Basin and its sub-basins.</p>
+    <div class="causal"><b>Correlation is not causation.</b> This page shows where and when earthquakes, injection and disposal wells, flares and reported emissions coincide. It does not attribute any earthquake to a well, an operator or an activity, and alerts describe changes without explaining them.</div>
+    <p class="status" id="status">Environmental data not loaded.</p>
+  </section>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#glance">At a glance</a><a href="#alerts">Alerts</a><a href="#seismicity">Seismicity</a><a href="#flaring">Gas flaring</a><a href="#methane">Methane</a><a href="#sources">Sources &amp; limits</a>
+  </nav>
+
+  <section class="blk" id="glance">
+    <div class="sec-h"><span class="n">01</span><h2>At a glance</h2></div>
+    <p class="sec-d">The latest period each source covers. The three sources are updated on different schedules, so the periods differ.</p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="blk" id="alerts">
+    <div class="sec-h"><span class="n">02</span><h2>Documented alerts</h2></div>
+    <p class="sec-d">Rule-based signals. Each card states the rule, the threshold, the evidence and what the signal does not mean. <span class="lv alert">alert</span> <span class="lv watch">watch</span> <span class="lv info">info</span> <span class="lv ok">ok</span></p>
+    <div class="alerts" id="alert-list"></div>
+  </section>
+
+  <section class="blk" id="seismicity">
+    <div class="sec-h"><span class="n">03</span><h2>Induced seismicity context</h2></div>
+    <p class="sec-d" id="seis-d">Earthquakes in the TexNet catalog located inside the Permian outline, by local magnitude (ML). The network has grown since 2017, so more small earthquakes are detected in later years: compare ML 3.0 and above across years.</p>
+    <div id="seis-stale" class="stale"></div>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3 id="sm-h">Earthquakes per month</h3><div class="sub" id="sm-sub">Bars: events per month · line: rolling 12-month total</div></div>
+        <div class="seg" id="smview" role="group" aria-label="Magnitude"><button data-v="ml2" class="on">ML ≥ 2.0</button><button data-v="ml3">ML ≥ 3.0</button><button data-v="ml4">ML ≥ 4.0</button></div></div>
+        <div id="c-seis-m" class="chart"></div><p class="note" id="sm-note"></p></div>
+      <div class="panel"><div class="ph"><div><h3>By sub-basin, per year</h3><div class="sub">Earthquakes with ML ≥ 2.0 · EIA sub-basins</div></div></div>
+        <div id="c-seis-sub" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3>Largest magnitude per year</h3><div class="sub">Maximum ML inside the outline</div></div></div>
+        <div id="c-seis-max" class="chart"></div></div>
+      <div class="panel wide"><div class="ph"><div><h3>Map of earthquakes and injection/disposal wells</h3><div class="sub" id="map-sub">Earthquakes with ML ≥ 3.0 · EIA basin and sub-basin outlines</div></div>
+        <div class="ctrls"><label class="sub">Period <select class="sel" id="map-yr" aria-label="Period"></select></label>
+        <div class="seg" id="mapview" role="group" aria-label="Layers"><button data-v="q" class="on">Earthquakes</button><button data-v="qi">+ Injection/disposal wells</button></div></div></div>
+        <div id="c-map-seis" class="chart map"></div>
+        <p class="note">Injection/disposal wells: Texas Railroad Commission locations counted per 0.1° cell (about 10 km); no volumes, depths or dates, and enhanced-recovery injection is mixed with disposal. New Mexico wells are not included. Showing both layers does not imply that one causes the other.</p></div>
+      <div class="panel wide"><div class="ph"><div><h3>Sub-basin context</h3><div class="sub" id="ctx-sub">Side by side, not related to each other by any computation</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-ctx"></table></div>
+        <p class="note">Columns are shown together for context only. Well counts are locations of every injection or disposal well in the Texas layer (active or not, any purpose); the Delaware Basin extends into New Mexico, where neither the wells nor all earthquakes are covered. Many factors besides the number of wells (volumes, depth, pressure, geology, faults) matter, and none of them are in this table.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="flaring">
+    <div class="sec-h"><span class="n">04</span><h2>Gas flaring</h2></div>
+    <p class="sec-d" id="fl-d">Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR, from NOAA and the Payne Institute), summed inside the Permian outline. Volumes are in million cubic metres of gas.</p>
+    <div id="fl-stale" class="stale"></div>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3 id="fl-h">Flared gas per year</h3><div class="sub" id="fl-sub">Million cubic metres</div></div>
+        <div class="seg" id="flview" role="group" aria-label="Flaring measure"><button data-v="volume" class="on">Volume</button><button data-v="sub">By sub-basin</button><button data-v="share">Share of U.S.</button><button data-v="intensity">Per barrel of oil</button><button data-v="pct">% of marketed gas</button></div></div>
+        <div id="c-flare" class="chart"></div><p class="note" id="fl-note"></p></div>
+      <div class="panel wide"><div class="ph"><div><h3>Where gas is flared</h3><div class="sub" id="fm-sub">Estimated volume per 0.1° cell · million m³ per year</div></div>
+        <label class="sub">Year <select class="sel" id="fm-yr" aria-label="Year"></select></label></div>
+        <div id="c-map-flare" class="chart map"></div></div>
+      <div class="panel wide"><div class="ph"><div><h3>Annual table</h3><div class="sub">Units in each column header</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-flare"></table></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="methane">
+    <div class="sec-h"><span class="n">05</span><h2>Methane emissions</h2></div>
+    <p class="sec-d" id="ch4-d">Emissions reported to the EPA Greenhouse Gas Reporting Program (Subpart W) by onshore oil and gas production facilities in the Permian Basin (basin 430). CH4, CO2 and N2O are kept apart, in metric tons of each gas; no CO2-equivalent is computed.</p>
+    <div id="ch4-stale" class="stale"></div>
+    <div class="grid">
+      <div class="panel"><div class="ph"><div><h3 id="ch-h">Reported methane, Permian</h3><div class="sub" id="ch-sub">Metric tons of CH4 per year</div></div>
+        <div class="seg" id="chview" role="group" aria-label="Methane measure"><button data-v="ch4" class="on">CH4</button><button data-v="share">Share of U.S.</button><button data-v="fac">Facilities</button><button data-v="cov">Oil coverage</button></div></div>
+        <div id="c-ch4" class="chart"></div><p class="note" id="ch-note"></p></div>
+      <div class="panel"><div class="ph"><div><h3>By emission source</h3><div class="sub">Metric tons of CH4 · largest sources in the latest year, the rest grouped</div></div></div>
+        <div id="c-ch4-src" class="chart"></div></div>
+      <div class="panel wide"><div class="ph"><div><h3>Comparison with other basins</h3><div class="sub" id="cb-sub">Metric tons of CH4 per year · onshore production segment · basins with the largest emissions in the latest year</div></div></div>
+        <div id="c-ch4-basins" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3 id="src-h">Sources in the latest year</h3><div class="sub">Each gas in its own unit (metric tons)</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-ch4-src" style="min-width:520px"></table></div></div>
+      <div class="panel"><div class="ph"><div><h3>Permian, all years</h3><div class="sub">Metric tons of each gas · coverage = oil reported by the facilities ÷ EIA STEO Permian oil</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-ch4" style="min-width:520px"></table></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="sources">
+    <div class="sec-h"><span class="n">06</span><h2>Sources, licences and limitations</h2></div>
+    <div class="panel"><div class="tbl-wrap"><table class="f" id="t-src"></table></div></div>
+    <div class="meth" style="margin-top:16px">
+      <div class="panel"><h3>Coverage and limitations</h3><ul id="limits"></ul></div>
+      <div class="panel"><h3>Guardrails</h3><ul id="guard"></ul></div>
+      <div class="panel"><h3>Input checks</h3><ul class="checks" id="checks"></ul><p id="run" style="margin:12px 0 0;font-size:12px;color:var(--muted)"></p></div>
+      <div class="panel"><h3>Area</h3><p id="area"></p></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Sources:</b> TexNet Earthquake Catalog, Bureau of Economic Geology, The University of Texas at Austin; flare gas volumes — NOAA, the Payne Institute at the Colorado School of Mines, World Bank/GFMR (CC BY 4.0); U.S. EPA Greenhouse Gas Reporting Program, Subpart W (Envirofacts); Railroad Commission of Texas, public GIS (injection/disposal well locations); U.S. EIA, Permian Basin outline and Short-Term Energy Outlook. Module built by <code>environment.py</code>, refreshed with the weekly Permian pipeline. Data: <a href="open-data.html#permian-seismicity-monthly">Open data</a> (CSV, JSON). Visits are measured with PostHog, without cookies or session recording.
+    <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</main>
+
+<script src="environment.js"></script>
+<script>
+(function(){
+  var D=window.PERMIAN_ENV;
+  function $(id){return document.getElementById(id);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function n(v,d){return v==null||isNaN(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function sg(v,d){return v==null?'—':(v>0?'+':(v<0?'−':''))+n(Math.abs(v),d);}
+  if(!D){ $('status').textContent='environment.js not found: run environment.py.'; return; }
+  var S=D.seismicity, F=D.flaring, M=D.methane, I=D.injection, A=D.area;
+  var SUBC={delaware:'#f2a33a',midland:'#5db6f0',cbp:'#4cc38a',val_verde:'#c58af2',ozona:'#ef6b5f',outside:'#8da4b5'};
+  var SUBN={outside:'Rest of outline'}; A.subbasins.forEach(function(s){SUBN[s.key]=s.name;});
+  var SUBK=A.subbasins.map(function(s){return s.key;}).concat(['outside']);
+
+  // ---- status ----
+  $('l-seis').textContent=S?S.as_of:'—'; $('l-flare').textContent=F?F.latest_year:'—'; $('l-ch4').textContent=M?M.latest_year:'—';
+  var all=[]; Object.keys(D.checks).forEach(function(k){all=all.concat(D.checks[k]);});
+  var np=all.filter(function(c){return c.status==='pass';}).length;
+  $('l-chk').textContent=D.checks_status==='pass'?'✓ '+np+'/'+all.length+' passed':(D.checks_status==='warn'?np+'/'+all.length+' passed, warnings':'failed');
+  var warn=[];
+  Object.keys(D.components).forEach(function(k){ var c=D.components[k]; if(c.outcome!=='published') warn.push('The '+esc(k)+' source was not refreshed in the last run ('+esc(c.reason)+'); '+(c.outcome==='kept_previous'?'showing the previous version.':'no data.')); });
+  $('status').innerHTML=warn.map(function(w){return '<span class="warn">'+w+'</span>';}).join('')+'Built '+esc((D.generated_at||'').slice(0,10))+' · area: '+esc(A.source.name.split(' — ')[0])+' outline ('+n(A.extent_area_km2,0)+' km²)';
+  function stale(id,b){ if(b&&b.kept_previous) $(id).textContent='Not refreshed on '+b.kept_previous.at.slice(0,10)+': '+b.kept_previous.reason+'. Previous version shown.'; }
+  stale('seis-stale',S); stale('fl-stale',F); stale('ch4-stale',M);
+
+  // ---- 01 KPIs ----
+  var K=[];
+  if(S){ var w=S.window;
+    K.push(['Earthquakes ML ≥ 2.0',n(w.last_ml2),'last 12 complete months',(w.change_pct_ml2!=null?sg(w.change_pct_ml2,1)+'% vs previous 12 months · ':'')+w.last[0]+' to '+w.last[1],'TexNet']);
+    K.push(['Earthquakes ML ≥ 3.0',n(w.last_ml3),'last 12 complete months',(w.change_pct_ml3!=null?sg(w.change_pct_ml3,1)+'% vs previous 12 months · ':'')+'largest '+S.annual.map(function(a){return a.max_ml;}).slice(-1)[0]+' ML in '+S.annual.slice(-1)[0].year,'TexNet']); }
+  if(F){ var fa=F.annual[F.annual.length-1], fp=F.annual[F.annual.length-2];
+    K.push(['Flared gas, '+fa.year,n(fa.volume_mcm,0),'million m³',(fp?sg((fa.volume_mcm/fp.volume_mcm-1)*100,1)+'% vs '+fp.year+' · ':'')+n(fa.share_us_pct,0)+'% of U.S. flaring','World Bank GFMR (VIIRS)']); }
+  if(M){ var ma=M.annual[M.annual.length-1];
+    K.push(['Reported methane, '+ma.year,n(ma.ch4_t,0),'t CH4',(ma.ch4_change_pct!=null?sg(ma.ch4_change_pct,1)+'% vs '+(ma.year-1)+' · ':'')+n(ma.ch4_share_us_pct,1)+'% of U.S. onshore production · '+ma.facilities+' facilities','EPA GHGRP Subpart W']); }
+  if(I) K.push(['Injection/disposal wells',n(I.wells_in_basin),'locations (Texas)','inside the outline; locations only, no volumes','Railroad Commission of Texas']);
+  $('kpis').innerHTML=K.map(function(k){return '<div class="kpi"><div class="k">'+esc(k[0])+'</div><div class="v">'+k[1]+' <small>'+esc(k[2])+'</small></div><div class="d">'+esc(k[3])+'</div><div class="src">'+esc(k[4])+'</div></div>';}).join('');
+
+  // ---- 02 alerts ----
+  var ORD={alert:0,watch:1,info:2,ok:3};
+  $('alert-list').innerHTML=D.alerts.slice().sort(function(a,b){return ORD[a.level]-ORD[b.level];}).map(function(a){
+    return '<article class="al '+a.level+'"><div class="top"><h3>'+esc(a.title)+'</h3><span class="lv '+a.level+'">'+a.level+'</span></div>'+
+      '<p>'+esc(a.evidence)+'</p><p class="r"><b>Rule:</b> '+esc(a.rule)+' · '+esc(a.period)+' · '+esc(a.source)+'</p><p class="c"><b>Does not mean:</b> '+esc(a.caution)+'</p></article>';}).join('');
+
+  // ---- charts ----
+  var hasP=!!window.Plotly, pcfg={displayModeBar:false,responsive:true};
+  if(!hasP) document.querySelectorAll('.chart').forEach(function(e){e.innerHTML='<p style="color:#8da4b5;padding:20px">Charts need the Plotly library (blocked or offline). The tables on this page and the <a href="open-data.html">open data</a> files work without it.</p>';});
+  function lay(ytitle,extra){return Object.assign({
+    margin:{l:62,r:16,t:10,b:34},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    font:{family:'Inter,sans-serif',size:11.5,color:'#b9c9d6'},hovermode:'x unified',
+    hoverlabel:{bgcolor:'#0e2230',bordercolor:'#1c3a4d',font:{color:'#e8eef3'}},
+    legend:{orientation:'h',y:1.14,x:0,font:{size:11.5}},barmode:'group',
+    xaxis:{gridcolor:'#16303f',zeroline:false},
+    yaxis:{title:{text:ytitle,font:{size:11}},gridcolor:'#16303f',zerolinecolor:'#2d5873',rangemode:'tozero'}},extra||{});}
+  function plot(id,t,l){ if(!hasP) return;
+    t.forEach(function(tr){ if(tr.type!=='bar'||!tr.text) return; var k=[]; tr.y.forEach(function(v,i){ if(v!=null) k.push(i); });  // no label on empty bars
+      ['x','y','text'].forEach(function(a){ tr[a]=k.map(function(i){return tr[a][i];}); }); });
+    Plotly.react(id,t,l,pcfg); }
+  function seg(id,set){ document.querySelectorAll('#'+id+' button').forEach(function(btn){ btn.addEventListener('click',function(){
+    document.querySelectorAll('#'+id+' button').forEach(function(o){o.classList.toggle('on',o===btn);}); set(btn.dataset.v); }); }); }
+
+  // map helpers (Plotly geo, no tile server)
+  function outline(){ var t=[], x=[], y=[];
+    A.extent.forEach(function(r){ r.forEach(function(p){x.push(p[0]);y.push(p[1]);}); x.push(null); y.push(null); });
+    t.push({type:'scattergeo',mode:'lines',lon:x,lat:y,line:{color:'#e8eef3',width:1.6},name:'Permian outline (EIA)',hoverinfo:'skip'});
+    var sx=[], sy=[]; A.subbasins.forEach(function(s){ s.rings.forEach(function(r){ r.forEach(function(p){sx.push(p[0]);sy.push(p[1]);}); sx.push(null); sy.push(null); }); });
+    t.push({type:'scattergeo',mode:'lines',lon:sx,lat:sy,line:{color:'#6f8ba0',width:1,dash:'dot'},name:'Sub-basins (EIA)',hoverinfo:'skip'});
+    return t; }
+  function geo(){ return {scope:'north america',projection:{type:'mercator'},lonaxis:{range:A.map_lon},lataxis:{range:A.map_lat},
+    showland:true,landcolor:'#0e2230',showlakes:false,showcountries:true,countrycolor:'#2d5873',showsubunits:true,subunitcolor:'#2d5873',
+    bgcolor:'rgba(0,0,0,0)',showocean:false,showframe:false,resolution:50}; }
+  function maplay(){ return {margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'rgba(0,0,0,0)',geo:geo(),font:{family:'Inter,sans-serif',size:11.5,color:'#b9c9d6'},
+    legend:{orientation:'h',y:0.01,x:0.01,bgcolor:'rgba(7,20,28,.75)',font:{size:11}},hoverlabel:{bgcolor:'#0e2230',bordercolor:'#1c3a4d',font:{color:'#e8eef3'}}}; }
+
+  // ---- 03 seismicity ----
+  var smv='ml2';
+  if(S){
+    var MO=S.monthly, comp=MO.status.map(function(s){return s==='complete';});
+    var LAB={ml2:'ML ≥ 2.0',ml3:'ML ≥ 3.0',ml4:'ML ≥ 4.0'};
+    var drawSM=function(){
+      var y=MO['events_'+smv], x=MO.period.map(function(p){return p+'-01';}), roll=[];
+      for(var i=0;i<y.length;i++){ if(i<11||!comp[i]) {roll.push(null); continue;} var s=0; for(var j=i-11;j<=i;j++) s+=y[j]; roll.push(s); }
+      $('sm-h').textContent='Earthquakes per month, '+LAB[smv];
+      plot('c-seis-m',[
+        {type:'bar',x:x,y:y,name:'Per month',marker:{color:x.map(function(_,i){return comp[i]?'#f2a33a':'#6b5634';})},hovertemplate:'%{y} events<extra></extra>'},
+        {type:'scatter',mode:'lines',x:x,y:roll,name:'Rolling 12 months (right axis)',yaxis:'y2',line:{color:'#5db6f0',width:2},hovertemplate:'12 months: %{y}<extra></extra>'}],
+        lay('events per month',{yaxis2:{overlaying:'y',side:'right',title:{text:'12-month total',font:{size:11}},gridcolor:'rgba(0,0,0,0)',rangemode:'tozero'},margin:{l:58,r:58,t:10,b:34}}));
+      $('sm-note').textContent='The last bar ('+MO.period[MO.period.length-1]+') is a partial month, to '+S.as_of+'. '+(smv==='ml2'?'Counts at ML ≥ 2.0 in 2017–2019 are lower partly because fewer stations were installed.':'');
+    };
+    seg('smview',function(v){smv=v;drawSM();}); drawSM();
+    var yrs=S.annual.map(function(a){return String(a.year)+(a.complete?'':'*');});
+    plot('c-seis-sub',SUBK.map(function(k){return {type:'bar',x:yrs,y:S.annual.map(function(a){return a.by_sub[k];}),name:SUBN[k],marker:{color:SUBC[k]},hovertemplate:SUBN[k]+': %{y}<extra></extra>'};}),
+      lay('events, ML ≥ 2.0',{barmode:'stack',xaxis:{type:'category',gridcolor:'#16303f'},legend:{orientation:'h',y:-0.18,x:0,font:{size:11}},margin:{l:58,r:10,t:10,b:70}}));
+    plot('c-seis-max',[{type:'bar',x:yrs,y:S.annual.map(function(a){return a.max_ml;}),marker:{color:'#ef6b5f'},text:S.annual.map(function(a){return a.max_ml==null?'':a.max_ml.toFixed(1);}),textposition:'outside',cliponaxis:false,hovertemplate:'max ML %{y:.1f}<extra></extra>'}],
+      lay('ML',{showlegend:false,xaxis:{type:'category',gridcolor:'#16303f'},yaxis:{title:{text:'ML',font:{size:11}},gridcolor:'#16303f',range:[0,6]}}));
+    $('seis-d').innerHTML=esc($('seis-d').textContent)+' Catalog to <b style="color:#fff">'+esc(S.as_of)+'</b>; * = year in progress.';
+
+    // map
+    var P=S.points, ysel=$('map-yr'), mapv='q', last12=S.window.last;
+    var opts=[['last12','Last 12 complete months ('+last12[0]+' to '+last12[1]+')'],['all','All years since '+S.first_month.slice(0,4)]].concat(S.annual.slice().reverse().map(function(a){return [String(a.year),String(a.year)+(a.complete?'':' (to '+S.as_of+')')];}));
+    opts.forEach(function(o){var e=document.createElement('option'); e.value=o[0]; e.textContent=o[1]; ysel.appendChild(e);});
+    var drawMapS=function(){
+      var v=ysel.value, idx=[];
+      for(var i=0;i<P.date.length;i++){ var d=P.date[i];
+        if(v==='all'||(v==='last12'&&d.slice(0,7)>=last12[0]&&d.slice(0,7)<=last12[1])||d.slice(0,4)===v) idx.push(i); }
+      var t=[];
+      if(mapv==='qi'&&I){ var g=I.grid, mx=Math.max.apply(null,g.wells);
+        t.push({type:'scattergeo',mode:'markers',lon:g.lon,lat:g.lat,name:'Injection/disposal wells per cell (Texas)',
+          marker:{symbol:'square',size:g.wells.map(function(c){return 4+10*Math.sqrt(c/mx);}),color:'#5db6f0',opacity:.35,line:{width:0}},
+          text:g.wells.map(function(c){return c+' well locations';}),hovertemplate:'%{text}<extra></extra>'}); }
+      t=t.concat(outline());
+      t.push({type:'scattergeo',mode:'markers',lon:idx.map(function(i){return P.lon[i];}),lat:idx.map(function(i){return P.lat[i];}),name:'Earthquakes ML ≥ '+S.magnitude_classes[1].toFixed(1)+' ('+idx.length+')',
+        marker:{size:idx.map(function(i){return 3+Math.pow(P.ml[i]-2.5,1.6)*4;}),color:idx.map(function(i){return P.ml[i];}),cmin:3,cmax:5.5,
+          colorscale:[[0,'#f2a33a'],[0.5,'#ef6b5f'],[1,'#ffffff']],opacity:.85,line:{width:0},
+          colorbar:{title:{text:'ML',font:{size:11}},thickness:10,len:.5,x:.99,y:.7,tickfont:{size:10},outlinewidth:0}},
+        text:idx.map(function(i){return P.date[i]+' · ML '+P.ml[i].toFixed(1)+' · '+(P.depth_km[i]==null?'depth n/a':'depth '+P.depth_km[i].toFixed(1)+' km')+' · '+SUBN[P.sub[i]]+(P.reviewed[i]?'':' · not final');}),
+        hovertemplate:'%{text}<extra></extra>'});
+      plot('c-map-seis',t,maplay());
+      $('map-sub').textContent='Earthquakes with ML ≥ '+S.magnitude_classes[1].toFixed(1)+' ('+idx.length+' in the period) · EIA basin and sub-basin outlines';
+    };
+    ysel.addEventListener('change',drawMapS); seg('mapview',function(v){mapv=v;drawMapS();}); drawMapS();
+  }
+  // context table
+  $('t-ctx').innerHTML='<thead><tr><th>Area</th><th class="r">Area<br>km²</th><th class="r">Injection/disposal<br>well locations (Texas)</th><th class="r">Earthquakes ML ≥ 2.0<br>last 12 months</th><th class="r">per 1,000 km²</th><th class="r">Earthquakes ML ≥ 3.0<br>last 12 months</th><th class="r">Earthquakes ML ≥ 2.0<br>since 2017</th></tr></thead><tbody>'+
+    D.context.map(function(r){ return '<tr><td><span class="bn"><i style="background:'+SUBC[r.key]+'"></i>'+esc(r.name)+'</span></td><td class="num">'+n(r.area_km2,0)+'</td><td class="num">'+n(r.injection_wells)+'</td><td class="num">'+n(r.ml2_last12)+'</td><td class="num">'+n(r.ml2_last12_per_1000km2,1)+'</td><td class="num">'+n(r.ml3_last12)+'</td><td class="num">'+n(r.ml2_since_start)+'</td></tr>'; }).join('')+'</tbody>';
+  if(S) $('ctx-sub').textContent='Earthquake columns: '+S.window.last[0]+' to '+S.window.last[1]+' and since '+S.first_month+' · well locations: current RRC layer · no ratio between them is computed';
+
+  // ---- 04 flaring ----
+  if(F){
+    var FA=F.annual, fx=FA.map(function(r){return String(r.year);}), flv='volume';
+    var FV={volume:['Flared gas per year','Million cubic metres of gas (VIIRS estimate)','million m³'],
+            sub:['Flared gas by sub-basin','Million cubic metres · EIA sub-basins','million m³'],
+            share:['Permian share of U.S. flaring','Flared volume inside the outline ÷ all U.S. flare locations in the same file, %','%'],
+            intensity:['Flared gas per barrel of oil (indicative)','Cubic metres of flared gas per barrel of crude oil produced','m³ per barrel'],
+            pct:['Flared gas as % of marketed gas (indicative)','Flared volume ÷ EIA STEO Permian marketed gas production, same physical unit, %','%']};
+    var drawFl=function(){
+      var v=FV[flv]; $('fl-h').textContent=v[0]; $('fl-sub').textContent=v[1]; var t;
+      if(flv==='sub') t=SUBK.map(function(k){return {type:'bar',x:fx,y:FA.map(function(r){return r['volume_mcm_'+k];}),name:SUBN[k],marker:{color:SUBC[k]},hovertemplate:SUBN[k]+': %{y:,.0f}<extra></extra>'};});
+      else { var col={volume:'volume_mcm',share:'share_us_pct',intensity:'intensity_m3_per_bbl',pct:'flared_pct_of_marketed_gas'}[flv], d=flv==='volume'?0:2;
+        t=[{type:'bar',x:fx,y:FA.map(function(r){return r[col];}),marker:{color:'#f2a33a'},name:v[2],text:FA.map(function(r){return r[col]==null?'':n(r[col],flv==='volume'?0:(flv==='share'?0:2));}),textposition:'outside',cliponaxis:false,hovertemplate:'%{y:,.'+d+'f} '+v[2]+'<extra></extra>'}]; }
+      plot('c-flare',t,lay(v[2],{barmode:'stack',showlegend:flv==='sub'}));
+      $('fl-note').textContent=(flv==='intensity'||flv==='pct')?'Indicative: the flare area (EIA geological outline) and the production region (EIA STEO counties) are not the same area. Years before 2014 have no production data in this project.':
+        (flv==='share'?'Share of the volume attributed to all U.S. flare locations in the World Bank file.':'Satellite estimates; small or intermittent flares can be missed.');
+    };
+    seg('flview',function(v){flv=v;drawFl();}); drawFl();
+    var G=F.grid, fsel=$('fm-yr');
+    G.years.slice().reverse().forEach(function(y){var e=document.createElement('option'); e.value=y; e.textContent=y; fsel.appendChild(e);});
+    var drawFm=function(){ var y=fsel.value, vals=G.volume_mcm[y], idx=[]; vals.forEach(function(v,i){ if(v>0) idx.push(i); });
+      var t=outline().concat([{type:'scattergeo',mode:'markers',lon:idx.map(function(i){return G.lon[i];}),lat:idx.map(function(i){return G.lat[i];}),name:'Flared gas per cell, '+y,
+        marker:{symbol:'square',size:idx.map(function(i){return 4+Math.sqrt(vals[i])*1.6;}),color:idx.map(function(i){return Math.log10(vals[i]+0.01);}),cmin:-1,cmax:2.3,
+          colorscale:[[0,'#3a2a12'],[0.5,'#f2a33a'],[1,'#fff3d6']],opacity:.85,line:{width:0},
+          colorbar:{title:{text:'million m³',font:{size:11}},thickness:10,len:.5,x:.99,y:.7,tickvals:[-1,0,1,2],ticktext:['0.1','1','10','100'],tickfont:{size:10},outlinewidth:0}},
+        text:idx.map(function(i){return n(vals[i],1)+' million m³';}),hovertemplate:'%{text}<extra></extra>'}]);
+      plot('c-map-flare',t,maplay()); $('fm-sub').textContent='Estimated volume per 0.1° cell, '+y+' · '+idx.length+' cells with flaring · million m³'; };
+    fsel.addEventListener('change',drawFm); drawFm();
+    $('t-flare').innerHTML='<thead><tr><th>Year</th><th class="r">Flared gas<br>million m³</th><th class="r">Flare locations<br>with volume</th><th class="r">Oil fields<br>% of volume</th><th class="r">Share of U.S.<br>%</th><th class="r">EIA oil<br>M b/d</th><th class="r">m³ flared<br>per barrel</th><th class="r">% of marketed<br>gas</th></tr></thead><tbody>'+
+      FA.slice().reverse().map(function(r){return '<tr><td>'+r.year+'</td><td class="num">'+n(r.volume_mcm,0)+'</td><td class="num">'+n(r.active_sites)+'</td><td class="num">'+n(r.oil_field_share_pct,0)+'</td><td class="num">'+n(r.share_us_pct,1)+'</td><td class="num">'+n(r.oil_mbd,2)+'</td><td class="num">'+n(r.intensity_m3_per_bbl,2)+'</td><td class="num">'+n(r.flared_pct_of_marketed_gas,2)+'</td></tr>';}).join('')+'</tbody>';
+  }
+
+  // ---- 05 methane ----
+  if(M){
+    var MA=M.annual, mx=MA.map(function(r){return String(r.year);}), chv='ch4';
+    var CV={ch4:['Reported methane, Permian','Metric tons of CH4 per year','t CH4','ch4_t',0],
+            share:['Permian share of U.S. onshore production methane','Permian ÷ all basins, onshore production segment, %','%','ch4_share_us_pct',1],
+            fac:['Reporting facilities, Permian','Facilities (one operator in one basin) reporting to Subpart W','facilities','facilities',0],
+            cov:['Reporting coverage','Oil reported by the facilities ÷ EIA STEO Permian crude oil, %','%','oil_coverage_pct',1]};
+    var drawCh=function(){ var v=CV[chv]; $('ch-h').textContent=v[0]; $('ch-sub').textContent=v[1];
+      plot('c-ch4',[{type:'bar',x:mx,y:MA.map(function(r){return r[v[3]];}),marker:{color:'#c58af2'},text:MA.map(function(r){return n(r[v[3]],v[4]);}),textposition:'outside',cliponaxis:false,hovertemplate:'%{y:,.'+v[4]+'f} '+v[2]+'<extra></extra>'}],
+        lay(v[2],{showlegend:false}));
+      $('ch-note').textContent=chv==='cov'?'Coverage below 100% means part of the oil produced in the region comes from facilities below the reporting threshold or outside basin 430; the two areas are defined differently.':
+        (chv==='ch4'?'Reported values are calculated by operators with EPA methods (mostly emission factors), not measured by this project.':''); };
+    seg('chview',function(v){chv=v;drawCh();}); drawCh();
+    var SS=M.sources_series, pal=['#c58af2','#5db6f0','#f2a33a','#ef6b5f','#4cc38a','#e8eef3'], sx=SS.years.map(String);
+    plot('c-ch4-src',SS.top.map(function(s,i){return {type:'bar',x:sx,y:SS.ch4_t[s],name:s,marker:{color:pal[i%pal.length]},hovertemplate:esc(s)+': %{y:,.0f} t<extra></extra>'};})
+      .concat([{type:'bar',x:sx,y:SS.other_ch4_t,name:'Other sources',marker:{color:'#4d6677'},hovertemplate:'Other: %{y:,.0f} t<extra></extra>'}]),
+      lay('t CH4',{barmode:'stack',legend:{orientation:'h',y:-0.2,x:0,font:{size:10.5}},margin:{l:62,r:10,t:10,b:90}}));
+    var BS=M.basins_series, bp=['#f2a33a','#5db6f0','#4cc38a','#c58af2','#ef6b5f','#e8eef3','#9fb4c3','#6f8ba0'];
+    plot('c-ch4-basins',BS.basins.map(function(b,i){return {type:'scatter',mode:'lines+markers',x:BS.years.map(String),y:b.ch4_t,name:b.name+' ('+b.code+')',
+      line:{color:bp[i%bp.length],width:b.code===M.basin_code?3:1.8},marker:{size:b.code===M.basin_code?7:4},hovertemplate:esc(b.name)+': %{y:,.0f} t<extra></extra>'};}),lay('t CH4'));
+    $('src-h').textContent='Sources in '+M.latest_year;
+    $('t-ch4-src').innerHTML='<thead><tr><th>Emission source</th><th class="r">CH4 t</th><th class="r">CO2 t</th><th class="r">N2O t</th></tr></thead><tbody>'+
+      M.sources_latest.map(function(r){return '<tr><td>'+esc(r.source)+' <span class="sid">'+esc(r.cfr_paragraph)+'</span></td><td class="num">'+n(r.ch4_t,0)+'</td><td class="num">'+n(r.co2_t,0)+'</td><td class="num">'+n(r.n2o_t,1)+'</td></tr>';}).join('')+'</tbody>';
+    $('t-ch4').innerHTML='<thead><tr><th>Year</th><th class="r">Facilities</th><th class="r">CH4 t</th><th class="r">CO2 t</th><th class="r">N2O t</th><th class="r">Rank<br>(CH4)</th><th class="r">Coverage<br>%</th></tr></thead><tbody>'+
+      MA.slice().reverse().map(function(r){return '<tr><td>'+r.year+'</td><td class="num">'+r.facilities+'</td><td class="num">'+n(r.ch4_t,0)+'</td><td class="num">'+n(r.co2_t,0)+'</td><td class="num">'+n(r.n2o_t,1)+'</td><td class="num">#'+r.ch4_rank+' of '+r.basins_reporting+'</td><td class="num">'+n(r.oil_coverage_pct,1)+'</td></tr>';}).join('')+'</tbody>';
+    $('ch4-d').innerHTML=esc($('ch4-d').textContent)+' Reporting years '+M.first_year+'–<b style="color:#fff">'+M.latest_year+'</b>; earlier years carry no basin.';
+  }
+
+  // ---- 06 sources ----
+  $('t-src').innerHTML='<thead><tr><th>Source</th><th>Licence / terms</th><th>Attribution and notes</th></tr></thead><tbody>'+
+    D.sources.map(function(s){ var notes=[s.citation,s.attribution?'Attribution: '+s.attribution:null,s.license_note,s.not_used,s.uic_note].filter(Boolean);
+      return '<tr><td><a href="'+esc(s.url)+'">'+esc(s.short)+'</a><br><span class="sub" style="color:var(--muted)">'+esc(s.name)+'</span></td><td>'+
+        (s.license?(s.license_url?'<a href="'+esc(s.license_url)+'">'+esc(s.license)+'</a>':esc(s.license)):'No licence stated')+(s.terms?'<br><span style="color:var(--muted)">'+esc(s.terms)+'</span>':'')+'</td><td>'+
+        notes.map(esc).join('<br>')+'</td></tr>'; }).join('')+'</tbody>';
+  $('limits').innerHTML=D.limitations.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('guard').innerHTML=D.guardrails.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('checks').innerHTML=Object.keys(D.checks).map(function(k){return D.checks[k].map(function(c){return '<li><span class="s '+c.status+'">'+c.status.toUpperCase()+'</span><span><b style="color:#fff">'+esc(c.check)+'</b><span class="d">'+esc(c.detail)+'</span></span></li>';}).join('');}).join('');
+  var la=D.last_attempt||{};
+  $('run').textContent='Last attempt: '+(la.at||'').slice(0,16).replace('T',' ')+' UTC · '+(la.reason||'')+'.';
+  $('area').innerHTML='Outline and sub-basins: <a href="'+esc(A.source.url)+'">'+esc(A.source.name)+'</a> ('+esc(A.source.credit)+'). '+esc(A.source.license)+'. Area '+n(A.extent_area_km2,0)+' km²; sub-basins: '+
+    A.subbasins.map(function(s){return esc(s.name)+' '+n(s.area_km2,0)+' km²';}).join(', ')+'. Points are assigned to the area by their published coordinates; location errors of a few kilometres can move points near a boundary.';
+})();
+</script>
+</body>
+</html>

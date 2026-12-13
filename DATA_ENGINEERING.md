@@ -74,6 +74,29 @@ EIA STEO, 55 series: 4 basins × 12 regional + 6 formation + NGMPPUS + COPRPM   
 - Deterministic: the output only changes with the data. When the table fingerprint is unchanged, `generated_at`, `fetched_at` and `last_attempt` keep their previous values, so a run without new data produces no diff (checked with pandas 3.0.5 and 3.1.2).
 - The 6-letter codes come from the EIA: `PM`, `BK`, `EF`, `HA`, `AP`. A new basin is a new entry in `basins_config.json` once its series are verified.
 
+## Environmental intelligence (`environment.py`)
+
+```
+data/reference/permian_boundary.json (EIA outline + 5 sub-basins, from the EIA zip; sha256 recorded)
+  seismicity  TexNet CSV API, one file per year since 2017 (ML ≥ 1.5), 4 attempts, 20 h cache
+  flaring     World Bank GFMR workbook (sheet Dashboard_file, U.S. rows), 6-day cache
+  methane     Envirofacts EF_W_EMISSIONS_SOURCE_GHG (onshore production) + EF_W_FACILITY_OVERVIEW (Permian)
+  injection   RRC GIS layer 4: object ids in the bounding box, then POST batches of 500 (ids repeat)
+  checks      per component: fields · events/locations inside the outline · non-negative ·
+              latest year (warn) · sources add up to basin totals · complete paging
+  transform   point-in-polygon (even-odd ray casting, numpy) · monthly / annual sums · 0.1° grids ·
+              rolling windows · alerts with rule, evidence and caution
+  load        atomic writes: env_seismicity_monthly.csv · env_flaring_annual.csv ·
+              env_methane_basins.csv · env_methane_sources.csv · environment.json ·
+              docs/environment.js · <noscript> summary in docs/environment.html (ENV_SUMMARY markers)
+  record      environment_log.jsonl (per component: published / kept_previous / failed)
+```
+
+- Per-component fallback: a source that fails, or fails a blocking check, keeps its previous block and CSV (`kept_previous`, shown on the page); the other components update. Exit code 1 only when nothing at all can be shown.
+- Deterministic: same inputs, same bytes (tested; checked with pandas 3.0.5 and 3.1.2). TexNet adds events daily, so the seismicity files change on most runs; flaring and methane change only when their sources publish.
+- `python environment.py --boundary <zip>` rebuilds the reference outline from the EIA file.
+- `tests/test_environment.py` covers point assignment, counts, windows, alerts (no causal wording), unit separation, fallbacks and determinism without network.
+
 ## Open data (`open_data.py`)
 
 ```

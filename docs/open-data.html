@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
 <meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
-<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins, rebuilt automatically from official sources.">
+<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison, five U.S. shale basins and Permian earthquakes, gas flaring and methane, rebuilt automatically from official sources.">
 <meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/open-data.html">
 <meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png?v=325f0038542692c1">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
  "@type": "DataCatalog",
  "name": "Permian Analytics open data",
  "url": "https://chavobutassi.github.io/permian-analytics/open-data.html",
- "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison and five U.S. shale basins, rebuilt by an automated pipeline from official sources.",
+ "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison, five U.S. shale basins and environmental indicators (earthquakes, gas flaring, methane), rebuilt by an automated pipeline from official sources.",
  "creator": {
   "@type": "Person",
   "name": "Claudio Julián Butassi",
@@ -800,6 +800,500 @@
      "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.json"
     }
    ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-seismicity-monthly",
+   "name": "Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
+   "description": "Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class (2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: the event catalog stays with TexNet.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-seismicity-monthly",
+   "identifier": "permian-seismicity-monthly@45d2effbbd3996e9",
+   "version": "45d2effbbd3996e9",
+   "keywords": [
+    "Permian Basin",
+    "induced seismicity",
+    "earthquakes",
+    "TexNet",
+    "Delaware Basin",
+    "Midland Basin",
+    "Texas"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-13",
+   "temporalCoverage": "2017-01/2026-12",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas"
+   },
+   "isBasedOn": [
+    "https://catalog.texnet.beg.utexas.edu/",
+    "https://www.eia.gov/maps/oil-naturalgas.php"
+   ],
+   "measurementTechnique": "Yearly CSV files from the TexNet catalog API (ML ≥ 1.5), de-duplicated by event ID, assigned to the outline and sub-basins by point-in-polygon on the published epicentre. Details: environment.html and METHODOLOGY.md.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "period",
+     "description": "Month, YYYY-MM (origin date of the earthquake, UTC).",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "status",
+     "description": "complete, or partial for the month in progress.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "events_ml2",
+     "description": "Earthquakes with local magnitude (ML) ≥ 2.0 located inside the EIA Permian outline.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "events_ml3",
+     "description": "Earthquakes with local magnitude (ML) ≥ 3.0 located inside the EIA Permian outline.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "events_ml4",
+     "description": "Earthquakes with local magnitude (ML) ≥ 4.0 located inside the EIA Permian outline.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "max_ml",
+     "description": "Largest local magnitude in the month inside the outline.",
+     "unitText": "ML"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ml2_cbp",
+     "description": "Earthquakes with ML ≥ 2.0 in Central Basin Platform.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ml2_delaware",
+     "description": "Earthquakes with ML ≥ 2.0 in Delaware Basin.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ml2_midland",
+     "description": "Earthquakes with ML ≥ 2.0 in Midland Basin.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ml2_ozona",
+     "description": "Earthquakes with ML ≥ 2.0 in Ozona Arch.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ml2_val_verde",
+     "description": "Earthquakes with ML ≥ 2.0 in Val Verde Basin.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ml2_outside",
+     "description": "Earthquakes with ML ≥ 2.0 in inside the Permian outline but outside the five EIA sub-basins.",
+     "unitText": "events"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "unreviewed_pct",
+     "description": "Share of the month's ML ≥ 2.0 events whose TexNet evaluation status is not 'final' (automatic or preliminary).",
+     "unitText": "%"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-gas-flaring-annual",
+   "name": "Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)",
+   "description": "Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and indicative ratios to EIA oil and gas production.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-gas-flaring-annual",
+   "identifier": "permian-gas-flaring-annual@feb72737487657c4",
+   "version": "feb72737487657c4",
+   "keywords": [
+    "Permian Basin",
+    "gas flaring",
+    "VIIRS",
+    "World Bank",
+    "GFMR",
+    "GGFR",
+    "natural gas",
+    "satellite"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-13",
+   "temporalCoverage": "2012/2025",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin outline (EIA, 2017), Texas and New Mexico"
+   },
+   "isBasedOn": [
+    "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data",
+    "https://www.eia.gov/maps/oil-naturalgas.php",
+    "https://www.eia.gov/outlooks/steo/"
+   ],
+   "measurementTechnique": "Flare locations of the World Bank file assigned to the outline by point-in-polygon and summed by year. Details: environment.html and METHODOLOGY.md.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "year",
+     "description": "Calendar year.",
+     "unitText": "year"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm",
+     "description": "Estimated flared gas at flare locations inside the EIA Permian outline.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "active_sites",
+     "description": "Flare locations inside the outline with a volume above zero that year.",
+     "unitText": "locations"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_field_share_pct",
+     "description": "Share of volume_mcm at locations the source classifies as oil fields.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "us_volume_mcm",
+     "description": "Estimated flared gas at all U.S. flare locations in the same file.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "share_us_pct",
+     "description": "volume_mcm ÷ us_volume_mcm.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_mbd",
+     "description": "Permian crude oil production, annual average.",
+     "unitText": "million barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_bcfd",
+     "description": "Permian marketed natural gas production, annual average.",
+     "unitText": "billion cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "intensity_m3_per_bbl",
+     "description": "volume_mcm × 10^6 ÷ (oil_mbd × 10^6 × days in the year): cubic metres flared per barrel of oil.",
+     "unitText": "cubic metres per barrel"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "flared_pct_of_marketed_gas",
+     "description": "Flared gas (converted at 35.3147 cubic feet per cubic metre, per day) ÷ gas_bcfd.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "production_status",
+     "description": "actual, or estimate when the year includes months this project flags as estimates.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm_delaware",
+     "description": "Estimated flared gas in Delaware Basin.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm_midland",
+     "description": "Estimated flared gas in Midland Basin.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm_cbp",
+     "description": "Estimated flared gas in Central Basin Platform.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm_val_verde",
+     "description": "Estimated flared gas in Val Verde Basin.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm_ozona",
+     "description": "Estimated flared gas in Ozona Arch.",
+     "unitText": "million cubic metres"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "volume_mcm_outside",
+     "description": "Estimated flared gas in inside the Permian outline but outside the five EIA sub-basins.",
+     "unitText": "million cubic metres"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#ghgrp-methane-basins-annual",
+   "name": "Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
+   "description": "Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#ghgrp-methane-basins-annual",
+   "identifier": "ghgrp-methane-basins-annual@d15e0fc865af5451",
+   "version": "d15e0fc865af5451",
+   "keywords": [
+    "methane",
+    "greenhouse gas",
+    "EPA",
+    "GHGRP",
+    "Subpart W",
+    "Permian Basin",
+    "oil and gas",
+    "emissions"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-13",
+   "temporalCoverage": "2015/2023",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "United States, onshore production basins (AAPG provinces)"
+   },
+   "isBasedOn": [
+    "https://www.epa.gov/ghgreporting"
+   ],
+   "measurementTechnique": "Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, onshore production segment, summed by year and basin. Details: METHODOLOGY.md.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "year",
+     "description": "Reporting year.",
+     "unitText": "year"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "basin_code",
+     "description": "AAPG geologic province code reported by the facility (430 = Permian Basin).",
+     "unitText": "code"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "basin",
+     "description": "Basin name (the most frequent spelling in the latest year it appears).",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "facilities",
+     "description": "Facilities reporting (one operator's wells in one basin).",
+     "unitText": "facilities"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ch4_t",
+     "description": "Reported methane emissions.",
+     "unitText": "metric tons of CH4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "co2_t",
+     "description": "Reported carbon dioxide emissions.",
+     "unitText": "metric tons of CO2"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "n2o_t",
+     "description": "Reported nitrous oxide emissions.",
+     "unitText": "metric tons of N2O"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ch4_share_us_pct",
+     "description": "ch4_t ÷ all basins' CH4 in the onshore production segment that year.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ch4_rank",
+     "description": "Rank of the basin by ch4_t that year (1 = largest).",
+     "unitText": "rank"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-methane-sources-annual",
+   "name": "Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
+   "description": "Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source (pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-methane-sources-annual",
+   "identifier": "permian-methane-sources-annual@d15e0fc865af5451",
+   "version": "d15e0fc865af5451",
+   "keywords": [
+    "methane",
+    "Permian Basin",
+    "EPA",
+    "GHGRP",
+    "Subpart W",
+    "pneumatic devices",
+    "flaring",
+    "venting"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-13",
+   "temporalCoverage": "2015/2023",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin (AAPG province 430), Texas and New Mexico"
+   },
+   "isBasedOn": [
+    "https://www.epa.gov/ghgreporting"
+   ],
+   "measurementTechnique": "Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, basin 430, summed by year and 40 CFR 98.236 paragraph; the sources add up to the basin total in ghgrp-methane-basins-annual.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "year",
+     "description": "Reporting year.",
+     "unitText": "year"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "source",
+     "description": "Emission source, labelled by this project from the 40 CFR 98.236 paragraph.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cfr_paragraph",
+     "description": "Paragraph of 40 CFR 98.236 under which the source is reported.",
+     "unitText": "code"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "facilities",
+     "description": "Permian facilities reporting the source.",
+     "unitText": "facilities"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ch4_t",
+     "description": "Reported methane emissions.",
+     "unitText": "metric tons of CH4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "co2_t",
+     "description": "Reported carbon dioxide emissions.",
+     "unitText": "metric tons of CO2"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "n2o_t",
+     "description": "Reported nitrous oxide emissions.",
+     "unitText": "metric tons of N2O"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json"
+    }
+   ]
   }
  ]
 }
@@ -823,9 +1317,9 @@
   .sec-d{color:var(--muted);margin:0 0 14px;max-width:90ch}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media(max-width:1100px){.grid{grid-template-columns:1fr}}
-  .ds{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft)}
+  .ds{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft);min-width:0}
   .ds h3{font-family:Archivo,sans-serif;font-size:16px;color:#fff;margin:0 0 8px;line-height:1.3}
-  .ds p{margin:0 0 8px;font-size:13px}
+  .ds p{margin:0 0 8px;font-size:13px;overflow-wrap:anywhere}
   .ds b{color:#fff}
   .ds .desc{color:var(--soft)}
   .dl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0!important}
@@ -863,6 +1357,7 @@
     <a href="diorama.html">3D diorama</a>
     <a href="compare.html">Permian vs Vaca Muerta</a>
     <a href="basins.html">U.S. shale basins</a>
+    <a href="environment.html">Environment</a>
     <a href="open-data.html" class="active">Open data</a>
     <a href="report.html">Weekly report</a>
   </div></nav>
@@ -876,7 +1371,7 @@
   <section class="hero">
     <p class="kicker">Open data · CSV · JSON · data dictionary</p>
     <h1>Open Data</h1>
-    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>4 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
+    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>8 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
   </section>
 
   <section class="blk" id="datasets" aria-labelledby="ds-title">
@@ -899,6 +1394,7 @@
         <div><dt>Version</dt><dd class="mono">0ebb82579f9a1920</dd></div>
       </dl>
       <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>.</p>
+      
       <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.</p>
       <p><b>Methodology:</b> Each of the 17 STEO series is downloaded from the EIA API v2, validated (schema, units, duplicates, continuity, revisions; 14 checks) and joined by month. Two columns are derived (completion_ratio, net_oil_change) and each month is classified (data_status). Nothing is published if a check fails. Details: DATA_ENGINEERING.md.</p>
       <details><summary>Limitations</summary><ul><li>STEO values are EIA model estimates at regional level, not well-level measurements.</li><li>The EIA revises past months with each monthly STEO release; this file always holds the latest release.</li><li>Months flagged &#x27;forecast&#x27; are EIA forecasts; &#x27;estimate&#x27; is a convention of this project for the 3 latest actual months.</li><li>Regional series (crude, marketed gas) and formation series (tight oil, shale gas) have different scopes.</li><li>Series labelled &#x27;One-year Trend&#x27; by the EIA are trend estimates.</li><li>WTI is a national benchmark, not a Permian price.</li></ul></details>
@@ -920,6 +1416,7 @@
         <div><dt>Version</dt><dd class="mono">325f0038542692c1</dd></div>
       </dl>
       <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>.</p>
+      
       <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.</p>
       <p><b>Methodology:</b> Each rule (threshold, consecutive run, historical percentile or z-score of the monthly change) is evaluated on actual and estimate months of permian-monthly; the same rule is evaluated on every past month to report its historical frequency. Rules and thresholds: intelligence_config.json.</p>
       <details><summary>Limitations</summary><ul><li>Rules and thresholds are defined by this project, not by the EIA.</li><li>Historical frequency describes the past; it is not a probability or a forecast.</li><li>The latest months are estimates and can be revised, which can change a rule&#x27;s status.</li></ul></details>
@@ -941,6 +1438,7 @@
         <div><dt>Version</dt><dd class="mono">325f0038542692c1-e0edc818562b9e35</dd></div>
       </dl>
       <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>; <a href="http://datos.energia.gob.ar/">Secretaría de Energía de la Nación (Argentina), well-level production (Capítulo IV)</a>.</p>
+      
       <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).</p>
       <p><b>Methodology:</b> Permian monthly series are taken from permian-monthly without forecast months. Vaca Muerta company-level monthly files are summed by month and converted (6.2898 bbl/m³; 35.3147 ft³/m³; days in month), after 12 input checks. Rolling, growth and ratio metrics are computed per basin. Details: compare.html and DATA_ENGINEERING.md.</p>
       <details><summary>Limitations</summary><ul><li>The two sources define oil, gas and new wells differently; they are shown side by side, not reconciled.</li><li>Rigs exist only for the Permian and producing wells only for Vaca Muerta.</li><li>Recent months are flagged (Permian &#x27;estimate&#x27;, Vaca Muerta &#x27;provisional&#x27;) and can be revised.</li><li>Vaca Muerta covers wells assigned to the Vaca Muerta formation, plus unconventional wells without a formation, as filtered by the Vaca Muerta Analytics pipeline.</li><li>Vaca Muerta data come from the files published by Vaca Muerta Analytics (pipeline run 2026-12-03).</li></ul></details>
@@ -962,10 +1460,99 @@
         <div><dt>Version</dt><dd class="mono">2f0f18564c503d05</dd></div>
       </dl>
       <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>.</p>
+      
       <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the STEO once a month and each release can revise past months.</p>
       <p><b>Methodology:</b> Permian values are read from permian-monthly (this project&#x27;s ETL); the other four regions are read from the same EIA STEO release (EIA API v2, or the EIA bulk STEO file when no API key is available), after 9 input checks. Same units and months for every basin; derived metrics are arithmetic. Details: basins.html and METHODOLOGY.md.</p>
       <details><summary>Limitations</summary><ul><li>The regions are EIA STEO regions (groups of counties), not geological basin outlines, and do not add up to the U.S. total.</li><li>Wells, DUCs and the new-well and existing-well series are EIA estimates; the new-well and existing-well series are one-year trends.</li><li>Formation series (tight oil, shale gas) cover formations, not regions, and exist only for some basins.</li><li>Rows with status &#x27;forecast&#x27; are EIA forecasts; derived metrics on those rows inherit that status.</li><li>Totals in barrels of oil equivalent use 6,000 cubic feet per barrel, an energy convention.</li></ul></details>
       <p class="sha mono">SHA-256 · CSV 2f0f18564c503d05… · JSON 10c8fae2df013d9b…</p>
+    </article>
+    <article class="ds" id="permian-seismicity-monthly">
+      <h3>Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)</h3>
+      <p class="desc">Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class (2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: the event catalog stays with TexNet.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-seismicity-monthly.csv" download>CSV · 8 KB</a>
+        <a class="btn" href="data/permian-seismicity-monthly.json" download>JSON · 30 KB</a>
+        <a class="btn ghost" href="#dict-permian-seismicity-monthly">Data dictionary</a>
+        <a class="btn ghost" href="environment.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>120 · 13</dd></div>
+        <div><dt>Coverage</dt><dd>2017-01 to 2026-12</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-13</dd></div>
+        <div><dt>Version</dt><dd class="mono">45d2effbbd3996e9</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://catalog.texnet.beg.utexas.edu/">TexNet Seismic Monitoring Program, Bureau of Economic Geology, The University of Texas at Austin — TexNet Earthquake Catalog</a>; <a href="https://www.eia.gov/maps/oil-naturalgas.php">U.S. Energy Information Administration — Permian Basin boundary, structure and tectonic features (December 2017)</a>.</p>
+      <p><b>Terms of the sources:</b> TexNet Seismic Monitoring Program: No licence stated. Catalog disclaimer: the Bureau of Economic Geology does not warrant the data and reserves the publication rights; data used in other data sets or maps for distribution or publication must reference the source. This project publishes only derived counts and maps, with the citation; the event list itself is not redistributed. U.S. Energy Information Administration: Public domain (U.S. Government work)</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).</p>
+      <p><b>Methodology:</b> Yearly CSV files from the TexNet catalog API (ML ≥ 1.5), de-duplicated by event ID, assigned to the outline and sub-basins by point-in-polygon on the published epicentre. Details: environment.html and METHODOLOGY.md.</p>
+      <details><summary>Limitations</summary><ul><li>Area: the EIA Permian Basin outline and sub-basins (2017), not the EIA STEO Permian region (counties) used in the production datasets.</li><li>TexNet&#x27;s coverage of the New Mexico part of the basin is partial; New Mexico counts are incomplete.</li><li>The magnitude of completeness fell as stations were added; compare ML ≥ 3.0 across years.</li><li>Recent events can be automatic or preliminary and change after review.</li><li>Counts say nothing about cause; no event is attributed to an operation.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 6fefbe6c968a626c… · JSON cf73c5a04b50663c…</p>
+    </article>
+    <article class="ds" id="permian-gas-flaring-annual">
+      <h3>Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)</h3>
+      <p class="desc">Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and indicative ratios to EIA oil and gas production.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-gas-flaring-annual.csv" download>CSV · 2 KB</a>
+        <a class="btn" href="data/permian-gas-flaring-annual.json" download>JSON · 8 KB</a>
+        <a class="btn ghost" href="#dict-permian-gas-flaring-annual">Data dictionary</a>
+        <a class="btn ghost" href="environment.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>14 · 17</dd></div>
+        <div><dt>Coverage</dt><dd>2012 to 2025</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-13</dd></div>
+        <div><dt>Version</dt><dd class="mono">feb72737487657c4</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data">World Bank Global Flaring and Methane Reduction Partnership (GFMR, formerly GGFR) — Flare volume estimates by individual flare location, 2012–2025</a>; <a href="https://www.eia.gov/maps/oil-naturalgas.php">U.S. Energy Information Administration — Permian Basin boundary, structure and tectonic features (December 2017)</a>; <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration, Short-Term Energy Outlook — Permian region (this project&#x27;s ETL, permian-monthly)</a>.</p>
+      <p><b>Terms of the sources:</b> World Bank Global Flaring and Methane Reduction Partnership (GFMR: CC BY 4.0 (https://datacatalog.worldbank.org/search/dataset/0037743) Attribution: Flare gas volumes — NOAA, the Payne Institute at the Colorado School of Mines, World Bank/GFMR. U.S. Energy Information Administration: Public domain (U.S. Government work) U.S. Energy Information Administration: Public domain (U.S. Government work)</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.</p>
+      <p><b>Methodology:</b> Flare locations of the World Bank file assigned to the outline by point-in-polygon and summed by year. Details: environment.html and METHODOLOGY.md.</p>
+      <details><summary>Limitations</summary><ul><li>Area: the EIA Permian Basin outline and sub-basins (2017), not the EIA STEO Permian region (counties) used in the production datasets.</li><li>VIIRS estimates can miss small or intermittent flares and are revised when the source updates its method.</li><li>Annual only: the monthly VIIRS Nightfire product requires a data-use licence and is not used.</li><li>Licence of the source: CC BY 4.0 per the World Bank Data Catalog; attribute NOAA, the Payne Institute and the World Bank/GFMR.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 1c3f3522dae6cc24… · JSON aa939a66180083ca…</p>
+    </article>
+    <article class="ds" id="ghgrp-methane-basins-annual">
+      <h3>Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)</h3>
+      <p class="desc">Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent.</p>
+      <p class="dl">
+        <a class="btn" href="data/ghgrp-methane-basins-annual.csv" download>CSV · 20 KB</a>
+        <a class="btn" href="data/ghgrp-methane-basins-annual.json" download>JSON · 55 KB</a>
+        <a class="btn ghost" href="#dict-ghgrp-methane-basins-annual">Data dictionary</a>
+        <a class="btn ghost" href="environment.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>344 · 9</dd></div>
+        <div><dt>Coverage</dt><dd>2015 to 2023</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-13</dd></div>
+        <div><dt>Version</dt><dd class="mono">d15e0fc865af5451</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.epa.gov/ghgreporting">U.S. Environmental Protection Agency, Greenhouse Gas Reporting Program (GHGRP), Subpart W — Petroleum and Natural Gas Systems, through Envirofacts</a>.</p>
+      <p><b>Terms of the sources:</b> U.S. Environmental Protection Agency: Public domain (U.S. Government work)</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.</p>
+      <p><b>Methodology:</b> Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, onshore production segment, summed by year and basin. Details: METHODOLOGY.md.</p>
+      <details><summary>Limitations</summary><ul><li>Only facilities above 25,000 t CO2e per year report; smaller operators are missing.</li><li>Only the onshore production segment carries a basin; gathering and boosting, processing and transmission are excluded.</li><li>Values are calculated by operators with EPA methods (mostly emission factors), not measured.</li><li>Years before 2015 have no basin and are left out.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 60943dd70cc13a5e… · JSON adf17f513014a276…</p>
+    </article>
+    <article class="ds" id="permian-methane-sources-annual">
+      <h3>Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)</h3>
+      <p class="desc">Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source (pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-methane-sources-annual.csv" download>CSV · 9 KB</a>
+        <a class="btn" href="data/permian-methane-sources-annual.json" download>JSON · 21 KB</a>
+        <a class="btn ghost" href="#dict-permian-methane-sources-annual">Data dictionary</a>
+        <a class="btn ghost" href="environment.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>142 · 7</dd></div>
+        <div><dt>Coverage</dt><dd>2015 to 2023</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-13</dd></div>
+        <div><dt>Version</dt><dd class="mono">d15e0fc865af5451</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.epa.gov/ghgreporting">U.S. Environmental Protection Agency, Greenhouse Gas Reporting Program (GHGRP), Subpart W — Petroleum and Natural Gas Systems, through Envirofacts</a>.</p>
+      <p><b>Terms of the sources:</b> U.S. Environmental Protection Agency: Public domain (U.S. Government work)</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.</p>
+      <p><b>Methodology:</b> Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, basin 430, summed by year and 40 CFR 98.236 paragraph; the sources add up to the basin total in ghgrp-methane-basins-annual.</p>
+      <details><summary>Limitations</summary><ul><li>Source labels changed over the years; they are grouped by regulatory paragraph, so a few labels cover renamed categories.</li><li>Values are calculated by operators with EPA methods (mostly emission factors), not measured.</li><li>Only facilities above 25,000 t CO2e per year report.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 13ffce97f230db9f… · JSON 70780a594caa7ff5…</p>
     </article>
     </div>
   </section>
@@ -993,6 +1580,26 @@
       <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
       <tbody><tr><td class="mono">period</td><td>Month, YYYY-MM.</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">basin</td><td>EIA STEO region: permian (PM), bakken (BK), eagle_ford (EF), haynesville (HA), appalachia (AP).</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">status</td><td>actual, estimate or forecast, per basin.</td><td>category</td><td>derived</td><td>data_status: &#x27;forecast&#x27; = EIA STEO forecast (months after the last month with active rigs); &#x27;estimate&#x27; = the 3 most recent actual months, a conservative convention of this project, not an EIA label; &#x27;actual&#x27; = earlier months.</td></tr><tr><td class="mono">oil_mbd</td><td>Crude oil production. Crude oil including lease condensate, EIA STEO region.</td><td>million barrels per day</td><td>COPR{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. Includes EIA forecast months (status &#x27;forecast&#x27;).</td></tr><tr><td class="mono">gas_bcfd</td><td>Marketed natural gas production. Marketed natural gas (gross withdrawals less gas used for repressuring, vented and flared, and nonhydrocarbon gases removed), EIA STEO region.</td><td>billion cubic feet per day</td><td>NGMP{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. Includes EIA forecast months (status &#x27;forecast&#x27;).</td></tr><tr><td class="mono">rigs</td><td>Active rigs. Active drilling rigs in the region (monthly average, as published by the EIA).</td><td>rigs</td><td>RIGS{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">wells_drilled</td><td>New wells drilled. New wells drilled in the month (EIA estimate).</td><td>wells per month</td><td>NWD{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">wells_completed</td><td>New wells completed. New wells completed in the month (EIA estimate).</td><td>wells per month</td><td>NWC{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">ducs</td><td>Drilled but uncompleted wells (DUCs). Wells drilled but not yet completed at the end of the month (EIA estimate).</td><td>wells</td><td>DUCS{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_oil_kbd</td><td>New-well oil production (one-year trend). Oil from wells in their first month of production, one-year trend (EIA).</td><td>thousand barrels per day</td><td>CONW{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_oil_per_rig_kbd</td><td>New-well oil production per rig. New-well oil production divided by active rigs, one-year trend (EIA).</td><td>thousand barrels per day per rig</td><td>CONWR{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">existing_oil_change_kbd</td><td>Existing-well oil production change. Monthly change in oil from existing wells, one-year trend (EIA). Negative values are the decline of existing wells.</td><td>thousand barrels per day</td><td>COEOP{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_gas_mmcfd</td><td>New-well gas production (one-year trend). Gas from wells in their first month of production, one-year trend (EIA).</td><td>million cubic feet per day</td><td>NGNW{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_gas_per_rig_mmcfd</td><td>New-well gas production per rig. New-well gas production divided by active rigs, one-year trend (EIA).</td><td>million cubic feet per day per rig</td><td>NGNWR{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">existing_gas_change_mmcfd</td><td>Existing-well gas production change. Monthly change in gas from existing wells, one-year trend (EIA). Negative values are the decline of existing wells.</td><td>million cubic feet per day</td><td>NGEOP{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">tight_oil_mbd</td><td>Tight oil production (formation). Tight oil from the named formation(s). Formation series, not the same geography as the region series.</td><td>million barrels per day</td><td>permian: TOPRPM, bakken: TOPRBK, eagle_ford: TOPREF</td><td>Empty for haynesville, appalachia: no EIA series. No forecast months.</td></tr><tr><td class="mono">shale_gas_bcfd</td><td>Shale gas production (formation, dry). Dry shale gas from the named formation(s). Formation series, not the same geography or gas definition as marketed gas by region.</td><td>billion cubic feet per day</td><td>permian: SNGPRPM, bakken: SNGPRBK, eagle_ford: SNGPREF, haynesville: SNGPRHA</td><td>Empty for appalachia: no EIA series. No forecast months.</td></tr><tr><td class="mono">boe_kbd</td><td>oil_mbd × 1,000 + gas_bcfd × 1,000 ÷ 6 (6,000 cubic feet of gas = 1 barrel of oil equivalent, an energy convention).</td><td>thousand barrels of oil equivalent per day</td><td>derived</td><td></td></tr><tr><td class="mono">gas_share_boe_pct</td><td>Gas share of boe_kbd.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_yoy_pct</td><td>oil_mbd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">gas_yoy_pct</td><td>gas_bcfd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">boe_yoy_pct</td><td>boe_kbd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_index</td><td>oil_mbd indexed to the basin&#x27;s base-year average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">gas_index</td><td>gas_bcfd indexed to the basin&#x27;s base-year average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">boe_index</td><td>boe_kbd indexed to the basin&#x27;s base-year average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">oil_share_us_pct</td><td>oil_mbd ÷ U.S. crude oil production (EIA COPRPUS).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">gas_share_us_pct</td><td>gas_bcfd ÷ U.S. marketed gas production (EIA NGMPPUS).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_share_group_pct</td><td>oil_mbd ÷ the sum of the five basins (only months all five report).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">gas_share_group_pct</td><td>gas_bcfd ÷ the sum of the five basins (only months all five report).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">wells_drilled_per_rig</td><td>wells_drilled ÷ rigs.</td><td>wells per rig per month</td><td>derived</td><td></td></tr><tr><td class="mono">duc_cover_months</td><td>ducs ÷ the 12-month average of wells_completed: months of completions the DUC inventory would cover at the recent pace.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">net_oil_change_kbd</td><td>newwell_oil_kbd + existing_oil_change_kbd (EIA one-year trends).</td><td>thousand barrels per day</td><td>derived</td><td></td></tr><tr><td class="mono">net_gas_change_mmcfd</td><td>newwell_gas_mmcfd + existing_gas_change_mmcfd (EIA one-year trends).</td><td>million cubic feet per day</td><td>derived</td><td></td></tr></tbody></table></div>
     <p class="sub">Source of every variable: U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO), regional series; Permian via this project&#x27;s ETL (permian-monthly), other basins via basins.py. Update frequency: Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the STEO once a month and each release can revise past months.</p>
+    <h3 id="dict-permian-seismicity-monthly">permian-seismicity-monthly <span class="sub">· 120 rows · updated 2026-12-13</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-seismicity-monthly</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">period</td><td>Month, YYYY-MM (origin date of the earthquake, UTC).</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">status</td><td>complete, or partial for the month in progress.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">events_ml2</td><td>Earthquakes with local magnitude (ML) ≥ 2.0 located inside the EIA Permian outline.</td><td>events</td><td>derived</td><td>Detection improved as TexNet added stations from 2017; small events are undercounted in early years.</td></tr><tr><td class="mono">events_ml3</td><td>Earthquakes with local magnitude (ML) ≥ 3.0 located inside the EIA Permian outline.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">events_ml4</td><td>Earthquakes with local magnitude (ML) ≥ 4.0 located inside the EIA Permian outline.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">max_ml</td><td>Largest local magnitude in the month inside the outline.</td><td>ML</td><td>derived</td><td></td></tr><tr><td class="mono">ml2_cbp</td><td>Earthquakes with ML ≥ 2.0 in Central Basin Platform.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">ml2_delaware</td><td>Earthquakes with ML ≥ 2.0 in Delaware Basin.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">ml2_midland</td><td>Earthquakes with ML ≥ 2.0 in Midland Basin.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">ml2_ozona</td><td>Earthquakes with ML ≥ 2.0 in Ozona Arch.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">ml2_val_verde</td><td>Earthquakes with ML ≥ 2.0 in Val Verde Basin.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">ml2_outside</td><td>Earthquakes with ML ≥ 2.0 in inside the Permian outline but outside the five EIA sub-basins.</td><td>events</td><td>derived</td><td></td></tr><tr><td class="mono">unreviewed_pct</td><td>Share of the month&#x27;s ML ≥ 2.0 events whose TexNet evaluation status is not &#x27;final&#x27; (automatic or preliminary).</td><td>%</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: TexNet Earthquake Catalog (BEG, UT Austin); counts computed by this project (environment.py). Update frequency: Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).</p>
+    <h3 id="dict-permian-gas-flaring-annual">permian-gas-flaring-annual <span class="sub">· 14 rows · updated 2026-12-13</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-gas-flaring-annual</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">year</td><td>Calendar year.</td><td>year</td><td>key</td><td></td></tr><tr><td class="mono">volume_mcm</td><td>Estimated flared gas at flare locations inside the EIA Permian outline.</td><td>million cubic metres</td><td>derived</td><td>Satellite estimate, not a reported volume.</td></tr><tr><td class="mono">active_sites</td><td>Flare locations inside the outline with a volume above zero that year.</td><td>locations</td><td>derived</td><td>A location can group several nearby flares.</td></tr><tr><td class="mono">oil_field_share_pct</td><td>Share of volume_mcm at locations the source classifies as oil fields.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">us_volume_mcm</td><td>Estimated flared gas at all U.S. flare locations in the same file.</td><td>million cubic metres</td><td>derived</td><td></td></tr><tr><td class="mono">share_us_pct</td><td>volume_mcm ÷ us_volume_mcm.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_mbd</td><td>Permian crude oil production, annual average.</td><td>million barrels per day</td><td>measured</td><td>Empty before 2014 and for incomplete years.</td></tr><tr><td class="mono">gas_bcfd</td><td>Permian marketed natural gas production, annual average.</td><td>billion cubic feet per day</td><td>measured</td><td>Empty before 2014 and for incomplete years.</td></tr><tr><td class="mono">intensity_m3_per_bbl</td><td>volume_mcm × 10^6 ÷ (oil_mbd × 10^6 × days in the year): cubic metres flared per barrel of oil.</td><td>cubic metres per barrel</td><td>derived</td><td>Indicative: the flare area and the production region are defined differently.</td></tr><tr><td class="mono">flared_pct_of_marketed_gas</td><td>Flared gas (converted at 35.3147 cubic feet per cubic metre, per day) ÷ gas_bcfd.</td><td>%</td><td>derived</td><td>Indicative: the flare area and the production region are defined differently.</td></tr><tr><td class="mono">production_status</td><td>actual, or estimate when the year includes months this project flags as estimates.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">volume_mcm_delaware</td><td>Estimated flared gas in Delaware Basin.</td><td>million cubic metres</td><td>derived</td><td></td></tr><tr><td class="mono">volume_mcm_midland</td><td>Estimated flared gas in Midland Basin.</td><td>million cubic metres</td><td>derived</td><td></td></tr><tr><td class="mono">volume_mcm_cbp</td><td>Estimated flared gas in Central Basin Platform.</td><td>million cubic metres</td><td>derived</td><td></td></tr><tr><td class="mono">volume_mcm_val_verde</td><td>Estimated flared gas in Val Verde Basin.</td><td>million cubic metres</td><td>derived</td><td></td></tr><tr><td class="mono">volume_mcm_ozona</td><td>Estimated flared gas in Ozona Arch.</td><td>million cubic metres</td><td>derived</td><td></td></tr><tr><td class="mono">volume_mcm_outside</td><td>Estimated flared gas in inside the Permian outline but outside the five EIA sub-basins.</td><td>million cubic metres</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: World Bank GFMR flare volume estimates (NOAA, Payne Institute, VIIRS); sums by this project (environment.py). Update frequency: Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.</p>
+    <h3 id="dict-ghgrp-methane-basins-annual">ghgrp-methane-basins-annual <span class="sub">· 344 rows · updated 2026-12-13</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of ghgrp-methane-basins-annual</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">year</td><td>Reporting year.</td><td>year</td><td>key</td><td></td></tr><tr><td class="mono">basin_code</td><td>AAPG geologic province code reported by the facility (430 = Permian Basin).</td><td>code</td><td>key</td><td></td></tr><tr><td class="mono">basin</td><td>Basin name (the most frequent spelling in the latest year it appears).</td><td>text</td><td>measured</td><td></td></tr><tr><td class="mono">facilities</td><td>Facilities reporting (one operator&#x27;s wells in one basin).</td><td>facilities</td><td>derived</td><td></td></tr><tr><td class="mono">ch4_t</td><td>Reported methane emissions.</td><td>metric tons of CH4</td><td>derived</td><td>Mostly calculated with emission factors; not measured.</td></tr><tr><td class="mono">co2_t</td><td>Reported carbon dioxide emissions.</td><td>metric tons of CO2</td><td>derived</td><td></td></tr><tr><td class="mono">n2o_t</td><td>Reported nitrous oxide emissions.</td><td>metric tons of N2O</td><td>derived</td><td></td></tr><tr><td class="mono">ch4_share_us_pct</td><td>ch4_t ÷ all basins&#x27; CH4 in the onshore production segment that year.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">ch4_rank</td><td>Rank of the basin by ch4_t that year (1 = largest).</td><td>rank</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: EPA GHGRP Subpart W, onshore petroleum and natural gas production (Envirofacts); sums by this project (environment.py). Update frequency: Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.</p>
+    <h3 id="dict-permian-methane-sources-annual">permian-methane-sources-annual <span class="sub">· 142 rows · updated 2026-12-13</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-methane-sources-annual</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">year</td><td>Reporting year.</td><td>year</td><td>key</td><td></td></tr><tr><td class="mono">source</td><td>Emission source, labelled by this project from the 40 CFR 98.236 paragraph.</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">cfr_paragraph</td><td>Paragraph of 40 CFR 98.236 under which the source is reported.</td><td>code</td><td>key</td><td></td></tr><tr><td class="mono">facilities</td><td>Permian facilities reporting the source.</td><td>facilities</td><td>derived</td><td></td></tr><tr><td class="mono">ch4_t</td><td>Reported methane emissions.</td><td>metric tons of CH4</td><td>derived</td><td></td></tr><tr><td class="mono">co2_t</td><td>Reported carbon dioxide emissions.</td><td>metric tons of CO2</td><td>derived</td><td></td></tr><tr><td class="mono">n2o_t</td><td>Reported nitrous oxide emissions.</td><td>metric tons of N2O</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: EPA GHGRP Subpart W, onshore production, basin 430 (Envirofacts); sums by this project (environment.py). Update frequency: Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.</p>
   </section>
 
   <section class="blk" id="use" aria-labelledby="use-title">
