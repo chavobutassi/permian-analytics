@@ -8,6 +8,7 @@
 |---|---|
 | **Live dashboard** | https://chavobutassi.github.io/permian-analytics/ |
 | **Open data** (CSV, JSON, dictionary) | https://chavobutassi.github.io/permian-analytics/open-data.html |
+| **Weekly Energy Report** (+ RSS) | https://chavobutassi.github.io/permian-analytics/report.html · [feed](https://chavobutassi.github.io/permian-analytics/reports/feed.xml) |
 | **Permian vs Vaca Muerta** | https://chavobutassi.github.io/permian-analytics/compare.html |
 | **Methodology, sources, limitations** | [METHODOLOGY.md](METHODOLOGY.md) |
 | **How to cite** | [CITING.md](CITING.md) · [CITATION.cff](CITATION.cff) |
@@ -50,6 +51,7 @@ This project is a public demonstration of the data methods behind my proposed U.
 - **Energy Intelligence:** an automated reading in three blocks (*What the data shows*, *What it could mean*, *What to watch*) plus 19 configurable alert rules.
 - **Permian vs Vaca Muerta:** production, growth, wells brought online and productivity ratios of both basins in common units, linked to [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics).
 - **Open data:** three datasets in CSV and JSON with stable URLs, a data dictionary, version fingerprints, checksums and Schema.org metadata.
+- **Weekly Energy Report:** an automated report of production, activity, month-on-month changes, alerts, data gaps and methodology notes. It comes with a summary image, an RSS feed and LinkedIn drafts in Spanish and English, prepared for review and never posted automatically. See below.
 - **Wells map and 3D diorama:** a FracFocus snapshot of disclosed fractured wells, shown for context.
 
 ## Data sources
@@ -108,6 +110,7 @@ etl.py           →  extracts the 17 EIA series, validates, runs 14 checks → 
 export_web.py    →  dashboard data → docs/data.js
 intelligence.py  →  Energy Intelligence (run by export_web.py) → docs/intelligence.js
 international.py →  Permian vs Vaca Muerta comparison → docs/international.js (docs/compare.html)
+weekly_report.py →  Weekly Energy Report, summary image, RSS, og.png, LinkedIn drafts (report_images.py draws the images)
 open_data.py     →  open data: docs/data/*.csv|json, docs/open-data.html, sitemap.xml, robots.txt
 release.py       →  versions and citation metadata (VERSION, CITATION.cff, CHANGELOG.md)
 analysis.py      →  KPIs + charts (PNG) for quick inspection
@@ -149,12 +152,39 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 - **robots.txt:** crawlers only read it at the root of a host. On GitHub Pages this site lives under `/permian-analytics/`, so `docs/robots.txt` takes effect only with a custom domain; until then the sitemap is submitted in Google Search Console.
 - **License:** none declared yet for the derived files. The EIA and the Secretaría de Energía keep their own terms. The FracFocus wells snapshot is not republished as open data.
 
+## Weekly Energy Report
+
+`weekly_report.py` runs in the weekly workflow after the Energy Intelligence and comparison steps and before `open_data.py`. It reads their outputs and never re-runs the ETL. Each report contains:
+
+- the latest actual month against the previous month and a year earlier, for production, drilling activity and key indicators;
+- the largest month-on-month changes;
+- the Energy Intelligence highlights and the alerts that are triggered or near their threshold;
+- what changed since the previous report: new months, EIA revisions and alert status changes;
+- the Vaca Muerta comparison;
+- the data gaps;
+- methodological notes;
+- the sources, versions and update dates.
+
+| Output | Where |
+|---|---|
+| Report (HTML, JSON) | `docs/reports/YYYY-Www.html`, `.json`; latest at [report.html](https://chavobutassi.github.io/permian-analytics/report.html); [archive](https://chavobutassi.github.io/permian-analytics/reports/index.html) |
+| Summary image (1200×1200) | `docs/reports/YYYY-Www.png` |
+| RSS feed | [reports/feed.xml](https://chavobutassi.github.io/permian-analytics/reports/feed.xml) |
+| Open Graph preview | `docs/og.png`, redrawn from the latest data; pages reference it with `?v=<data version>` so link previews refresh |
+| LinkedIn drafts (ES, EN) + review checklist | `reports/YYYY-Www/` in the repository, not on the website |
+| Run log | `data/processed/report_log.jsonl`: outcome, reason, inputs, gaps and errors of every run |
+
+- **Evidence only.** Every figure comes from a pipeline output and carries its period and source. Statements are those of the Energy Intelligence module, which lists its evidence, or plain arithmetic. Nothing is forecast or explained causally, and a test rejects causal wording in the drafts.
+- **Missing data** are listed and shown as n/a, never filled. The list covers series ending early, values missing in the latest month, failed or warning checks, stale or unpublished ETL runs, version mismatches, and Vaca Muerta outages or warnings.
+- **When a report is published.** Only when the inputs changed: a new EIA release, new Vaca Muerta data, or a different alert status. Weeks without new data are logged as `no_new_data` and add nothing to the feed. `python weekly_report.py --force` rebuilds the current week.
+- **Nothing is posted to social networks.** The pipeline has no HTTP client or network API, and a test checks that.
+
 ## Automation
 
 A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs every Monday and on demand:
 
 1. installs pinned dependency ranges (`requirements-dev.txt`) and runs the test suite: if the pipeline code is broken, nothing is touched;
-2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails) and `open_data.py` (downloadable datasets, dictionary, sitemap; warns and keeps the last files if it fails);
+2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails) and `weekly_report.py` (weekly report, images, RSS, drafts; warns and keeps the previous reports if it fails) and `open_data.py` (downloadable datasets, dictionary, sitemap; warns and keeps the last files if it fails);
 3. writes a job summary (`pipeline_report.py`), commits the data with push retries, and uploads the run log as an artifact;
 4. **verifies the GitHub Pages deployment**: it polls the live site until it serves exactly the `data.js` just committed (up to 10 minutes) and fails otherwise;
 5. fails the run when the ETL could not publish for a reason that needs attention (stale data, bad key, schema change, failed checks), after recording the attempt.
@@ -179,6 +209,7 @@ pip install -r requirements-dev.txt
 python etl.py            # download data (ETL_FORCE_REFRESH=1 ignores the 20-hour cache)
 python export_web.py     # dashboard data + Energy Intelligence
 python international.py  # Permian vs Vaca Muerta (reads the vaca-muerta-analytics files)
+python weekly_report.py  # weekly report, image, RSS, og.png, LinkedIn drafts (only if the data changed)
 python open_data.py      # open data files, dictionary, sitemap
 python -m pytest         # tests, including the citation metadata
 # open docs/index.html (or serve docs/ with: python -m http.server)
@@ -193,6 +224,8 @@ The `.env` file holds the API key and is excluded from version control via `.git
 | `etl.py`, `quality.py` | Extraction, validation, quality checks |
 | `export_web.py`, `intelligence.py`, `intelligence_config.json` | Dashboard data and Energy Intelligence |
 | `international.py`, `international_config.json` | Permian vs Vaca Muerta |
+| `weekly_report.py`, `report_images.py`, `assets/fonts/` | Weekly report, images, RSS |
+| `reports/` | LinkedIn drafts and review checklists (not published) |
 | `open_data.py` | Open datasets, dictionary, catalog, sitemap |
 | `release.py`, `VERSION`, `CHANGELOG.md`, `CITATION.cff`, `.zenodo.json` | Versions and citation |
 | `data/processed/` | Pipeline outputs and lineage (`_metadata.json`, `run_log.jsonl`) |
@@ -228,6 +261,7 @@ Python (pandas, requests) · EIA API v2 · Secretaría de Energía open data (vi
 - **Datos abiertos:** https://chavobutassi.github.io/permian-analytics/open-data.html
 - **Metodología, fuentes y limitaciones:** [METHODOLOGY.md](METHODOLOGY.md)
 - **Cómo citar:** [CITING.md](CITING.md). El proyecto **todavía no tiene DOI**: está preparado para archivarse en Zenodo con su primer release (1.0.0). Habrá un DOI conceptual para el proyecto y uno por versión.
+- **Informe semanal:** https://chavobutassi.github.io/permian-analytics/report.html, con imagen resumen, feed RSS y borradores de LinkedIn en español e inglés (en `reports/`, para revisión manual: nunca se publican solos). Se genera solo cuando hay datos nuevos y lista los datos faltantes.
 - **Versionado:** semántico ([VERSIONING.md](VERSIONING.md)). Los refrescos semanales de datos no son versiones.
 - **Publicación en Zenodo (pasos para el mantenedor):** [PUBLISHING.md](PUBLISHING.md)
 - **Alcance:** datos mensuales a nivel cuenca. Las curvas de declinación por pozo, el water cut y el GOR necesitan datos por pozo (Texas RRC / Nuevo México OCD) y quedan para una etapa siguiente.

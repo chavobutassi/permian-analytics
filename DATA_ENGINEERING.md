@@ -21,6 +21,7 @@ EIA API v2 (STEO, 17 series)
   └─ export_web.py → docs/data.js (rows + status + checks + last update)
        └─ intelligence.py → docs/intelligence.js
   └─ international.py → docs/international.js (Permian vs Vaca Muerta, see below)
+  └─ weekly_report.py → docs/reports/ (HTML, JSON, PNG, RSS) · docs/report.html · docs/og.png · reports/ (drafts)
   └─ open_data.py → docs/data/ (CSV, JSON, dictionary, catalog) · open-data.html · sitemap.xml
   └─ GitHub Actions commits → GitHub Pages serves docs/ → workflow verifies the served data.js
 ```
@@ -65,6 +66,23 @@ permian.csv · _metadata.json · intelligence.json · international.json   (outp
 - Deterministic: the same inputs give byte-identical files (tested), so a run without new data commits nothing.
 - No new extraction, no recalculated indicator: the files are the pipeline outputs, reshaped and documented.
 - `tests/test_open_data.py` checks files, dictionary coverage, checksums, values against `permian.csv` and `intelligence.json`, JSON-LD fields, the sitemap and the no-JS content.
+
+## Weekly report (`weekly_report.py`)
+
+```
+intelligence.json · permian.csv · _metadata.json · international.json · last_update.json
+  build       tables (latest actual month, m/m, y/y) · largest moves · highlights and alerts (Energy Intelligence)
+              · changes vs previous report · data gaps · method notes
+  decide      inputs key = data versions + last actual month + alert statuses + gap ids;
+              unchanged → outcome no_new_data, nothing written; --force rebuilds the current ISO week
+  render      HTML report + archive + RSS 2.0 · JSON · 1200×1200 PNG · og.png (Pillow, vendored fonts) ·
+              Markdown + LinkedIn drafts + REVIEW.md in reports/ (not published)
+  load        everything in memory, then atomic writes; og.png?v=<data version> in the pages
+  record      report_log.jsonl (published / updated / no_new_data / failed, reason, inputs, gaps, files)
+```
+
+- A failure writes nothing, logs the reason and the workflow shows a warning; the Permian publication is not affected.
+- No HTTP client: the step cannot post anywhere (tested).
 
 ## Actual, estimate, forecast
 

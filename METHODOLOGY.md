@@ -185,6 +185,23 @@ is compared.
   reproduces the method, not an earlier data vintage. To work with the values
   of a past release, use the archived files.
 
+## 7b. Weekly Energy Report
+
+`weekly_report.py` composes a report from the outputs above; it adds no data and no
+model. Rules:
+
+- **Comparisons.** Each figure shows the latest actual month, the month before
+  (m/m) and the same month a year earlier (y/y). Percent changes are omitted where
+  the base can be near zero (net oil change, WTI margin).
+- **Statements.** Only Energy Intelligence statements, which list their evidence, and
+  arithmetic on the data. No forecasts and no causes.
+- **Missing data.** Gaps are listed and shown as n/a, never filled. The detection
+  covers series ending before the latest actual month, missing values, unevaluable
+  alert rules, check warnings and failures, unpublished or stale ETL runs, version
+  mismatches, and Vaca Muerta outages or warnings.
+- **Publication.** A report is published only when the inputs changed. LinkedIn texts
+  are drafts for human review and are never posted automatically.
+
 ## 8. Limitations
 
 1. **Estimates, not measurements.** STEO regional values are EIA model estimates.

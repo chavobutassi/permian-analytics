@@ -1,0 +1,14 @@
+Cuenca Permian: actualización semanal de datos (EIA, datos hasta noviembre de 2026)
+
+• Petróleo crudo: 6,86 millones de barriles/día (+0,2 % mensual, +0,9 % interanual); 48,6 % del crudo de EE.UU.
+• Equipos de perforación activos: 276 (+3,5 en el mes, +9,2 % interanual).
+• Pozos perforados / completados: 526 / 508 por mes.
+• Pozos perforados sin completar (DUC): 871 (+18 en el mes).
+• WTI: 89,37 US$/barril (−12,4 % mensual).
+• Alertas: 4 de 19 reglas activadas; por ejemplo, producción por equipo interanual: −7,6 %.
+
+Los meses de septiembre de 2026 a noviembre de 2026 son estimaciones de la EIA y pueden revisarse. Solo datos: sin pronósticos propios ni atribución de causas.
+
+Informe completo, datos y metodología: https://chavobutassi.github.io/permian-analytics/reports/2026-W50.html
+
+#Permian #PetróleoYGas #Energía #DatosAbiertos #EIA

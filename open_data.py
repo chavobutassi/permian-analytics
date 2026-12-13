@@ -51,6 +51,7 @@ DATA_DIR = DOCS / "data"
 PAGE = DOCS / "open-data.html"
 SUMMARY_PAGES = ["index.html", "briefing.html", "compare.html"]
 SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "open-data.html", "wells.html", "diorama.html"]
+REPORT_PAGES = ["report.html", "reports/index.html"]  # added to the sitemap when weekly_report.py has published
 
 SRC_EIA = {"name": "U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)",
            "url": "https://www.eia.gov/outlooks/steo/", "access": "EIA API v2, https://www.eia.gov/opendata/"}
@@ -402,7 +403,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     nav = "".join(f'    <a href="{h}"{" class=\"active\"" if h == "open-data.html" else ""}>{t}</a>\n'
                   for h, t in [("index.html", "Dashboard"), ("briefing.html", "Briefing"), ("wells.html", "Wells map"),
                                ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"),
-                               ("open-data.html", "Open data")])
+                               ("open-data.html", "Open data"), ("report.html", "Weekly report")])
     cards, dicts = [], []
     for d in datasets:
         i, f = d["info"], d["files"]
@@ -442,6 +443,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     ld = json.dumps(_jsonld(datasets), ensure_ascii=False, indent=1).replace("</", "<\\/")
     s = summary
     ver = catalog["datasets"][0]["version"]
+    og_v = f"?v={s['og_version']}" if s.get("og_version") else ""
     if catalog.get("doi"):
         doi_html = (f'Concept DOI (all versions): <a href="https://doi.org/{e(catalog["doi"])}">{e(catalog["doi"])}</a>; '
                     "to cite exact values, use the DOI of the archived version listed in CITING.md.")
@@ -455,13 +457,14 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Data — Permian Oil &amp; Gas Datasets (CSV, JSON) | Permian Analytics</title>
 <meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, and a Permian vs Vaca Muerta comparison. Sources, versions and data dictionary included.">
+<link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
 <link rel="canonical" href="{BASE_URL}open-data.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
 <meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
 <meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules and a Permian vs Vaca Muerta comparison, rebuilt automatically from official sources.">
 <meta property="og:url" content="{BASE_URL}open-data.html">
-<meta property="og:image" content="{BASE_URL}og.png">
+<meta property="og:image" content="{BASE_URL}og.png{og_v}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -578,7 +581,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
 
 def render_sitemap(dates: dict) -> str:
     urls = "".join(f"  <url><loc>{BASE_URL}{'' if p == 'index.html' else p}</loc><lastmod>{dates[p]}</lastmod></url>\n"
-                   for p in SITEMAP_PAGES)
+                   for p in dates)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 
@@ -676,6 +679,7 @@ def build() -> dict:
 
     perm = specs[0][0]
     summary = _summary(perm, meta)
+    summary["og_version"] = intel.get("data_fingerprint")  # same cache key weekly_report.py writes in the other pages
     _put(out, PAGE, render_page(datasets, catalog, summary).encode("utf-8"))
 
     wells_date = None
@@ -687,6 +691,14 @@ def build() -> dict:
     dates["index.html"] = dates["briefing.html"] = max(filter(None, [datasets[0]["info"]["updated"], datasets[1]["info"]["updated"]]))
     dates["wells.html"] = wells_date or updated
     dates["diorama.html"] = max(filter(None, [wells_date, dates["index.html"]]))
+    reports = {}
+    for f in sorted((DOCS / "reports").glob("*-W*.json"), reverse=True):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        reports[f"reports/{r['id']}.html"] = (r.get("updated_at") or r["published_at"])[:10]
+    if reports:
+        newest = max(reports.values())
+        dates.update({p: newest for p in REPORT_PAGES})
+        dates.update(reports)
     _put(out, DOCS / "sitemap.xml", render_sitemap(dates).encode("utf-8"))
     _put(out, DOCS / "robots.txt", ROBOTS.encode("utf-8"))
 
