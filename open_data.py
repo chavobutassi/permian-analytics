@@ -44,6 +44,7 @@ BASE_URL = "https://chavobutassi.github.io/permian-analytics/"
 AUTHOR = {"@type": "Person", "name": "Claudio Julián Butassi", "url": "https://github.com/chavobutassi"}
 REPO_URL = "https://github.com/chavobutassi/permian-analytics"
 
+HERE = Path(__file__).resolve().parent
 PROC = Path("data/processed")
 DOCS = Path("docs")
 DATA_DIR = DOCS / "data"
@@ -120,6 +121,17 @@ def _date(ts: Optional[str]) -> Optional[str]:
 def _var(name, description, unit, source, limitations="", source_series=None, kind="measured"):
     return {"variable": name, "description": description, "unit": unit, "source": source,
             "source_series": source_series, "type": kind, "limitations": limitations}
+
+
+def project_meta() -> dict:
+    """Software version and concept DOI, read from VERSION and CITATION.cff (never written here)."""
+    v = HERE / "VERSION"
+    version = v.read_text(encoding="utf-8").strip() if v.exists() else None
+    cff = HERE / "CITATION.cff"
+    m = re.search(r"^doi:[ \t]*['\"]?(10\.5281/zenodo\.\d+)", cff.read_text(encoding="utf-8"), re.M) if cff.exists() else None
+    return {"software_version": version, "doi": m.group(1) if m else None,
+            "citation_guide": REPO_URL + "/blob/main/CITING.md",
+            "methodology": REPO_URL + "/blob/main/METHODOLOGY.md"}
 
 
 # ───────────────────────────── datasets ─────────────────────────────
@@ -430,6 +442,12 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     ld = json.dumps(_jsonld(datasets), ensure_ascii=False, indent=1).replace("</", "<\\/")
     s = summary
     ver = catalog["datasets"][0]["version"]
+    if catalog.get("doi"):
+        doi_html = (f'Concept DOI (all versions): <a href="https://doi.org/{e(catalog["doi"])}">{e(catalog["doi"])}</a>; '
+                    "to cite exact values, use the DOI of the archived version listed in CITING.md.")
+    else:
+        doi_html = ("No DOI has been issued yet: the project will be archived on Zenodo with its first release. "
+                    "Until then, cite the URL, the data version and the access date.")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -541,6 +559,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
         <li><b>Traceability.</b> Each dataset states its source, last update, version and methodology. The per-series EIA lineage and every pipeline run are recorded in the <a href="{REPO_URL}">repository</a> (<code>data/processed/_metadata.json</code>, <code>run_log.jsonl</code>); quality checks are described in <a href="{REPO_URL}/blob/main/DATA_ENGINEERING.md">DATA_ENGINEERING.md</a>.</li>
         <li><b>Verify a download.</b> Compare its SHA-256 with <a href="data/catalog.json">catalog.json</a>.</li>
         <li><b>Original sources.</b> The EIA and the Secretaría de Energía keep their own terms of use; please also cite them. No license has been declared yet for the derived files in this repository.</li>
+        <li><b>Versions and DOI.</b> Software version <span class="mono">{e(catalog['software_version'] or '—')}</span>. {doi_html} Full methodology, sources and limitations: <a href="{REPO_URL}/blob/main/METHODOLOGY.md">METHODOLOGY.md</a>. Reference formats (APA, BibTeX, RIS): <a href="{REPO_URL}/blob/main/CITING.md">CITING.md</a>.</li>
         <li><b>Suggested citation</b> (replace the version and access date):
           <pre>Butassi, C. J. ({catalog['updated'][:4]}). Permian Analytics open data: {datasets[0]['info']['id']} (version {e(ver or '')}). {BASE_URL}data/{datasets[0]['info']['id']}.csv. Source: U.S. Energy Information Administration, Short-Term Energy Outlook. Accessed [date].</pre></li>
       </ul>
@@ -638,6 +657,7 @@ def build() -> dict:
         "publisher": AUTHOR["name"],
         "repository": REPO_URL,
         "updated": updated,
+        **project_meta(),
         "license": None,
         "license_note": "No license declared yet for the derived files; original sources keep their own terms.",
         "datasets": [{**{k: d["info"][k] for k in ("id", "title", "description", "version", "updated", "temporal",
