@@ -1,0 +1,58 @@
+{
+  "upload_type": "software",
+  "title": "Permian Analytics: automated analytics and open data on Permian Basin oil and gas production",
+  "description": "<p>Permian Analytics is an automated, reproducible pipeline and website on Permian Basin (Texas and New Mexico, United States) oil and gas. Every week it extracts 17 monthly series of the U.S. Energy Information Administration Short-Term Energy Outlook (STEO) through the EIA API v2 (production, active rigs, new wells drilled and completed, drilled-but-uncompleted wells, new-well production and existing-well decline, WTI price), validates them with 14 quality checks, separates actual, estimated and forecast months, and publishes a dashboard, a rule-based Energy Intelligence module, a monthly comparison with the Vaca Muerta formation (Argentina) in common units, and open datasets in CSV and JSON with a data dictionary, version fingerprints and checksums.</p><p>Each archived release contains the code and the data as published on the release date (docs/data/ and data/processed/). The EIA revises past months with every monthly STEO release, so re-running the pipeline later returns the latest EIA vintage, not the archived one. Methodology, sources and limitations: METHODOLOGY.md. Original data sources: U.S. EIA Short-Term Energy Outlook; Secretaría de Energía de la Nación (Argentina), via Vaca Muerta Analytics.</p>",
+  "creators": [
+    {
+      "name": "Butassi, Claudio Julián"
+    }
+  ],
+  "keywords": [
+    "Permian Basin",
+    "shale oil",
+    "tight oil",
+    "natural gas",
+    "drilling activity",
+    "DUC wells",
+    "EIA Short-Term Energy Outlook",
+    "Vaca Muerta",
+    "energy analytics",
+    "open data",
+    "reproducible research"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://chavobutassi.github.io/permian-analytics/",
+      "relation": "isDocumentedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://chavobutassi.github.io/permian-analytics/open-data.html",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.eia.gov/outlooks/steo/",
+      "relation": "isDerivedFrom",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "http://datos.energia.gob.ar/",
+      "relation": "isDerivedFrom",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/chavobutassi/vaca-muerta-analytics",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Original data: U.S. Energy Information Administration, Short-Term Energy Outlook. EIA publications are in the public domain; the EIA asks users to acknowledge the source with its publication date (https://www.eia.gov/about/copyrights_reuse.php). Vaca Muerta data: Secretaría de Energía de la Nación (Argentina), datos.energia.gob.ar, under the terms of that portal. Please cite the original sources together with this record."
+}

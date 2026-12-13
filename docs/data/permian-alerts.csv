@@ -1,0 +1,20 @@
+rule_id,name,topic,severity,rule_type,metric,statistic,operator,threshold,near_band,period,status,value,unit,condition,history_months_met,history_months_evaluable,history_rate_pct,history_from,current_run_months,last_met_before_run
+output_per_rig_drop,Output per rig down 5% or more y/y,productivity,watch,threshold,out_per_rig,yoy_pct,<=,-5.0,2.0,2026-11,triggered,-7.6143,%,Output per rig y/y <= -5%,36,143,25.2,2015-01,2,2022-12
+net_change_thin,Net growth under 5% of base decline,decline,watch,threshold,net_to_decline,value,<,5.0,,2026-11,triggered,4.2108,%,Net change as % of base decline < 5 %,37,155,23.9,2014-01,15,2025-03
+duc_low_history,DUC inventory in the bottom 10% of its history,duc,watch,percentile,ducs,,<=,10.0,10.0,2026-11,triggered,9.6774,percentile,DUC inventory: historical percentile <= 10,16,155,10.3,2014-01,16,
+duc_build_run,Three or more monthly DUC builds in a row,duc,info,streak,ducs,,,3.0,,2026-11,triggered,5.0,months,DUC inventory: 3+ monthly rises in a row,51,155,32.9,2014-01,3,2020-07
+crude_yoy_negative,Crude output below its year-earlier level,production,alert,threshold,crude,yoy_pct,<,0.0,1.0,2026-11,near,0.9009,%,Crude oil production y/y < 0%,9,143,6.3,2015-01,0,2021-03
+duc_cover_low,DUC inventory below 1.5 months of completions,duc,alert,threshold,duc_cover,value,<,1.5,0.25,2026-11,near,1.7146,months,DUC cover < 1.5 months,7,155,4.5,2014-01,0,2014-07
+rigs_yoy_swing,Rig count 10% or more away from a year earlier,drilling,watch,threshold,rigs,yoy_pct,abs>=,10.0,2.0,2026-11,near,9.217,%,Active rigs y/y |change| >= 10%,109,143,76.2,2015-01,0,2026-05
+decline_rate_high,Base decline rate in the top 10% of its history,decline,watch,percentile,decline_rate,,>=,90.0,10.0,2026-11,near,89.6774,percentile,Base decline rate: historical percentile >= 90,44,155,28.4,2014-01,0,2026-01
+wti_mom_swing,WTI moved 15% or more in a month,price,watch,threshold,wti,mom_pct,abs>=,15.0,5.0,2026-11,near,-12.4424,%,WTI spot m/m |change| >= 15%,14,154,9.1,2014-02,0,2026-09
+rigs_decline_run,Three or more monthly rig declines in a row,drilling,alert,streak,rigs,,,3.0,,2026-11,clear,0.0,months,Active rigs: 3+ monthly falls in a row,39,155,25.2,2014-01,0,2026-02
+net_change_negative,New wells no longer offset base decline (net < 0),decline,alert,threshold,net_change,value,<,0.0,10.0,2026-11,clear,20.4789,k bbl/d,Net oil change < 0 k bbl/d,15,155,9.7,2014-01,0,2026-03
+wti_below_breakeven,WTI below the survey breakeven,price,alert,threshold,wti_margin,value,<,0.0,5.0,2026-11,clear,22.37,$/bbl,WTI margin vs. breakeven < 0 $/bbl,81,155,52.3,2014-01,0,2026-02
+crude_mom_drop,Monthly crude drop of 2% or more,production,watch,threshold,crude,mom_pct,<=,-2.0,1.0,2026-11,clear,0.2281,%,Crude oil production m/m <= -2%,9,154,5.8,2014-02,0,2026-01
+crude_mom_unusual,Unusual monthly crude move vs. recent history,production,watch,zscore,crude,,,2.0,,2026-11,clear,-0.0778,z,Crude oil production: |z| of the monthly change ≥ 2 (vs. previous 36 months),8,136,5.9,2015-08,0,2026-02
+completions_yoy_drop,Well completions down 10% or more y/y,drilling,watch,threshold,completed,yoy_pct,<=,-10.0,3.0,2026-11,clear,-4.5113,%,Wells completed y/y <= -10%,43,143,30.1,2015-01,0,2026-08
+newwell_per_rig_drop,New-well output per rig down 5% or more y/y,productivity,watch,threshold,newwell_per_rig,yoy_pct,<=,-5.0,2.0,2026-11,clear,8.4187,%,New-well oil per rig y/y <= -5%,29,143,20.3,2015-01,0,2023-05
+duc_draw_run,Three or more monthly DUC draws in a row,duc,watch,streak,ducs,,,3.0,,2026-11,clear,0.0,months,DUC inventory: 3+ monthly falls in a row,48,155,31.0,2014-01,0,2026-06
+wti_margin_thin,WTI within $10 of the survey breakeven,price,watch,threshold,wti_margin,value,<,10.0,5.0,2026-11,clear,22.37,$/bbl,WTI margin vs. breakeven < 10 $/bbl,111,155,71.6,2014-01,0,2026-02
+wti_mom_unusual,Unusual monthly WTI move vs. recent history,price,watch,zscore,wti,,,2.0,,2026-11,clear,-1.3933,z,WTI spot: |z| of the monthly change ≥ 2 (vs. previous 36 months),7,136,5.1,2015-08,0,2026-06

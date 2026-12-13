@@ -1,0 +1,69 @@
+# Citation metadata (Citation File Format 1.2.0, https://citation-file-format.github.io/).
+# GitHub reads this file for the "Cite this repository" button.
+# Zenodo reads .zenodo.json instead when both exist: keep the two in step (tests/test_citation.py checks it).
+# `version` and `date-released` are written by `python release.py prepare X.Y.Z`.
+# `doi` (the concept DOI) is added by `python release.py set-doi` after the first Zenodo release.
+# No DOI exists yet: do not add one by hand before Zenodo has minted it.
+cff-version: 1.2.0
+message: >-
+  If you use this software or the data it publishes, please cite it using the
+  metadata from this file, and cite the original data sources listed under
+  references (U.S. EIA Short-Term Energy Outlook; Secretaría de Energía de la
+  Nación, Argentina).
+type: software
+title: >-
+  Permian Analytics: automated analytics and open data on Permian Basin oil
+  and gas production
+abstract: >-
+  Permian Analytics is an automated, reproducible pipeline and website on
+  Permian Basin (Texas and New Mexico, United States) oil and gas. Every week
+  it extracts 17 monthly series of the U.S. Energy Information Administration
+  Short-Term Energy Outlook (STEO) through the EIA API v2 (production, active
+  rigs, new wells drilled and completed, drilled-but-uncompleted wells,
+  new-well production and existing-well decline, WTI price), validates them
+  with 14 quality checks, separates actual, estimated and forecast months, and
+  publishes a dashboard, a rule-based Energy Intelligence module, a monthly
+  comparison with the Vaca Muerta formation (Argentina) in common units, and
+  open datasets in CSV and JSON with a data dictionary, version fingerprints
+  and checksums.
+authors:
+  - family-names: Butassi
+    given-names: Claudio Julián
+repository-code: "https://github.com/chavobutassi/permian-analytics"
+url: "https://chavobutassi.github.io/permian-analytics/"
+keywords:
+  - Permian Basin
+  - shale oil
+  - tight oil
+  - natural gas
+  - drilling activity
+  - DUC wells
+  - EIA Short-Term Energy Outlook
+  - Vaca Muerta
+  - energy analytics
+  - open data
+  - reproducible research
+version: 1.0.0-dev
+references:
+  - type: data
+    title: Short-Term Energy Outlook (STEO)
+    authors:
+      - name: U.S. Energy Information Administration
+    url: "https://www.eia.gov/outlooks/steo/"
+    notes: >-
+      Accessed through the EIA API v2 (https://www.eia.gov/opendata/), 17
+      monthly series; the series identifiers are listed in METHODOLOGY.md.
+  - type: data
+    title: Well-level oil and gas production (Capítulo IV)
+    authors:
+      - name: Secretaría de Energía de la Nación (Argentina)
+    url: "http://datos.energia.gob.ar/"
+    notes: >-
+      Used for the Vaca Muerta side of the international comparison, as
+      processed and published by Vaca Muerta Analytics.
+  - type: software
+    title: Vaca Muerta Analytics
+    authors:
+      - family-names: Butassi
+        given-names: Claudio Julián
+    repository-code: "https://github.com/chavobutassi/vaca-muerta-analytics"

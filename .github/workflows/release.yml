@@ -1,0 +1,69 @@
+name: Release
+
+# Publica un GitHub Release cuando se pushea un tag vX.Y.Z desde main.
+# Con la integración de Zenodo activada (PUBLISHING.md, paso 3), cada release
+# publicado se archiva en Zenodo y recibe un DOI de versión.
+# Si alguna verificación falla, no se publica nada.
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write               # crear el release
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: El tag apunta a un commit de main
+        run: |
+          git fetch origin "${{ github.event.repository.default_branch }}"
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::El tag ${GITHUB_REF_NAME} no está en ${{ github.event.repository.default_branch }}: mergeá primero y volvé a crear el tag."
+            exit 1
+          fi
+
+      - name: Tests (incluye metadatos de citación y esquema CFF)
+        run: python -m pytest tests -q
+
+      - name: Metadatos listos para publicar
+        run: python release.py check --release --tag "$GITHUB_REF_NAME"
+
+      - name: Notas del release
+        run: |
+          python release.py notes "${GITHUB_REF_NAME#v}" > release-notes.md
+          {
+            echo
+            echo "---"
+            echo "Cómo citar: CITING.md · Metodología: METHODOLOGY.md · Datos: https://chavobutassi.github.io/permian-analytics/open-data.html"
+          } >> release-notes.md
+
+      - name: Publicar GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Permian Analytics ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md

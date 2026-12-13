@@ -61,6 +61,27 @@ jobs:
           python international.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Informe semanal: lee las salidas de los pasos anteriores (no vuelve a correr el ETL).
+      # Publica un informe nuevo solo si cambiaron los datos; deja borradores de LinkedIn en reports/
+      # para revisión manual (no publica en redes). Si falla, conserva los informes anteriores y lo
+      # registra en data/processed/report_log.jsonl. Va antes de open_data, que arma el sitemap.
+      - name: Informe semanal (Weekly Energy Report)
+        id: weekly
+        run: |
+          set +e
+          python weekly_report.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      # Open data: CSV/JSON descargables, diccionario, catálogo, página Open Data, sitemap.
+      # Solo lee las salidas de los pasos anteriores (no extrae nada). Escribe todo o nada:
+      # si falla, quedan publicados los últimos archivos buenos.
+      - name: Open data (datasets, diccionario, sitemap)
+        id: opendata
+        run: |
+          set +e
+          python open_data.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       - name: Resumen del pipeline
         if: always()
         run: python pipeline_report.py >> "$GITHUB_STEP_SUMMARY"
@@ -70,11 +91,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A data/processed data/reference docs README.md
+          git add -A data/processed data/reference docs reports README.md
           if git diff --staged --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "chore: refresco semanal de datos EIA y comparativo internacional"
+          git commit -m "chore: refresco semanal de datos EIA, informe semanal, comparativo internacional y open data"
           for i in 1 2 3 4; do
             if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "push rechazado (intento $i); rebase sobre el remoto"
@@ -122,6 +143,16 @@ jobs:
         if: steps.intl.outputs.code != '0'
         run: |
           echo "::warning::international.py terminó con código ${{ steps.intl.outputs.code }}: no hay comparativo Permian vs Vaca Muerta publicado. Ver el resumen."
+
+      - name: Resultado del informe semanal
+        if: steps.weekly.outputs.code != '0'
+        run: |
+          echo "::warning::weekly_report.py terminó con código ${{ steps.weekly.outputs.code }}: no se publicó el informe semanal. Motivo en data/processed/report_log.jsonl."
+
+      - name: Resultado de open data
+        if: steps.opendata.outputs.code != '0'
+        run: |
+          echo "::warning::open_data.py terminó con código ${{ steps.opendata.outputs.code }}: los archivos de Open Data no se actualizaron. Ver los logs."
 
       - name: Resultado del ETL
         if: steps.etl.outputs.code != '0'

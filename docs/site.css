@@ -21,3 +21,7 @@
 .site-hd .dot.static{background:#8da4b5;animation:none}
 @keyframes site-pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.5)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
 @media(prefers-reduced-motion:reduce){.site-hd .dot{animation:none}}
+
+/* Text summary shown only when JavaScript is off (written by open_data.py) */
+.noscript-summary{max-width:88ch;margin:10px 0 14px;padding:10px 14px;border:1px solid #1c3a4d;border-radius:10px;background:#0e2230;color:#b9c9d6;font-size:14px;line-height:1.55}
+.noscript-summary a{color:#f2a33a}

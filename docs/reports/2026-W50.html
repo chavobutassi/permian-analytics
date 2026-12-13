@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permian Weekly Energy Report — Week 50, 2026 (EIA data through November 2026)</title>
+<meta name="description" content="Permian Basin weekly energy report, Week 50, 2026: EIA data through November 2026. Production, drilling activity, month-on-month changes, 4 alerts triggered, data gaps and methodology notes.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/reports/2026-W50.html">
+<link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="../reports/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Permian Weekly Energy Report — Week 50, 2026">
+<meta property="og:description" content="Permian Basin weekly energy report, Week 50, 2026: EIA data through November 2026. Production, drilling activity, month-on-month changes, 4 alerts triggered, data gaps and methodology notes.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/reports/2026-W50.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/reports/2026-W50.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#07141c;--card:#0e2230;--card2:#112a3b;--border:#1c3a4d;--hair:#16303f;--ink:#e8eef3;--muted:#8da4b5;--soft:#b9c9d6;--oil:#f2a33a;--up:#4cc38a;--down:#e86a6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--oil)}
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:90ch;margin:0}
+  .lede b{color:#fff}
+  section.blk{padding:26px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--oil);font-weight:600}
+  h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 12px;max-width:90ch}
+  .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+  @media(max-width:1000px){.two{grid-template-columns:1fr}}
+  .card-img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--soft)}
+  .panel li{margin-bottom:6px}
+  .panel b{color:#fff}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+  table.f{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+  table.f td{padding:7px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+  table.f th.num{text-align:right}
+  table.f td:first-child{color:#fff}
+  .up{color:var(--up)}.down{color:var(--down)}
+  .tag{display:inline-block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+  .tag.estimate,.tag.near{color:var(--oil);border-color:#5a4220}
+  .tag.triggered{color:#1a1205;background:var(--oil);border-color:var(--oil)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  ul.plain{margin:0;padding-left:18px}
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:26px}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+</style>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="../index.html">Dashboard</a>
+    <a href="../briefing.html">Briefing</a>
+    <a href="../wells.html">Wells map</a>
+    <a href="../diorama.html">3D diorama</a>
+    <a href="../compare.html">Permian vs Vaca Muerta</a>
+    <a href="../open-data.html">Open data</a>
+    <a href="../report.html" class="active">Weekly report</a>
+  </div></nav>
+
+<header class="site-hd"><div class="wrap in">
+  <img src="../logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+  <span class="live"><span class="dot static"></span>Weekly report · <b>2026-W50</b> · EIA STEO actual through <b>2026-11</b> · data <b>325f0038542692c1</b></span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Weekly energy report · Week 50, 2026 · <a href="../reports/feed.xml">RSS</a> · <a href="../reports/index.html">All reports</a></p>
+    <h1>Permian Weekly Energy Report</h1>
+    <p class="lede">Latest EIA actual month: <b>November 2026</b> (2026-09 to 2026-11 are estimates and can be revised). Generated automatically from the project's pipeline outputs: every figure below carries its period and source, missing data are listed, and nothing is forecast or explained causally. <b>4</b> of 19 alert rules are triggered and <b>5</b> are near their threshold.</p>
+  </section>
+
+  <section class="blk" id="summary" aria-labelledby="h-sum">
+    <div class="sec-h"><span class="n">01</span><h2 id="h-sum">This week</h2></div>
+    <div class="two">
+      <img class="card-img" src="../reports/2026-W50.png" width="1200" height="1200" alt="Summary image: crude oil 6.86 million barrels per day, 276 active rigs, 871 DUC wells and WTI $89.37 in 2026-11, with 36-month trends.">
+      <div>
+        <div class="panel"><b>What changed since the previous report</b><ul class="plain"><li>First report: there is no earlier report to compare with.</li></ul></div>
+        <div class="panel" style="margin-top:14px"><b>Largest month-on-month changes (2026-10 → 2026-11)</b><ul class="plain"><li><b>WTI spot</b>: −12.4% m/m (102.07 → 89.37 $/bbl)</li><li><b>Drilled-but-uncompleted wells (DUCs)</b>: +2.1% m/m (853 → 871 wells)</li><li><b>U.S. crude oil</b>: +2.1% m/m (13.83 → 14.11 M bbl/d)</li><li><b>New wells drilled</b>: +1.9% m/m (516 → 526 wells/month)</li><li><b>New wells completed</b>: +1.6% m/m (500 → 508 wells/month)</li></ul></div>
+        <div class="panel" style="margin-top:14px"><b>Data gaps and quality</b><ul class="plain"><li>Data version differs between the ETL metadata (0ebb82579f9a1920) and the derived outputs (325f0038542692c1); it is realigned on the next ETL run. Values in this report come from the derived outputs.</li><li>Vaca Muerta check &#x27;new_well_spikes&#x27;: warn (1 month(s) with wells brought online at 4× or more the surrounding median (2024-01: 266 vs median 35); shown as reported, not adjusted).</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="production" aria-labelledby="h-prod">
+    <div class="sec-h"><span class="n">02</span><h2 id="h-prod">Production</h2></div>
+    <p class="sec-d">EIA STEO, latest actual month against the month before and the same month a year earlier.</p>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Production</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Unit</th><th scope="col" class="num">2026-11</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">Change</th><th scope="col" class="num">m/m</th><th scope="col" class="num">y/y</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Crude oil</td><td>M bbl/d</td><td class="num">6.86</td><td class="num">6.85</td><td class="num up">+0.02</td><td class="num up">+0.2%</td><td class="num up">+0.9%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Tight oil (Permian formations)</td><td>M bbl/d</td><td class="num">6.17</td><td class="num">6.17</td><td class="num up">+0.00</td><td class="num up">+0.0%</td><td class="num up">+0.3%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Marketed natural gas</td><td>Bcf/d</td><td class="num">31.4</td><td class="num">31.3</td><td class="num up">+0.1</td><td class="num up">+0.4%</td><td class="num up">+9.5%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Shale gas (Permian formations)</td><td>Bcf/d</td><td class="num">24.6</td><td class="num">24.4</td><td class="num up">+0.3</td><td class="num up">+1.1%</td><td class="num up">+10.0%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>U.S. crude oil</td><td>M bbl/d</td><td class="num">14.11</td><td class="num">13.83</td><td class="num up">+0.28</td><td class="num up">+2.1%</td><td class="num up">+1.3%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Permian share of U.S. crude</td><td>%</td><td class="num">48.6</td><td class="num">49.5</td><td class="num down">−0.9</td><td class="num down">−1.8%</td><td class="num down">−0.4%</td><td><span class="tag estimate">estimate</span></td></tr></tbody></table></div>
+  </section>
+
+  <section class="blk" id="activity" aria-labelledby="h-act">
+    <div class="sec-h"><span class="n">03</span><h2 id="h-act">Drilling activity</h2></div>
+    <p class="sec-d">Rigs, wells and the inventory of drilled-but-uncompleted wells. The EIA publishes no forecast for these series.</p>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Drilling activity</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Unit</th><th scope="col" class="num">2026-11</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">Change</th><th scope="col" class="num">m/m</th><th scope="col" class="num">y/y</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Active rigs</td><td>rigs</td><td class="num">275.5</td><td class="num">272.0</td><td class="num up">+3.5</td><td class="num up">+1.3%</td><td class="num up">+9.2%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>New wells drilled</td><td>wells/month</td><td class="num">526</td><td class="num">516</td><td class="num up">+10</td><td class="num up">+1.9%</td><td class="num up">+17.9%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>New wells completed</td><td>wells/month</td><td class="num">508</td><td class="num">500</td><td class="num up">+8</td><td class="num up">+1.6%</td><td class="num down">−4.5%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Wells drilled per rig</td><td>wells/rig/month</td><td class="num">1.91</td><td class="num">1.90</td><td class="num up">+0.01</td><td class="num up">+0.6%</td><td class="num up">+8.0%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Drilled-but-uncompleted wells (DUCs)</td><td>wells</td><td class="num">871</td><td class="num">853</td><td class="num up">+18</td><td class="num up">+2.1%</td><td class="num down">−16.2%</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Completions ÷ wells drilled</td><td>ratio</td><td class="num">0.966</td><td class="num">0.969</td><td class="num down">−0.003</td><td class="num down">−0.3%</td><td class="num down">−19.0%</td><td><span class="tag estimate">estimate</span></td></tr></tbody></table></div>
+  </section>
+
+  <section class="blk" id="indicators" aria-labelledby="h-ind">
+    <div class="sec-h"><span class="n">04</span><h2 id="h-ind">Key indicators</h2></div>
+    <p class="sec-d">Derived indicators of the Energy Intelligence module, with the same definitions as the <a href="../index.html#intelligence">dashboard</a>.</p>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Key indicators</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Unit</th><th scope="col" class="num">2026-11</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">Change</th><th scope="col" class="num">m/m</th><th scope="col" class="num">y/y</th></tr></thead><tbody><tr><td>Output per rig</td><td>k bbl/d per rig</td><td class="num">24.9</td><td class="num">25.2</td><td class="num down">−0.3</td><td class="num down">−1.0%</td><td class="num down">−7.6%</td></tr><tr><td>New-well oil additions</td><td>k bbl/d</td><td class="num">507</td><td class="num">500</td><td class="num up">+7</td><td class="num up">+1.4%</td><td class="num up">+14.8%</td></tr><tr><td>Base decline</td><td>k bbl/d</td><td class="num">486</td><td class="num">479</td><td class="num up">+7</td><td class="num up">+1.6%</td><td class="num up">+7.9%</td></tr><tr><td>Net oil change</td><td>k bbl/d</td><td class="num">20.5</td><td class="num">20.9</td><td class="num down">−0.5</td><td class="num ">n/a</td><td class="num ">n/a</td></tr><tr><td>Base decline rate</td><td>% of output / mo</td><td class="num">7.08</td><td class="num">6.99</td><td class="num up">+0.09</td><td class="num up">+1.3%</td><td class="num up">+6.9%</td></tr><tr><td>DUC cover</td><td>months</td><td class="num">1.71</td><td class="num">1.71</td><td class="num up">+0.01</td><td class="num up">+0.5%</td><td class="num down">−12.2%</td></tr><tr><td>WTI spot</td><td>$/bbl</td><td class="num">89.37</td><td class="num">102.07</td><td class="num down">−12.70</td><td class="num down">−12.4%</td><td class="num up">+48.8%</td></tr><tr><td>WTI margin vs. breakeven</td><td>$/bbl</td><td class="num">22.37</td><td class="num">35.07</td><td class="num down">−12.70</td><td class="num ">n/a</td><td class="num ">n/a</td></tr></tbody></table></div>
+    <div class="panel" style="margin-top:14px"><b>Highlights</b> <span class="sec-d">(statements of the Energy Intelligence module; each lists its evidence there)</span><ul class="plain"><li><span class="tag">Production</span> <b>Crude 6.86 M bbl/d</b> in 2026-11: +0.2% m/m, +0.9% y/y; last 3 months +0.3% vs. the 3 before. Share of U.S. crude 48.6% (−0.2 pts y/y).</li><li><span class="tag">Production</span> <b>Shale gas 24.6 Bcf/d</b>: +10.0% y/y against crude +0.9% y/y.</li><li><span class="tag">Production</span> <b>Crude oil production</b> at 6.86 M bbl/d is the highest actual month since the series starts (2014-01).</li><li><span class="tag">Production</span> <b>Shale gas production</b> at 24.6 Bcf/d is the highest actual month since the series starts (2014-01).</li><li><span class="tag">Drilling activity</span> <b>Rigs 276</b>: +3.5 m/m, +9.2% y/y; up 9 months in a row. Wells drilled 526/mo (+17.9% y/y), completed 508/mo (−4.5% y/y).</li><li><span class="tag">Drilling activity</span> <b>Wells drilled</b> at 526 wells/mo is the highest since 2023-04 (43 months).</li><li><span class="tag">Productivity</span> <b>Output per rig 24.9 k bbl/d</b>: −7.6% y/y. New-well oil per rig 1.89 k bbl/d (+8.4% y/y). Wells drilled per rig 1.91/mo (+8.0% y/y).</li><li><span class="tag">Productivity</span> <b>Wells drilled per rig</b> at 1.91 wells/rig/mo is the highest actual month since the series starts (2014-01).</li><li><span class="tag">Base decline</span> <b>New wells add 507 k bbl/d</b> against a base decline of 486 k bbl/d; net +20 k bbl/d (+30 vs. a year earlier). The base loses 7.08% of output per month (+0.46 pts y/y).</li><li><span class="tag">Base decline</span> <b>Base decline</b> at 486 k bbl/d is the highest actual month since the series starts (2014-01).</li><li><span class="tag">DUC inventory</span> <b>DUC inventory 871 wells</b>: +18 m/m, −16.2% y/y; built 5 months in a row. Cover 1.7 months of completions (−0.2 y/y).</li><li><span class="tag">WTI price</span> <b>WTI $89.37</b>: −12.4% m/m, +48.8% y/y; $22 above the $67 survey breakeven.</li></ul></div>
+  </section>
+
+  <section class="blk" id="alerts" aria-labelledby="h-al">
+    <div class="sec-h"><span class="n">05</span><h2 id="h-al">Alerts</h2></div>
+    <p class="sec-d">4 triggered, 5 near their threshold, of 19 rules. "Held in history" is how often the same rule held in past actual months: a frequency, not a probability.</p>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Alerts triggered or near their threshold</caption><thead><tr><th scope="col">Rule</th><th scope="col">Status</th><th scope="col">Severity</th><th scope="col">Condition</th><th scope="col" class="num">Value</th><th scope="col">Held in history</th><th scope="col" class="num">Run (months)</th></tr></thead><tbody><tr><td>Output per rig down 5% or more y/y</td><td><span class="tag triggered">triggered</span></td><td>watch</td><td>Output per rig y/y &lt;= -5%</td><td class="num">−7.61 %</td><td>36 of 143 months since 2015-01 (25.2%)</td><td class="num">2</td></tr><tr><td>Net growth under 5% of base decline</td><td><span class="tag triggered">triggered</span></td><td>watch</td><td>Net change as % of base decline &lt; 5 %</td><td class="num">4.21 %</td><td>37 of 155 months since 2014-01 (23.9%)</td><td class="num">15</td></tr><tr><td>DUC inventory in the bottom 10% of its history</td><td><span class="tag triggered">triggered</span></td><td>watch</td><td>DUC inventory: historical percentile &lt;= 10</td><td class="num">9.68 percentile</td><td>16 of 155 months since 2014-01 (10.3%)</td><td class="num">16</td></tr><tr><td>Three or more monthly DUC builds in a row</td><td><span class="tag triggered">triggered</span></td><td>info</td><td>DUC inventory: 3+ monthly rises in a row</td><td class="num">5.00 months</td><td>51 of 155 months since 2014-01 (32.9%)</td><td class="num">3</td></tr><tr><td>Crude output below its year-earlier level</td><td><span class="tag near">near</span></td><td>alert</td><td>Crude oil production y/y &lt; 0%</td><td class="num">0.90 %</td><td>9 of 143 months since 2015-01 (6.3%)</td><td class="num">0</td></tr><tr><td>DUC inventory below 1.5 months of completions</td><td><span class="tag near">near</span></td><td>alert</td><td>DUC cover &lt; 1.5 months</td><td class="num">1.71 months</td><td>7 of 155 months since 2014-01 (4.5%)</td><td class="num">0</td></tr><tr><td>Rig count 10% or more away from a year earlier</td><td><span class="tag near">near</span></td><td>watch</td><td>Active rigs y/y |change| &gt;= 10%</td><td class="num">9.22 %</td><td>109 of 143 months since 2015-01 (76.2%)</td><td class="num">0</td></tr><tr><td>Base decline rate in the top 10% of its history</td><td><span class="tag near">near</span></td><td>watch</td><td>Base decline rate: historical percentile &gt;= 90</td><td class="num">89.68 percentile</td><td>44 of 155 months since 2014-01 (28.4%)</td><td class="num">0</td></tr><tr><td>WTI moved 15% or more in a month</td><td><span class="tag near">near</span></td><td>watch</td><td>WTI spot m/m |change| &gt;= 15%</td><td class="num">−12.44 %</td><td>14 of 154 months since 2014-02 (9.1%)</td><td class="num">0</td></tr></tbody></table></div>
+  </section>
+
+  <section class="blk" id="method" aria-labelledby="h-m">
+    <div class="sec-h"><span class="n">06</span><h2 id="h-m">Methodological notes</h2></div>
+    <div class="panel"><ul class="plain"><li>2026-09 to 2026-11 are the three most recent actual months, flagged as estimates by this project: the EIA fills them with model estimates and revises them in later releases.</li><li>EIA forecast months (from 2026-12) are not used in this report.</li><li>Month-on-month changes compare the latest actual month with the month before; year-on-year with the same month a year earlier. Percent changes are not shown where the base can be near zero (net change, WTI margin).</li><li>Highlights and alerts come from the Energy Intelligence module: each lists its evidence; alert thresholds are this project&#x27;s choices and the historical frequency is not a probability.</li><li>Tight oil and shale gas cover Permian formations; crude oil and marketed gas cover the EIA Permian region. The scopes differ.</li><li>WTI is a national benchmark price, not a Permian price.</li><li>The Vaca Muerta comparison uses a different source (Secretaría de Energía) with different definitions; recent Vaca Muerta months are provisional.</li><li>No statement in this report assigns causes or makes forecasts. Methodology: METHODOLOGY.md.</li></ul>
+    <p>Next EIA STEO release: a first actual estimate for 2026-12 and possible revisions to recent months.</p></div>
+  </section>
+
+  <section class="blk" id="international" aria-labelledby="h-intl">
+    <div class="sec-h"><span class="n">07</span><h2 id="h-intl">Permian vs Vaca Muerta</h2></div>
+    <p class="sec-d">Latest month both basins report: 2026-10. Details and definitions: <a href="../compare.html">comparison page</a>.</p>
+    <div class="panel"><ul class="plain"><li>In <b>2026-10</b>, Vaca Muerta produced <b>709 kb/d</b> of oil, <b>10.3%</b> of the Permian's <b>6,849 kb/d</b> (latest month both basins report).</li><li>Gas in <b>2026-10</b>: Vaca Muerta <b>2.80 Bcf/d</b>, Permian <b>31.28 Bcf/d</b> (<b>9.0%</b>). The Permian figure is marketed gas; Vaca Muerta's is reported production, so the ratio is indicative.</li><li>Vaca Muerta's oil output went from <b>3.7%</b> of the Permian's in 2021-10 to <b>10.3%</b> in 2026-10.</li><li>Oil output year on year: Permian <b>+0.9%</b> (2026-11, estimate, vs 2025-11); Vaca Muerta <b>+24.6%</b> (2026-10, provisional, vs 2025-10).</li></ul></div>
+  </section>
+  <section class="blk" id="sources" aria-labelledby="h-src">
+    <div class="sec-h"><span class="n">08</span><h2 id="h-src">Sources, versions and update dates</h2></div>
+    <div class="panel"><ul class="plain">
+      <li>U.S. Energy Information Administration, <i>Short-Term Energy Outlook</i>, via the EIA API v2.</li>
+      <li>Vaca Muerta: Secretaría de Energía de la Nación (Argentina), via <a href="https://github.com/chavobutassi/vaca-muerta-analytics">Vaca Muerta Analytics</a>.</li>
+      <li>EIA data, last successful ETL run: <span class="mono">2026-12-09T17:13:24+00:00</span></li><li>EIA data, last ETL attempt: <span class="mono">2026-12-09T17:13:24+00:00 (published)</span></li><li>Energy Intelligence rebuilt: <span class="mono">2026-12-09T17:50:59+00:00</span></li><li>Comparison rebuilt: <span class="mono">2026-12-09T17:51:01+00:00</span></li><li>Vaca Muerta Analytics pipeline run: <span class="mono">2026-12-03T22:17:42+00:00</span></li><li>Data version (EIA): <span class="mono">325f0038542692c1</span></li><li>Data version (Vaca Muerta): <span class="mono">e0edc818562b9e35</span></li>
+      <li>Structured data of this report: <a href="../reports/2026-W50.json">2026-W50.json</a>. Datasets: <a href="../open-data.html">Open data</a>.</li>
+    </ul></div>
+    <div class="panel" style="margin-top:14px"><b>Recent reports</b><ul class="plain"><li><a href="../reports/2026-W50.html">2026-W50</a> · data through 2026-11</li></ul></div>
+  </section>
+
+  <footer>
+    Generated by <code>weekly_report.py</code> in the weekly pipeline. Sources: U.S. EIA Short-Term Energy Outlook; Secretaría de Energía (Argentina). Visits are measured with PostHog, without cookies or session recording.
+    <div class="sig"><img src="../logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All reports — Permian Weekly Energy Report</title>
+<meta name="description" content="Archive of the Permian Weekly Energy Report: automated summaries of EIA Permian Basin production, drilling activity and alerts.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/reports/index.html">
+<link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="feed.xml">
+<script src="../analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#07141c;--card:#0e2230;--card2:#112a3b;--border:#1c3a4d;--hair:#16303f;--ink:#e8eef3;--muted:#8da4b5;--soft:#b9c9d6;--oil:#f2a33a;--up:#4cc38a;--down:#e86a6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--oil)}
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:90ch;margin:0}
+  .lede b{color:#fff}
+  section.blk{padding:26px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--oil);font-weight:600}
+  h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 12px;max-width:90ch}
+  .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+  @media(max-width:1000px){.two{grid-template-columns:1fr}}
+  .card-img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--soft)}
+  .panel li{margin-bottom:6px}
+  .panel b{color:#fff}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+  table.f{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+  table.f td{padding:7px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+  table.f th.num{text-align:right}
+  table.f td:first-child{color:#fff}
+  .up{color:var(--up)}.down{color:var(--down)}
+  .tag{display:inline-block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+  .tag.estimate,.tag.near{color:var(--oil);border-color:#5a4220}
+  .tag.triggered{color:#1a1205;background:var(--oil);border-color:var(--oil)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  ul.plain{margin:0;padding-left:18px}
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:26px}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+</style>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="../index.html">Dashboard</a>
+    <a href="../briefing.html">Briefing</a>
+    <a href="../wells.html">Wells map</a>
+    <a href="../diorama.html">3D diorama</a>
+    <a href="../compare.html">Permian vs Vaca Muerta</a>
+    <a href="../open-data.html">Open data</a>
+    <a href="../report.html" class="active">Weekly report</a>
+  </div></nav>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Weekly energy report · archive · <a href="feed.xml">RSS feed</a></p>
+    <h1>All reports</h1>
+    <p class="lede">A report is published in the weekly run when the data changed: a new EIA release, new Vaca Muerta data or a different alert status. Weeks without new data have no report.</p>
+  </section>
+  <section class="blk"><div class="tbl-wrap"><table class="f"><caption class="sr">All reports</caption>
+    <thead><tr><th scope="col">Report</th><th scope="col">Published</th><th scope="col">EIA data through</th><th scope="col" class="num">Alerts triggered</th><th scope="col" class="num">Data gaps</th></tr></thead>
+    <tbody><tr><td><a href="2026-W50.html">2026-W50</a></td><td>2026-12-13</td><td>2026-11</td><td class="num">4</td><td class="num">2</td></tr></tbody></table></div></section>
+  <footer>Generated by <code>weekly_report.py</code>.</footer>
+</main>
+</body>
+</html>
