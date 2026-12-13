@@ -3,7 +3,7 @@
  "url": "https://chavobutassi.github.io/permian-analytics/open-data.html",
  "publisher": "Claudio Julián Butassi",
  "repository": "https://github.com/chavobutassi/permian-analytics",
- "updated": "2026-12-09",
+ "updated": "2026-12-13",
  "software_version": "1.0.0-dev",
  "doi": null,
  "citation_guide": "https://github.com/chavobutassi/permian-analytics/blob/main/CITING.md",
@@ -232,6 +232,97 @@
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.json",
      "bytes": 101040,
      "sha256": "ada7205b78c5196d70e0c485be6bc378bd124e12f4ad9cf6165a8f2c1ff65eff"
+    }
+   }
+  },
+  {
+   "id": "us-shale-basins-monthly",
+   "title": "U.S. shale basins: monthly oil and gas production, drilling activity and productivity (Permian, Bakken, Eagle Ford, Haynesville, Appalachia)",
+   "description": "Monthly EIA Short-Term Energy Outlook regional series for five U.S. shale regions on one structure: crude oil and marketed gas production, rigs, wells drilled and completed, DUCs, new-well and existing-well production trends, formation-level tight oil and shale gas where the EIA publishes them, and derived shares, growth rates, indices and ratios.",
+   "version": "2f0f18564c503d05",
+   "updated": "2026-12-13",
+   "temporal": "2014-01/2027-12",
+   "spatial": "Permian, Bakken, Eagle Ford, Haynesville and Appalachia regions as defined by the EIA (United States)",
+   "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the STEO once a month and each release can revise past months.",
+   "methodology": "Permian values are read from permian-monthly (this project's ETL); the other four regions are read from the same EIA STEO release (EIA API v2, or the EIA bulk STEO file when no API key is available), after 9 input checks. Same units and months for every basin; derived metrics are arithmetic. Details: basins.html and METHODOLOGY.md.",
+   "limitations": [
+    "The regions are EIA STEO regions (groups of counties), not geological basin outlines, and do not add up to the U.S. total.",
+    "Wells, DUCs and the new-well and existing-well series are EIA estimates; the new-well and existing-well series are one-year trends.",
+    "Formation series (tight oil, shale gas) cover formations, not regions, and exist only for some basins.",
+    "Rows with status 'forecast' are EIA forecasts; derived metrics on those rows inherit that status.",
+    "Totals in barrels of oil equivalent use 6,000 cubic feet per barrel, an energy convention."
+   ],
+   "sources": [
+    {
+     "name": "U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)",
+     "url": "https://www.eia.gov/outlooks/steo/",
+     "access": "EIA API v2, https://www.eia.gov/opendata/"
+    }
+   ],
+   "keywords": [
+    "Permian Basin",
+    "Bakken",
+    "Eagle Ford",
+    "Haynesville",
+    "Appalachia",
+    "Marcellus",
+    "shale",
+    "oil production",
+    "natural gas",
+    "drilling rigs",
+    "DUC wells",
+    "EIA STEO"
+   ],
+   "rows": 840,
+   "columns": [
+    "period",
+    "basin",
+    "status",
+    "oil_mbd",
+    "gas_bcfd",
+    "rigs",
+    "wells_drilled",
+    "wells_completed",
+    "ducs",
+    "newwell_oil_kbd",
+    "newwell_oil_per_rig_kbd",
+    "existing_oil_change_kbd",
+    "newwell_gas_mmcfd",
+    "newwell_gas_per_rig_mmcfd",
+    "existing_gas_change_mmcfd",
+    "tight_oil_mbd",
+    "shale_gas_bcfd",
+    "boe_kbd",
+    "gas_share_boe_pct",
+    "oil_yoy_pct",
+    "gas_yoy_pct",
+    "boe_yoy_pct",
+    "oil_index",
+    "gas_index",
+    "boe_index",
+    "oil_share_us_pct",
+    "gas_share_us_pct",
+    "oil_share_group_pct",
+    "gas_share_group_pct",
+    "wells_drilled_per_rig",
+    "duc_cover_months",
+    "net_oil_change_kbd",
+    "net_gas_change_mmcfd"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-us-shale-basins-monthly",
+   "page": "https://chavobutassi.github.io/permian-analytics/basins.html",
+   "files": {
+    "csv": {
+     "path": "data/us-shale-basins-monthly.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.csv",
+     "bytes": 157785,
+     "sha256": "2f0f18564c503d05ceb75af292909831f890cff8b8fcb69d86a01325fa3d0fe0"
+    },
+    "json": {
+     "path": "data/us-shale-basins-monthly.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.json",
+     "bytes": 635872,
+     "sha256": "10c8fae2df013d9bf8a7a62c064eaaa40cb12b1b60808aa9bb64ffc5a453ff3e"
     }
    }
   }

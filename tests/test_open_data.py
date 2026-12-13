@@ -12,7 +12,7 @@ import pytest
 import open_data
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASETS = ["permian-monthly", "permian-alerts", "permian-vs-vaca-muerta-monthly"]
+DATASETS = ["permian-monthly", "permian-alerts", "permian-vs-vaca-muerta-monthly", "us-shale-basins-monthly"]
 
 
 @pytest.fixture(scope="module")

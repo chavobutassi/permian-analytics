@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Data — Permian Oil &amp; Gas Datasets (CSV, JSON) | Permian Analytics</title>
-<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, and a Permian vs Vaca Muerta comparison. Sources, versions and data dictionary included.">
+<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins (Bakken, Eagle Ford, Haynesville, Appalachia). Sources, versions and data dictionary included.">
 <link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
 <link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/open-data.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
 <meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
-<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules and a Permian vs Vaca Muerta comparison, rebuilt automatically from official sources.">
+<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins, rebuilt automatically from official sources.">
 <meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/open-data.html">
 <meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png?v=325f0038542692c1">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
  "@type": "DataCatalog",
  "name": "Permian Analytics open data",
  "url": "https://chavobutassi.github.io/permian-analytics/open-data.html",
- "description": "Open, documented datasets on Permian Basin oil and gas and an international shale comparison, rebuilt by an automated pipeline from official sources.",
+ "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison and five U.S. shale basins, rebuilt by an automated pipeline from official sources.",
  "creator": {
   "@type": "Person",
   "name": "Claudio Julián Butassi",
@@ -544,6 +544,262 @@
      "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.json"
     }
    ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#us-shale-basins-monthly",
+   "name": "U.S. shale basins: monthly oil and gas production, drilling activity and productivity (Permian, Bakken, Eagle Ford, Haynesville, Appalachia)",
+   "description": "Monthly EIA Short-Term Energy Outlook regional series for five U.S. shale regions on one structure: crude oil and marketed gas production, rigs, wells drilled and completed, DUCs, new-well and existing-well production trends, formation-level tight oil and shale gas where the EIA publishes them, and derived shares, growth rates, indices and ratios.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#us-shale-basins-monthly",
+   "identifier": "us-shale-basins-monthly@2f0f18564c503d05",
+   "version": "2f0f18564c503d05",
+   "keywords": [
+    "Permian Basin",
+    "Bakken",
+    "Eagle Ford",
+    "Haynesville",
+    "Appalachia",
+    "Marcellus",
+    "shale",
+    "oil production",
+    "natural gas",
+    "drilling rigs",
+    "DUC wells",
+    "EIA STEO"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-13",
+   "temporalCoverage": "2014-01/2027-12",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian, Bakken, Eagle Ford, Haynesville and Appalachia regions as defined by the EIA (United States)"
+   },
+   "isBasedOn": [
+    "https://www.eia.gov/outlooks/steo/"
+   ],
+   "measurementTechnique": "Permian values are read from permian-monthly (this project's ETL); the other four regions are read from the same EIA STEO release (EIA API v2, or the EIA bulk STEO file when no API key is available), after 9 input checks. Same units and months for every basin; derived metrics are arithmetic. Details: basins.html and METHODOLOGY.md.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "period",
+     "description": "Month, YYYY-MM.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "basin",
+     "description": "EIA STEO region: permian (PM), bakken (BK), eagle_ford (EF), haynesville (HA), appalachia (AP).",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "status",
+     "description": "actual, estimate or forecast, per basin.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_mbd",
+     "description": "Crude oil production. Crude oil including lease condensate, EIA STEO region.",
+     "unitText": "million barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_bcfd",
+     "description": "Marketed natural gas production. Marketed natural gas (gross withdrawals less gas used for repressuring, vented and flared, and nonhydrocarbon gases removed), EIA STEO region.",
+     "unitText": "billion cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "rigs",
+     "description": "Active rigs. Active drilling rigs in the region (monthly average, as published by the EIA).",
+     "unitText": "rigs"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "wells_drilled",
+     "description": "New wells drilled. New wells drilled in the month (EIA estimate).",
+     "unitText": "wells per month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "wells_completed",
+     "description": "New wells completed. New wells completed in the month (EIA estimate).",
+     "unitText": "wells per month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ducs",
+     "description": "Drilled but uncompleted wells (DUCs). Wells drilled but not yet completed at the end of the month (EIA estimate).",
+     "unitText": "wells"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_oil_kbd",
+     "description": "New-well oil production (one-year trend). Oil from wells in their first month of production, one-year trend (EIA).",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_oil_per_rig_kbd",
+     "description": "New-well oil production per rig. New-well oil production divided by active rigs, one-year trend (EIA).",
+     "unitText": "thousand barrels per day per rig"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "existing_oil_change_kbd",
+     "description": "Existing-well oil production change. Monthly change in oil from existing wells, one-year trend (EIA). Negative values are the decline of existing wells.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_gas_mmcfd",
+     "description": "New-well gas production (one-year trend). Gas from wells in their first month of production, one-year trend (EIA).",
+     "unitText": "million cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_gas_per_rig_mmcfd",
+     "description": "New-well gas production per rig. New-well gas production divided by active rigs, one-year trend (EIA).",
+     "unitText": "million cubic feet per day per rig"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "existing_gas_change_mmcfd",
+     "description": "Existing-well gas production change. Monthly change in gas from existing wells, one-year trend (EIA). Negative values are the decline of existing wells.",
+     "unitText": "million cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "tight_oil_mbd",
+     "description": "Tight oil production (formation). Tight oil from the named formation(s). Formation series, not the same geography as the region series.",
+     "unitText": "million barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "shale_gas_bcfd",
+     "description": "Shale gas production (formation, dry). Dry shale gas from the named formation(s). Formation series, not the same geography or gas definition as marketed gas by region.",
+     "unitText": "billion cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "boe_kbd",
+     "description": "oil_mbd × 1,000 + gas_bcfd × 1,000 ÷ 6 (6,000 cubic feet of gas = 1 barrel of oil equivalent, an energy convention).",
+     "unitText": "thousand barrels of oil equivalent per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_share_boe_pct",
+     "description": "Gas share of boe_kbd.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_yoy_pct",
+     "description": "oil_mbd vs the same month a year earlier.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_yoy_pct",
+     "description": "gas_bcfd vs the same month a year earlier.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "boe_yoy_pct",
+     "description": "boe_kbd vs the same month a year earlier.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_index",
+     "description": "oil_mbd indexed to the basin's base-year average (= 100).",
+     "unitText": "index"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_index",
+     "description": "gas_bcfd indexed to the basin's base-year average (= 100).",
+     "unitText": "index"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "boe_index",
+     "description": "boe_kbd indexed to the basin's base-year average (= 100).",
+     "unitText": "index"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_share_us_pct",
+     "description": "oil_mbd ÷ U.S. crude oil production (EIA COPRPUS).",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_share_us_pct",
+     "description": "gas_bcfd ÷ U.S. marketed gas production (EIA NGMPPUS).",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_share_group_pct",
+     "description": "oil_mbd ÷ the sum of the five basins (only months all five report).",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_share_group_pct",
+     "description": "gas_bcfd ÷ the sum of the five basins (only months all five report).",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "wells_drilled_per_rig",
+     "description": "wells_drilled ÷ rigs.",
+     "unitText": "wells per rig per month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "duc_cover_months",
+     "description": "ducs ÷ the 12-month average of wells_completed: months of completions the DUC inventory would cover at the recent pace.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "net_oil_change_kbd",
+     "description": "newwell_oil_kbd + existing_oil_change_kbd (EIA one-year trends).",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "net_gas_change_mmcfd",
+     "description": "newwell_gas_mmcfd + existing_gas_change_mmcfd (EIA one-year trends).",
+     "unitText": "million cubic feet per day"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.json"
+    }
+   ]
   }
  ]
 }
@@ -606,20 +862,21 @@
     <a href="wells.html">Wells map</a>
     <a href="diorama.html">3D diorama</a>
     <a href="compare.html">Permian vs Vaca Muerta</a>
+    <a href="basins.html">U.S. shale basins</a>
     <a href="open-data.html" class="active">Open data</a>
     <a href="report.html">Weekly report</a>
   </div></nav>
 
 <header class="site-hd"><div class="wrap in">
   <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
-  <span class="live"><span class="dot"></span>Open data · EIA STEO actual through <b>2026-11</b> · updated <b>2026-12-09</b> · version <b>0ebb82579f9a1920</b></span>
+  <span class="live"><span class="dot"></span>Open data · EIA STEO actual through <b>2026-11</b> · updated <b>2026-12-13</b> · version <b>0ebb82579f9a1920</b></span>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <p class="kicker">Open data · CSV · JSON · data dictionary</p>
     <h1>Open Data</h1>
-    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>3 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
+    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>4 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
   </section>
 
   <section class="blk" id="datasets" aria-labelledby="ds-title">
@@ -689,6 +946,27 @@
       <details><summary>Limitations</summary><ul><li>The two sources define oil, gas and new wells differently; they are shown side by side, not reconciled.</li><li>Rigs exist only for the Permian and producing wells only for Vaca Muerta.</li><li>Recent months are flagged (Permian &#x27;estimate&#x27;, Vaca Muerta &#x27;provisional&#x27;) and can be revised.</li><li>Vaca Muerta covers wells assigned to the Vaca Muerta formation, plus unconventional wells without a formation, as filtered by the Vaca Muerta Analytics pipeline.</li><li>Vaca Muerta data come from the files published by Vaca Muerta Analytics (pipeline run 2026-12-03).</li></ul></details>
       <p class="sha mono">SHA-256 · CSV 203f66ed38073c35… · JSON ada7205b78c5196d…</p>
     </article>
+    <article class="ds" id="us-shale-basins-monthly">
+      <h3>U.S. shale basins: monthly oil and gas production, drilling activity and productivity (Permian, Bakken, Eagle Ford, Haynesville, Appalachia)</h3>
+      <p class="desc">Monthly EIA Short-Term Energy Outlook regional series for five U.S. shale regions on one structure: crude oil and marketed gas production, rigs, wells drilled and completed, DUCs, new-well and existing-well production trends, formation-level tight oil and shale gas where the EIA publishes them, and derived shares, growth rates, indices and ratios.</p>
+      <p class="dl">
+        <a class="btn" href="data/us-shale-basins-monthly.csv" download>CSV · 154 KB</a>
+        <a class="btn" href="data/us-shale-basins-monthly.json" download>JSON · 621 KB</a>
+        <a class="btn ghost" href="#dict-us-shale-basins-monthly">Data dictionary</a>
+        <a class="btn ghost" href="basins.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>840 · 33</dd></div>
+        <div><dt>Coverage</dt><dd>2014-01 to 2027-12</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-13</dd></div>
+        <div><dt>Version</dt><dd class="mono">2f0f18564c503d05</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>.</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the STEO once a month and each release can revise past months.</p>
+      <p><b>Methodology:</b> Permian values are read from permian-monthly (this project&#x27;s ETL); the other four regions are read from the same EIA STEO release (EIA API v2, or the EIA bulk STEO file when no API key is available), after 9 input checks. Same units and months for every basin; derived metrics are arithmetic. Details: basins.html and METHODOLOGY.md.</p>
+      <details><summary>Limitations</summary><ul><li>The regions are EIA STEO regions (groups of counties), not geological basin outlines, and do not add up to the U.S. total.</li><li>Wells, DUCs and the new-well and existing-well series are EIA estimates; the new-well and existing-well series are one-year trends.</li><li>Formation series (tight oil, shale gas) cover formations, not regions, and exist only for some basins.</li><li>Rows with status &#x27;forecast&#x27; are EIA forecasts; derived metrics on those rows inherit that status.</li><li>Totals in barrels of oil equivalent use 6,000 cubic feet per barrel, an energy convention.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 2f0f18564c503d05… · JSON 10c8fae2df013d9b…</p>
+    </article>
     </div>
   </section>
 
@@ -710,6 +988,11 @@
       <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
       <tbody><tr><td class="mono">period</td><td>Month, YYYY-MM.</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">basin</td><td>permian or vaca_muerta.</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">status</td><td>Permian: actual or estimate (EIA forecast months are excluded). Vaca Muerta: reported or provisional (latest 3 months).</td><td>category</td><td>derived</td><td>Both flags are conventions of this project, not labels from the sources.</td></tr><tr><td class="mono">oil_kbd</td><td>Oil production.</td><td>thousand barrels per day</td><td>measured</td><td>Permian: EIA crude oil incl. lease condensate. Vaca Muerta: reported oil in m³ × 6.2898 ÷ days in month.</td></tr><tr><td class="mono">gas_bcfd</td><td>Gas production.</td><td>billion cubic feet per day</td><td>measured</td><td>Permian: marketed gas. Vaca Muerta: reported production in thousand m³ × 35.3147 ft³/m³. Not the same measure.</td></tr><tr><td class="mono">new_wells</td><td>Wells brought online in the month.</td><td>wells</td><td>measured</td><td>Permian: EIA estimate of new wells completed. Vaca Muerta: wells by first month with reported production, from 2012 only (the source starts in 2006).</td></tr><tr><td class="mono">rigs</td><td>Active rigs (Permian only).</td><td>rigs</td><td>measured</td><td>No Vaca Muerta rig series is available: empty for Vaca Muerta.</td></tr><tr><td class="mono">producing_wells</td><td>Wells reporting production in the month (Vaca Muerta only).</td><td>wells</td><td>measured</td><td>Not in the EIA STEO: empty for the Permian.</td></tr><tr><td class="mono">oil_12m</td><td>12-month rolling average of oil_kbd.</td><td>thousand barrels per day</td><td>derived</td><td>Empty until 12 months are available.</td></tr><tr><td class="mono">new_wells_12m</td><td>12-month rolling sum of new_wells.</td><td>wells</td><td>derived</td><td>Vaca Muerta 2024-01 holds 266 wells against a median of 35 in the surrounding months (reported, not adjusted); 12-month sums that include it are affected.</td></tr><tr><td class="mono">oil_yoy_pct</td><td>oil_kbd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_index</td><td>oil_kbd indexed to the basin&#x27;s 2019 average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">oil_per_new_well_12m</td><td>oil_12m × 1,000 ÷ new_wells_12m.</td><td>barrels per day per well</td><td>derived</td><td>Relates whole-basin output to recent activity; it is not the output of the new wells.</td></tr><tr><td class="mono">net_add_per_new_well_12m</td><td>Year-on-year change of oil_12m × 1,000 ÷ new_wells_12m.</td><td>barrels per day per well</td><td>derived</td><td>Net of the decline of existing wells; arithmetic, not a measure of well performance.</td></tr><tr><td class="mono">oil_per_producing_well</td><td>oil_kbd × 1,000 ÷ producing_wells (Vaca Muerta only).</td><td>barrels per day per well</td><td>derived</td><td></td></tr></tbody></table></div>
     <p class="sub">Source of every variable: Permian: U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO). Vaca Muerta: Secretaría de Energía de la Nación (Argentina), well-level production (Capítulo IV), processed by Vaca Muerta Analytics, https://github.com/chavobutassi/vaca-muerta-analytics. Normalized and computed by this project (international.py). Update frequency: Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).</p>
+    <h3 id="dict-us-shale-basins-monthly">us-shale-basins-monthly <span class="sub">· 840 rows · updated 2026-12-13</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of us-shale-basins-monthly</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">period</td><td>Month, YYYY-MM.</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">basin</td><td>EIA STEO region: permian (PM), bakken (BK), eagle_ford (EF), haynesville (HA), appalachia (AP).</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">status</td><td>actual, estimate or forecast, per basin.</td><td>category</td><td>derived</td><td>data_status: &#x27;forecast&#x27; = EIA STEO forecast (months after the last month with active rigs); &#x27;estimate&#x27; = the 3 most recent actual months, a conservative convention of this project, not an EIA label; &#x27;actual&#x27; = earlier months.</td></tr><tr><td class="mono">oil_mbd</td><td>Crude oil production. Crude oil including lease condensate, EIA STEO region.</td><td>million barrels per day</td><td>COPR{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. Includes EIA forecast months (status &#x27;forecast&#x27;).</td></tr><tr><td class="mono">gas_bcfd</td><td>Marketed natural gas production. Marketed natural gas (gross withdrawals less gas used for repressuring, vented and flared, and nonhydrocarbon gases removed), EIA STEO region.</td><td>billion cubic feet per day</td><td>NGMP{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. Includes EIA forecast months (status &#x27;forecast&#x27;).</td></tr><tr><td class="mono">rigs</td><td>Active rigs. Active drilling rigs in the region (monthly average, as published by the EIA).</td><td>rigs</td><td>RIGS{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">wells_drilled</td><td>New wells drilled. New wells drilled in the month (EIA estimate).</td><td>wells per month</td><td>NWD{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">wells_completed</td><td>New wells completed. New wells completed in the month (EIA estimate).</td><td>wells per month</td><td>NWC{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">ducs</td><td>Drilled but uncompleted wells (DUCs). Wells drilled but not yet completed at the end of the month (EIA estimate).</td><td>wells</td><td>DUCS{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_oil_kbd</td><td>New-well oil production (one-year trend). Oil from wells in their first month of production, one-year trend (EIA).</td><td>thousand barrels per day</td><td>CONW{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_oil_per_rig_kbd</td><td>New-well oil production per rig. New-well oil production divided by active rigs, one-year trend (EIA).</td><td>thousand barrels per day per rig</td><td>CONWR{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">existing_oil_change_kbd</td><td>Existing-well oil production change. Monthly change in oil from existing wells, one-year trend (EIA). Negative values are the decline of existing wells.</td><td>thousand barrels per day</td><td>COEOP{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_gas_mmcfd</td><td>New-well gas production (one-year trend). Gas from wells in their first month of production, one-year trend (EIA).</td><td>million cubic feet per day</td><td>NGNW{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">newwell_gas_per_rig_mmcfd</td><td>New-well gas production per rig. New-well gas production divided by active rigs, one-year trend (EIA).</td><td>million cubic feet per day per rig</td><td>NGNWR{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">existing_gas_change_mmcfd</td><td>Existing-well gas production change. Monthly change in gas from existing wells, one-year trend (EIA). Negative values are the decline of existing wells.</td><td>million cubic feet per day</td><td>NGEOP{PM|BK|EF|HA|AP}</td><td>Series ID = prefix + basin code. EIA estimate. No forecast months.</td></tr><tr><td class="mono">tight_oil_mbd</td><td>Tight oil production (formation). Tight oil from the named formation(s). Formation series, not the same geography as the region series.</td><td>million barrels per day</td><td>permian: TOPRPM, bakken: TOPRBK, eagle_ford: TOPREF</td><td>Empty for haynesville, appalachia: no EIA series. No forecast months.</td></tr><tr><td class="mono">shale_gas_bcfd</td><td>Shale gas production (formation, dry). Dry shale gas from the named formation(s). Formation series, not the same geography or gas definition as marketed gas by region.</td><td>billion cubic feet per day</td><td>permian: SNGPRPM, bakken: SNGPRBK, eagle_ford: SNGPREF, haynesville: SNGPRHA</td><td>Empty for appalachia: no EIA series. No forecast months.</td></tr><tr><td class="mono">boe_kbd</td><td>oil_mbd × 1,000 + gas_bcfd × 1,000 ÷ 6 (6,000 cubic feet of gas = 1 barrel of oil equivalent, an energy convention).</td><td>thousand barrels of oil equivalent per day</td><td>derived</td><td></td></tr><tr><td class="mono">gas_share_boe_pct</td><td>Gas share of boe_kbd.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_yoy_pct</td><td>oil_mbd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">gas_yoy_pct</td><td>gas_bcfd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">boe_yoy_pct</td><td>boe_kbd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_index</td><td>oil_mbd indexed to the basin&#x27;s base-year average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">gas_index</td><td>gas_bcfd indexed to the basin&#x27;s base-year average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">boe_index</td><td>boe_kbd indexed to the basin&#x27;s base-year average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">oil_share_us_pct</td><td>oil_mbd ÷ U.S. crude oil production (EIA COPRPUS).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">gas_share_us_pct</td><td>gas_bcfd ÷ U.S. marketed gas production (EIA NGMPPUS).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_share_group_pct</td><td>oil_mbd ÷ the sum of the five basins (only months all five report).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">gas_share_group_pct</td><td>gas_bcfd ÷ the sum of the five basins (only months all five report).</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">wells_drilled_per_rig</td><td>wells_drilled ÷ rigs.</td><td>wells per rig per month</td><td>derived</td><td></td></tr><tr><td class="mono">duc_cover_months</td><td>ducs ÷ the 12-month average of wells_completed: months of completions the DUC inventory would cover at the recent pace.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">net_oil_change_kbd</td><td>newwell_oil_kbd + existing_oil_change_kbd (EIA one-year trends).</td><td>thousand barrels per day</td><td>derived</td><td></td></tr><tr><td class="mono">net_gas_change_mmcfd</td><td>newwell_gas_mmcfd + existing_gas_change_mmcfd (EIA one-year trends).</td><td>million cubic feet per day</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO), regional series; Permian via this project&#x27;s ETL (permian-monthly), other basins via basins.py. Update frequency: Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the STEO once a month and each release can revise past months.</p>
   </section>
 
   <section class="blk" id="use" aria-labelledby="use-title">

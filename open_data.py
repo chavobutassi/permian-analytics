@@ -7,6 +7,7 @@ indicators) and publishes it as stable, documented files:
   docs/data/permian-monthly.csv|json                  production, drilling activity, price (EIA STEO)
   docs/data/permian-alerts.csv|json                   current status of the Energy Intelligence alert rules
   docs/data/permian-vs-vaca-muerta-monthly.csv|json   international comparison, both basins, common units
+  docs/data/us-shale-basins-monthly.csv|json          five U.S. shale regions on one structure (basins.py)
   docs/data/data-dictionary.csv|json                  every variable: description, unit, source, frequency, limits
   docs/data/catalog.json                              versions, coverage, checksums, sources, methodology
   docs/open-data.html                                 the OPEN DATA page (static HTML + Schema.org Dataset JSON-LD)
@@ -14,6 +15,7 @@ indicators) and publishes it as stable, documented files:
   <noscript> summaries between OPEN_DATA_SUMMARY markers in index.html, briefing.html, compare.html
 
 Inputs: data/processed/permian.csv, _metadata.json, intelligence.json, international.json,
+basins.json and basins_monthly.csv,
 docs/wells_web.js (snapshot date only, for the sitemap).
 
 Output is deterministic: it only changes when the input data change, so a run
@@ -50,7 +52,7 @@ DOCS = Path("docs")
 DATA_DIR = DOCS / "data"
 PAGE = DOCS / "open-data.html"
 SUMMARY_PAGES = ["index.html", "briefing.html", "compare.html"]
-SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "open-data.html", "wells.html", "diorama.html"]
+SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "basins.html", "open-data.html", "wells.html", "diorama.html"]
 REPORT_PAGES = ["report.html", "reports/index.html"]  # added to the sitemap when weekly_report.py has published
 
 SRC_EIA = {"name": "U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)",
@@ -359,6 +361,64 @@ def dataset_intl(intl: dict) -> tuple[pd.DataFrame, dict, list]:
     return df, info, vars_
 
 
+FREQ_BASINS = ("Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the "
+               "STEO once a month and each release can revise past months.")
+
+
+def dataset_basins(bas: dict) -> tuple[pd.DataFrame, dict, list]:
+    """us-shale-basins-monthly: the common structure written by basins.py, read as is."""
+    df = pd.read_csv(PROC / "basins_monthly.csv", dtype={"period": str})
+    num = [c for c in df.columns if c not in ("period", "basin", "status")]
+    df = _round(df, num)
+    src = f"{SRC_EIA['name']}, regional series; Permian via this project's ETL (permian-monthly), other basins via basins.py"
+    codes = {b: v["code"] for b, v in bas["basins"].items()}
+    vars_ = [_var("period", "Month, YYYY-MM.", "month", src, kind="key"),
+             _var("basin", "EIA STEO region: " + ", ".join(f"{b} ({c})" for b, c in codes.items()) + ".", "category", src, kind="key"),
+             _var("status", "actual, estimate or forecast, per basin.", "category", src, STATUS_NOTE, kind="derived")]
+    for c, ic in bas["indicators"].items():
+        vars_.append(_var(c, f"{ic['label']}. {ic['definition']}", ic["unit"], src,
+                          "Series ID = prefix + basin code. " + ("EIA estimate. " if ic["group"] != "production" else "")
+                          + ("No forecast months." if ic["group"] != "production" else "Includes EIA forecast months (status 'forecast')."),
+                          source_series=ic["prefix"] + "{" + "|".join(codes.values()) + "}"))
+    for c, fc in bas["formation_indicators"].items():
+        ids = {b: a[c]["series"] for b, a in bas["availability"].items()}
+        vars_.append(_var(c, f"{fc['label']}. {fc['definition']}", fc["unit"], src,
+                          "Empty for " + ", ".join(b for b, i in ids.items() if not i) + ": no EIA series. No forecast months.",
+                          source_series=", ".join(f"{b}: {i}" for b, i in ids.items() if i)))
+    for d in bas["derived"]:
+        vars_.append(_var(d["name"], d["description"], d["unit"], "Computed by this project (basins.py) from the EIA series above", kind="derived"))
+    info = {
+        "id": "us-shale-basins-monthly",
+        "title": "U.S. shale basins: monthly oil and gas production, drilling activity and productivity (Permian, Bakken, Eagle Ford, Haynesville, Appalachia)",
+        "description": ("Monthly EIA Short-Term Energy Outlook regional series for five U.S. shale regions on one structure: "
+                        "crude oil and marketed gas production, rigs, wells drilled and completed, DUCs, new-well and existing-well "
+                        "production trends, formation-level tight oil and shale gas where the EIA publishes them, and derived "
+                        "shares, growth rates, indices and ratios."),
+        "keywords": ["Permian Basin", "Bakken", "Eagle Ford", "Haynesville", "Appalachia", "Marcellus", "shale",
+                     "oil production", "natural gas", "drilling rigs", "DUC wells", "EIA STEO"],
+        "sources": [SRC_EIA],
+        "spatial": "Permian, Bakken, Eagle Ford, Haynesville and Appalachia regions as defined by the EIA (United States)",
+        "temporal": f"{df['period'].min()}/{df['period'].max()}",
+        "updated": _date(bas.get("generated_at")),
+        "version": (bas.get("fingerprints") or {}).get("basins"),
+        "frequency": FREQ_BASINS,
+        "methodology": ("Permian values are read from permian-monthly (this project's ETL); the other four regions are read "
+                        "from the same EIA STEO release (EIA API v2, or the EIA bulk STEO file when no API key is available), "
+                        f"after {len(bas.get('checks', []))} input checks. Same units and months for every basin; derived metrics are "
+                        "arithmetic. Details: basins.html and METHODOLOGY.md."),
+        "limitations": [
+            "The regions are EIA STEO regions (groups of counties), not geological basin outlines, and do not add up to the U.S. total.",
+            "Wells, DUCs and the new-well and existing-well series are EIA estimates; the new-well and existing-well series are one-year trends.",
+            "Formation series (tight oil, shale gas) cover formations, not regions, and exist only for some basins.",
+            "Rows with status 'forecast' are EIA forecasts; derived metrics on those rows inherit that status.",
+            "Totals in barrels of oil equivalent use 6,000 cubic feet per barrel, an energy convention.",
+        ],
+        "page": "basins.html",
+        "latest": bas.get("ranking_month"),
+    }
+    return df, info, vars_
+
+
 # ───────────────────────────── page, JSON-LD, sitemap ─────────────────────────────
 
 def _jsonld(datasets: list[dict]) -> dict:
@@ -390,7 +450,7 @@ def _jsonld(datasets: list[dict]) -> dict:
         items.append(item)
     return {"@context": "https://schema.org", "@type": "DataCatalog",
             "name": "Permian Analytics open data", "url": BASE_URL + "open-data.html",
-            "description": "Open, documented datasets on Permian Basin oil and gas and an international shale comparison, rebuilt by an automated pipeline from official sources.",
+            "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison and five U.S. shale basins, rebuilt by an automated pipeline from official sources.",
             "creator": AUTHOR, "publisher": AUTHOR, "dataset": items}
 
 
@@ -402,7 +462,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     e = html.escape
     nav = "".join(f'    <a href="{h}"{" class=\"active\"" if h == "open-data.html" else ""}>{t}</a>\n'
                   for h, t in [("index.html", "Dashboard"), ("briefing.html", "Briefing"), ("wells.html", "Wells map"),
-                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"),
+                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"),
                                ("open-data.html", "Open data"), ("report.html", "Weekly report")])
     cards, dicts = [], []
     for d in datasets:
@@ -456,13 +516,13 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Data — Permian Oil &amp; Gas Datasets (CSV, JSON) | Permian Analytics</title>
-<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, and a Permian vs Vaca Muerta comparison. Sources, versions and data dictionary included.">
+<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins (Bakken, Eagle Ford, Haynesville, Appalachia). Sources, versions and data dictionary included.">
 <link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
 <link rel="canonical" href="{BASE_URL}open-data.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
 <meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
-<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules and a Permian vs Vaca Muerta comparison, rebuilt automatically from official sources.">
+<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins, rebuilt automatically from official sources.">
 <meta property="og:url" content="{BASE_URL}open-data.html">
 <meta property="og:image" content="{BASE_URL}og.png{og_v}">
 <meta property="og:image:width" content="1200">
@@ -634,6 +694,9 @@ def build() -> dict:
     specs = [dataset_permian(meta), dataset_alerts(intel)]
     if intl and intl.get("basins"):
         specs.append(dataset_intl(intl))
+    bas = _read_json(PROC / "basins.json") if (PROC / "basins.json").exists() else None
+    if bas and bas.get("basins") and (PROC / "basins_monthly.csv").exists():
+        specs.append(dataset_basins(bas))
 
     datasets, dictionary = [], []
     out: dict[Path, bytes] = {}  # everything is built first and written at the end: no partial publish
@@ -690,6 +753,8 @@ def build() -> dict:
     dates = {p: updated for p in SITEMAP_PAGES}
     dates["index.html"] = dates["briefing.html"] = max(filter(None, [datasets[0]["info"]["updated"], datasets[1]["info"]["updated"]]))
     dates["wells.html"] = wells_date or updated
+    dates["compare.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "permian-vs-vaca-muerta-monthly"), updated)
+    dates["basins.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "us-shale-basins-monthly"), updated)
     dates["diorama.html"] = max(filter(None, [wells_date, dates["index.html"]]))
     reports = {}
     for f in sorted((DOCS / "reports").glob("*-W*.json"), reverse=True):

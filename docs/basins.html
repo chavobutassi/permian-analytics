@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Shale Basins — Multi-Basin Analytics</title>
+<meta name="description" content="Permian, Bakken, Eagle Ford, Haynesville and Appalachia compared on one basis from EIA Short-Term Energy Outlook regional series: production, drilling activity, productivity, rankings and data availability.">
+<link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/basins.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="U.S. Shale Basins — Multi-Basin Analytics">
+<meta property="og:description" content="Five U.S. shale regions, one official source (EIA STEO), one documented basis: production, activity, productivity and rankings.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/basins.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png?v=325f0038542692c1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<style>
+  :root{
+    --bg:#07141c; --card:#0e2230; --card2:#112a3b; --border:#1c3a4d; --hair:#16303f;
+    --ink:#e8eef3; --muted:#8da4b5; --soft:#b9c9d6;
+    --pm:#f2a33a; --pos:#4cc38a; --decline:#ef6b5f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--pm)}
+
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .hero h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:86ch;margin:0}
+  .lede b{color:#fff;font-weight:600}
+  .status{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  .status b{color:var(--ink)}.status .warn{color:var(--pm);display:block;font-weight:600;margin-bottom:4px}
+
+  .picker{position:static;z-index:5;background:rgba(7,20,28,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--hair);margin:18px 0 0;padding:10px 0}
+  @media(min-width:760px){.picker{position:sticky;top:0}}
+  .picker .in{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .picker .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-right:4px}
+  .chip{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
+  .chip .sw{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35}
+  .chip[aria-pressed="true"]{color:#fff;border-color:#2d5873;background:var(--card2)}
+  .chip[aria-pressed="true"] .sw{opacity:1}
+  .chip:focus-visible{outline:2px solid var(--pm);outline-offset:1px}
+  .chip.ref::after{content:"ref";font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:var(--pm);margin-left:2px}
+  .linkbtn{font:inherit;font-size:12px;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:4px}
+
+  section.blk{padding:30px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--pm);font-weight:600}
+  .sec-h h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 14px;max-width:90ch}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px 0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 14px 8px;min-width:0}
+  .panel.wide{grid-column:1 / -1}
+  .panel .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .panel h3{font-family:Archivo,sans-serif;font-size:15px;margin:0;color:#fff}
+  .panel .sub{font-size:12px;color:var(--muted)}
+  .chart{width:100%;height:320px}.chart.tall{height:380px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:var(--card2);flex-wrap:wrap}
+  .seg button{font:inherit;font-size:12.5px;padding:5px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--pm);color:#1a1205;font-weight:700}
+  .seg button:focus-visible{outline:2px solid var(--pm);outline-offset:1px}
+  select.sel{font:inherit;font-size:12.5px;background:var(--card2);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:5px 8px}
+  .note{font-size:12px;color:var(--muted);margin:6px 4px 8px}
+
+  .tbl-wrap{overflow-x:auto}
+  table.f{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:bottom}
+  table.f th.r,table.f td.r{text-align:right}
+  table.f td{padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td.num{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--ink);white-space:nowrap}
+  table.f td.na{color:#4d6677;text-align:right}
+  table.f tr.off{display:none}
+  .bn{font-weight:700;white-space:nowrap}
+  .bn i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+  .fl{color:var(--pm);font-family:"IBM Plex Mono",monospace;font-size:10.5px}
+  .rk{display:inline-block;min-width:20px;font-family:"IBM Plex Mono",monospace;font-weight:700;color:#fff}
+  .mv{font-family:"IBM Plex Mono",monospace;font-size:10.5px;margin-left:4px}
+  .mv.up{color:var(--pos)}.mv.dn{color:var(--decline)}.mv.eq{color:#4d6677}
+  .av{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--soft);white-space:nowrap}
+  .av.no{color:#4d6677}
+  #t-avail .sid{white-space:nowrap}
+  #t-rank td:first-child{min-width:150px}
+  #rankings .grid{align-items:start}
+  .sid{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9fb4c3}
+
+  .meth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.meth{grid-template-columns:1fr}}
+  .meth .panel{padding:16px 18px}
+  .meth h3{margin-bottom:8px}
+  .meth li,.meth p{color:var(--soft);font-size:13px}
+  .meth ul{margin:0;padding-left:18px}.meth li{margin-bottom:6px}
+  .bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .bcard{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:12px;padding:14px 16px;border-top:3px solid var(--pm)}
+  .bcard h3{font-family:Archivo,sans-serif;font-size:17px;margin:0 0 4px}
+  .bcard p{margin:4px 0;color:var(--soft);font-size:12.5px}
+  .bcard .k{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;display:block}
+  .checks{list-style:none;padding:0!important;margin:0}
+  .checks li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--hair);margin:0}
+  .checks li:last-child{border-bottom:0}
+  .checks .s{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;min-width:38px}
+  .checks .s.pass{color:var(--pos)}.checks .s.warn{color:var(--pm)}.checks .s.fail{color:var(--decline)}
+  .checks .d{color:var(--muted);font-size:12px;display:block}
+
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:22px}
+  footer b{color:var(--soft)}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="index.html">Dashboard</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html">3D diorama</a>
+    <a href="compare.html">Permian vs Vaca Muerta</a>
+    <a href="basins.html" class="active">U.S. shale basins</a>
+    <a href="open-data.html">Open data</a>
+    <a href="report.html">Weekly report</a>
+  </div></nav>
+
+<header class="site-hd"><div class="wrap in">
+  <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+  <span class="live"><span class="dot"></span>EIA STEO regions through <b id="l-month">—</b> · <b id="l-n">5</b> basins · input checks <b id="l-chk">—</b></span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Multi-basin analytics · U.S. shale</p>
+    <h1>U.S. shale basins</h1>
+    <!--BASINS_SUMMARY--><noscript><p class="noscript-summary">EIA Short-Term Energy Outlook regional data, 2026-11 (estimate): Permian 6.86 million b/d of crude oil, 31.4 Bcf/d of marketed gas, 276 rigs; Bakken 1.24 million b/d of crude oil, 3.5 Bcf/d of marketed gas, 35 rigs; Eagle Ford 1.11 million b/d of crude oil, 8.2 Bcf/d of marketed gas, 58 rigs; Haynesville 0.03 million b/d of crude oil, 17.9 Bcf/d of marketed gas, 58 rigs; Appalachia 0.22 million b/d of crude oil, 38.0 Bcf/d of marketed gas, 33 rigs. The interactive charts need JavaScript. The monthly data for the five basins are on the <a href="open-data.html#us-shale-basins-monthly">Open data</a> page (CSV and JSON).</p></noscript><!--/BASINS_SUMMARY-->
+    <p class="lede">The <b>Permian</b>, this project's reference basin, next to the <b>Bakken</b>, <b>Eagle Ford</b>, <b>Haynesville</b> and <b>Appalachia</b>: production, drilling activity, new-well productivity and rankings, all from the same official source (EIA Short-Term Energy Outlook regional series), in the same units and for the same months. Where the EIA does not publish a series for a basin, the value is left empty and the reason is given.</p>
+    <p class="status" id="status">Multi-basin data not loaded.</p>
+  </section>
+
+  <div class="picker" role="group" aria-label="Basins shown"><div class="in" id="picker">
+    <span class="lbl">Basins shown</span>
+  </div></div>
+
+  <section class="blk" id="glance">
+    <div class="sec-h"><span class="n">01</span><h2>At a glance</h2></div>
+    <p class="sec-d" id="glance-d">Latest month common to all basins. <span class="fl">est.</span> marks the latest 3 actual months, which the EIA can revise.</p>
+    <div class="panel"><div class="tbl-wrap"><table class="f" id="t-glance"></table></div></div>
+  </section>
+
+  <section class="blk" id="production">
+    <div class="sec-h"><span class="n">02</span><h2>Production and historical evolution</h2></div>
+    <p class="sec-d">Monthly output since 2014. Dotted segments are the flagged recent months; EIA forecast months are not shown. The index and the year-on-year view compare growth between basins of very different size.</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3>View</h3><div class="sub" id="view-sub">Level, in each product's own unit</div></div>
+        <div class="seg" id="pview" role="group" aria-label="Production view"><button data-v="level" class="on">Level</button><button data-v="index">Index</button><button data-v="yoy">Year on year</button></div></div></div>
+      <div class="panel"><div class="ph"><div><h3>Crude oil</h3><div class="sub" id="oil-sub">Million barrels per day · crude incl. lease condensate</div></div></div><div id="c-oil" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3>Marketed natural gas</h3><div class="sub" id="gas-sub">Billion cubic feet per day</div></div></div><div id="c-gas" class="chart"></div></div>
+      <div class="panel wide"><div class="ph"><div><h3>Share of U.S. production</h3><div class="sub">Basin ÷ U.S. total (EIA COPRPUS crude, NGMPPUS marketed gas), %</div></div>
+        <div class="seg" id="shview" role="group" aria-label="Product"><button data-v="oil" class="on">Oil</button><button data-v="gas">Gas</button></div></div><div id="c-share" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="activity">
+    <div class="sec-h"><span class="n">03</span><h2>Drilling activity</h2></div>
+    <p class="sec-d">Rigs are the EIA monthly average; wells drilled, wells completed and DUCs (drilled but uncompleted wells) are EIA estimates.</p>
+    <div class="grid">
+      <div class="panel"><div class="ph"><div><h3 id="act-h">Active rigs</h3><div class="sub" id="act-sub">Rigs, monthly average</div></div>
+        <div class="seg" id="aview" role="group" aria-label="Activity measure"><button data-v="rigs" class="on">Rigs</button><button data-v="wells_completed">Completions</button><button data-v="wells_drilled">Drilled</button><button data-v="ducs">DUCs</button></div></div>
+        <div id="c-act" class="chart"></div></div>
+      <div class="panel"><div class="ph"><div><h3>DUC cover</h3><div class="sub">DUCs ÷ 12-month average of wells completed · months of completions the inventory would cover at the recent pace</div></div></div>
+        <div id="c-duc" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="productivity">
+    <div class="sec-h"><span class="n">04</span><h2>New-well productivity and decline</h2></div>
+    <p class="sec-d">EIA one-year trends. New-well output per rig divides a whole region's first-month output from new wells by its rigs; it is not the output of a single well. Net change adds new-well output and the change in output from existing wells (negative: decline).</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3 id="pr-h">New-well oil production per rig</h3><div class="sub" id="pr-sub">Thousand barrels per day per rig</div></div>
+        <div class="seg" id="prview" role="group" aria-label="Productivity measure"><button data-v="newwell_oil_per_rig_kbd" class="on">Oil per rig</button><button data-v="newwell_gas_per_rig_mmcfd">Gas per rig</button><button data-v="net_oil_change_kbd">Net oil change</button><button data-v="net_gas_change_mmcfd">Net gas change</button></div></div>
+        <div id="c-prod" class="chart tall"></div><p class="note" id="pr-note"></p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="rankings">
+    <div class="sec-h"><span class="n">05</span><h2>Rankings</h2></div>
+    <p class="sec-d" id="rank-d">All five basins, one common month. Arrows compare with the rank twelve months earlier. Growth and per-rig rankings need a minimum production base, stated under the chart.</p>
+    <div class="grid">
+      <div class="panel"><div class="ph"><div><h3 id="rk-h">Ranking</h3><div class="sub" id="rk-sub"></div></div>
+        <label class="sub">Measure <select class="sel" id="rk-sel" aria-label="Ranking measure"></select></label></div>
+        <div id="c-rank" class="chart"></div><p class="note" id="rk-note"></p></div>
+      <div class="panel"><div class="ph"><div><h3>All rankings</h3><div class="sub">Rank (value) by measure · — excluded, see the rule</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-rank" style="min-width:560px"></table></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="availability">
+    <div class="sec-h"><span class="n">06</span><h2>Data availability</h2></div>
+    <p class="sec-d">What the EIA publishes for each basin: first and last actual month of each series in this module (window from 2014). Indicators are not all equivalent across basins; an empty cell means there is no series, with the reason below.</p>
+    <div class="panel"><div class="tbl-wrap"><table class="f" id="t-avail"></table></div><p class="note" id="av-note"></p></div>
+  </section>
+
+  <section class="blk" id="method">
+    <div class="sec-h"><span class="n">07</span><h2>Methodology and sources by basin</h2></div>
+    <div class="bcards" id="bcards"></div>
+    <div class="meth" style="margin-top:16px">
+      <div class="panel"><h3>Comparability</h3><ul id="caveats"></ul></div>
+      <div class="panel"><h3>Input checks</h3><ul class="checks" id="checks"></ul><p id="run" style="margin:12px 0 0;font-size:12px;color:var(--muted)"></p></div>
+      <div class="panel" style="grid-column:1/-1"><h3>Indicators and EIA series</h3>
+        <p>The series ID is the indicator prefix followed by the basin code (for example <span class="sid">COPR</span> + <span class="sid">BK</span> = <span class="sid">COPRBK</span>). The Permian values are read from this project's own ETL output; the other basins from the same STEO release.</p>
+        <div class="tbl-wrap"><table class="f" id="t-ind"></table></div></div>
+      <div class="panel" style="grid-column:1/-1"><h3>Derived indicators</h3><div class="tbl-wrap"><table class="f" id="t-der"></table></div></div>
+      <div class="panel" style="grid-column:1/-1"><h3>Guardrails</h3><ul id="guard"></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Source:</b> U.S. Energy Information Administration, Short-Term Energy Outlook, regional series (EIA API v2 or the EIA bulk STEO file, same release; see the run note above). EIA data are public domain. Module built by <code>basins.py</code>, refreshed with the weekly Permian pipeline. Data: <a href="open-data.html#us-shale-basins-monthly">us-shale-basins-monthly</a> (CSV, JSON). Visits are measured with PostHog, without cookies or session recording.
+    <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="basins.js"></script>
+<script>
+(function(){
+  var D=window.PERMIAN_BASINS;
+  function $(id){return document.getElementById(id);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function n(v,d){return v==null||isNaN(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function sg(v,d){return v==null?'—':(v>0?'+':(v<0?'−':''))+n(Math.abs(v),d);}
+  if(!D||!D.basins){ $('status').textContent='basins.js not found: run basins.py.'; return; }
+  var B=D.basins, ORDER=D.order, REF=ORDER.filter(function(b){return B[b].reference;})[0];
+  var BY=D.config.window.index_base_year;
+
+  // ---- status ----
+  $('l-month').textContent=D.ranking_month; $('l-n').textContent=ORDER.length;
+  var np=D.checks.filter(function(c){return c.status==='pass';}).length;
+  $('l-chk').textContent=D.checks_status==='pass'?'✓ '+np+'/'+D.checks.length+' passed':(D.checks_status==='warn'?np+'/'+D.checks.length+' passed, warnings':'failed');
+  var warn=[], la=D.last_attempt||{};
+  if(la.outcome&&la.outcome!=='published') warn.push('The last refresh attempt ('+esc(la.at)+') did not update this module: '+esc(la.reason)+'. Showing the last good version.');
+  var fpData=((window.PERMIAN||{}).meta||{}).data_fingerprint;
+  if(fpData&&D.fingerprints&&fpData!==D.fingerprints.permian) warn.push('Built from a different Permian data version than the dashboard (data '+esc(fpData)+', module '+esc(D.fingerprints.permian)+').');
+  var est=B[REF].estimate;
+  $('status').innerHTML=warn.map(function(w){return '<span class="warn">'+w+'</span>';}).join('')+
+    'Common latest month: <b>'+esc(D.ranking_month)+'</b> ('+esc(D.ranking_status)+')'+(est?' · flagged as estimates <b>'+est.join(' to ')+'</b>':'')+
+    ' · EIA STEO release '+esc((D.source.release_updated||'').slice(0,10)||'(API)')+' · built '+esc((D.generated_at||'').slice(0,10))+' · version <span class="mono">'+esc(D.fingerprints.basins)+'</span>';
+
+  // ---- basin selection (kept in the URL hash) ----
+  var sel={};
+  (function(){ var m=/(?:^|[#&])b=([a-z_,]+)/.exec(location.hash), want=m?m[1].split(','):ORDER;
+    ORDER.forEach(function(b){sel[b]=want.indexOf(b)>=0;}); if(!ORDER.some(function(b){return sel[b];})) ORDER.forEach(function(b){sel[b]=true;}); })();
+  var pk=$('picker');
+  ORDER.forEach(function(b){ var c=document.createElement('button'); c.type='button'; c.className='chip'+(B[b].reference?' ref':''); c.dataset.b=b;
+    c.style.color=B[b].color; c.innerHTML='<span class="sw"></span><span style="color:var(--ink)">'+esc(B[b].label)+'</span>';
+    c.setAttribute('aria-pressed',sel[b]?'true':'false');
+    c.addEventListener('click',function(){ sel[b]=!sel[b]; if(!ORDER.some(function(x){return sel[x];})) sel[b]=true; c.setAttribute('aria-pressed',sel[b]?'true':'false'); onSel(); });
+    pk.appendChild(c); });
+  var all=document.createElement('button'); all.type='button'; all.className='linkbtn'; all.textContent='All';
+  all.addEventListener('click',function(){ ORDER.forEach(function(b){sel[b]=true;}); pk.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','true');}); onSel(); });
+  pk.appendChild(all);
+  function shown(){ return ORDER.filter(function(b){return sel[b];}); }
+  function onSel(){
+    var s=shown(); history.replaceState(null,'',s.length===ORDER.length?location.pathname+location.search:'#b='+s.join(','));
+    renderGlance(); drawAll();
+  }
+
+  // ---- 01 at a glance ----
+  var GL=[['oil_mbd','Oil','M b/d',2],['gas_bcfd','Gas','Bcf/d',2],['boe_kbd','Oil + gas','k boe/d',0],['gas_share_boe_pct','Gas share','% of boe',0],
+          ['boe_yoy_pct','Oil + gas y/y','%',1,true],['oil_share_us_pct','U.S. oil','% share',1],['gas_share_us_pct','U.S. gas','% share',1],
+          ['rigs','Rigs','',0],['wells_completed','Completions','wells/mo',0],['ducs','DUCs','wells',0]];
+  function bname(b){return '<span class="bn"><i style="background:'+B[b].color+'"></i>'+esc(B[b].label)+'</span>';}
+  function renderGlance(){
+    var fl=D.ranking_status==='estimate'?' <span class="fl">est.</span>':'';
+    $('t-glance').innerHTML='<thead><tr><th>Basin · '+esc(D.ranking_month)+fl+'</th>'+GL.map(function(g){return '<th class="r">'+g[1]+(g[2]?'<br><span style="text-transform:none;letter-spacing:0">'+g[2]+'</span>':'')+'</th>';}).join('')+'</tr></thead><tbody>'+
+      ORDER.map(function(b){ var s=B[b].snapshot; return '<tr class="'+(sel[b]?'':'off')+'"><td>'+bname(b)+'</td>'+GL.map(function(g){
+        var v=s[g[0]]; return v==null?'<td class="na">—</td>':'<td class="num">'+(g[4]?sg(v,g[3]):n(v,g[3]))+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>';
+  }
+
+  // ---- charts ----
+  var hasP=!!window.Plotly;
+  if(!hasP) document.querySelectorAll('.chart').forEach(function(e){e.innerHTML='<p style="color:#8da4b5;padding:20px">Charts need the Plotly library (blocked or offline). The tables on this page and the <a href="open-data.html">open data</a> files work without it.</p>';});
+  var pcfg={displayModeBar:false,responsive:true};
+  function xs(b){return B[b].series.period.map(function(p){return p+'-01';});}
+  function line(b,col,opt){
+    opt=opt||{}; var s=B[b].series, x=xs(b), y=s[col], first=s.status.indexOf('estimate'); if(first<0) first=x.length;
+    var base={mode:'lines',line:{color:B[b].color,width:B[b].reference?2.6:2},connectgaps:false};
+    var ht=B[b].label+': %{y:,.'+(opt.d==null?1:opt.d)+'f}'+(opt.unit||'')+'<extra></extra>';
+    var t=[Object.assign({},base,{x:x.slice(0,first),y:y.slice(0,first),name:B[b].label,legendgroup:b,hovertemplate:ht})];
+    if(first<x.length){ var a=Math.max(first-1,0);
+      t.push(Object.assign({},base,{x:x.slice(a),y:y.slice(a),name:B[b].label+' (estimate)',legendgroup:b,showlegend:false,line:Object.assign({},base.line,{dash:'dot'}),
+        hovertemplate:B[b].label+' (est.): %{y:,.'+(opt.d==null?1:opt.d)+'f}'+(opt.unit||'')+'<extra></extra>'})); }
+    return t;
+  }
+  function lay(ytitle,extra){return Object.assign({
+    margin:{l:58,r:16,t:10,b:34},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    font:{family:'Inter,sans-serif',size:11.5,color:'#b9c9d6'},hovermode:'x unified',
+    hoverlabel:{bgcolor:'#0e2230',bordercolor:'#1c3a4d',font:{color:'#e8eef3'}},
+    legend:{orientation:'h',y:1.13,x:0,font:{size:11.5}},
+    xaxis:{gridcolor:'#16303f',zeroline:false},
+    yaxis:{title:{text:ytitle,font:{size:11}},gridcolor:'#16303f',zerolinecolor:'#2d5873'}},extra||{});}
+  function plot(id,traces,layout){ if(hasP) Plotly.react(id,traces,layout,pcfg); }
+  function lines(col,opt){ var t=[]; shown().forEach(function(b){t=t.concat(line(b,col,opt));}); return t; }
+  function hline(y){return {shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:y,y1:y,line:{color:'#2d5873',width:1,dash:'dot'}}]};}
+
+  var pv='level', shv='oil', av='rigs', prv='newwell_oil_per_rig_kbd';
+  var PV={level:{oil:['oil_mbd','M b/d',2,' M b/d'],gas:['gas_bcfd','Bcf/d',2,' Bcf/d'],sub:'Level, in each product’s own unit'},
+          index:{oil:['oil_index','Index',0,''],gas:['gas_index','Index',0,''],sub:'Each basin’s '+BY+' average = 100'},
+          yoy:{oil:['oil_yoy_pct','% y/y',1,'%'],gas:['gas_yoy_pct','% y/y',1,'%'],sub:'% change vs the same month a year earlier'}};
+  var AV={rigs:['Active rigs','Rigs, monthly average',0],wells_completed:['New wells completed','Wells per month (EIA estimate)',0],
+          wells_drilled:['New wells drilled','Wells per month (EIA estimate)',0],ducs:['Drilled but uncompleted wells','Wells at month end (EIA estimate)',0]};
+  var PR={newwell_oil_per_rig_kbd:['New-well oil production per rig','Thousand barrels per day per rig · one-year trend',3,' k b/d',
+            'In gas basins (Haynesville, Appalachia) new-well oil per rig is small by nature; compare it with the gas view.'],
+          newwell_gas_per_rig_mmcfd:['New-well gas production per rig','Million cubic feet per day per rig · one-year trend',2,' MMcf/d',''],
+          net_oil_change_kbd:['Net monthly change in oil output','New-well oil + existing-well change, thousand barrels per day · above zero: output growing',1,' k b/d',''],
+          net_gas_change_mmcfd:['Net monthly change in gas output','New-well gas + existing-well change, million cubic feet per day · above zero: output growing',0,' MMcf/d','']};
+
+  function drawProd(){
+    var v=PV[pv]; $('view-sub').textContent=v.sub;
+    var ex=pv==='index'?hline(100):(pv==='yoy'?hline(0):{});
+    plot('c-oil',lines(v.oil[0],{d:v.oil[2],unit:v.oil[3]}),lay(v.oil[1],ex));
+    plot('c-gas',lines(v.gas[0],{d:v.gas[2],unit:v.gas[3]}),lay(v.gas[1],ex));
+  }
+  function drawShare(){ var c=shv==='oil'?'oil_share_us_pct':'gas_share_us_pct'; plot('c-share',lines(c,{d:1,unit:'%'}),lay('% of U.S.')); }
+  function drawAct(){ var a=AV[av]; $('act-h').textContent=a[0]; $('act-sub').textContent=a[1]; plot('c-act',lines(av,{d:a[2]}),lay(a[1].split(',')[0].split(' (')[0])); }
+  function drawDuc(){ plot('c-duc',lines('duc_cover_months',{d:1,unit:' months'}),lay('months')); }
+  function drawPr(){ var p=PR[prv]; $('pr-h').textContent=p[0]; $('pr-sub').textContent=p[1]; $('pr-note').textContent=p[4];
+    plot('c-prod',lines(prv,{d:p[2],unit:p[3]}),lay(p[3].trim()||'',prv.indexOf('net_')===0?hline(0):{})); }
+  function drawAll(){ drawProd(); drawShare(); drawAct(); drawDuc(); drawPr(); }
+  function seg(id,set){ document.querySelectorAll('#'+id+' button').forEach(function(btn){ btn.addEventListener('click',function(){
+    document.querySelectorAll('#'+id+' button').forEach(function(o){o.classList.toggle('on',o===btn);}); set(btn.dataset.v); }); }); }
+  seg('pview',function(v){pv=v;drawProd();}); seg('shview',function(v){shv=v;drawShare();});
+  seg('aview',function(v){av=v;drawAct();}); seg('prview',function(v){prv=v;drawPr();});
+
+  // ---- 05 rankings ----
+  var RK=D.rankings, rsel=$('rk-sel');
+  RK.forEach(function(r,i){ var o=document.createElement('option'); o.value=i; o.textContent=r.label; rsel.appendChild(o); });
+  function mv(e){ if(e.rank_year_earlier==null) return ''; var d=e.rank_year_earlier-e.rank;
+    return d>0?'<span class="mv up" title="up from #'+e.rank_year_earlier+'">▲'+d+'</span>':(d<0?'<span class="mv dn" title="down from #'+e.rank_year_earlier+'">▼'+(-d)+'</span>':'<span class="mv eq" title="same rank">=</span>'); }
+  function drawRank(){
+    var r=RK[+rsel.value]; $('rk-h').textContent=r.label; $('rk-sub').textContent=r.unit+' · '+r.period+(r.status==='estimate'?' (estimate)':'');
+    var es=r.entries.slice().reverse();
+    plot('c-rank',[{type:'bar',orientation:'h',x:es.map(function(e){return e.value;}),y:es.map(function(e){return '#'+e.rank+' '+B[e.basin].label;}),
+      marker:{color:es.map(function(e){return B[e.basin].color;})},text:es.map(function(e){return n(e.value,r.decimals);}),textposition:'outside',cliponaxis:false,
+      hovertemplate:'%{y}: %{x:,.'+r.decimals+'f} '+esc(r.unit)+'<extra></extra>'}],
+      lay(r.unit,{hovermode:'closest',showlegend:false,margin:{l:110,r:60,t:10,b:34},xaxis:{gridcolor:'#16303f',zerolinecolor:'#2d5873',title:{text:r.unit,font:{size:11}}},yaxis:{gridcolor:'rgba(0,0,0,0)'}}));
+    var nt=[]; if(r.rule) nt.push('Rule: '+r.rule+'.');
+    r.excluded.forEach(function(x){nt.push(B[x.basin].label+' excluded: '+x.reason+'.');});
+    nt.push('Ranks twelve months earlier ('+r.year_earlier+'): '+r.entries.map(function(e){return B[e.basin].label+' '+(e.rank_year_earlier?'#'+e.rank_year_earlier:'—');}).join(', ')+'.');
+    $('rk-note').textContent=nt.join(' ');
+  }
+  rsel.addEventListener('change',drawRank);
+  $('rank-d').innerHTML='All five basins, common month <b style="color:#fff">'+esc(D.ranking_month)+'</b>'+(D.ranking_status==='estimate'?' (estimate)':'')+'. Arrows compare with the rank twelve months earlier. Growth and per-rig rankings need a minimum production base, stated under the chart. The basin selector does not filter rankings.';
+  $('t-rank').innerHTML='<thead><tr><th>Measure</th>'+ORDER.map(function(b){return '<th class="r">'+bname(b)+'</th>';}).join('')+'</tr></thead><tbody>'+
+    RK.map(function(r){ var m={}; r.entries.forEach(function(e){m[e.basin]=e;});
+      return '<tr><td>'+esc(r.label)+'<br><span class="sub" style="font-weight:400;color:var(--muted)">'+esc(r.unit)+'</span></td>'+ORDER.map(function(b){ var e=m[b];
+        return e?'<td class="num"><span class="rk">#'+e.rank+'</span>'+mv(e)+'<br><span style="color:var(--muted)">'+n(e.value,r.decimals)+'</span></td>':'<td class="na" title="excluded">—</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>';
+
+  // ---- 06 availability ----
+  var IND=Object.keys(D.indicators).map(function(k){return [k,D.indicators[k].label];}).concat(Object.keys(D.formation_indicators).map(function(k){return [k,D.formation_indicators[k].label];}));
+  var why=[];
+  $('t-avail').innerHTML='<thead><tr><th>Indicator</th>'+ORDER.map(function(b){return '<th>'+bname(b)+'</th>';}).join('')+'</tr></thead><tbody>'+
+    IND.map(function(ind){ return '<tr><td>'+esc(ind[1])+'</td>'+ORDER.map(function(b){ var a=D.availability[b][ind[0]];
+      if(!a.available){ if(a.why_missing) why.push('<b style="color:#fff">'+esc(B[b].label)+', '+esc(ind[1].toLowerCase())+':</b> '+esc(a.why_missing)); return '<td><span class="av no">not published</span></td>'; }
+      return '<td><span class="av">'+esc(a.first)+' → '+esc(a.last_actual)+'</span><br><span class="sid">'+esc(a.series)+(a.forecast_to?' · forecast to '+esc(a.forecast_to):'')+'</span></td>'; }).join('')+'</tr>'; }).join('')+'</tbody>';
+  $('av-note').innerHTML=why.join('<br>');
+
+  // ---- 07 method ----
+  $('bcards').innerHTML=ORDER.map(function(b){ var x=B[b];
+    return '<div class="bcard" style="border-top-color:'+x.color+'"><h3>'+esc(x.label)+(x.reference?' <span class="fl">reference</span>':'')+'</h3>'+
+      '<p><span class="k">Location (descriptive)</span>'+esc(x.location)+'</p><p><span class="k">Main plays</span>'+esc(x.plays)+'</p>'+
+      '<p><span class="k">EIA region code</span><span class="sid">'+esc(x.code)+'</span> · data '+esc(D.availability[b].oil_mbd.first)+' → '+esc(D.availability[b].oil_mbd.last_actual)+'</p>'+
+      (x.note?'<p><span class="k">Note</span>'+esc(x.note)+'</p>':'')+'</div>'; }).join('');
+  $('caveats').innerHTML=D.caveats.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('guard').innerHTML=D.guardrails.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('checks').innerHTML=D.checks.map(function(c){return '<li><span class="s '+c.status+'">'+c.status.toUpperCase()+'</span><span><b style="color:#fff">'+esc(c.check)+'</b><span class="d">'+esc(c.detail)+'</span></span></li>';}).join('');
+  var src=D.source||{};
+  $('run').innerHTML='Other basins read from the <b>'+(src.origin==='api'?'EIA API v2':'EIA bulk STEO file')+'</b> ('+esc(src.series)+' series'+(src.release_updated?', release updated '+esc(src.release_updated.slice(0,10)):'')+'); Permian from <code>permian.csv</code>. Last attempt: '+esc((la.at||'').slice(0,16).replace('T',' '))+' UTC, '+esc(la.outcome||'—')+'.'+(src.api_error?' The API failed and the bulk file was used: '+esc(src.api_error)+'.':'');
+  $('t-ind').innerHTML='<thead><tr><th>Indicator</th><th>Unit</th><th>Prefix</th><th>Definition</th></tr></thead><tbody>'+
+    Object.keys(D.indicators).map(function(k){var x=D.indicators[k]; return '<tr><td>'+esc(x.label)+'<br><span class="sid">'+esc(k)+'</span></td><td>'+esc(x.unit)+'</td><td><span class="sid">'+esc(x.prefix)+'</span></td><td>'+esc(x.definition)+'</td></tr>';}).join('')+
+    Object.keys(D.formation_indicators).map(function(k){var x=D.formation_indicators[k]; var ids=ORDER.map(function(b){var a=D.availability[b][k]; return a.series?esc(B[b].label)+' <span class="sid">'+esc(a.series)+'</span>':null;}).filter(Boolean).join(', ');
+      return '<tr><td>'+esc(x.label)+'<br><span class="sid">'+esc(k)+'</span></td><td>'+esc(x.unit)+'</td><td>'+ids+'</td><td>'+esc(x.definition)+'</td></tr>';}).join('')+'</tbody>';
+  $('t-der').innerHTML='<thead><tr><th>Name</th><th>Unit</th><th>Computation</th></tr></thead><tbody>'+
+    D.derived.map(function(x){return '<tr><td><span class="sid" style="color:#fff">'+esc(x.name)+'</span></td><td>'+esc(x.unit)+'</td><td>'+esc(x.description)+'</td></tr>';}).join('')+'</tbody>';
+
+  renderGlance(); drawAll(); drawRank();
+})();
+</script>
+</body>
+</html>

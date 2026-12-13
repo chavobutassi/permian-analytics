@@ -62,6 +62,7 @@ def report() -> str:
         out += [f"| {r.get('finished_at')} | {r.get('trigger')} | {r.get('outcome')} | {r.get('reason')} |" for r in runs[-8:][::-1]]
         out.append("")
     out += _international()
+    out += _basins()
     return "\n".join(out)
 
 
@@ -83,6 +84,27 @@ def _international() -> list[str]:
     sym = {"pass": "✅", "warn": "⚠️", "fail": "⛔"}
     out += ["| | Vaca Muerta input check | Detail |", "|---|---|---|"]
     out += [f"| {sym.get(c['status'], c['status'])} | {c['check']} | {c['detail']} |" for c in it.get("checks") or []]
+    return out + [""]
+
+
+def _basins() -> list[str]:
+    """Multi-basin module (basins.py)."""
+    bs = _json(P / "basins.json")
+    if not bs:
+        return []
+    la = bs.get("last_attempt") or {}
+    icon = {"published": "✅", "kept_previous": "⏸️", "failed": "⛔"}.get(la.get("outcome"), "•")
+    src = bs.get("source") or {}
+    out = ["## Multi-basin analytics (U.S. shale basins)", "", "| | |", "|---|---|",
+           f"| Last attempt | {icon} {la.get('at', '—')} — {la.get('outcome', '—')}: {la.get('reason', '—')} |",
+           f"| Built | {bs.get('generated_at', '—')} |",
+           f"| Common latest month | {bs.get('ranking_month', '—')} ({bs.get('ranking_status', '—')}) |",
+           f"| Source | {src.get('origin', '—')} · {src.get('series', '—')} series · release {src.get('release_updated') or '—'}"
+           + (f" · API error: {src['api_error']}" if src.get("api_error") else "") + " |",
+           f"| Data version | `{(bs.get('fingerprints') or {}).get('basins', '—')}` |", ""]
+    sym = {"pass": "✅", "warn": "⚠️", "fail": "⛔"}
+    out += ["| | Input check | Detail |", "|---|---|---|"]
+    out += [f"| {sym.get(c['status'], c['status'])} | {c['check']} | {c['detail']} |" for c in bs.get("checks") or []]
     return out + [""]
 
 

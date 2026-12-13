@@ -26,7 +26,11 @@ Planned as 1.0.0, the first archived release. Content as of December 2026:
   rules with historical frequencies (`intelligence.py`).
 - International comparison with Vaca Muerta (Argentina) in common units
   (`international.py`).
-- Open data: three datasets in CSV and JSON with stable URLs, a data dictionary,
+- Multi-basin analytics (`basins.py`, `basins.html`): the Permian next to the Bakken,
+  Eagle Ford, Haynesville and Appalachia on the same EIA STEO regional series, units and
+  months; comparative indicators, rankings, an availability matrix, per-basin methodology
+  and EIA series IDs, 9 input checks; dataset `us-shale-basins-monthly`.
+- Open data: four datasets in CSV and JSON with stable URLs, a data dictionary,
   a catalog with fingerprints and SHA-256 checksums, Schema.org Dataset metadata,
   sitemap (`open_data.py`).
 - Weekly Energy Report (`weekly_report.py`, `report_images.py`): HTML/JSON report with

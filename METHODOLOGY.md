@@ -18,6 +18,8 @@ the [data dictionary](https://chavobutassi.github.io/permian-analytics/data/data
   forecast months are kept apart from actual data and labelled.
 - **Comparison:** the Vaca Muerta formation (Neuquén basin, Argentina), monthly,
   from operator-reported well-level production aggregated to the formation.
+- **Multi-basin module:** four more EIA STEO regions (Bakken, Eagle Ford,
+  Haynesville, Appalachia), monthly, on the same series as the Permian (§6b).
 
 ## 2. Sources
 
@@ -52,6 +54,49 @@ recent months are model estimates, and each release can revise past months.
 Terms: EIA publications are in the public domain; the EIA asks for an
 acknowledgment with the publication date
 ([Copyrights and reuse](https://www.eia.gov/about/copyrights_reuse.php)).
+
+### 2.1b EIA STEO regional series for other U.S. shale basins
+
+The multi-basin module reads, for Bakken (`BK`), Eagle Ford (`EF`), Haynesville
+(`HA`) and Appalachia (`AP`), the same twelve regional series used for the Permian:
+the series ID is the prefix followed by the region code.
+
+| Prefix | Indicator (column in `basins_monthly.csv`) | Unit (as reported by the EIA) |
+|---|---|---|
+| COPR | oil_mbd | million barrels per day |
+| NGMP | gas_bcfd | billion cubic feet per day |
+| RIGS | rigs | none reported (rigs) |
+| NWD | wells_drilled | none reported (wells per month) |
+| NWC | wells_completed | none reported (wells per month) |
+| DUCS | ducs | none reported (wells) |
+| CONW | newwell_oil_kbd | thousand barrels per day |
+| CONWR | newwell_oil_per_rig_kbd | thousand barrels per day (per rig) |
+| COEOP | existing_oil_change_kbd | thousand barrels per day |
+| NGNW | newwell_gas_mmcfd | million cubic feet per day |
+| NGNWR | newwell_gas_per_rig_mmcfd | million cubic feet per day (per rig) |
+| NGEOP | existing_gas_change_mmcfd | million cubic feet per day |
+
+Formation series exist only for some basins, and are kept apart:
+
+| Basin | Tight oil (formation) | Shale gas (formation, dry) |
+|---|---|---|
+| Permian | TOPRPM | SNGPRPM |
+| Bakken | TOPRBK | SNGPRBK |
+| Eagle Ford | TOPREF | SNGPREF |
+| Haynesville | not published | SNGPRHA |
+| Appalachia | not published | not published for the region; Marcellus (SNGPRMC) and Utica (SNGPRUA) are separate formation series, not summed here |
+
+U.S. totals: COPRPUS (crude, already in `permian.csv`) and NGMPPUS (marketed gas).
+
+Access: the EIA API v2 when an API key is available, with the same code as the
+Permian ETL; otherwise the EIA public bulk file `https://api.eia.gov/bulk/STEO.zip`,
+which contains the same STEO release. The access path and the release date are
+recorded in `data/processed/basins.json`. Availability verified against the
+December 2026 STEO release: every regional series above covers January 2014 to
+November 2026 (production also has EIA forecast months to December 2027).
+
+The regions are EIA definitions (groups of counties), not geological outlines;
+the locations given on the page are descriptive only.
 
 ### 2.2 Secretaría de Energía de la Nación (Argentina)
 
@@ -172,6 +217,38 @@ These definitions are shown side by side and not reconciled. Rig counts exist
 only for the Permian and producing-well counts only for Vaca Muerta, so neither
 is compared.
 
+## 6b. Multi-basin analytics (U.S. shale basins)
+
+`basins.py` builds one monthly table for five basins (Permian as reference,
+Bakken, Eagle Ford, Haynesville, Appalachia):
+
+- **Same series, units and months.** Twelve regional indicators per basin (§2.1b),
+  same names and units, January 2014 onwards. A series the EIA does not publish
+  for a basin stays empty, with the reason; it is never set to zero.
+- **No second download of the Permian.** Its values come from `permian.csv`. The
+  module also reads the Permian crude series from its own source and checks that
+  both agree, so all basins come from one STEO release.
+- **Status per basin.** `forecast` after the basin's last month with rig data;
+  `estimate` for the three latest actual months; `actual` before.
+- **Derived indicators** (arithmetic only): oil + gas in barrels of oil equivalent
+  (6,000 cubic feet = 1 barrel, an energy convention), gas share, year-on-year
+  growth, index to the 2019 average, shares of U.S. output (COPRPUS, NGMPPUS) and
+  of the five-basin total, wells drilled per rig, DUC cover (DUCs ÷ the 12-month
+  average of completions) and net monthly change (new-well + existing-well trends).
+- **Rankings.** One common month for all basins (the latest month that is not a
+  forecast for any of them), with the rank twelve months earlier. Oil growth and
+  oil per rig need at least 0.1 M b/d of crude; gas growth and gas per rig need at
+  least 1 Bcf/d of marketed gas. Excluded basins are listed with the reason.
+- **Checks (9).** Blocking: every series present, expected units, no negative
+  production or activity, five-basin sum below the U.S. total. Warnings: Permian
+  values match between `permian.csv` and the source (same release), no gaps inside
+  a series, same last actual month, coverage from 2014, month-on-month changes
+  above 30%. On a blocking failure the previous output is kept.
+
+Basins are not equivalent: Haynesville and Appalachia are mostly gas and the
+Bakken and Permian mostly oil, so oil-based measures say little about gas basins
+and the reverse. The page shows both products and the gas share for each basin.
+
 ## 7. Publication and reproducibility
 
 - The website and the open datasets are rebuilt by a weekly GitHub Actions
@@ -224,8 +301,13 @@ model. Rules:
    Recent Vaca Muerta months are provisional (late or amended operator reports).
    Spikes are reported, not adjusted. For example, January 2024 shows 266 wells
    brought online against a median of 35 in the surrounding months.
-9. **Project conventions.** The `estimate` and `provisional` flags, thresholds
+9. **Multi-basin scope.** The five EIA regions do not add up to the U.S. total
+   and are not geological basin outlines. Indicators are not all available for
+   every basin (formation series in particular), and growth and per-rig rankings
+   exclude basins with a small base. Barrel-of-oil-equivalent totals are an energy
+   convention, not a measure of value.
+10. **Project conventions.** The `estimate` and `provisional` flags, thresholds
    and rules are choices of this project, documented in the configuration files.
-10. **FracFocus coverage.** The wells map covers only wells whose operators
+11. **FracFocus coverage.** The wells map covers only wells whose operators
     disclosed the fracturing job, in 26 counties. It is not a census of
     Permian wells.

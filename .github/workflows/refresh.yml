@@ -61,6 +61,19 @@ jobs:
           python international.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Multicuenca (Permian, Bakken, Eagle Ford, Haynesville, Appalachia): la Permian se lee de
+      # data/processed/permian.csv (no se vuelve a bajar); las otras 4 cuencas, de la misma API STEO
+      # (etl._fetch_serie: reintentos, validación, caché) o, si la API falla, del archivo bulk público
+      # de la EIA. Todo o nada: si un control bloqueante falla, conserva la última versión buena.
+      - name: Multicuenca (U.S. shale basins)
+        id: basins
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: |
+          set +e
+          python basins.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       # Informe semanal: lee las salidas de los pasos anteriores (no vuelve a correr el ETL).
       # Publica un informe nuevo solo si cambiaron los datos; deja borradores de LinkedIn en reports/
       # para revisión manual (no publica en redes). Si falla, conserva los informes anteriores y lo
@@ -95,7 +108,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "chore: refresco semanal de datos EIA, informe semanal, comparativo internacional y open data"
+          git commit -m "chore: refresco semanal de datos EIA, multicuenca, informe semanal, comparativo internacional y open data"
           for i in 1 2 3 4; do
             if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "push rechazado (intento $i); rebase sobre el remoto"
@@ -143,6 +156,11 @@ jobs:
         if: steps.intl.outputs.code != '0'
         run: |
           echo "::warning::international.py terminó con código ${{ steps.intl.outputs.code }}: no hay comparativo Permian vs Vaca Muerta publicado. Ver el resumen."
+
+      - name: Resultado del módulo multicuenca
+        if: steps.basins.outputs.code != '0'
+        run: |
+          echo "::warning::basins.py terminó con código ${{ steps.basins.outputs.code }}: no hay módulo multicuenca publicado. Motivo en data/processed/basins_log.jsonl."
 
       - name: Resultado del informe semanal
         if: steps.weekly.outputs.code != '0'

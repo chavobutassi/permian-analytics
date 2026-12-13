@@ -21,6 +21,7 @@ EIA API v2 (STEO, 17 series)
   └─ export_web.py → docs/data.js (rows + status + checks + last update)
        └─ intelligence.py → docs/intelligence.js
   └─ international.py → docs/international.js (Permian vs Vaca Muerta, see below)
+  └─ basins.py → docs/basins.js (five U.S. shale basins, see below)
   └─ weekly_report.py → docs/reports/ (HTML, JSON, PNG, RSS) · docs/report.html · docs/og.png · reports/ (drafts)
   └─ open_data.py → docs/data/ (CSV, JSON, dictionary, catalog) · open-data.html · sitemap.xml
   └─ GitHub Actions commits → GitHub Pages serves docs/ → workflow verifies the served data.js
@@ -48,6 +49,30 @@ raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/
 - A failed check or an unreachable source keeps the previous `international.json` (outcome `kept_previous`, shown on the page). The script exits 1 only when there is no comparison to show at all, and that never stops the Permian publication.
 - `fingerprints.permian` uses the same fingerprint as `data.js`; the page warns if they differ. `generated_at` changes only when either input changes.
 - The data fingerprint rounds to 9 and then to 6 decimals. Different pandas versions can parse the same CSV value 1 ULP apart, and a single rounding then gave different fingerprints locally and in CI.
+
+## Multi-basin analytics (`basins.py`)
+
+```
+data/processed/permian.csv (reference basin, not downloaded again) ───────────┐
+EIA STEO, 55 series: 4 basins × 12 regional + 6 formation + NGMPPUS + COPRPM   │
+  source      EIA_API_KEY set → EIA API v2 through etl._fetch_serie (same retries, schema
+              validation, 20 h key-free cache in data/raw/) · no key or API error → EIA bulk
+              STEO.zip (public, 3 attempts, cached in data/raw/steo_bulk/ for 20 h) ·
+              BASINS_SOURCE=api|bulk forces one · BASINS_BULK_FILE=<path> reads a local copy
+  checks      blocking: series present · units · non-negative · five-basin sum ≤ U.S. total (+1%)
+              warnings: same STEO release (Permian crude: permian.csv vs source, ≤ 0.0005 M b/d) ·
+              continuity · same last actual month · coverage from 2014-01 · ±30% monthly jumps
+              lineage: permian.csv columns must map to the expected EIA series in _metadata.json
+  transform   common monthly index · status per basin (forecast / estimate / actual) · derived
+              metrics · rankings for the common month · availability matrix
+  load        atomic writes: basins_monthly.csv · basins.json · docs/basins.js ·
+              <noscript> summary in docs/basins.html (BASINS_SUMMARY markers)
+  record      basins_log.jsonl (published / unchanged / kept_previous / failed)
+```
+
+- All or nothing: a blocking failure or an unreachable source keeps the previous output (`kept_previous`, shown on the page). Exit code 1 only when there is nothing to show at all; it never stops the Permian publication.
+- Deterministic: the output only changes with the data. When the table fingerprint is unchanged, `generated_at`, `fetched_at` and `last_attempt` keep their previous values, so a run without new data produces no diff (checked with pandas 3.0.5 and 3.1.2).
+- The 6-letter codes come from the EIA: `PM`, `BK`, `EF`, `HA`, `AP`. A new basin is a new entry in `basins_config.json` once its series are verified.
 
 ## Open data (`open_data.py`)
 
