@@ -21,6 +21,7 @@ EIA API v2 (STEO, 17 series)
   └─ export_web.py → docs/data.js (rows + status + checks + last update)
        └─ intelligence.py → docs/intelligence.js
   └─ international.py → docs/international.js (Permian vs Vaca Muerta, see below)
+  └─ open_data.py → docs/data/ (CSV, JSON, dictionary, catalog) · open-data.html · sitemap.xml
   └─ GitHub Actions commits → GitHub Pages serves docs/ → workflow verifies the served data.js
 ```
 
@@ -46,6 +47,24 @@ raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/
 - A failed check or an unreachable source keeps the previous `international.json` (outcome `kept_previous`, shown on the page). The script exits 1 only when there is no comparison to show at all, and that never stops the Permian publication.
 - `fingerprints.permian` uses the same fingerprint as `data.js`; the page warns if they differ. `generated_at` changes only when either input changes.
 - The data fingerprint rounds to 9 and then to 6 decimals. Different pandas versions can parse the same CSV value 1 ULP apart, and a single rounding then gave different fingerprints locally and in CI.
+
+## Open data (`open_data.py`)
+
+```
+permian.csv · _metadata.json · intelligence.json · international.json   (outputs of the steps above)
+  build       permian-monthly · permian-alerts · permian-vs-vaca-muerta-monthly (CSV + JSON with metadata)
+              values rounded 9 → 6 decimals (same bytes with any pandas version), period as YYYY-MM
+  document    data dictionary from the per-series lineage (EIA id, official name, reported unit),
+              the transformation steps and the comparison caveats · a column without an entry is fatal
+  catalog     version = data fingerprint · last update = the input's generated_at · SHA-256 and size per file
+  page        open-data.html (static, JSON-LD) · sitemap.xml (lastmod from data dates) · robots.txt ·
+              <noscript> summaries in index / briefing / compare
+  load        everything built in memory, then atomic writes: a failure publishes nothing
+```
+
+- Deterministic: the same inputs give byte-identical files (tested), so a run without new data commits nothing.
+- No new extraction, no recalculated indicator: the files are the pipeline outputs, reshaped and documented.
+- `tests/test_open_data.py` checks files, dictionary coverage, checksums, values against `permian.csv` and `intelligence.json`, JSON-LD fields, the sitemap and the no-JS content.
 
 ## Actual, estimate, forecast
 

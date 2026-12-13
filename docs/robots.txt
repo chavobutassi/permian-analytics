@@ -1,0 +1,8 @@
+# Permian Analytics
+# Crawlers read robots.txt only at the root of a host. On GitHub Pages this site lives under
+# /permian-analytics/, so this file takes effect only if the site is served from the root of its
+# own domain. Until then, submit the sitemap below in Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://chavobutassi.github.io/permian-analytics/sitemap.xml

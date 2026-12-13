@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Data — Permian Oil &amp; Gas Datasets (CSV, JSON) | Permian Analytics</title>
+<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, and a Permian vs Vaca Muerta comparison. Sources, versions and data dictionary included.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/open-data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
+<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules and a Permian vs Vaca Muerta comparison, rebuilt automatically from official sources.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/open-data.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "DataCatalog",
+ "name": "Permian Analytics open data",
+ "url": "https://chavobutassi.github.io/permian-analytics/open-data.html",
+ "description": "Open, documented datasets on Permian Basin oil and gas and an international shale comparison, rebuilt by an automated pipeline from official sources.",
+ "creator": {
+  "@type": "Person",
+  "name": "Claudio Julián Butassi",
+  "url": "https://github.com/chavobutassi"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "Claudio Julián Butassi",
+  "url": "https://github.com/chavobutassi"
+ },
+ "dataset": [
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-monthly",
+   "name": "Permian Basin monthly oil and gas production, drilling activity and WTI price",
+   "description": "Monthly Permian Basin indicators from the U.S. EIA Short-Term Energy Outlook (STEO): crude oil, tight oil, marketed and shale gas production; active rigs, new wells drilled and completed, drilled-but-uncompleted (DUC) wells; new-well production and existing-well decline; U.S. crude production and the WTI price. One row per month since 2014, with each month labelled actual, estimate or EIA forecast.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-monthly",
+   "identifier": "permian-monthly@0ebb82579f9a1920",
+   "version": "0ebb82579f9a1920",
+   "keywords": [
+    "Permian Basin",
+    "crude oil production",
+    "natural gas production",
+    "rig count",
+    "DUC wells",
+    "shale",
+    "tight oil",
+    "EIA STEO",
+    "Texas",
+    "New Mexico",
+    "WTI"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-09",
+   "temporalCoverage": "2014-01/2027-12",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin (EIA region), Texas and New Mexico, United States"
+   },
+   "isBasedOn": [
+    "https://www.eia.gov/outlooks/steo/"
+   ],
+   "measurementTechnique": "Each of the 17 STEO series is downloaded from the EIA API v2, validated (schema, units, duplicates, continuity, revisions; 14 checks) and joined by month. Two columns are derived (completion_ratio, net_oil_change) and each month is classified (data_status). Nothing is published if a check fails. Details: DATA_ENGINEERING.md.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "period",
+     "description": "Month, YYYY-MM.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "crude_oil_prod",
+     "description": "EIA STEO series COPRPM: Crude Oil Production: Permian.",
+     "unitText": "million barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "us_crude_prod",
+     "description": "EIA STEO series COPRPUS: U.S. Crude Oil Production.",
+     "unitText": "million barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "tight_oil_prod",
+     "description": "EIA STEO series TOPRPM: Tight oil production from Permian formations.",
+     "unitText": "million barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "shale_gas_prod",
+     "description": "EIA STEO series SNGPRPM: Shale natural gas production from Permian formations.",
+     "unitText": "billion cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_marketed_prod",
+     "description": "EIA STEO series NGMPPM: Natural Gas Permian Marketed Production.",
+     "unitText": "billion cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "active_rigs",
+     "description": "EIA STEO series RIGSPM: Permian Active Rigs.",
+     "unitText": "rigs (count; no unit in the EIA API)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "new_wells_drilled",
+     "description": "EIA STEO series NWDPM: Permian New Wells Drilled.",
+     "unitText": "wells per month (count; no unit in the EIA API)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "new_wells_completed",
+     "description": "EIA STEO series NWCPM: Permian New Wells Completed.",
+     "unitText": "wells per month (count; no unit in the EIA API)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "wells_drilled_per_rig",
+     "description": "EIA STEO series NWRPM: Permian New Wells Drilled Per Rig.",
+     "unitText": "wells per rig (count; no unit in the EIA API)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ducs",
+     "description": "EIA STEO series DUCSPM: Permian Drilled but Uncompleted Wells.",
+     "unitText": "wells (count; no unit in the EIA API)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_oil_prod",
+     "description": "EIA STEO series CONWPM: Permian New-wells Oil Production, One-year Trend.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_oil_per_rig",
+     "description": "EIA STEO series CONWRPM: Permian New-wells Oil Production Per Rig, One-year Trend.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "existing_oil_change",
+     "description": "EIA STEO series COEOPPM: Permian Existing Oil Production Change, One-year Trend.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_gas_prod",
+     "description": "EIA STEO series NGNWPM: Permian New-wells Gas Production, One-year Trend.",
+     "unitText": "million cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "newwell_gas_per_rig",
+     "description": "EIA STEO series NGNWRPM: Permian New-wells Gas Production Per Rig, One-year Trend.",
+     "unitText": "million cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "existing_gas_change",
+     "description": "EIA STEO series NGEOPPM: Permian Existing Gas Production Change, One-year Trend.",
+     "unitText": "million cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "wti",
+     "description": "EIA STEO series WTIPUUS: West Texas Intermediate Crude Oil Price.",
+     "unitText": "dollars per barrel"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "completion_ratio",
+     "description": "Derived by this project: round(new_wells_completed / new_wells_drilled, 3).",
+     "unitText": "ratio"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "net_oil_change",
+     "description": "Derived by this project: newwell_oil_prod + existing_oil_change.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "data_status",
+     "description": "Status of the month: actual, estimate or forecast.",
+     "unitText": "category"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-monthly.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-monthly.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-alerts",
+   "name": "Permian Basin energy intelligence alert rules: current status and historical frequency",
+   "description": "Current evaluation of the configurable alert rules of the Permian Analytics Energy Intelligence module (production, drilling activity, productivity, base decline, DUC inventory and WTI price): status in the latest actual month, value against threshold, and how often each rule held in history. Computed from the permian-monthly dataset; no forecasts.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-alerts",
+   "identifier": "permian-alerts@325f0038542692c1",
+   "version": "325f0038542692c1",
+   "keywords": [
+    "Permian Basin",
+    "energy intelligence",
+    "alerts",
+    "rig count",
+    "DUC wells",
+    "oil production"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-09",
+   "temporalCoverage": "2014-01/2026-11",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin (EIA region), Texas and New Mexico, United States"
+   },
+   "isBasedOn": [
+    "https://www.eia.gov/outlooks/steo/"
+   ],
+   "measurementTechnique": "Each rule (threshold, consecutive run, historical percentile or z-score of the monthly change) is evaluated on actual and estimate months of permian-monthly; the same rule is evaluated on every past month to report its historical frequency. Rules and thresholds: intelligence_config.json.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "rule_id",
+     "description": "Stable identifier of the rule.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "name",
+     "description": "Rule name.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "topic",
+     "description": "Topic: production, activity, productivity, decline, duc or price.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "severity",
+     "description": "Severity set in the configuration: alert, watch or info.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "rule_type",
+     "description": "Rule type: threshold, streak, percentile or zscore.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "metric",
+     "description": "Metric the rule evaluates (see the dashboard methodology).",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "statistic",
+     "description": "Statistic of the metric: value, mom_pct, yoy_pct, pctile, z, streak.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "operator",
+     "description": "Comparison operator.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "threshold",
+     "description": "Threshold of the rule.",
+     "unitText": "unit of the rule"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "near_band",
+     "description": "Distance to the threshold reported as 'near'.",
+     "unitText": "unit of the rule"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "period",
+     "description": "Month evaluated (latest actual month), YYYY-MM.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "status",
+     "description": "triggered, near, clear or unavailable.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "value",
+     "description": "Value of the statistic in that month.",
+     "unitText": "see unit"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "unit",
+     "description": "Unit of value and threshold.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "condition",
+     "description": "Rule in words.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "history_months_met",
+     "description": "Months in history where the rule held.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "history_months_evaluable",
+     "description": "Months in history where the rule could be evaluated.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "history_rate_pct",
+     "description": "history_months_met / history_months_evaluable × 100.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "history_from",
+     "description": "First month of the history used, YYYY-MM.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "current_run_months",
+     "description": "Consecutive months the rule has held up to period.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "last_met_before_run",
+     "description": "Last month the rule held before the current run, YYYY-MM.",
+     "unitText": "month"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-alerts.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-alerts.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-vs-vaca-muerta-monthly",
+   "name": "Permian Basin vs Vaca Muerta: monthly oil and gas production, wells and productivity ratios",
+   "description": "Monthly comparison of the Permian Basin (United States, EIA STEO) and Vaca Muerta (Argentina, Secretaría de Energía well-level production) in common units: oil in thousand barrels per day, gas in billion cubic feet per day, wells brought online, 12-month averages, year-on-year growth, an index to 2019 and productivity ratios. EIA forecast months are excluded.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-vs-vaca-muerta-monthly",
+   "identifier": "permian-vs-vaca-muerta-monthly@325f0038542692c1-e0edc818562b9e35",
+   "version": "325f0038542692c1-e0edc818562b9e35",
+   "keywords": [
+    "Permian Basin",
+    "Vaca Muerta",
+    "shale",
+    "oil production",
+    "natural gas",
+    "Argentina",
+    "United States",
+    "international comparison"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-09",
+   "temporalCoverage": "2014-01/2026-11",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin (Texas and New Mexico, United States) and Vaca Muerta formation (Neuquén basin, Argentina)"
+   },
+   "isBasedOn": [
+    "https://www.eia.gov/outlooks/steo/",
+    "http://datos.energia.gob.ar/"
+   ],
+   "measurementTechnique": "Permian monthly series are taken from permian-monthly without forecast months. Vaca Muerta company-level monthly files are summed by month and converted (6.2898 bbl/m³; 35.3147 ft³/m³; days in month), after 12 input checks. Rolling, growth and ratio metrics are computed per basin. Details: compare.html and DATA_ENGINEERING.md.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "period",
+     "description": "Month, YYYY-MM.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "basin",
+     "description": "permian or vaca_muerta.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "status",
+     "description": "Permian: actual or estimate (EIA forecast months are excluded). Vaca Muerta: reported or provisional (latest 3 months).",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_kbd",
+     "description": "Oil production.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_bcfd",
+     "description": "Gas production.",
+     "unitText": "billion cubic feet per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "new_wells",
+     "description": "Wells brought online in the month.",
+     "unitText": "wells"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "rigs",
+     "description": "Active rigs (Permian only).",
+     "unitText": "rigs"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "producing_wells",
+     "description": "Wells reporting production in the month (Vaca Muerta only).",
+     "unitText": "wells"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_12m",
+     "description": "12-month rolling average of oil_kbd.",
+     "unitText": "thousand barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "new_wells_12m",
+     "description": "12-month rolling sum of new_wells.",
+     "unitText": "wells"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_yoy_pct",
+     "description": "oil_kbd vs the same month a year earlier.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_index",
+     "description": "oil_kbd indexed to the basin's 2019 average (= 100).",
+     "unitText": "index"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_per_new_well_12m",
+     "description": "oil_12m × 1,000 ÷ new_wells_12m.",
+     "unitText": "barrels per day per well"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "net_add_per_new_well_12m",
+     "description": "Year-on-year change of oil_12m × 1,000 ÷ new_wells_12m.",
+     "unitText": "barrels per day per well"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_per_producing_well",
+     "description": "oil_kbd × 1,000 ÷ producing_wells (Vaca Muerta only).",
+     "unitText": "barrels per day per well"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.json"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root{--bg:#07141c;--card:#0e2230;--card2:#112a3b;--border:#1c3a4d;--hair:#16303f;--ink:#e8eef3;--muted:#8da4b5;--soft:#b9c9d6;--oil:#f2a33a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--oil)}
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:88ch;margin:0}
+  .lede b{color:#fff}
+  section.blk{padding:30px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--oil);font-weight:600}
+  h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 14px;max-width:90ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1100px){.grid{grid-template-columns:1fr}}
+  .ds{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft)}
+  .ds h3{font-family:Archivo,sans-serif;font-size:16px;color:#fff;margin:0 0 8px;line-height:1.3}
+  .ds p{margin:0 0 8px;font-size:13px}
+  .ds b{color:#fff}
+  .ds .desc{color:var(--soft)}
+  .dl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0!important}
+  .btn{display:inline-block;font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:7px;background:var(--oil);color:#1a1205;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--soft);border:1px solid var(--border)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 10px}
+  .meta dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .meta dd{margin:2px 0 0;color:#fff;font-size:13px}
+  details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+  details ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}
+  .sha{font-size:10.5px;color:#6f8798;margin-top:10px!important;word-break:break-all}
+  h3 .sub,.sub{font-size:12px;color:var(--muted);font-weight:400}
+  #dictionary h3{font-family:Archivo,sans-serif;font-size:16px;margin:22px 0 8px}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+  table.f{width:100%;border-collapse:collapse;font-size:12.5px;min-width:820px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+  table.f td{padding:7px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td:first-child{color:#fff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;color:var(--soft)}
+  .panel li{margin-bottom:6px}
+  pre{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#ffd9a0;margin:6px 0 0}
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:26px}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="index.html">Dashboard</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html">3D diorama</a>
+    <a href="compare.html">Permian vs Vaca Muerta</a>
+    <a href="open-data.html" class="active">Open data</a>
+  </div></nav>
+
+<header class="site-hd"><div class="wrap in">
+  <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+  <span class="live"><span class="dot"></span>Open data · EIA STEO actual through <b>2026-11</b> · updated <b>2026-12-09</b> · version <b>0ebb82579f9a1920</b></span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Open data · CSV · JSON · data dictionary</p>
+    <h1>Open Data</h1>
+    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>3 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
+  </section>
+
+  <section class="blk" id="datasets" aria-labelledby="ds-title">
+    <div class="sec-h"><span class="n">01</span><h2 id="ds-title">Datasets</h2></div>
+    <p class="sec-d">Each file keeps the same address on every update; the version (a fingerprint of the input data) and the update date change. Machine-readable catalog: <a href="data/catalog.json">data/catalog.json</a>.</p>
+    <div class="grid">
+    <article class="ds" id="permian-monthly">
+      <h3>Permian Basin monthly oil and gas production, drilling activity and WTI price</h3>
+      <p class="desc">Monthly Permian Basin indicators from the U.S. EIA Short-Term Energy Outlook (STEO): crude oil, tight oil, marketed and shale gas production; active rigs, new wells drilled and completed, drilled-but-uncompleted (DUC) wells; new-well production and existing-well decline; U.S. crude production and the WTI price. One row per month since 2014, with each month labelled actual, estimate or EIA forecast.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-monthly.csv" download>CSV · 27 KB</a>
+        <a class="btn" href="data/permian-monthly.json" download>JSON · 91 KB</a>
+        <a class="btn ghost" href="#dict-permian-monthly">Data dictionary</a>
+        <a class="btn ghost" href="index.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>168 · 21</dd></div>
+        <div><dt>Coverage</dt><dd>2014-01 to 2027-12</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-09</dd></div>
+        <div><dt>Version</dt><dd class="mono">0ebb82579f9a1920</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>.</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.</p>
+      <p><b>Methodology:</b> Each of the 17 STEO series is downloaded from the EIA API v2, validated (schema, units, duplicates, continuity, revisions; 14 checks) and joined by month. Two columns are derived (completion_ratio, net_oil_change) and each month is classified (data_status). Nothing is published if a check fails. Details: DATA_ENGINEERING.md.</p>
+      <details><summary>Limitations</summary><ul><li>STEO values are EIA model estimates at regional level, not well-level measurements.</li><li>The EIA revises past months with each monthly STEO release; this file always holds the latest release.</li><li>Months flagged &#x27;forecast&#x27; are EIA forecasts; &#x27;estimate&#x27; is a convention of this project for the 3 latest actual months.</li><li>Regional series (crude, marketed gas) and formation series (tight oil, shale gas) have different scopes.</li><li>Series labelled &#x27;One-year Trend&#x27; by the EIA are trend estimates.</li><li>WTI is a national benchmark, not a Permian price.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 9e0331fdb326bbe7… · JSON b2de2a30f4819312…</p>
+    </article>
+    <article class="ds" id="permian-alerts">
+      <h3>Permian Basin energy intelligence alert rules: current status and historical frequency</h3>
+      <p class="desc">Current evaluation of the configurable alert rules of the Permian Analytics Energy Intelligence module (production, drilling activity, productivity, base decline, DUC inventory and WTI price): status in the latest actual month, value against threshold, and how often each rule held in history. Computed from the permian-monthly dataset; no forecasts.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-alerts.csv" download>CSV · 4 KB</a>
+        <a class="btn" href="data/permian-alerts.json" download>JSON · 11 KB</a>
+        <a class="btn ghost" href="#dict-permian-alerts">Data dictionary</a>
+        <a class="btn ghost" href="index.html#intelligence">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>19 · 21</dd></div>
+        <div><dt>Coverage</dt><dd>2014-01 to 2026-11</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-09</dd></div>
+        <div><dt>Version</dt><dd class="mono">325f0038542692c1</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>.</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.</p>
+      <p><b>Methodology:</b> Each rule (threshold, consecutive run, historical percentile or z-score of the monthly change) is evaluated on actual and estimate months of permian-monthly; the same rule is evaluated on every past month to report its historical frequency. Rules and thresholds: intelligence_config.json.</p>
+      <details><summary>Limitations</summary><ul><li>Rules and thresholds are defined by this project, not by the EIA.</li><li>Historical frequency describes the past; it is not a probability or a forecast.</li><li>The latest months are estimates and can be revised, which can change a rule&#x27;s status.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV a08d6e2ee225d288… · JSON 5e70ceaa7b3d8504…</p>
+    </article>
+    <article class="ds" id="permian-vs-vaca-muerta-monthly">
+      <h3>Permian Basin vs Vaca Muerta: monthly oil and gas production, wells and productivity ratios</h3>
+      <p class="desc">Monthly comparison of the Permian Basin (United States, EIA STEO) and Vaca Muerta (Argentina, Secretaría de Energía well-level production) in common units: oil in thousand barrels per day, gas in billion cubic feet per day, wells brought online, 12-month averages, year-on-year growth, an index to 2019 and productivity ratios. EIA forecast months are excluded.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-vs-vaca-muerta-monthly.csv" download>CSV · 28 KB</a>
+        <a class="btn" href="data/permian-vs-vaca-muerta-monthly.json" download>JSON · 99 KB</a>
+        <a class="btn ghost" href="#dict-permian-vs-vaca-muerta-monthly">Data dictionary</a>
+        <a class="btn ghost" href="compare.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>309 · 15</dd></div>
+        <div><dt>Coverage</dt><dd>2014-01 to 2026-11</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-09</dd></div>
+        <div><dt>Version</dt><dd class="mono">325f0038542692c1-e0edc818562b9e35</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://www.eia.gov/outlooks/steo/">U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)</a>; <a href="http://datos.energia.gob.ar/">Secretaría de Energía de la Nación (Argentina), well-level production (Capítulo IV)</a>.</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).</p>
+      <p><b>Methodology:</b> Permian monthly series are taken from permian-monthly without forecast months. Vaca Muerta company-level monthly files are summed by month and converted (6.2898 bbl/m³; 35.3147 ft³/m³; days in month), after 12 input checks. Rolling, growth and ratio metrics are computed per basin. Details: compare.html and DATA_ENGINEERING.md.</p>
+      <details><summary>Limitations</summary><ul><li>The two sources define oil, gas and new wells differently; they are shown side by side, not reconciled.</li><li>Rigs exist only for the Permian and producing wells only for Vaca Muerta.</li><li>Recent months are flagged (Permian &#x27;estimate&#x27;, Vaca Muerta &#x27;provisional&#x27;) and can be revised.</li><li>Vaca Muerta covers wells assigned to the Vaca Muerta formation, plus unconventional wells without a formation, as filtered by the Vaca Muerta Analytics pipeline.</li><li>Vaca Muerta data come from the files published by Vaca Muerta Analytics (pipeline run 2026-12-03).</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 203f66ed38073c35… · JSON ada7205b78c5196d…</p>
+    </article>
+    </div>
+  </section>
+
+  <section class="blk" id="dictionary" aria-labelledby="dict-title">
+    <div class="sec-h"><span class="n">02</span><h2 id="dict-title">Data dictionary</h2></div>
+    <p class="sec-d">Every variable with its description, unit, source series and limitations. Also as <a href="data/data-dictionary.csv">CSV</a> and <a href="data/data-dictionary.json">JSON</a>.</p>
+    <h3 id="dict-permian-monthly">permian-monthly <span class="sub">· 168 rows · updated 2026-12-09</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-monthly</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">period</td><td>Month, YYYY-MM.</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">crude_oil_prod</td><td>EIA STEO series COPRPM: Crude Oil Production: Permian.</td><td>million barrels per day</td><td>COPRPM</td><td>Permian region as defined by the EIA (Texas and New Mexico); crude oil includes lease condensate.</td></tr><tr><td class="mono">us_crude_prod</td><td>EIA STEO series COPRPUS: U.S. Crude Oil Production.</td><td>million barrels per day</td><td>COPRPUS</td><td>National total, included to compute the Permian share of U.S. crude.</td></tr><tr><td class="mono">tight_oil_prod</td><td>EIA STEO series TOPRPM: Tight oil production from Permian formations.</td><td>million barrels per day</td><td>TOPRPM</td><td>Production from Permian formations, a different scope from the regional crude series. No forecast months.</td></tr><tr><td class="mono">shale_gas_prod</td><td>EIA STEO series SNGPRPM: Shale natural gas production from Permian formations.</td><td>billion cubic feet per day</td><td>SNGPRPM</td><td>Production from Permian formations, a different scope from the regional gas series. No forecast months.</td></tr><tr><td class="mono">gas_marketed_prod</td><td>EIA STEO series NGMPPM: Natural Gas Permian Marketed Production.</td><td>billion cubic feet per day</td><td>NGMPPM</td><td>Marketed natural gas for the Permian region.</td></tr><tr><td class="mono">active_rigs</td><td>EIA STEO series RIGSPM: Permian Active Rigs.</td><td>rigs (count; no unit in the EIA API)</td><td>RIGSPM</td><td>EIA monthly figure for the Permian region; can be a fractional monthly average. The EIA API reports no unit. No forecast months.</td></tr><tr><td class="mono">new_wells_drilled</td><td>EIA STEO series NWDPM: Permian New Wells Drilled.</td><td>wells per month (count; no unit in the EIA API)</td><td>NWDPM</td><td>EIA estimate; the EIA API reports no unit. No forecast months.</td></tr><tr><td class="mono">new_wells_completed</td><td>EIA STEO series NWCPM: Permian New Wells Completed.</td><td>wells per month (count; no unit in the EIA API)</td><td>NWCPM</td><td>EIA estimate; the EIA API reports no unit. No forecast months.</td></tr><tr><td class="mono">wells_drilled_per_rig</td><td>EIA STEO series NWRPM: Permian New Wells Drilled Per Rig.</td><td>wells per rig (count; no unit in the EIA API)</td><td>NWRPM</td><td>EIA estimate; the EIA API reports no unit. No forecast months.</td></tr><tr><td class="mono">ducs</td><td>EIA STEO series DUCSPM: Permian Drilled but Uncompleted Wells.</td><td>wells (count; no unit in the EIA API)</td><td>DUCSPM</td><td>EIA estimate of drilled-but-uncompleted wells; the EIA API reports no unit. No forecast months.</td></tr><tr><td class="mono">newwell_oil_prod</td><td>EIA STEO series CONWPM: Permian New-wells Oil Production, One-year Trend.</td><td>thousand barrels per day</td><td>CONWPM</td><td>The EIA labels this series &#x27;One-year Trend&#x27;: a trend estimate, not a direct monthly measurement.</td></tr><tr><td class="mono">newwell_oil_per_rig</td><td>EIA STEO series CONWRPM: Permian New-wells Oil Production Per Rig, One-year Trend.</td><td>thousand barrels per day</td><td>CONWRPM</td><td>The EIA labels this series &#x27;One-year Trend&#x27;. Unit as reported by the EIA, per active rig.</td></tr><tr><td class="mono">existing_oil_change</td><td>EIA STEO series COEOPPM: Permian Existing Oil Production Change, One-year Trend.</td><td>thousand barrels per day</td><td>COEOPPM</td><td>The EIA labels this series &#x27;One-year Trend&#x27;. Negative values are the decline of existing wells.</td></tr><tr><td class="mono">newwell_gas_prod</td><td>EIA STEO series NGNWPM: Permian New-wells Gas Production, One-year Trend.</td><td>million cubic feet per day</td><td>NGNWPM</td><td>The EIA labels this series &#x27;One-year Trend&#x27;.</td></tr><tr><td class="mono">newwell_gas_per_rig</td><td>EIA STEO series NGNWRPM: Permian New-wells Gas Production Per Rig, One-year Trend.</td><td>million cubic feet per day</td><td>NGNWRPM</td><td>The EIA labels this series &#x27;One-year Trend&#x27;. Unit as reported by the EIA, per active rig.</td></tr><tr><td class="mono">existing_gas_change</td><td>EIA STEO series NGEOPPM: Permian Existing Gas Production Change, One-year Trend.</td><td>million cubic feet per day</td><td>NGEOPPM</td><td>The EIA labels this series &#x27;One-year Trend&#x27;. Negative values are the decline of existing wells.</td></tr><tr><td class="mono">wti</td><td>EIA STEO series WTIPUUS: West Texas Intermediate Crude Oil Price.</td><td>dollars per barrel</td><td>WTIPUUS</td><td>National benchmark price (WTI spot), not specific to the Permian.</td></tr><tr><td class="mono">completion_ratio</td><td>Derived by this project: round(new_wells_completed / new_wells_drilled, 3).</td><td>ratio</td><td>derived</td><td>Inherits the limitations of its input series.</td></tr><tr><td class="mono">net_oil_change</td><td>Derived by this project: newwell_oil_prod + existing_oil_change.</td><td>thousand barrels per day</td><td>derived</td><td>Inherits the limitations of its input series.</td></tr><tr><td class="mono">data_status</td><td>Status of the month: actual, estimate or forecast.</td><td>category</td><td>derived</td><td>data_status: &#x27;forecast&#x27; = EIA STEO forecast (months after the last month with active rigs); &#x27;estimate&#x27; = the 3 most recent actual months, a conservative convention of this project, not an EIA label; &#x27;actual&#x27; = earlier months.</td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO), EIA API v2, https://www.eia.gov/opendata/. Update frequency: Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.</p>
+    <h3 id="dict-permian-alerts">permian-alerts <span class="sub">· 19 rows · updated 2026-12-09</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-alerts</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">rule_id</td><td>Stable identifier of the rule.</td><td>text</td><td>key</td><td></td></tr><tr><td class="mono">name</td><td>Rule name.</td><td>text</td><td>derived</td><td></td></tr><tr><td class="mono">topic</td><td>Topic: production, activity, productivity, decline, duc or price.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">severity</td><td>Severity set in the configuration: alert, watch or info.</td><td>category</td><td>derived</td><td>Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.</td></tr><tr><td class="mono">rule_type</td><td>Rule type: threshold, streak, percentile or zscore.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">metric</td><td>Metric the rule evaluates (see the dashboard methodology).</td><td>text</td><td>derived</td><td></td></tr><tr><td class="mono">statistic</td><td>Statistic of the metric: value, mom_pct, yoy_pct, pctile, z, streak.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">operator</td><td>Comparison operator.</td><td>text</td><td>derived</td><td></td></tr><tr><td class="mono">threshold</td><td>Threshold of the rule.</td><td>unit of the rule</td><td>derived</td><td>Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.</td></tr><tr><td class="mono">near_band</td><td>Distance to the threshold reported as &#x27;near&#x27;.</td><td>unit of the rule</td><td>derived</td><td>Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.</td></tr><tr><td class="mono">period</td><td>Month evaluated (latest actual month), YYYY-MM.</td><td>month</td><td>derived</td><td>The latest months are flagged as estimates in permian-monthly and can be revised.</td></tr><tr><td class="mono">status</td><td>triggered, near, clear or unavailable.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">value</td><td>Value of the statistic in that month.</td><td>see unit</td><td>derived</td><td></td></tr><tr><td class="mono">unit</td><td>Unit of value and threshold.</td><td>text</td><td>derived</td><td></td></tr><tr><td class="mono">condition</td><td>Rule in words.</td><td>text</td><td>derived</td><td></td></tr><tr><td class="mono">history_months_met</td><td>Months in history where the rule held.</td><td>months</td><td>derived</td><td>A historical frequency, not a probability or a forecast.</td></tr><tr><td class="mono">history_months_evaluable</td><td>Months in history where the rule could be evaluated.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">history_rate_pct</td><td>history_months_met / history_months_evaluable × 100.</td><td>%</td><td>derived</td><td>A historical frequency, not a probability or a forecast.</td></tr><tr><td class="mono">history_from</td><td>First month of the history used, YYYY-MM.</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">current_run_months</td><td>Consecutive months the rule has held up to period.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">last_met_before_run</td><td>Last month the rule held before the current run, YYYY-MM.</td><td>month</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: Computed by this project (intelligence.py) from the permian-monthly dataset; rules in intelligence_config.json. Update frequency: Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.</p>
+    <h3 id="dict-permian-vs-vaca-muerta-monthly">permian-vs-vaca-muerta-monthly <span class="sub">· 309 rows · updated 2026-12-09</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-vs-vaca-muerta-monthly</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">period</td><td>Month, YYYY-MM.</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">basin</td><td>permian or vaca_muerta.</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">status</td><td>Permian: actual or estimate (EIA forecast months are excluded). Vaca Muerta: reported or provisional (latest 3 months).</td><td>category</td><td>derived</td><td>Both flags are conventions of this project, not labels from the sources.</td></tr><tr><td class="mono">oil_kbd</td><td>Oil production.</td><td>thousand barrels per day</td><td>measured</td><td>Permian: EIA crude oil incl. lease condensate. Vaca Muerta: reported oil in m³ × 6.2898 ÷ days in month.</td></tr><tr><td class="mono">gas_bcfd</td><td>Gas production.</td><td>billion cubic feet per day</td><td>measured</td><td>Permian: marketed gas. Vaca Muerta: reported production in thousand m³ × 35.3147 ft³/m³. Not the same measure.</td></tr><tr><td class="mono">new_wells</td><td>Wells brought online in the month.</td><td>wells</td><td>measured</td><td>Permian: EIA estimate of new wells completed. Vaca Muerta: wells by first month with reported production, from 2012 only (the source starts in 2006).</td></tr><tr><td class="mono">rigs</td><td>Active rigs (Permian only).</td><td>rigs</td><td>measured</td><td>No Vaca Muerta rig series is available: empty for Vaca Muerta.</td></tr><tr><td class="mono">producing_wells</td><td>Wells reporting production in the month (Vaca Muerta only).</td><td>wells</td><td>measured</td><td>Not in the EIA STEO: empty for the Permian.</td></tr><tr><td class="mono">oil_12m</td><td>12-month rolling average of oil_kbd.</td><td>thousand barrels per day</td><td>derived</td><td>Empty until 12 months are available.</td></tr><tr><td class="mono">new_wells_12m</td><td>12-month rolling sum of new_wells.</td><td>wells</td><td>derived</td><td>Vaca Muerta 2024-01 holds 266 wells against a median of 35 in the surrounding months (reported, not adjusted); 12-month sums that include it are affected.</td></tr><tr><td class="mono">oil_yoy_pct</td><td>oil_kbd vs the same month a year earlier.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">oil_index</td><td>oil_kbd indexed to the basin&#x27;s 2019 average (= 100).</td><td>index</td><td>derived</td><td></td></tr><tr><td class="mono">oil_per_new_well_12m</td><td>oil_12m × 1,000 ÷ new_wells_12m.</td><td>barrels per day per well</td><td>derived</td><td>Relates whole-basin output to recent activity; it is not the output of the new wells.</td></tr><tr><td class="mono">net_add_per_new_well_12m</td><td>Year-on-year change of oil_12m × 1,000 ÷ new_wells_12m.</td><td>barrels per day per well</td><td>derived</td><td>Net of the decline of existing wells; arithmetic, not a measure of well performance.</td></tr><tr><td class="mono">oil_per_producing_well</td><td>oil_kbd × 1,000 ÷ producing_wells (Vaca Muerta only).</td><td>barrels per day per well</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: Permian: U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO). Vaca Muerta: Secretaría de Energía de la Nación (Argentina), well-level production (Capítulo IV), processed by Vaca Muerta Analytics, https://github.com/chavobutassi/vaca-muerta-analytics. Normalized and computed by this project (international.py). Update frequency: Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).</p>
+  </section>
+
+  <section class="blk" id="use" aria-labelledby="use-title">
+    <div class="sec-h"><span class="n">03</span><h2 id="use-title">Using and citing the data</h2></div>
+    <div class="panel">
+      <ul>
+        <li><b>Traceability.</b> Each dataset states its source, last update, version and methodology. The per-series EIA lineage and every pipeline run are recorded in the <a href="https://github.com/chavobutassi/permian-analytics">repository</a> (<code>data/processed/_metadata.json</code>, <code>run_log.jsonl</code>); quality checks are described in <a href="https://github.com/chavobutassi/permian-analytics/blob/main/DATA_ENGINEERING.md">DATA_ENGINEERING.md</a>.</li>
+        <li><b>Verify a download.</b> Compare its SHA-256 with <a href="data/catalog.json">catalog.json</a>.</li>
+        <li><b>Original sources.</b> The EIA and the Secretaría de Energía keep their own terms of use; please also cite them. No license has been declared yet for the derived files in this repository.</li>
+        <li><b>Suggested citation</b> (replace the version and access date):
+          <pre>Butassi, C. J. (2026). Permian Analytics open data: permian-monthly (version 0ebb82579f9a1920). https://chavobutassi.github.io/permian-analytics/data/permian-monthly.csv. Source: U.S. Energy Information Administration, Short-Term Energy Outlook. Accessed [date].</pre></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <b>Sources:</b> U.S. Energy Information Administration, Short-Term Energy Outlook (via API v2); Secretaría de Energía de la Nación (Argentina), via <a href="https://github.com/chavobutassi/vaca-muerta-analytics">vaca-muerta-analytics</a>. Files generated by <code>open_data.py</code> in the weekly pipeline. Visits are measured with PostHog, without cookies or session recording.
+    <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</main>
+</body>
+</html>

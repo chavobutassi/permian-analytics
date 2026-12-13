@@ -61,6 +61,16 @@ jobs:
           python international.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Open data: CSV/JSON descargables, diccionario, catálogo, página Open Data, sitemap.
+      # Solo lee las salidas de los pasos anteriores (no extrae nada). Escribe todo o nada:
+      # si falla, quedan publicados los últimos archivos buenos.
+      - name: Open data (datasets, diccionario, sitemap)
+        id: opendata
+        run: |
+          set +e
+          python open_data.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       - name: Resumen del pipeline
         if: always()
         run: python pipeline_report.py >> "$GITHUB_STEP_SUMMARY"
@@ -74,7 +84,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "chore: refresco semanal de datos EIA y comparativo internacional"
+          git commit -m "chore: refresco semanal de datos EIA, comparativo internacional y open data"
           for i in 1 2 3 4; do
             if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "push rechazado (intento $i); rebase sobre el remoto"
@@ -122,6 +132,11 @@ jobs:
         if: steps.intl.outputs.code != '0'
         run: |
           echo "::warning::international.py terminó con código ${{ steps.intl.outputs.code }}: no hay comparativo Permian vs Vaca Muerta publicado. Ver el resumen."
+
+      - name: Resultado de open data
+        if: steps.opendata.outputs.code != '0'
+        run: |
+          echo "::warning::open_data.py terminó con código ${{ steps.opendata.outputs.code }}: los archivos de Open Data no se actualizaron. Ver los logs."
 
       - name: Resultado del ETL
         if: steps.etl.outputs.code != '0'

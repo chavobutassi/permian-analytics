@@ -26,6 +26,7 @@ This project is a public demonstration of the data methods behind my proposed U.
 - **Drilled-but-uncompleted (DUC) inventory** alongside drilling and completion pace.
 - **Energy Intelligence** — an automated reading in three blocks (*What the data shows*, *What it could mean*, *What to watch*) plus configurable alerts. See below.
 - **Permian vs Vaca Muerta** — an international comparison that connects this project with [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics): production, historical evolution, drilling activity, productivity ratios and trends of both basins in common units ([live page](https://chavobutassi.github.io/permian-analytics/compare.html)). See below.
+- **Open data** — the datasets behind the site as downloadable CSV and JSON with stable URLs, a data dictionary, sources, versions and checksums ([open-data.html](https://chavobutassi.github.io/permian-analytics/open-data.html)). See below.
 
 ## Data source
 
@@ -47,6 +48,7 @@ analysis.py      →  KPIs + charts (PNG) for quick inspection
 export_web.py    →  writes docs/data.js for the dashboard
 intelligence.py  →  Energy Intelligence (run by export_web.py) → docs/intelligence.js
 international.py →  Permian vs Vaca Muerta comparison → docs/international.js (docs/compare.html)
+open_data.py     →  open data: docs/data/*.csv|json, docs/open-data.html, sitemap.xml, robots.txt
 docs/index.html  →  self-contained Plotly dashboard (GitHub Pages)
 ```
 
@@ -71,12 +73,28 @@ Tests: `python -m pytest tests/`.
 - **Not compared, and said so:** rig counts (no Vaca Muerta series), producing wells (no Permian series), EIA forecast months, and the causes of any difference. Every finding lists its indicators and periods.
 - **Quality:** the Vaca Muerta input goes through 12 checks (schema, nulls, duplicates, negatives, dates, continuity, freshness, unit plausibility, monthly jumps, spikes in wells brought online, revisions, history length). A failed check, or the source being down, keeps the last good comparison and never blocks the Permian refresh. Spikes are reported and not adjusted: January 2024 shows 266 Vaca Muerta wells with a first production month, against a median of 35, and the producing-well count rises by 259 the same month.
 
+## Open data
+
+`open_data.py` publishes the data the site already uses as open, documented files. It only reads the outputs of the steps above (no extraction, no indicator recalculated), and it writes everything or nothing.
+
+| Dataset | CSV | JSON | Content |
+|---|---|---|---|
+| `permian-monthly` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-monthly.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-monthly.json) | The 17 EIA STEO series, 2 derived columns and `data_status` (actual / estimate / forecast), one row per month since 2014 |
+| `permian-alerts` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-alerts.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-alerts.json) | Current status, value, threshold and historical frequency of each Energy Intelligence rule |
+| `permian-vs-vaca-muerta-monthly` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.json) | Both basins in common units, with rolling, growth and ratio metrics (no EIA forecast months) |
+
+- **Data dictionary:** [CSV](https://chavobutassi.github.io/permian-analytics/data/data-dictionary.csv) · [JSON](https://chavobutassi.github.io/permian-analytics/data/data-dictionary.json). Every column has a description, unit, source (with the EIA series id), type, update frequency, last update and limitations. A test fails if a published column is not documented.
+- **Catalog:** [catalog.json](https://chavobutassi.github.io/permian-analytics/data/catalog.json) lists version (data fingerprint), last update, coverage, sources, methodology, limitations, row count and SHA-256 of every file.
+- **Search engines:** `open-data.html` is static HTML (readable without JavaScript) with Schema.org `DataCatalog` / `Dataset` JSON-LD for Google Dataset Search. `sitemap.xml` lists the pages with dates taken from the data, so it does not change between runs without new data. `index.html`, `briefing.html` and `compare.html` carry a `<noscript>` summary of the latest figures, written between `<!--OPEN_DATA_SUMMARY-->` markers.
+- **robots.txt:** crawlers only read it at the root of a host. On GitHub Pages this site lives under `/permian-analytics/`, so `docs/robots.txt` takes effect only with a custom domain; until then the sitemap is submitted in Google Search Console.
+- **License:** none declared yet for the derived files. The EIA and the Secretaría de Energía keep their own terms. The FracFocus wells snapshot is not republished as open data.
+
 ## Automation
 
 A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs every Monday and on demand:
 
 1. installs pinned dependency ranges (`requirements-dev.txt`) and runs the test suite: if the pipeline code is broken, nothing is touched;
-2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails);
+2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails) and `open_data.py` (downloadable datasets, dictionary, sitemap; warns and keeps the last files if it fails);
 3. writes a job summary (`pipeline_report.py`), commits the data with push retries, and uploads the run log as an artifact;
 4. **verifies the GitHub Pages deployment**: it polls the live site until it serves exactly the `data.js` just committed (up to 10 minutes) and fails otherwise;
 5. fails the run when the ETL could not publish for a reason that needs attention (stale data, bad key, schema change, failed checks), after recording the attempt.
@@ -95,6 +113,8 @@ pip install -r requirements-dev.txt
 python etl.py          # download data (ETL_FORCE_REFRESH=1 ignores the 20-hour cache)
 python analysis.py     # KPIs + charts
 python export_web.py   # build dashboard data
+python international.py  # Permian vs Vaca Muerta (reads the vaca-muerta-analytics files)
+python open_data.py    # open data files, dictionary, sitemap
 # open docs/index.html (or serve docs/ with: python -m http.server)
 ```
 
@@ -125,5 +145,7 @@ Proyecto de analítica automatizada sobre la producción de petróleo y gas de l
 **Cómo correrlo:** conseguir una API key gratis en eia.gov/opendata, ponerla en un archivo `.env`, instalar dependencias (`pip install -r requirements-dev.txt`, más matplotlib para `analysis.py`) y correr en orden `etl.py` → `analysis.py` → `export_web.py`, y abrir `docs/index.html`.
 
 **Comparativo internacional:** `compare.html` compara Permian y Vaca Muerta (producción, evolución histórica, actividad de perforación, productividad y tendencias) en unidades comunes. Los datos de Vaca Muerta salen del proyecto hermano vaca-muerta-analytics y se actualizan en cada refresco semanal. Las diferencias de definición entre fuentes se listan en la página y no se concilian.
+
+**Datos abiertos:** la página [Open data](https://chavobutassi.github.io/permian-analytics/open-data.html) publica los datasets en CSV y JSON con URLs estables (`/data/permian-monthly.csv`, `/data/permian-alerts.csv`, `/data/permian-vs-vaca-muerta-monthly.csv`), un diccionario de datos, el catálogo con versión, fecha, fuente, metodología, limitaciones y checksums, y metadatos Schema.org para Google Dataset Search. Los genera `open_data.py` en cada refresco semanal, a partir de las salidas del pipeline. Todavía no hay una licencia declarada.
 
 **Alcance:** los datos del STEO son mensuales y a nivel cuenca; las curvas de declinación por pozo, el water cut y el GOR necesitan datos por pozo (Texas RRC / Nuevo México OCD) y quedan para la v2.
