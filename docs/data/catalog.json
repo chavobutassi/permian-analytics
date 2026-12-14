@@ -481,7 +481,7 @@
    "id": "ghgrp-methane-basins-annual",
    "title": "Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
    "description": "Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent.",
-   "version": "d15e0fc865af5451",
+   "version": "b553c3c54bef48b0",
    "updated": "2026-12-14",
    "temporal": "2015/2023",
    "spatial": "United States, onshore production basins (AAPG provinces)",
@@ -535,7 +535,7 @@
      "path": "data/ghgrp-methane-basins-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.json",
      "bytes": 56767,
-     "sha256": "341bcf7acbdc77bfba2ee3f79ddc3c8af9a93646746e5d27eed367f8b492e334"
+     "sha256": "ff7dc999dd8b1d5c32198e45af3e11b2936363f6647b2094f104e84100ebc7b6"
     }
    }
   },
@@ -543,7 +543,7 @@
    "id": "permian-methane-sources-annual",
    "title": "Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
    "description": "Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source (pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out.",
-   "version": "d15e0fc865af5451",
+   "version": "b553c3c54bef48b0",
    "updated": "2026-12-14",
    "temporal": "2015/2023",
    "spatial": "Permian Basin (AAPG province 430), Texas and New Mexico",
@@ -587,14 +587,14 @@
     "csv": {
      "path": "data/permian-methane-sources-annual.csv",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.csv",
-     "bytes": 9531,
-     "sha256": "13ffce97f230db9f7b52b9d852ef4c19744dcc1684749096bcd4c02a3c960df6"
+     "bytes": 9330,
+     "sha256": "7934de07c6f08b8e35608bd35155efcdc6002d4f7f2aaa6badf51afa7349423e"
     },
     "json": {
      "path": "data/permian-methane-sources-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json",
-     "bytes": 21602,
-     "sha256": "d348becccd88edb2ff28f63ca072f6b501552c27d48b73cabee9c768b5487396"
+     "bytes": 21669,
+     "sha256": "ffb3c7510e256149e49fc0c1e6cfeec038a4bf9a5dc2c8e292be1d6f1a782913"
     }
    }
   },

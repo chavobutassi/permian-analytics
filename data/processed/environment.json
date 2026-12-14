@@ -1,11 +1,11 @@
 {
  "module": "environment",
  "version": 1,
- "generated_at": "2026-12-14T02:02:03+00:00",
+ "generated_at": "2026-12-14T02:15:11+00:00",
  "fingerprints": {
   "seismicity": "45d2effbbd3996e9",
   "flaring": "feb72737487657c4",
-  "methane": "d15e0fc865af5451",
+  "methane": "b553c3c54bef48b0",
   "injection": "8b72b41dc2aa9c2f"
  },
  "components": {
@@ -22,8 +22,8 @@
    "reason": null
   },
   "injection": {
-   "outcome": "kept_previous",
-   "reason": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/4/query: ConnectionError"
+   "outcome": "published",
+   "reason": null
   }
  },
  "area": {
@@ -22764,7 +22764,7 @@
     "facilities": 93,
     "ch4_t": 118795.9,
     "co2_t": 6195.0,
-    "n2o_t": 0.0
+    "n2o_t": null
    },
    {
     "source": "Equipment leaks",
@@ -22772,7 +22772,7 @@
     "facilities": 93,
     "ch4_t": 26998.2,
     "co2_t": 6127.7,
-    "n2o_t": 0.0
+    "n2o_t": null
    },
    {
     "source": "Associated gas venting and flaring",
@@ -22812,7 +22812,7 @@
     "facilities": 93,
     "ch4_t": 1454.2,
     "co2_t": 222.9,
-    "n2o_t": 0.0
+    "n2o_t": null
    },
    {
     "source": "Completions and workovers with hydraulic fracturing",
@@ -22828,7 +22828,7 @@
     "facilities": 93,
     "ch4_t": 1309.4,
     "co2_t": 72.4,
-    "n2o_t": 0.0
+    "n2o_t": null
    },
    {
     "source": "Well venting for liquids unloading",
@@ -22836,7 +22836,7 @@
     "facilities": 93,
     "ch4_t": 280.5,
     "co2_t": 9.3,
-    "n2o_t": 0.0
+    "n2o_t": null
    },
    {
     "source": "Completions and workovers without hydraulic fracturing",
@@ -22868,7 +22868,7 @@
     "facilities": 93,
     "ch4_t": 0.0,
     "co2_t": 6014.3,
-    "n2o_t": 0.0
+    "n2o_t": null
    },
    {
     "source": "Enhanced oil recovery injection pumps",
@@ -22876,7 +22876,7 @@
     "facilities": 93,
     "ch4_t": 0.0,
     "co2_t": 0.3,
-    "n2o_t": 0.0
+    "n2o_t": null
    }
   ],
   "sources_series": {
@@ -25844,10 +25844,6 @@
     1,
     1
    ]
-  },
-  "kept_previous": {
-   "at": "2026-12-14T01:58:01+00:00",
-   "reason": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/4/query: ConnectionError"
   }
  },
  "context": [
@@ -26054,9 +26050,19 @@
     "detail": "0 rows with negative emissions"
    },
    {
+    "check": "ghgrp_blank_emissions",
+    "status": "warn",
+    "detail": "52443 rows with a blank gas value (not counted; totals are lower bounds)"
+   },
+   {
     "check": "ghgrp_basin_assigned",
     "status": "pass",
     "detail": "0 rows from 2015 on without a basin"
+   },
+   {
+    "check": "ghgrp_permian_ch4_reported",
+    "status": "pass",
+    "detail": "every year has reported Permian CH4"
    },
    {
     "check": "ghgrp_permian_facilities",
@@ -26082,7 +26088,7 @@
    }
   ]
  },
- "checks_status": "pass",
+ "checks_status": "warn",
  "sources": [
   {
    "id": "texnet",
@@ -26187,8 +26193,8 @@
   "Nothing is filled in or modelled: a value that a source does not publish stays empty."
  ],
  "last_attempt": {
-  "at": "2026-12-14T01:58:01+00:00",
+  "at": "2026-12-14T02:10:00+00:00",
   "outcome": "published",
-  "reason": "seismicity published, flaring published, methane published, injection kept_previous"
+  "reason": "seismicity published, flaring published, methane published, injection published"
  }
 }
