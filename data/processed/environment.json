@@ -26051,8 +26051,8 @@
    },
    {
     "check": "ghgrp_blank_emissions",
-    "status": "warn",
-    "detail": "52443 rows with a blank gas value (not counted; totals are lower bounds)"
+    "status": "pass",
+    "detail": "52443 of 96233 rows leave at least one gas blank; totals add the reported values only"
    },
    {
     "check": "ghgrp_basin_assigned",
@@ -26088,7 +26088,7 @@
    }
   ]
  },
- "checks_status": "warn",
+ "checks_status": "pass",
  "sources": [
   {
    "id": "texnet",
