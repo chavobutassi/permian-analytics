@@ -296,3 +296,10 @@ def test_page_has_no_pie_charts_and_reads_module():
     html = (ROOT / "docs" / "basins.html").read_text(encoding="utf-8")
     assert "pie" not in re.sub(r"<!--.*?-->", "", html).lower().replace("pipeline", "")
     assert 'src="basins.js"' in html and "<!--BASINS_SUMMARY-->" in html
+
+
+def test_summary_tolerates_blank_values():
+    snap = {"oil_mbd": None, "gas_bcfd": 10.0, "rigs": None}
+    html_ = B.summary_html({"order": ["a"], "basins": {"a": {"label": "A", "snapshot": snap}},
+                            "ranking_month": "2026-11", "ranking_status": "actual"})
+    assert "crude oil not reported, 10.0 Bcf/d of marketed gas, rigs not reported" in html_

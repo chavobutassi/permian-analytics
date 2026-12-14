@@ -259,3 +259,29 @@ def test_committed_outputs_are_consistent():
         assert env["components"][comp]["outcome"] in ("published", "kept_previous")
     # the TexNet event list is not redistributed as a dataset
     assert not list((ROOT / "docs/data").glob("*texnet*")) and not list((ROOT / "docs/data").glob("*events*"))
+
+
+def test_methane_blank_values_stay_unknown_and_warn():
+    em, ov = epa_dfs()
+    em["total_reported_n2o_emissions"] = None
+    b, bt, st, checks = E.build_methane(em, ov, permian_df(), CFG)
+    assert bt["n2o_t"].isna().all() and st["n2o_t"].isna().all()
+    assert {c["check"]: c["status"] for c in checks}["ghgrp_blank_emissions"] == "warn"
+
+
+def test_methane_without_any_permian_ch4_fails_the_check():
+    em, ov = epa_dfs()
+    em["total_reported_ch4_emissions"] = None
+    *_, checks = E.build_methane(em, ov, permian_df(), CFG)
+    assert {c["check"]: c["status"] for c in checks}["ghgrp_permian_ch4_reported"] == "fail"
+
+
+def test_methane_source_with_only_blank_values_is_left_out():
+    em, ov = epa_dfs()
+    cols = ["total_reported_ch4_emissions", "total_reported_co2_emissions", "total_reported_n2o_emissions"]
+    _, _, before, _ = E.build_methane(em, ov, permian_df(), CFG)
+    extra = em.iloc[[0]].copy()
+    extra["reporting_category"] = "98.236(zz) Blank source"
+    extra[cols] = None
+    _, _, after, _ = E.build_methane(pd.concat([em, extra], ignore_index=True), ov, permian_df(), CFG)
+    assert len(after) == len(before)

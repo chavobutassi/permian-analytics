@@ -163,6 +163,11 @@ def _pct(new, old) -> Optional[float]:
     return (float(new) / float(old) - 1) * 100
 
 
+def _known_sum(s: pd.Series) -> float:
+    """Sum of the reported values; NaN (unknown) when none is reported, instead of zero."""
+    return s.sum(min_count=1)
+
+
 def _check(checks: list, name: str, ok: bool, detail: str, level: str = "fail") -> None:
     checks.append({"check": name, "status": "pass" if ok else level, "detail": detail})
 
@@ -605,14 +610,15 @@ def build_methane(em: pd.DataFrame, ov: pd.DataFrame, permian_df: pd.DataFrame, 
     _check(checks, "ghgrp_non_negative", not neg.any(), f"{int(neg.sum())} rows with negative emissions")
     em = em[em["year"].notna() & (em["year"] >= s["first_year_with_basin"])].copy()
     em["year"] = em["year"].astype(int)
-    for c in ("ch4_t", "co2_t", "n2o_t"):
-        em[c] = em[c].fillna(0)
+    blank = em[["ch4_t", "co2_t", "n2o_t"]].isna().any(axis=1)
+    _check(checks, "ghgrp_blank_emissions", not blank.any(),
+           f"{int(blank.sum())} rows with a blank gas value (not counted; totals are lower bounds)", level="warn")
     lab = em["basin_associated_with_facility"].fillna("").astype(str)
     em["basin_code"] = lab.str.split(" - ").str[0].str.strip().str.upper()
     em["basin_name"] = lab.str.split(" - ", n=1).str[1].fillna("").str.strip()
     nob = em["basin_code"] == ""
     _check(checks, "ghgrp_basin_assigned", nob.mean() < 0.01, f"{int(nob.sum())} rows from {s['first_year_with_basin']} on without a basin")
-    us_tot = em.groupby("year")[["ch4_t", "co2_t", "n2o_t"]].sum()
+    us_tot = em.groupby("year")[["ch4_t", "co2_t", "n2o_t"]].sum(min_count=1)
     em = em[~nob]
 
     # One name per basin code: the most frequent spelling in the latest year it appears (ties: alphabetical)
@@ -621,25 +627,29 @@ def build_methane(em: pd.DataFrame, ov: pd.DataFrame, permian_df: pd.DataFrame, 
         g = g[g["year"] == g["year"].max()]
         vc = g["basin_name"].str.title().value_counts()
         names[code] = sorted(vc[vc == vc.max()].index)[0]
-    b = em.groupby(["year", "basin_code"]).agg(facilities=("facility_id", "nunique"), ch4_t=("ch4_t", "sum"),
-                                               co2_t=("co2_t", "sum"), n2o_t=("n2o_t", "sum")).reset_index()
+    b = em.groupby(["year", "basin_code"]).agg(facilities=("facility_id", "nunique"), ch4_t=("ch4_t", _known_sum),
+                                               co2_t=("co2_t", _known_sum), n2o_t=("n2o_t", _known_sum)).reset_index()
     b.insert(2, "basin", b["basin_code"].map(names))
     b["ch4_share_us_pct"] = b["ch4_t"] / b["year"].map(us_tot["ch4_t"]) * 100
-    b["ch4_rank"] = b.groupby("year")["ch4_t"].rank(ascending=False, method="min").astype(int)
+    b["ch4_rank"] = b.groupby("year")["ch4_t"].rank(ascending=False, method="min", na_option="bottom").astype(int)
     b = b.sort_values(["year", "ch4_rank", "basin_code"], kind="stable").reset_index(drop=True)
     b = _round_table(b, {"ch4_t": 1, "co2_t": 1, "n2o_t": 3, "ch4_share_us_pct": 2})
 
     code = s["basin_code"]
     p = em[em["basin_code"] == code].copy()
     latest = int(p["year"].max()) if len(p) else None
+    by_year = p.groupby("year")["ch4_t"].count()
+    _check(checks, "ghgrp_permian_ch4_reported", bool((by_year > 0).all()),
+           "every year has reported Permian CH4" if (by_year > 0).all()
+           else "no CH4 value in " + ", ".join(str(y) for y in by_year[by_year == 0].index))
     nfac = int(p.loc[p["year"] == latest, "facility_id"].nunique()) if latest else 0
     _check(checks, "ghgrp_permian_facilities", nfac >= cfg["checks"]["min_ghgrp_permian_facilities"],
            f"{nfac} Permian (basin {code}) facilities reporting in {latest}")
     p["cfr"] = p["reporting_category"].map(_w_code)
     p["source"] = [_w_label(c, r) for c, r in zip(p["cfr"], p["reporting_category"])]
-    src = p.groupby(["year", "source", "cfr"]).agg(facilities=("facility_id", "nunique"), ch4_t=("ch4_t", "sum"),
-                                                   co2_t=("co2_t", "sum"), n2o_t=("n2o_t", "sum")).reset_index()
-    src = src[(src[["ch4_t", "co2_t", "n2o_t"]] != 0).any(axis=1)]
+    src = p.groupby(["year", "source", "cfr"]).agg(facilities=("facility_id", "nunique"), ch4_t=("ch4_t", _known_sum),
+                                                   co2_t=("co2_t", _known_sum), n2o_t=("n2o_t", _known_sum)).reset_index()
+    src = src[(src[["ch4_t", "co2_t", "n2o_t"]].fillna(0) != 0).any(axis=1)]
     src = src.rename(columns={"cfr": "cfr_paragraph"}).sort_values(["year", "ch4_t", "source"], ascending=[True, False, True],
                                                                     kind="stable").reset_index(drop=True)
     src = _round_table(src, {"ch4_t": 1, "co2_t": 1, "n2o_t": 3})
@@ -924,8 +934,8 @@ def run(cfg: Optional[dict] = None, today: Optional[date] = None) -> dict:
         b["sources_latest"] = _records(st[st["year"] == ly][["source", "cfr_paragraph", "facilities", "ch4_t", "co2_t", "n2o_t"]])
         top = list(st[st["year"] == ly].nlargest(6, "ch4_t")["source"])
         b["sources_series"] = {"years": sorted(int(y) for y in st["year"].unique()), "top": top,
-                               "ch4_t": {s: [_f(st[(st["year"] == y) & (st["source"] == s)]["ch4_t"].sum(), 0) for y in sorted(st["year"].unique())] for s in top},
-                               "other_ch4_t": [_f(st[(st["year"] == y) & (~st["source"].isin(top))]["ch4_t"].sum(), 0) for y in sorted(st["year"].unique())]}
+                               "ch4_t": {s: [_f(st[(st["year"] == y) & (st["source"] == s)]["ch4_t"].sum(min_count=1), 0) for y in sorted(st["year"].unique())] for s in top},
+                               "other_ch4_t": [_f(st[(st["year"] == y) & (~st["source"].isin(top))]["ch4_t"].sum(min_count=1), 0) for y in sorted(st["year"].unique())]}
         codes = [x["code"] for x in b["top_basins"]]
         b["basins_series"] = {"years": sorted(int(y) for y in bt["year"].unique()),
                               "basins": [{"code": cd, "name": next(x["name"] for x in b["top_basins"] if x["code"] == cd),

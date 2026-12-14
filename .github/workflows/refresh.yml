@@ -185,12 +185,12 @@ jobs:
       - name: Resultado del módulo multicuenca
         if: steps.basins.outputs.code != '0'
         run: |
-          echo "::warning::basins.py terminó con código ${{ steps.basins.outputs.code }}: no hay módulo multicuenca publicado. Motivo en data/processed/basins_log.jsonl."
+          echo "::warning::basins.py terminó con código ${{ steps.basins.outputs.code }}: el módulo multicuenca no se actualizó (se mantiene la versión anterior, si existe). Motivo en data/processed/basins_log.jsonl."
 
       - name: Resultado del módulo ambiental
         if: steps.environment.outputs.code != '0'
         run: |
-          echo "::warning::environment.py terminó con código ${{ steps.environment.outputs.code }}: no hay módulo ambiental publicado. Motivo en data/processed/environment_log.jsonl."
+          echo "::warning::environment.py terminó con código ${{ steps.environment.outputs.code }}: el módulo ambiental no se actualizó (se mantiene la versión anterior, si existe). Motivo en data/processed/environment_log.jsonl."
 
       - name: Resultado del módulo de pozos
         if: steps.wells.outputs.code != '0'
