@@ -229,3 +229,10 @@ Results are stored in `_metadata.json` and published in `docs/data.js` (`meta.ch
 | Dashboard scripts | No syntax check; a stray parenthesis in `docs/intel.js` blanked the Energy Intelligence block | `tests/test_web.py` parses every script with Node |
 | Historical files | `charts/01_produccion.png`, `02_actividad.png`, `03_ducs.png` are not produced by any script; all `charts/*.png` date from 2026-08-08 and are not refreshed by CI. `series_permian.txt` is UTF-16. `permian.parquet` is rewritten only by the ETL | Kept as is (not used by the dashboard); listed here for a later clean-up |
 | GitHub Pages | Served from `main` / `docs`. Since August: 41 successful deployments, 3 cancelled (superseded by a newer push) and 1 failure: the 2026-10-05 data commit (`40ca539`) was never deployed, and nothing alerted; the site kept the previous data until the next push a week later | The workflow now checks that Pages serves the committed `data.js` and turns red if not |
+
+## Data health
+
+Modules keep their last good output when a source fails, so a successful run can
+still contain older data. `health.py` reads the `*_log.jsonl` files and writes
+`data/processed/health.json`, a table in the job summary and one warning per source
+that did not refresh. It does not fail the run and does not download anything.

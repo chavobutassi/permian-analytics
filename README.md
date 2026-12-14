@@ -279,6 +279,7 @@ The `.env` file holds the API key and is excluded from version control via `.git
 | `weekly_report.py`, `report_images.py`, `assets/fonts/` | Weekly report, images, RSS |
 | `reports/` | LinkedIn drafts and review checklists (not published) |
 | `open_data.py` | Open datasets, dictionary, catalog, sitemap |
+| `health.py` | Data health: which sources really refreshed (`data/processed/health.json`) |
 | `release.py`, `VERSION`, `CHANGELOG.md`, `CITATION.cff`, `.zenodo.json` | Versions and citation |
 | `data/processed/` | Pipeline outputs and lineage (`_metadata.json`, `run_log.jsonl`) |
 | `docs/` | The website (GitHub Pages) and `docs/data/`, the open datasets |

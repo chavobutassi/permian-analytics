@@ -124,6 +124,12 @@ jobs:
         if: always()
         run: python pipeline_report.py >> "$GITHUB_STEP_SUMMARY"
 
+      # Qué fuentes se actualizaron de verdad (una corrida en verde puede conservar datos anteriores).
+      - name: Salud de datos
+        if: always()
+        continue-on-error: true
+        run: python health.py
+
       - name: Commit y push de datos
         id: push
         run: |
