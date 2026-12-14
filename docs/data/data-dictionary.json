@@ -11,7 +11,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -23,7 +23,7 @@
    "type": "measured",
    "limitations": "Permian region as defined by the EIA (Texas and New Mexico); crude oil includes lease condensate.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -35,7 +35,7 @@
    "type": "measured",
    "limitations": "National total, included to compute the Permian share of U.S. crude.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -47,7 +47,7 @@
    "type": "measured",
    "limitations": "Production from Permian formations, a different scope from the regional crude series. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -59,7 +59,7 @@
    "type": "measured",
    "limitations": "Production from Permian formations, a different scope from the regional gas series. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -71,7 +71,7 @@
    "type": "measured",
    "limitations": "Marketed natural gas for the Permian region.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -83,7 +83,7 @@
    "type": "measured",
    "limitations": "EIA monthly figure for the Permian region; can be a fractional monthly average. The EIA API reports no unit. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -95,7 +95,7 @@
    "type": "measured",
    "limitations": "EIA estimate; the EIA API reports no unit. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -107,7 +107,7 @@
    "type": "measured",
    "limitations": "EIA estimate; the EIA API reports no unit. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -119,7 +119,7 @@
    "type": "measured",
    "limitations": "EIA estimate; the EIA API reports no unit. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -131,7 +131,7 @@
    "type": "measured",
    "limitations": "EIA estimate of drilled-but-uncompleted wells; the EIA API reports no unit. No forecast months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -143,7 +143,7 @@
    "type": "measured",
    "limitations": "The EIA labels this series 'One-year Trend': a trend estimate, not a direct monthly measurement.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -155,7 +155,7 @@
    "type": "measured",
    "limitations": "The EIA labels this series 'One-year Trend'. Unit as reported by the EIA, per active rig.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -167,7 +167,7 @@
    "type": "measured",
    "limitations": "The EIA labels this series 'One-year Trend'. Negative values are the decline of existing wells.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -179,7 +179,7 @@
    "type": "measured",
    "limitations": "The EIA labels this series 'One-year Trend'.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -191,7 +191,7 @@
    "type": "measured",
    "limitations": "The EIA labels this series 'One-year Trend'. Unit as reported by the EIA, per active rig.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -203,7 +203,7 @@
    "type": "measured",
    "limitations": "The EIA labels this series 'One-year Trend'. Negative values are the decline of existing wells.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -215,7 +215,7 @@
    "type": "measured",
    "limitations": "National benchmark price (WTI spot), not specific to the Permian.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -227,7 +227,7 @@
    "type": "derived",
    "limitations": "Inherits the limitations of its input series.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -239,7 +239,7 @@
    "type": "derived",
    "limitations": "Inherits the limitations of its input series.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-monthly",
@@ -251,7 +251,7 @@
    "type": "derived",
    "limitations": "data_status: 'forecast' = EIA STEO forecast (months after the last month with active rigs); 'estimate' = the 3 most recent actual months, a conservative convention of this project, not an EIA label; 'actual' = earlier months.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -263,7 +263,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -275,7 +275,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -287,7 +287,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -299,7 +299,7 @@
    "type": "derived",
    "limitations": "Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -311,7 +311,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -323,7 +323,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -335,7 +335,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -347,7 +347,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -359,7 +359,7 @@
    "type": "derived",
    "limitations": "Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -371,7 +371,7 @@
    "type": "derived",
    "limitations": "Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -383,7 +383,7 @@
    "type": "derived",
    "limitations": "The latest months are flagged as estimates in permian-monthly and can be revised.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -395,7 +395,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -407,7 +407,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -419,7 +419,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -431,7 +431,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -443,7 +443,7 @@
    "type": "derived",
    "limitations": "A historical frequency, not a probability or a forecast.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -455,7 +455,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -467,7 +467,7 @@
    "type": "derived",
    "limitations": "A historical frequency, not a probability or a forecast.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -479,7 +479,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -491,7 +491,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-alerts",
@@ -503,7 +503,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -515,7 +515,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -527,7 +527,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -539,7 +539,7 @@
    "type": "derived",
    "limitations": "Both flags are conventions of this project, not labels from the sources.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -551,7 +551,7 @@
    "type": "measured",
    "limitations": "Permian: EIA crude oil incl. lease condensate. Vaca Muerta: reported oil in m³ × 6.2898 ÷ days in month.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -563,7 +563,7 @@
    "type": "measured",
    "limitations": "Permian: marketed gas. Vaca Muerta: reported production in thousand m³ × 35.3147 ft³/m³. Not the same measure.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -575,7 +575,7 @@
    "type": "measured",
    "limitations": "Permian: EIA estimate of new wells completed. Vaca Muerta: wells by first month with reported production, from 2012 only (the source starts in 2006).",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -587,7 +587,7 @@
    "type": "measured",
    "limitations": "No Vaca Muerta rig series is available: empty for Vaca Muerta.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -599,7 +599,7 @@
    "type": "measured",
    "limitations": "Not in the EIA STEO: empty for the Permian.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -611,7 +611,7 @@
    "type": "derived",
    "limitations": "Empty until 12 months are available.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -623,7 +623,7 @@
    "type": "derived",
    "limitations": "Vaca Muerta 2024-01 holds 266 wells against a median of 35 in the surrounding months (reported, not adjusted); 12-month sums that include it are affected.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -635,7 +635,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -647,7 +647,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -659,7 +659,7 @@
    "type": "derived",
    "limitations": "Relates whole-basin output to recent activity; it is not the output of the new wells.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -671,7 +671,7 @@
    "type": "derived",
    "limitations": "Net of the decline of existing wells; arithmetic, not a measure of well performance.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",
@@ -683,7 +683,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
-   "last_update": "2026-12-09"
+   "last_update": "2026-12-14"
   },
   {
    "dataset": "us-shale-basins-monthly",

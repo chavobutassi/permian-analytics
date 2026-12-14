@@ -1,9 +1,9 @@
 {
-  "generado_en": "2026-12-09T17:13:24+00:00",
-  "data_fingerprint": "0ebb82579f9a1920",
+  "generado_en": "2026-12-14T01:48:20+00:00",
+  "data_fingerprint": "325f0038542692c1",
   "fuente": "EIA API v2 — Short-Term Energy Outlook (STEO)",
-  "run_id": "48358397028",
-  "code_version": "4d85de9e825a",
+  "run_id": "49194025408",
+  "code_version": "bd92a37a58dc",
   "series": 17,
   "filas": 168,
   "periodo_min": "2014-01",
@@ -608,7 +608,7 @@
       "id": "frescura",
       "nombre": "Data freshness",
       "estado": "pass",
-      "detalle": "latest actual month 2026-11 (about 7 days since month end)"
+      "detalle": "latest actual month 2026-11 (about 12 days since month end)"
     },
     {
       "id": "pronostico",
@@ -638,7 +638,7 @@
       "id": "unidades",
       "nombre": "Source units unchanged",
       "estado": "pass",
-      "detalle": "reference recorded for 12 series in this run"
+      "detalle": "12 series match the recorded EIA units"
     },
     {
       "id": "revisiones",

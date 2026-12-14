@@ -15,8 +15,8 @@
    "id": "permian-monthly",
    "title": "Permian Basin monthly oil and gas production, drilling activity and WTI price",
    "description": "Monthly Permian Basin indicators from the U.S. EIA Short-Term Energy Outlook (STEO): crude oil, tight oil, marketed and shale gas production; active rigs, new wells drilled and completed, drilled-but-uncompleted (DUC) wells; new-well production and existing-well decline; U.S. crude production and the WTI price. One row per month since 2014, with each month labelled actual, estimate or EIA forecast.",
-   "version": "0ebb82579f9a1920",
-   "updated": "2026-12-09",
+   "version": "325f0038542692c1",
+   "updated": "2026-12-14",
    "temporal": "2014-01/2027-12",
    "spatial": "Permian Basin (EIA region), Texas and New Mexico, United States",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
@@ -86,7 +86,7 @@
      "path": "data/permian-monthly.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-monthly.json",
      "bytes": 92733,
-     "sha256": "b2de2a30f4819312a3db14ef9e43d24beebb91e1473815b3305edaba18a8d188"
+     "sha256": "1d2451f23b41a9412b48fc9c7c3b0d32542af355c694033ebbc51324acfb1c66"
     }
    }
   },
@@ -95,7 +95,7 @@
    "title": "Permian Basin energy intelligence alert rules: current status and historical frequency",
    "description": "Current evaluation of the configurable alert rules of the Permian Analytics Energy Intelligence module (production, drilling activity, productivity, base decline, DUC inventory and WTI price): status in the latest actual month, value against threshold, and how often each rule held in history. Computed from the permian-monthly dataset; no forecasts.",
    "version": "325f0038542692c1",
-   "updated": "2026-12-09",
+   "updated": "2026-12-14",
    "temporal": "2014-01/2026-11",
    "spatial": "Permian Basin (EIA region), Texas and New Mexico, United States",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
@@ -157,7 +157,7 @@
      "path": "data/permian-alerts.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-alerts.json",
      "bytes": 11233,
-     "sha256": "5e70ceaa7b3d850417dba63a7d7c14eaeb73a093175b0c16dfcc6cd9d4a8b465"
+     "sha256": "b850e7f0e5b242d6f53f55d9c9f51e248572812500f4ffebdfa79aecd8870ff6"
     }
    }
   },
@@ -165,8 +165,8 @@
    "id": "permian-vs-vaca-muerta-monthly",
    "title": "Permian Basin vs Vaca Muerta: monthly oil and gas production, wells and productivity ratios",
    "description": "Monthly comparison of the Permian Basin (United States, EIA STEO) and Vaca Muerta (Argentina, Secretaría de Energía well-level production) in common units: oil in thousand barrels per day, gas in billion cubic feet per day, wells brought online, 12-month averages, year-on-year growth, an index to 2019 and productivity ratios. EIA forecast months are excluded.",
-   "version": "325f0038542692c1-e0edc818562b9e35",
-   "updated": "2026-12-09",
+   "version": "325f0038542692c1-1a98154384881f7b",
+   "updated": "2026-12-14",
    "temporal": "2014-01/2026-11",
    "spatial": "Permian Basin (Texas and New Mexico, United States) and Vaca Muerta formation (Neuquén basin, Argentina)",
    "frequency": "Rebuilt by the weekly pipeline (Mondays) from the latest EIA data and the latest files published by Vaca Muerta Analytics (also refreshed weekly).",
@@ -176,7 +176,7 @@
     "Rigs exist only for the Permian and producing wells only for Vaca Muerta.",
     "Recent months are flagged (Permian 'estimate', Vaca Muerta 'provisional') and can be revised.",
     "Vaca Muerta covers wells assigned to the Vaca Muerta formation, plus unconventional wells without a formation, as filtered by the Vaca Muerta Analytics pipeline.",
-    "Vaca Muerta data come from the files published by Vaca Muerta Analytics (pipeline run 2026-12-03)."
+    "Vaca Muerta data come from the files published by Vaca Muerta Analytics (pipeline run 2026-12-13)."
    ],
    "sources": [
     {
@@ -224,14 +224,14 @@
     "csv": {
      "path": "data/permian-vs-vaca-muerta-monthly.csv",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.csv",
-     "bytes": 29162,
-     "sha256": "203f66ed38073c3531466869d3758fc5b535e0915c93ce30fad78dea7250c7c3"
+     "bytes": 29165,
+     "sha256": "bcb3446db6c1f94428bfc5201c125b2c10dae243e1164a8f53cbc2b90b10364e"
     },
     "json": {
      "path": "data/permian-vs-vaca-muerta-monthly.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.json",
-     "bytes": 101040,
-     "sha256": "ada7205b78c5196d70e0c485be6bc378bd124e12f4ad9cf6165a8f2c1ff65eff"
+     "bytes": 101043,
+     "sha256": "0dd00d58444a73bec9984b09b3981fa9f524c8b413626d1f5127e6810778806b"
     }
    }
   },
