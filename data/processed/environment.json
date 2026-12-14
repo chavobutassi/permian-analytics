@@ -1,9 +1,9 @@
 {
  "module": "environment",
  "version": 1,
- "generated_at": "2026-12-14T10:21:46+00:00",
+ "generated_at": "2026-12-14T10:32:25+00:00",
  "fingerprints": {
-  "seismicity": "8b7bd2226d872de8",
+  "seismicity": "c95d8f07691def0c",
   "flaring": "feb72737487657c4",
   "methane": "b553c3c54bef48b0",
   "injection": "8b72b41dc2aa9c2f"
@@ -3153,13 +3153,13 @@
    {
     "year": 2026,
     "complete": false,
-    "events_ml2": 1319,
+    "events_ml2": 1318,
     "events_ml3": 105,
     "events_ml4": 2,
     "max_ml": 4.3,
     "by_sub": {
      "cbp": 7,
-     "delaware": 1065,
+     "delaware": 1064,
      "midland": 198,
      "ozona": 0,
      "val_verde": 0,
@@ -11243,8 +11243,8 @@
   },
   "recent": {
    "days": 90,
-   "events_ml2": 405,
-   "unreviewed_pct_ml2": 0.7,
+   "events_ml2": 404,
+   "unreviewed_pct_ml2": 0.5,
    "large": [
     {
      "date": "2026-10-11",
@@ -11626,7 +11626,7 @@
     117,
     160,
     111,
-    71
+    70
    ],
    "events_ml3": [
     0,
@@ -12236,7 +12236,7 @@
     90,
     145,
     93,
-    54
+    53
    ],
    "ml2_midland": [
     0,
@@ -12846,7 +12846,7 @@
     0.0,
     0.0,
     0.0,
-    4.2
+    2.9
    ]
   },
   "alerts": [
@@ -12889,7 +12889,7 @@
     "level": "info",
     "title": "Recent events still under review",
     "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-    "evidence": "0.7% of 405 events not yet final; locations and magnitudes can change.",
+    "evidence": "0.5% of 404 events not yet final; locations and magnitudes can change.",
     "period": "to 2026-12-14",
     "source": "TexNet",
     "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
@@ -25864,7 +25864,7 @@
    "injection_wells": 1440,
    "ml2_last12": 1100,
    "ml3_last12": 80,
-   "ml2_since_start": 11866,
+   "ml2_since_start": 11865,
    "ml2_last12_per_1000km2": 35.31
   },
   {
@@ -25948,7 +25948,7 @@
    "level": "info",
    "title": "Recent events still under review",
    "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-   "evidence": "0.7% of 405 events not yet final; locations and magnitudes can change.",
+   "evidence": "0.5% of 404 events not yet final; locations and magnitudes can change.",
    "period": "to 2026-12-14",
    "source": "TexNet",
    "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
@@ -26193,7 +26193,7 @@
   "Nothing is filled in or modelled: a value that a source does not publish stays empty."
  ],
  "last_attempt": {
-  "at": "2026-12-14T10:16:30+00:00",
+  "at": "2026-12-14T10:27:13+00:00",
   "outcome": "published",
   "reason": "seismicity published, flaring published, methane published, injection published"
  }

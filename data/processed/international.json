@@ -4898,7 +4898,7 @@
  "vm_source": {
   "origin": "download",
   "location": "https://raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/",
-  "fetched_at": "2026-12-14T10:16:15+00:00",
+  "fetched_at": "2026-12-14T10:26:53+00:00",
   "pipeline_run_utc": "2026-12-13T14:18:31+00:00",
   "period_to": "2026-10",
   "wells": 3740,
@@ -4968,7 +4968,7 @@
  ],
  "checks_status": "warn",
  "last_attempt": {
-  "at": "2026-12-14T10:16:14+00:00",
+  "at": "2026-12-14T10:26:53+00:00",
   "outcome": "published",
   "reason": "checks warn"
  }

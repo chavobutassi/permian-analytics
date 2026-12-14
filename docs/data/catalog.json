@@ -330,7 +330,7 @@
    "id": "permian-seismicity-monthly",
    "title": "Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
    "description": "Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class (2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: the event catalog stays with TexNet.",
-   "version": "8b7bd2226d872de8",
+   "version": "c95d8f07691def0c",
    "updated": "2026-12-14",
    "temporal": "2017-01/2026-12",
    "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas",
@@ -387,13 +387,13 @@
      "path": "data/permian-seismicity-monthly.csv",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.csv",
      "bytes": 7944,
-     "sha256": "652340819690b40f0e63862454bfe6b4fa23e1b44890adf12088c80cbc2ddbe9"
+     "sha256": "27bd2e780875d484247589efbd75f9ee85b9b9f28b46e1a70cbc8b4c8c2fcb1f"
     },
     "json": {
      "path": "data/permian-seismicity-monthly.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.json",
      "bytes": 30482,
-     "sha256": "13b40d6a96223f733c6294c0ec822ce074179bd5b0770190e971311cc2e2f9e0"
+     "sha256": "5f6f2f1a8c16c31c657fe05025eeb4cda7ec4d41e6ec5708c13ab9221c651977"
     }
    }
   },
