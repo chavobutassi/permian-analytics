@@ -2284,22 +2284,22 @@
    "snapshot": {
     "oil_kbd": {
      "period": "2026-10",
-     "value": 708.646,
+     "value": 708.991,
      "status": "provisional"
     },
     "gas_bcfd": {
      "period": "2026-10",
-     "value": 2.8,
+     "value": 2.803,
      "status": "provisional"
     },
     "oil_yoy_pct": {
      "period": "2026-10",
-     "value": 24.614,
+     "value": 24.675,
      "status": "provisional"
     },
     "oil_12m": {
      "period": "2026-10",
-     "value": 629.28,
+     "value": 629.309,
      "status": "provisional"
     },
     "new_wells_12m": {
@@ -2314,28 +2314,28 @@
     },
     "oil_per_new_well_12m": {
      "period": "2026-10",
-     "value": 1248.572,
+     "value": 1248.629,
      "status": "provisional"
     },
     "net_add_per_new_well_12m": {
      "period": "2026-10",
-     "value": 300.06,
+     "value": 300.117,
      "status": "provisional"
     },
     "rigs": null,
     "producing_wells": {
      "period": "2026-10",
-     "value": 3545.0,
+     "value": 3725.0,
      "status": "provisional"
     },
     "oil_per_producing_well": {
      "period": "2026-10",
-     "value": 199.9,
+     "value": 190.333,
      "status": "provisional"
     },
     "oil_index": {
      "period": "2026-10",
-     "value": 787.258,
+     "value": 787.642,
      "status": "provisional"
     }
    },
@@ -2806,7 +2806,7 @@
      643.56,
      670.18,
      698.88,
-     708.65
+     708.99
     ],
     "gas_bcfd": [
      0.027,
@@ -2962,7 +2962,7 @@
      3.413,
      3.372,
      3.038,
-     2.8
+     2.803
     ],
     "new_wells": [
      41.0,
@@ -3430,7 +3430,7 @@
      3605.0,
      3640.0,
      3668.0,
-     3545.0
+     3725.0
     ],
     "oil_12m": [
      7.43,
@@ -3586,7 +3586,7 @@
      593.03,
      604.97,
      617.62,
-     629.28
+     629.31
     ],
     "new_wells_12m": [
      106.0,
@@ -3898,7 +3898,7 @@
      26.44,
      27.18,
      27.74,
-     24.61
+     24.67
     ],
     "oil_index": [
      12.93,
@@ -4054,7 +4054,7 @@
      714.95,
      744.53,
      776.4,
-     787.26
+     787.64
     ],
     "oil_per_new_well_12m": [
      70.05,
@@ -4210,7 +4210,7 @@
      1156.01,
      1222.16,
      1242.69,
-     1248.57
+     1248.63
     ],
     "net_add_per_new_well_12m": [
      42.46,
@@ -4366,7 +4366,7 @@
      294.39,
      308.29,
      305.44,
-     300.06
+     300.12
     ],
     "oil_per_producing_well": [
      47.9,
@@ -4522,7 +4522,7 @@
      178.52,
      184.12,
      190.53,
-     199.9
+     190.33
     ]
    }
   }
@@ -4533,14 +4533,14 @@
    "topic": "scale",
    "topic_label": "Scale",
    "kind": "measured",
-   "text": "In <b>2026-10</b>, Vaca Muerta produced <b>709 kb/d</b> of oil, <b>10.3%</b> of the Permian's <b>6,849 kb/d</b> (latest month both basins report).",
+   "text": "In <b>2026-10</b>, Vaca Muerta produced <b>709 kb/d</b> of oil, <b>10.4%</b> of the Permian's <b>6,849 kb/d</b> (latest month both basins report).",
    "evidence": [
     {
      "basin": "vaca_muerta",
      "label": "Oil production",
      "metric": "oil_kbd",
      "period": "2026-10",
-     "value": 708.646,
+     "value": 708.991,
      "unit": "kb/d"
     },
     {
@@ -4550,7 +4550,7 @@
      "period": "2026-10",
      "value": 6849.271,
      "unit": "kb/d",
-     "result": 10.346,
+     "result": 10.351,
      "result_unit": "% VM of Permian"
     }
    ]
@@ -4567,7 +4567,7 @@
      "label": "Gas production",
      "metric": "gas_bcfd",
      "period": "2026-10",
-     "value": 2.8,
+     "value": 2.803,
      "unit": "Bcf/d"
     },
     {
@@ -4577,7 +4577,7 @@
      "period": "2026-10",
      "value": 31.278,
      "unit": "Bcf/d",
-     "result": 8.953,
+     "result": 8.96,
      "result_unit": "% VM of Permian"
     }
    ]
@@ -4587,14 +4587,14 @@
    "topic": "scale",
    "topic_label": "Scale",
    "kind": "measured",
-   "text": "Vaca Muerta's oil output went from <b>3.7%</b> of the Permian's in 2021-10 to <b>10.3%</b> in 2026-10.",
+   "text": "Vaca Muerta's oil output went from <b>3.7%</b> of the Permian's in 2021-10 to <b>10.4%</b> in 2026-10.",
    "evidence": [
     {
      "basin": "vaca_muerta",
      "label": "Oil, % of Permian",
      "metric": "oil_ratio",
      "period": "2026-10",
-     "value": 10.346,
+     "value": 10.351,
      "unit": "%",
      "ref_period": "2021-10",
      "ref_value": 3.747
@@ -4606,7 +4606,7 @@
    "topic": "growth",
    "topic_label": "Growth",
    "kind": "measured",
-   "text": "Oil output year on year: Permian <b>+0.9%</b> (2026-11, estimate, vs 2025-11); Vaca Muerta <b>+24.6%</b> (2026-10, provisional, vs 2025-10).",
+   "text": "Oil output year on year: Permian <b>+0.9%</b> (2026-11, estimate, vs 2025-11); Vaca Muerta <b>+24.7%</b> (2026-10, provisional, vs 2025-10).",
    "evidence": [
     {
      "basin": "permian",
@@ -4625,11 +4625,11 @@
      "label": "Oil production",
      "metric": "oil_kbd",
      "period": "2026-10",
-     "value": 708.646,
+     "value": 708.991,
      "unit": "kb/d",
      "ref_period": "2025-10",
      "ref_value": 568.673,
-     "result": 24.614,
+     "result": 24.675,
      "result_unit": "% y/y"
     }
    ]
@@ -4658,11 +4658,11 @@
      "label": "Oil, 12-month average",
      "metric": "oil_12m",
      "period": "2026-10",
-     "value": 629.28,
+     "value": 629.309,
      "unit": "kb/d",
      "ref_period": "2021-10",
      "ref_value": 148.954,
-     "result": 33.401,
+     "result": 33.402,
      "result_unit": "% a year over 5 years"
     }
    ]
@@ -4672,7 +4672,7 @@
    "topic": "growth",
    "topic_label": "Growth",
    "kind": "arithmetic",
-   "text": "Oil output indexed to each basin's 2019 average (= 100): Permian <b>157</b> (2026-11); Vaca Muerta <b>787</b> (2026-10).",
+   "text": "Oil output indexed to each basin's 2019 average (= 100): Permian <b>157</b> (2026-11); Vaca Muerta <b>788</b> (2026-10).",
    "evidence": [
     {
      "basin": "permian",
@@ -4687,7 +4687,7 @@
      "label": "Oil, index 2019 average = 100",
      "metric": "oil_index",
      "period": "2026-10",
-     "value": 787.258,
+     "value": 787.642,
      "unit": "index"
     }
    ]
@@ -4787,7 +4787,7 @@
      "label": "Oil output per well brought online, 12 months",
      "metric": "oil_per_new_well_12m",
      "period": "2026-10",
-     "value": 1248.572,
+     "value": 1248.629,
      "unit": "b/d per well"
     }
    ]
@@ -4812,7 +4812,7 @@
      "label": "Net growth per well brought online, 12 months",
      "metric": "net_add_per_new_well_12m",
      "period": "2026-10",
-     "value": 300.06,
+     "value": 300.117,
      "unit": "b/d per well"
     }
    ]
@@ -4822,14 +4822,14 @@
    "topic": "productivity",
    "topic_label": "Productivity",
    "kind": "data_caveat",
-   "text": "Vaca Muerta: <b>200 b/d</b> of oil per producing well in 2026-10 (3,545 wells reporting). The EIA STEO has no producing-well count for the Permian, so this is not compared.",
+   "text": "Vaca Muerta: <b>190 b/d</b> of oil per producing well in 2026-10 (3,725 wells reporting). The EIA STEO has no producing-well count for the Permian, so this is not compared.",
    "evidence": [
     {
      "basin": "vaca_muerta",
      "label": "Oil per producing well",
      "metric": "oil_per_producing_well",
      "period": "2026-10",
-     "value": 199.9,
+     "value": 190.333,
      "unit": "b/d per well"
     }
    ]
@@ -4890,16 +4890,16 @@
  },
  "module": "international",
  "version": 1,
- "generated_at": "2026-12-09T17:51:01+00:00",
+ "generated_at": "2026-12-14T01:48:22+00:00",
  "fingerprints": {
   "permian": "325f0038542692c1",
-  "vaca_muerta": "e0edc818562b9e35"
+  "vaca_muerta": "1a98154384881f7b"
  },
  "vm_source": {
   "origin": "download",
   "location": "https://raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/",
-  "fetched_at": "2026-12-09T17:54:18+00:00",
-  "pipeline_run_utc": "2026-12-03T22:17:42+00:00",
+  "fetched_at": "2026-12-14T01:48:21+00:00",
+  "pipeline_run_utc": "2026-12-13T14:18:31+00:00",
   "period_to": "2026-10",
   "wells": 3740,
   "download_error": null
@@ -4938,7 +4938,7 @@
   {
    "check": "freshness",
    "status": "pass",
-   "detail": "latest month 2026-10, 38 days after its end (warning above 150)"
+   "detail": "latest month 2026-10, 43 days after its end (warning above 150)"
   },
   {
    "check": "units",
@@ -4968,7 +4968,7 @@
  ],
  "checks_status": "warn",
  "last_attempt": {
-  "at": "2026-12-09T17:54:17+00:00",
+  "at": "2026-12-14T01:48:21+00:00",
   "outcome": "published",
   "reason": "checks warn"
  }

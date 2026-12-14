@@ -6,7 +6,15 @@
     <atom:link href="https://chavobutassi.github.io/permian-analytics/reports/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automated weekly summary of Permian Basin oil and gas data from the U.S. EIA Short-Term Energy Outlook: production, drilling activity, alerts, data gaps and methodology notes.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 20:43:38 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 01:48:22 +0000</lastBuildDate>
+    <item>
+      <title>Permian Weekly Energy Report — Week 51, 2026 (EIA data through November 2026)</title>
+      <link>https://chavobutassi.github.io/permian-analytics/reports/2026-W51.html</link>
+      <guid isPermaLink="true">https://chavobutassi.github.io/permian-analytics/reports/2026-W51.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:48:22 +0000</pubDate>
+      <description>EIA data through November 2026: crude oil 6.86 M bbl/d (+0.2% m/m, +0.9% y/y); 276 active rigs (+1.3% m/m); 871 DUC wells; WTI $89.37. 4 of 19 alert rules triggered. 1 data gap(s) noted.</description>
+      <enclosure url="https://chavobutassi.github.io/permian-analytics/reports/2026-W51.png" length="253945" type="image/png"/>
+    </item>
     <item>
       <title>Permian Weekly Energy Report — Week 50, 2026 (EIA data through November 2026)</title>
       <link>https://chavobutassi.github.io/permian-analytics/reports/2026-W50.html</link>

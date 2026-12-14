@@ -1,0 +1,14 @@
+Permian Basin weekly data update (EIA, data through November 2026)
+
+• Crude oil: 6.86 million barrels/day (+0.2% m/m, +0.9% y/y); 48.6% of U.S. crude.
+• Active rigs: 276 (+3.5 m/m, +9.2% y/y).
+• Wells drilled / completed: 526 / 508 per month.
+• Drilled-but-uncompleted wells (DUCs): 871 (+18 m/m).
+• WTI: $89.37/bbl (−12.4% m/m).
+• Alerts: 4 of 19 rules triggered, including "Output per rig down 5% or more y/y" (−7.6%).
+
+September 2026 to November 2026 are EIA estimates and may be revised. Data only: no forecasts of our own, no causes assigned.
+
+Full report, data and method: https://chavobutassi.github.io/permian-analytics/reports/2026-W51.html
+
+#PermianBasin #OilAndGas #EnergyData #OpenData #EIA
