@@ -1,1 +1,2 @@
 {"stage": "basins", "started_at": "2026-12-13T21:08:30+00:00", "outcome": "published", "reason": "checks pass; source: bulk", "fingerprints": {"permian": "325f0038542692c1", "basins": "2f0f18564c503d05"}, "finished_at": "2026-12-13T21:08:30+00:00"}
+{"stage": "basins", "started_at": "2026-12-14T01:57:40+00:00", "outcome": "unchanged", "reason": "checks pass; source: api", "fingerprints": {"permian": "325f0038542692c1", "basins": "2f0f18564c503d05"}, "finished_at": "2026-12-14T01:58:01+00:00"}
