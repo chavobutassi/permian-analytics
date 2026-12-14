@@ -708,6 +708,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script src="analytics.js" defer></script>
+<script src="i18n.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
