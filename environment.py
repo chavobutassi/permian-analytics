@@ -649,7 +649,7 @@ def build_methane(em: pd.DataFrame, ov: pd.DataFrame, permian_df: pd.DataFrame, 
     p["source"] = [_w_label(c, r) for c, r in zip(p["cfr"], p["reporting_category"])]
     src = p.groupby(["year", "source", "cfr"]).agg(facilities=("facility_id", "nunique"), ch4_t=("ch4_t", _known_sum),
                                                    co2_t=("co2_t", _known_sum), n2o_t=("n2o_t", _known_sum)).reset_index()
-    src = src[(src[["ch4_t", "co2_t", "n2o_t"]] != 0).any(axis=1)]
+    src = src[(src[["ch4_t", "co2_t", "n2o_t"]].fillna(0) != 0).any(axis=1)]
     src = src.rename(columns={"cfr": "cfr_paragraph"}).sort_values(["year", "ch4_t", "source"], ascending=[True, False, True],
                                                                     kind="stable").reset_index(drop=True)
     src = _round_table(src, {"ch4_t": 1, "co2_t": 1, "n2o_t": 3})
