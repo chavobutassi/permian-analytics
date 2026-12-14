@@ -15,7 +15,7 @@ concurrency:                    # nunca dos refrescos a la vez (evita pushes cru
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -84,6 +84,21 @@ jobs:
           python environment.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Well-level production analytics: New Mexico (OCD C-115 vía GO-TECH, archivo Access leído con
+      # mdbtools + historia mensual de una muestra de pozos) y Texas (volcado PDQ de la RRC, ~3,7 GB,
+      # solo leases de petróleo con un único pozo). Antes de descargar compara la versión de cada fuente
+      # con la última publicada: si ninguna cambió, no hace nada (no repite el ETL). Paso aislado con
+      # tiempo máximo propio: si falla o se agota, conserva la última versión buena y el resto sigue.
+      - name: Well-level production analytics (NM OCD, Texas RRC)
+        id: wells
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          set +e
+          sudo apt-get install -y -q mdbtools > /dev/null
+          python well_analytics.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       # Informe semanal: lee las salidas de los pasos anteriores (no vuelve a correr el ETL).
       # Publica un informe nuevo solo si cambiaron los datos; deja borradores de LinkedIn en reports/
       # para revisión manual (no publica en redes). Si falla, conserva los informes anteriores y lo
@@ -118,7 +133,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "chore: refresco semanal de datos EIA, multicuenca, módulo ambiental, informe semanal, comparativo internacional y open data"
+          git commit -m "chore: refresco semanal de datos EIA, multicuenca, módulo ambiental, pozos (well-level), informe semanal, comparativo internacional y open data"
           for i in 1 2 3 4; do
             if git push; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "push rechazado (intento $i); rebase sobre el remoto"
@@ -176,6 +191,11 @@ jobs:
         if: steps.environment.outputs.code != '0'
         run: |
           echo "::warning::environment.py terminó con código ${{ steps.environment.outputs.code }}: no hay módulo ambiental publicado. Motivo en data/processed/environment_log.jsonl."
+
+      - name: Resultado del módulo de pozos
+        if: steps.wells.outputs.code != '0'
+        run: |
+          echo "::warning::well_analytics.py terminó con código ${{ steps.wells.outputs.code }} (o no terminó): no hay módulo de pozos actualizado. Motivo en data/processed/well_analytics_log.jsonl."
 
       - name: Resultado del informe semanal
         if: steps.weekly.outputs.code != '0'

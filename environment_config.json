@@ -54,7 +54,7 @@
    "short": "Railroad Commission of Texas, GIS layer Injection/Disposal",
    "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/4",
    "page_size": 1000,
-   "uic_note": "Monthly injection volumes (UIC database, H-10 reports) are only distributed as fixed-width files through the RRC's file-transfer portal (https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/), which cannot be downloaded unattended; they are not used yet.",
+   "uic_note": "Monthly injection volumes (UIC database, H-10 reports) are only distributed as fixed-width files through the RRC's file-transfer portal (https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/), a separate download that this module does not integrate yet.",
    "license": "Public information (Texas Public Information Act); RRC GIS data carry no licence statement"
   },
   "eia_boundary": {

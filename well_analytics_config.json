@@ -1,0 +1,107 @@
+{
+ "area": {
+  "boundary_file": "data/reference/permian_boundary.json",
+  "grid_deg": 0.1,
+  "map_lon": [-105.6, -99.6],
+  "map_lat": [29.2, 34.3]
+ },
+ "sources": {
+  "gotech": {
+   "name": "GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)",
+   "short": "GO-TECH (NM Tech PRRC), from NM OCD C-115 reports",
+   "url": "https://gotech.nmt.edu/gotech/",
+   "wells_zip": "https://gotech.nmt.edu/gotech/Petroleum_Data/allwells_zip/PermianBasin.zip",
+   "well_page": "https://gotech.nmt.edu/gotech/Petroleum_Data/single_1.aspx?API={api}&StartYear=1992&EndYear={year}&Production=True&Injection=False",
+   "terms": "GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are 'the best we can produce, but not legally binding'; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation.",
+   "citation": "GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology, https://gotech.nmt.edu/gotech/ (data from the New Mexico Energy, Minerals and Natural Resources Department, Oil Conservation Division; accessed on the date of each build).",
+   "license": null
+  },
+  "ocd": {
+   "name": "New Mexico Energy, Minerals and Natural Resources Department, Oil Conservation Division (OCD) — C-115 operator monthly reports",
+   "short": "NM OCD (C-115 reports)",
+   "url": "https://www.emnrd.nm.gov/ocd/ocd-data/",
+   "not_used": "The OCD publishes the full well-completion volumes (OCDWCVolumes, XML, refreshed on the first Monday of each month) on an anonymous FTP server (164.64.106.6, port 21). FTP could not be reached from the environment where this module was built and tested, so it is not used yet; the Water Data Act API (api.emnrd.nm.gov) needs a registered account.",
+   "license": null
+  },
+  "rrc_pdq": {
+   "name": "Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date",
+   "short": "Texas RRC, PDQ dump (production by lease)",
+   "url": "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/",
+   "download": "https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d",
+   "manual": "https://www.rrc.texas.gov/media/50ypu2cg/pdq-dump-user-manual.pdf",
+   "terms": "The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well.",
+   "citation": "Railroad Commission of Texas, Production Data Query dump (PDQ_DSV), https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/ (accessed on the date of each build).",
+   "license": "Public information (Texas Public Information Act); no licence statement"
+  },
+  "rrc_gis": {
+   "name": "Railroad Commission of Texas (RRC), Public GIS Viewer — Well Locations",
+   "short": "Texas RRC, GIS layer Well Locations",
+   "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1",
+   "batch": 200,
+   "license": "Public information (Texas Public Information Act); RRC GIS data carry no licence statement"
+  },
+  "eia_steo": {
+   "name": "U.S. Energy Information Administration — Short-Term Energy Outlook, Permian region crude oil production (COPRPM)",
+   "short": "EIA STEO, Permian region crude oil",
+   "url": "https://www.eia.gov/outlooks/steo/",
+   "license": "Public domain (U.S. Government work)"
+  }
+ },
+ "new_mexico": {
+  "well_type": "O",
+  "spud_from": "2021-01-01",
+  "spud_to": "2023-12-31",
+  "sample_size": 400,
+  "pause_s": 0.5,
+  "cache_days": 30,
+  "wells_cache_days": 6
+ },
+ "texas": {
+  "districts": ["08", "8A", "7C"],
+  "oil_gas_code": "O",
+  "min_year": 2015,
+  "first_from": "2021-01",
+  "first_to": "2023-12",
+  "cache_days": 25
+ },
+ "completeness": {
+  "lookback_months": 3,
+  "min_ratio": 0.9
+ },
+ "dca": {
+  "stream": "oil",
+  "peak_window_months": 6,
+  "min_fit_points": 12,
+  "holdout_months": 6,
+  "b_max": 2.0,
+  "forecast_months": 12,
+  "within_pct": 20
+ },
+ "performance": {
+  "ip_months": 3,
+  "cum_months": [6, 12, 24],
+  "ratio_months": 12,
+  "type_curve_months": 36,
+  "type_curve_min_wells": 20,
+  "ranking_size": 20,
+  "compare_wells": 12
+ },
+ "formations": [
+  ["BONE SPRING", "Bone Spring"], ["BONE SPR", "Bone Spring"], ["BS (ASSOC)", "Bone Spring"], ["AVALON", "Bone Spring"],
+  ["WOLFBONE", "Wolfbone"], ["WOLFCAMP", "Wolfcamp"],
+  ["SPRABERRY", "Spraberry"], ["TREND AREA", "Spraberry"], ["DEAN", "Spraberry"],
+  ["YESO", "Yeso"], ["GLORIETA", "Yeso"], ["PADDOCK", "Yeso"], ["BLINEBRY", "Yeso"],
+  ["SAN ANDRES", "San Andres"], ["GRAYBURG", "San Andres"],
+  ["BRUSHY CANYON", "Delaware"], ["CHERRY CANYON", "Delaware"], ["DELAWARE", "Delaware"],
+  ["STRAWN", "Strawn"], ["DEVONIAN", "Devonian"], ["ELLENBURGER", "Ellenburger"],
+  ["CLEAR FORK", "Clear Fork"], ["CLEARFORK", "Clear Fork"],
+  ["PENN", "Pennsylvanian"], ["CISCO", "Pennsylvanian"], ["CANYON", "Pennsylvanian"], ["MORROW", "Pennsylvanian"], ["ATOKA", "Pennsylvanian"]
+ ],
+ "checks": {
+  "min_nm_wells": 50000,
+  "min_nm_sample_parsed": 0.9,
+  "min_tx_leases": 20000,
+  "min_tx_cohort": 300,
+  "max_change": 50
+ }
+}

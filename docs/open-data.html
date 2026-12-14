@@ -1294,6 +1294,523 @@
      "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json"
     }
    ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-well-production-monthly",
+   "name": "Monthly oil, gas and water of individual Permian wells (New Mexico wells and Texas single-well leases)",
+   "description": "Monthly production of the wells analysed in the Well production module: a deterministic sample of recent oil wells in New Mexico (C-115 reports, with water) and of Texas oil leases holding exactly one well. Months run from the first reported production to the last complete reporting month; nothing is filled in.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-well-production-monthly",
+   "identifier": "permian-well-production-monthly@5398eb0d427ae53f",
+   "version": "5398eb0d427ae53f",
+   "keywords": [
+    "Permian Basin",
+    "well production",
+    "decline curve",
+    "New Mexico OCD",
+    "Texas Railroad Commission",
+    "C-115",
+    "oil",
+    "gas",
+    "produced water"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-14",
+   "temporalCoverage": "2021-01/2026-09",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline"
+   },
+   "isBasedOn": [
+    "https://gotech.nmt.edu/gotech/",
+    "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/"
+   ],
+   "measurementTechnique": "New Mexico: the monthly history of each sampled well from GO-TECH, completions (pools) summed per well. Texas: lease cycle records of the PDQ dump for single-well oil leases. Details: well-production.html and METHODOLOGY.md §6d.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "well_id",
+     "description": "Identifier: NM-<10-digit API> for a New Mexico well; TX-<district>-<lease number> for a Texas single-well oil lease. Joins permian-well-performance.",
+     "unitText": "id"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "month",
+     "description": "Production month, YYYY-MM.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_bbl",
+     "description": "Oil produced in the month (Texas: lease oil volume).",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gas_mcf",
+     "description": "Gas produced in the month (New Mexico: all completions of the well; Texas: casinghead gas of the lease).",
+     "unitText": "thousand cubic feet"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "water_bbl",
+     "description": "Water produced in the month.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "days",
+     "description": "Days produced in the month, as reported.",
+     "unitText": "days"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-well-production-monthly.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-well-production-monthly.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-well-performance",
+   "name": "Permian well performance and Arps decline parameters (New Mexico wells and Texas single-well leases)",
+   "description": "One row per analysed well: identity, operator, formation group and location, initial production, cumulative oil, gas and water, recent gas-oil ratio and water cut, and the parameters of the selected Arps decline curve with its error on held-out months.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-well-performance",
+   "identifier": "permian-well-performance@3af12e8cfd51454e",
+   "version": "3af12e8cfd51454e",
+   "keywords": [
+    "Permian Basin",
+    "well performance",
+    "decline curve analysis",
+    "Arps",
+    "initial production",
+    "GOR",
+    "water cut"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-14",
+   "temporalCoverage": "2021-01/2026-09",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline"
+   },
+   "isBasedOn": [
+    "https://gotech.nmt.edu/gotech/",
+    "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/",
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1"
+   ],
+   "measurementTechnique": "Indicators and fits computed from permian-well-production-monthly. Details: well-production.html and METHODOLOGY.md §6d.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "well_id",
+     "description": "Identifier (see permian-well-production-monthly).",
+     "unitText": "id"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "description": "NM or TX.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "record_type",
+     "description": "well (New Mexico) or single-well lease (Texas).",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "api",
+     "description": "API number of the well (10 digits).",
+     "unitText": "id"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "name",
+     "description": "Well name (NM) or lease name (TX).",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "operator",
+     "description": "Operator name (latest record).",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "operator_id",
+     "description": "OGRID (NM) or RRC operator number (TX).",
+     "unitText": "id"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "formation",
+     "description": "Formation group from the pool or field name by keyword rules (well_analytics_config.json).",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "pool_field",
+     "description": "Producing pool (NM) or field (TX) name.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "description": "County.",
+     "unitText": "text"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "lat",
+     "description": "Latitude of the well (NM: NAD27, estimated by the OCD from the land grid; TX: NAD83 surface location).",
+     "unitText": "degrees"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "lon",
+     "description": "Longitude (same datums as lat).",
+     "unitText": "degrees"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "in_basin",
+     "description": "True when the location is inside the EIA Permian outline.",
+     "unitText": "boolean"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "first_month",
+     "description": "First month with reported production.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "last_month",
+     "description": "Last month used (last complete reporting month or the well's last report).",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "months_reported",
+     "description": "Months with a record from first_month to last_month.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "months_span",
+     "description": "Calendar months from first_month to last_month, inclusive.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ip_oil_bpd",
+     "description": "Initial production: highest calendar-day oil rate in the first 3 months.",
+     "unitText": "barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cum6_oil_bbl",
+     "description": "Oil in the first 6 calendar months from first_month.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cum12_oil_bbl",
+     "description": "Oil in the first 12 calendar months.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cum24_oil_bbl",
+     "description": "Oil in the first 24 calendar months.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cum_oil_bbl",
+     "description": "Cumulative oil from first_month to last_month.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cum_gas_mcf",
+     "description": "Cumulative gas.",
+     "unitText": "thousand cubic feet"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "cum_water_bbl",
+     "description": "Cumulative water.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "oil_last12_bbl",
+     "description": "Oil in the last 12 calendar months to last_month.",
+     "unitText": "barrels"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "gor_last12_scf_bbl",
+     "description": "Gas-oil ratio of the last 12 months: gas × 1,000 ÷ oil.",
+     "unitText": "standard cubic feet per barrel"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "water_cut_last12_pct",
+     "description": "Water ÷ (oil + water), last 12 months.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_model",
+     "description": "Arps model selected on the training months (lowest AIC): exponential, hyperbolic or harmonic.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_qi_bpd",
+     "description": "Initial rate of the selected model at the start of the fit (final fit on all months).",
+     "unitText": "barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_di_month",
+     "description": "Nominal initial decline of the selected model.",
+     "unitText": "per month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_b",
+     "description": "Arps b exponent (0 exponential, 1 harmonic).",
+     "unitText": "dimensionless"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_r2_log",
+     "description": "R² of the log rate, final fit.",
+     "unitText": "ratio"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_holdout_error_pct",
+     "description": "Selected model fitted without the last 6 months: predicted ÷ reported oil of those months − 1.",
+     "unitText": "%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_fit_start",
+     "description": "First month of the fit window (peak month).",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "dca_fit_end",
+     "description": "Last month of the fit window.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "proj12_oil_bbl",
+     "description": "Oil of the selected model over the 12 months after dca_fit_end.",
+     "unitText": "barrels"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-well-performance.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-well-performance.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-well-decline-curves",
+   "name": "Arps decline curve fits and their validation on held-out months, Permian wells",
+   "description": "For every analysed well with enough history, the three Arps models (exponential, hyperbolic, harmonic) fitted on the log of the calendar-day oil rate, with their error when predicting the last 6 reported months.",
+   "url": "https://chavobutassi.github.io/permian-analytics/open-data.html#permian-well-decline-curves",
+   "identifier": "permian-well-decline-curves@5593e603e0392b23",
+   "version": "5593e603e0392b23",
+   "keywords": [
+    "Permian Basin",
+    "decline curve analysis",
+    "Arps",
+    "hyperbolic decline",
+    "model validation"
+   ],
+   "creator": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Claudio Julián Butassi",
+    "url": "https://github.com/chavobutassi"
+   },
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-14",
+   "temporalCoverage": "2021-01/2026-09",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline"
+   },
+   "isBasedOn": [
+    "https://gotech.nmt.edu/gotech/",
+    "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/"
+   ],
+   "measurementTechnique": "Grid search with closed-form initial rate on log rate; b in [0.01, 2]. Details: well-production.html and METHODOLOGY.md §6d.",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "well_id",
+     "description": "Identifier of the well.",
+     "unitText": "id"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "description": "New Mexico or Texas.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "model",
+     "description": "exponential, hyperbolic or harmonic.",
+     "unitText": "category"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "selected",
+     "description": "True for the model chosen on the training months (lowest AIC).",
+     "unitText": "boolean"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "fit_start",
+     "description": "First month of the fit (peak calendar-day oil rate within the first 6 months).",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "fit_end",
+     "description": "Last month of the fit.",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "train_end",
+     "description": "Last training month of the validation fit (fit_end minus the held-out months).",
+     "unitText": "month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "points",
+     "description": "Months with oil > 0 in the fit window.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "qi_bpd",
+     "description": "Initial rate, final fit on all months.",
+     "unitText": "barrels per day"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "di_month",
+     "description": "Nominal initial decline, final fit.",
+     "unitText": "per month"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "b",
+     "description": "Arps b exponent, final fit.",
+     "unitText": "dimensionless"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "r2_log",
+     "description": "R² of the log rate, final fit.",
+     "unitText": "ratio"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "aic",
+     "description": "Akaike information criterion of the final fit (log-rate residuals).",
+     "unitText": "dimensionless"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "holdout_months",
+     "description": "Months held out for validation.",
+     "unitText": "months"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "holdout_b",
+     "description": "b of the validation fit.",
+     "unitText": "dimensionless"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "holdout_r2_log_train",
+     "description": "R² of the log rate on the training months.",
+     "unitText": "ratio"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "holdout_error_pct",
+     "description": "Predicted ÷ reported oil volume of the held-out months − 1.",
+     "unitText": "%"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-well-decline-curves.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://chavobutassi.github.io/permian-analytics/data/permian-well-decline-curves.json"
+    }
+   ]
   }
  ]
 }
@@ -1358,20 +1875,21 @@
     <a href="compare.html">Permian vs Vaca Muerta</a>
     <a href="basins.html">U.S. shale basins</a>
     <a href="environment.html">Environment</a>
+    <a href="well-production.html">Well production</a>
     <a href="open-data.html" class="active">Open data</a>
     <a href="report.html">Weekly report</a>
   </div></nav>
 
 <header class="site-hd"><div class="wrap in">
   <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
-  <span class="live"><span class="dot"></span>Open data · EIA STEO actual through <b>2026-11</b> · updated <b>2026-12-13</b> · version <b>0ebb82579f9a1920</b></span>
+  <span class="live"><span class="dot"></span>Open data · EIA STEO actual through <b>2026-11</b> · updated <b>2026-12-14</b> · version <b>0ebb82579f9a1920</b></span>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <p class="kicker">Open data · CSV · JSON · data dictionary</p>
     <h1>Open Data</h1>
-    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>8 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
+    <p class="lede">The data behind Permian Analytics, ready to download and reuse: <b>11 datasets</b> in CSV and JSON with stable addresses, a data dictionary, sources, versions and checksums. The files are rebuilt by the same automated pipeline that updates the dashboard, from official sources: the <b>U.S. EIA Short-Term Energy Outlook</b> and, for the international comparison, Argentina's <b>Secretaría de Energía</b>. Latest actual month: <b>2026-11</b>. Permian crude oil production: <b>6.86</b> million barrels per day (2026-11, estimate).</p>
   </section>
 
   <section class="blk" id="datasets" aria-labelledby="ds-title">
@@ -1554,6 +2072,72 @@
       <details><summary>Limitations</summary><ul><li>Source labels changed over the years; they are grouped by regulatory paragraph, so a few labels cover renamed categories.</li><li>Values are calculated by operators with EPA methods (mostly emission factors), not measured.</li><li>Only facilities above 25,000 t CO2e per year report.</li></ul></details>
       <p class="sha mono">SHA-256 · CSV 13ffce97f230db9f… · JSON 70780a594caa7ff5…</p>
     </article>
+    <article class="ds" id="permian-well-production-monthly">
+      <h3>Monthly oil, gas and water of individual Permian wells (New Mexico wells and Texas single-well leases)</h3>
+      <p class="desc">Monthly production of the wells analysed in the Well production module: a deterministic sample of recent oil wells in New Mexico (C-115 reports, with water) and of Texas oil leases holding exactly one well. Months run from the first reported production to the last complete reporting month; nothing is filled in.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-well-production-monthly.csv" download>CSV · 1309 KB</a>
+        <a class="btn" href="data/permian-well-production-monthly.json" download>JSON · 3716 KB</a>
+        <a class="btn ghost" href="#dict-permian-well-production-monthly">Data dictionary</a>
+        <a class="btn ghost" href="well-production.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>36,646 · 6</dd></div>
+        <div><dt>Coverage</dt><dd>2021-01 to 2026-09</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-14</dd></div>
+        <div><dt>Version</dt><dd class="mono">5398eb0d427ae53f</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://gotech.nmt.edu/gotech/">GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)</a>; <a href="https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/">Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date</a>.</p>
+      <p><b>Terms of the sources:</b> GO-TECH: No licence stated. GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are &#x27;the best we can produce, but not legally binding&#x27;; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation. Railroad Commission of Texas (RRC): Public information (Texas Public Information Act); no licence statement. The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well.</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).</p>
+      <p><b>Methodology:</b> New Mexico: the monthly history of each sampled well from GO-TECH, completions (pools) summed per well. Texas: lease cycle records of the PDQ dump for single-well oil leases. Details: well-production.html and METHODOLOGY.md §6d.</p>
+      <details><summary>Limitations</summary><ul><li>Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.</li><li>Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.</li><li>Months not reported are absent and never estimated; months after the last complete reporting month are left out.</li><li>A zero month between reported months is a reported zero (shut-in) or a missing report; the source does not distinguish them.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 2aa8de2bb1435be5… · JSON ecda88b7dca00ee1…</p>
+    </article>
+    <article class="ds" id="permian-well-performance">
+      <h3>Permian well performance and Arps decline parameters (New Mexico wells and Texas single-well leases)</h3>
+      <p class="desc">One row per analysed well: identity, operator, formation group and location, initial production, cumulative oil, gas and water, recent gas-oil ratio and water cut, and the parameters of the selected Arps decline curve with its error on held-out months.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-well-performance.csv" download>CSV · 239 KB</a>
+        <a class="btn" href="data/permian-well-performance.json" download>JSON · 642 KB</a>
+        <a class="btn ghost" href="#dict-permian-well-performance">Data dictionary</a>
+        <a class="btn ghost" href="well-production.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>792 · 36</dd></div>
+        <div><dt>Coverage</dt><dd>2021-01 to 2026-09</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-14</dd></div>
+        <div><dt>Version</dt><dd class="mono">3af12e8cfd51454e</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://gotech.nmt.edu/gotech/">GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)</a>; <a href="https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/">Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date</a>; <a href="https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1">Railroad Commission of Texas (RRC), Public GIS Viewer — Well Locations</a>.</p>
+      <p><b>Terms of the sources:</b> GO-TECH: No licence stated. GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are &#x27;the best we can produce, but not legally binding&#x27;; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation. Railroad Commission of Texas (RRC): Public information (Texas Public Information Act); no licence statement. The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well. Railroad Commission of Texas (RRC): Public information (Texas Public Information Act); RRC GIS data carry no licence statement</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).</p>
+      <p><b>Methodology:</b> Indicators and fits computed from permian-well-production-monthly. Details: well-production.html and METHODOLOGY.md §6d.</p>
+      <details><summary>Limitations</summary><ul><li>Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.</li><li>Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.</li><li>Months not reported are absent and never estimated; months after the last complete reporting month are left out.</li><li>Projections are limited to 12 months and assume unchanged operating conditions; no EUR is estimated.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV c342f5d699d3fd39… · JSON c4b1b79bbd2d2d68…</p>
+    </article>
+    <article class="ds" id="permian-well-decline-curves">
+      <h3>Arps decline curve fits and their validation on held-out months, Permian wells</h3>
+      <p class="desc">For every analysed well with enough history, the three Arps models (exponential, hyperbolic, harmonic) fitted on the log of the calendar-day oil rate, with their error when predicting the last 6 reported months.</p>
+      <p class="dl">
+        <a class="btn" href="data/permian-well-decline-curves.csv" download>CSV · 271 KB</a>
+        <a class="btn" href="data/permian-well-decline-curves.json" download>JSON · 740 KB</a>
+        <a class="btn ghost" href="#dict-permian-well-decline-curves">Data dictionary</a>
+        <a class="btn ghost" href="well-production.html">View in the site</a>
+      </p>
+      <dl class="meta">
+        <div><dt>Rows · columns</dt><dd>2,331 · 17</dd></div>
+        <div><dt>Coverage</dt><dd>2021-01 to 2026-09</dd></div>
+        <div><dt>Last update</dt><dd>2026-12-14</dd></div>
+        <div><dt>Version</dt><dd class="mono">5593e603e0392b23</dd></div>
+      </dl>
+      <p><b>Source:</b> <a href="https://gotech.nmt.edu/gotech/">GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)</a>; <a href="https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/">Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date</a>.</p>
+      <p><b>Terms of the sources:</b> GO-TECH: No licence stated. GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are &#x27;the best we can produce, but not legally binding&#x27;; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation. Railroad Commission of Texas (RRC): Public information (Texas Public Information Act); no licence statement. The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well.</p>
+      <p><b>Update frequency:</b> Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).</p>
+      <p><b>Methodology:</b> Grid search with closed-form initial rate on log rate; b in [0.01, 2]. Details: well-production.html and METHODOLOGY.md §6d.</p>
+      <details><summary>Limitations</summary><ul><li>Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.</li><li>Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.</li><li>Months not reported are absent and never estimated; months after the last complete reporting month are left out.</li><li>Validation covers 6 months only; errors grow with the horizon.</li></ul></details>
+      <p class="sha mono">SHA-256 · CSV 5593e603e0392b23… · JSON e89effbfb43609c9…</p>
+    </article>
     </div>
   </section>
 
@@ -1600,6 +2184,21 @@
       <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
       <tbody><tr><td class="mono">year</td><td>Reporting year.</td><td>year</td><td>key</td><td></td></tr><tr><td class="mono">source</td><td>Emission source, labelled by this project from the 40 CFR 98.236 paragraph.</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">cfr_paragraph</td><td>Paragraph of 40 CFR 98.236 under which the source is reported.</td><td>code</td><td>key</td><td></td></tr><tr><td class="mono">facilities</td><td>Permian facilities reporting the source.</td><td>facilities</td><td>derived</td><td></td></tr><tr><td class="mono">ch4_t</td><td>Reported methane emissions.</td><td>metric tons of CH4</td><td>derived</td><td></td></tr><tr><td class="mono">co2_t</td><td>Reported carbon dioxide emissions.</td><td>metric tons of CO2</td><td>derived</td><td></td></tr><tr><td class="mono">n2o_t</td><td>Reported nitrous oxide emissions.</td><td>metric tons of N2O</td><td>derived</td><td></td></tr></tbody></table></div>
     <p class="sub">Source of every variable: EPA GHGRP Subpart W, onshore production, basin 430 (Envirofacts); sums by this project (environment.py). Update frequency: Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.</p>
+    <h3 id="dict-permian-well-production-monthly">permian-well-production-monthly <span class="sub">· 36,646 rows · updated 2026-12-14</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-well-production-monthly</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">well_id</td><td>Identifier: NM-&lt;10-digit API&gt; for a New Mexico well; TX-&lt;district&gt;-&lt;lease number&gt; for a Texas single-well oil lease. Joins permian-well-performance.</td><td>id</td><td>key</td><td></td></tr><tr><td class="mono">month</td><td>Production month, YYYY-MM.</td><td>month</td><td>key</td><td></td></tr><tr><td class="mono">oil_bbl</td><td>Oil produced in the month (Texas: lease oil volume).</td><td>barrels</td><td>measured</td><td></td></tr><tr><td class="mono">gas_mcf</td><td>Gas produced in the month (New Mexico: all completions of the well; Texas: casinghead gas of the lease).</td><td>thousand cubic feet</td><td>measured</td><td></td></tr><tr><td class="mono">water_bbl</td><td>Water produced in the month.</td><td>barrels</td><td>measured</td><td>Empty for Texas: the PDQ data carry no water volumes.</td></tr><tr><td class="mono">days</td><td>Days produced in the month, as reported.</td><td>days</td><td>measured</td><td>Empty for Texas.</td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: NM OCD C-115 reports via GO-TECH (NM Tech PRRC); Texas RRC Production Data Query dump (lease cycle table). Update frequency: Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).</p>
+    <h3 id="dict-permian-well-performance">permian-well-performance <span class="sub">· 792 rows · updated 2026-12-14</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-well-performance</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">well_id</td><td>Identifier (see permian-well-production-monthly).</td><td>id</td><td>key</td><td></td></tr><tr><td class="mono">state</td><td>NM or TX.</td><td>category</td><td>measured</td><td></td></tr><tr><td class="mono">record_type</td><td>well (New Mexico) or single-well lease (Texas).</td><td>category</td><td>measured</td><td></td></tr><tr><td class="mono">api</td><td>API number of the well (10 digits).</td><td>id</td><td>measured</td><td></td></tr><tr><td class="mono">name</td><td>Well name (NM) or lease name (TX).</td><td>text</td><td>measured</td><td></td></tr><tr><td class="mono">operator</td><td>Operator name (latest record).</td><td>text</td><td>measured</td><td></td></tr><tr><td class="mono">operator_id</td><td>OGRID (NM) or RRC operator number (TX).</td><td>id</td><td>measured</td><td></td></tr><tr><td class="mono">formation</td><td>Formation group from the pool or field name by keyword rules (well_analytics_config.json).</td><td>category</td><td>derived</td><td>A regulatory name, not a geological interpretation; &#x27;Not reported&#x27; when the name is empty.</td></tr><tr><td class="mono">pool_field</td><td>Producing pool (NM) or field (TX) name.</td><td>text</td><td>measured</td><td></td></tr><tr><td class="mono">county</td><td>County.</td><td>text</td><td>measured</td><td></td></tr><tr><td class="mono">lat</td><td>Latitude of the well (NM: NAD27, estimated by the OCD from the land grid; TX: NAD83 surface location).</td><td>degrees</td><td>measured</td><td>Datums differ; horizontal laterals are not represented.</td></tr><tr><td class="mono">lon</td><td>Longitude (same datums as lat).</td><td>degrees</td><td>measured</td><td></td></tr><tr><td class="mono">in_basin</td><td>True when the location is inside the EIA Permian outline.</td><td>boolean</td><td>derived</td><td></td></tr><tr><td class="mono">first_month</td><td>First month with reported production.</td><td>month</td><td>derived</td><td>Texas: within the dump (1993 onwards) and for the lease, which can predate a recompletion.</td></tr><tr><td class="mono">last_month</td><td>Last month used (last complete reporting month or the well&#x27;s last report).</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">months_reported</td><td>Months with a record from first_month to last_month.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">months_span</td><td>Calendar months from first_month to last_month, inclusive.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">ip_oil_bpd</td><td>Initial production: highest calendar-day oil rate in the first 3 months.</td><td>barrels per day</td><td>derived</td><td></td></tr><tr><td class="mono">cum6_oil_bbl</td><td>Oil in the first 6 calendar months from first_month.</td><td>barrels</td><td>derived</td><td>Empty if the well has fewer months.</td></tr><tr><td class="mono">cum12_oil_bbl</td><td>Oil in the first 12 calendar months.</td><td>barrels</td><td>derived</td><td>Empty if the well has fewer months.</td></tr><tr><td class="mono">cum24_oil_bbl</td><td>Oil in the first 24 calendar months.</td><td>barrels</td><td>derived</td><td>Empty if the well has fewer months.</td></tr><tr><td class="mono">cum_oil_bbl</td><td>Cumulative oil from first_month to last_month.</td><td>barrels</td><td>derived</td><td></td></tr><tr><td class="mono">cum_gas_mcf</td><td>Cumulative gas.</td><td>thousand cubic feet</td><td>derived</td><td></td></tr><tr><td class="mono">cum_water_bbl</td><td>Cumulative water.</td><td>barrels</td><td>derived</td><td>Empty for Texas.</td></tr><tr><td class="mono">oil_last12_bbl</td><td>Oil in the last 12 calendar months to last_month.</td><td>barrels</td><td>derived</td><td></td></tr><tr><td class="mono">gor_last12_scf_bbl</td><td>Gas-oil ratio of the last 12 months: gas × 1,000 ÷ oil.</td><td>standard cubic feet per barrel</td><td>derived</td><td></td></tr><tr><td class="mono">water_cut_last12_pct</td><td>Water ÷ (oil + water), last 12 months.</td><td>%</td><td>derived</td><td>Empty for Texas.</td></tr><tr><td class="mono">dca_model</td><td>Arps model selected on the training months (lowest AIC): exponential, hyperbolic or harmonic.</td><td>category</td><td>derived</td><td>Empty when the well has too few months after its peak.</td></tr><tr><td class="mono">dca_qi_bpd</td><td>Initial rate of the selected model at the start of the fit (final fit on all months).</td><td>barrels per day</td><td>derived</td><td></td></tr><tr><td class="mono">dca_di_month</td><td>Nominal initial decline of the selected model.</td><td>per month</td><td>derived</td><td></td></tr><tr><td class="mono">dca_b</td><td>Arps b exponent (0 exponential, 1 harmonic).</td><td>dimensionless</td><td>derived</td><td>Bounded to 2; values above 1 are not physical for boundary-dominated flow.</td></tr><tr><td class="mono">dca_r2_log</td><td>R² of the log rate, final fit.</td><td>ratio</td><td>derived</td><td></td></tr><tr><td class="mono">dca_holdout_error_pct</td><td>Selected model fitted without the last 6 months: predicted ÷ reported oil of those months − 1.</td><td>%</td><td>derived</td><td></td></tr><tr><td class="mono">dca_fit_start</td><td>First month of the fit window (peak month).</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">dca_fit_end</td><td>Last month of the fit window.</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">proj12_oil_bbl</td><td>Oil of the selected model over the 12 months after dca_fit_end.</td><td>barrels</td><td>derived</td><td>A projection under unchanged operating conditions; not a forecast or a reserve estimate.</td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: NM OCD via GO-TECH; Texas RRC PDQ and GIS. Update frequency: Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).</p>
+    <h3 id="dict-permian-well-decline-curves">permian-well-decline-curves <span class="sub">· 2,331 rows · updated 2026-12-14</span></h3>
+    <div class="tbl-wrap"><table class="f"><caption class="sr">Data dictionary of permian-well-decline-curves</caption>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Unit</th><th scope="col">Source series / type</th><th scope="col">Limitations</th></tr></thead>
+      <tbody><tr><td class="mono">well_id</td><td>Identifier of the well.</td><td>id</td><td>key</td><td></td></tr><tr><td class="mono">state</td><td>New Mexico or Texas.</td><td>category</td><td>derived</td><td></td></tr><tr><td class="mono">model</td><td>exponential, hyperbolic or harmonic.</td><td>category</td><td>key</td><td></td></tr><tr><td class="mono">selected</td><td>True for the model chosen on the training months (lowest AIC).</td><td>boolean</td><td>derived</td><td></td></tr><tr><td class="mono">fit_start</td><td>First month of the fit (peak calendar-day oil rate within the first 6 months).</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">fit_end</td><td>Last month of the fit.</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">train_end</td><td>Last training month of the validation fit (fit_end minus the held-out months).</td><td>month</td><td>derived</td><td></td></tr><tr><td class="mono">points</td><td>Months with oil &gt; 0 in the fit window.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">qi_bpd</td><td>Initial rate, final fit on all months.</td><td>barrels per day</td><td>derived</td><td></td></tr><tr><td class="mono">di_month</td><td>Nominal initial decline, final fit.</td><td>per month</td><td>derived</td><td></td></tr><tr><td class="mono">b</td><td>Arps b exponent, final fit.</td><td>dimensionless</td><td>derived</td><td></td></tr><tr><td class="mono">r2_log</td><td>R² of the log rate, final fit.</td><td>ratio</td><td>derived</td><td></td></tr><tr><td class="mono">aic</td><td>Akaike information criterion of the final fit (log-rate residuals).</td><td>dimensionless</td><td>derived</td><td></td></tr><tr><td class="mono">holdout_months</td><td>Months held out for validation.</td><td>months</td><td>derived</td><td></td></tr><tr><td class="mono">holdout_b</td><td>b of the validation fit.</td><td>dimensionless</td><td>derived</td><td></td></tr><tr><td class="mono">holdout_r2_log_train</td><td>R² of the log rate on the training months.</td><td>ratio</td><td>derived</td><td></td></tr><tr><td class="mono">holdout_error_pct</td><td>Predicted ÷ reported oil volume of the held-out months − 1.</td><td>%</td><td>derived</td><td></td></tr></tbody></table></div>
+    <p class="sub">Source of every variable: Computed by this project (well_analytics.py) from permian-well-production-monthly. Update frequency: Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).</p>
   </section>
 
   <section class="blk" id="use" aria-labelledby="use-title">

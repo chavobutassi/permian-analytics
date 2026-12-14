@@ -97,6 +97,31 @@ data/reference/permian_boundary.json (EIA outline + 5 sub-basins, from the EIA z
 - `python environment.py --boundary <zip>` rebuilds the reference outline from the EIA file.
 - `tests/test_environment.py` covers point assignment, counts, windows, alerts (no causal wording), unit separation, fallbacks and determinism without network.
 
+## Well-level production (`well_analytics.py`)
+
+```
+version probe  GO-TECH "Last updated on" date · RRC GoDrive listing (file, date, size): if both equal the
+               last build (and the config hash), the run stops here: outcome "unchanged", nothing downloaded
+new mexico     PermianBasin.zip (Access, read with mdbtools' mdb-export; every well, annual volumes of the last
+               3 years) → deterministic sample → single_1.aspx monthly history per well (0.5 s pause,
+               cached per GO-TECH version) → completions summed per well, unreported months dropped
+texas          PDQ_DSV.zip through the GoDrive form (~3.7 GB, 25-day cache) → GP_DISTRICT (internal district
+               codes) · OG_WELL_COMPLETION (wells per lease) · OG_LEASE_CYCLE read in 2-million-row chunks,
+               districts 08/8A/7C since 2015 → oil leases with one well → RRC GIS locations by API (POST, 200 per call)
+completeness   last month that ≥ 90% of recently active records have reported (per state)
+checks         record counts · sample read ratio · monthly sums vs the annual file (NM) · locations found (TX) ·
+               cohort size
+transform      performance indicators · Arps fits (grid on b and Di, closed-form qi, log rate) with 6-month
+               holdout · type curves · rankings · 0.1° grid · EIA cross-check
+load           atomic writes: wells_header.csv · wells_monthly.csv · wells_dca.csv · well_analytics.json ·
+               docs/well_production.js · <noscript> summary in docs/well-production.html (WELLS_SUMMARY markers)
+record         well_analytics_log.jsonl (per state: published / unchanged / kept_previous / failed)
+```
+
+- Per-state fallback: a state that fails, or fails a blocking check, keeps its previous rows and block; the other state updates. In the workflow the step has its own 40-minute limit and `continue-on-error`, so it can never block the rest of the refresh.
+- Deterministic: fixed sample order (SHA-256), grid search without random starts, two-step rounding.
+- `tests/test_well_analytics.py` covers parsing, unreported months, completeness, formation rules, Arps fits, holdout, short histories, the single-well lease rule and the "unchanged" path, without network.
+
 ## Open data (`open_data.py`)
 
 ```

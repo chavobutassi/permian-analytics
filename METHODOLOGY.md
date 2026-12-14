@@ -11,9 +11,9 @@ the [data dictionary](https://chavobutassi.github.io/permian-analytics/data/data
 - **Area:** the Permian Basin as defined by the U.S. Energy Information
   Administration (EIA) for its regional series (West Texas and southeastern New
   Mexico). Some series cover Permian *formations* instead of the region (§2.1).
-- **Unit of observation:** one calendar month for the whole basin. There is no
-  well-, lease-, county- or operator-level data in the analytics, except the
-  separate FracFocus wells map (§2.4).
+- **Unit of observation:** one calendar month for the whole basin, except the
+  separate FracFocus wells map (§2.4) and the well-level module (§2.6, §6d),
+  which works with individual New Mexico wells and Texas single-well leases.
 - **Period:** January 2014 to the last month of the current EIA forecast. EIA
   forecast months are kept apart from actual data and labelled.
 - **Comparison:** the Vaca Muerta formation (Neuquén basin, Argentina), monthly,
@@ -136,8 +136,21 @@ own terms; what this project republishes is listed per source.
 | [EIA, Permian Basin boundary, structure and tectonic features](https://www.eia.gov/maps/oil-naturalgas.php) (December 2017) | Basin outline and five sub-basins (Delaware, Midland, Central Basin Platform, Val Verde, Ozona Arch), stored in `data/reference/permian_boundary.json` with the SHA-256 of the EIA zip | U.S. Government work, public domain | The outline is drawn on the maps |
 
 Not integrated yet: monthly injection volumes (RRC UIC database, H-10 reports),
-which the RRC distributes only as fixed-width files through a file-transfer portal
-that cannot be downloaded unattended; New Mexico injection data (OCD).
+which the RRC distributes as fixed-width files through its file-transfer portal
+(the same portal serves the PDQ production dump used in §6d, so it can be
+downloaded unattended, but the UIC files are not integrated yet); New Mexico
+injection data (OCD).
+
+### 2.6 Well-level sources (Well production page)
+
+Used only by `well_analytics.py` and `well-production.html` (§6d).
+
+| Source | What is used | Licence / terms | Republished here |
+|---|---|---|---|
+| [New Mexico OCD](https://www.emnrd.nm.gov/ocd/ocd-data/), C-115 operator monthly reports, through [GO-TECH](https://gotech.nmt.edu/gotech/) (Petroleum Recovery Research Center, New Mexico Tech) | `PermianBasin.zip` (every well of Eddy, Lea, Chaves and Roosevelt counties: API, name, operator, OGRID, pool, county, location, status, spud date, last report, annual oil, gas and water of the last three years) and the monthly history of each sampled well (`single_1.aspx`: oil, gas, water, days produced, by pool) | No licence stated. GO-TECH says its data come from the OCD, are updated monthly and are "the best we can produce, but not legally binding"; for complete statewide records it refers users to the OCD FTP server | Monthly series and indicators of the sampled wells, rankings and a 0.1° grid, with the citation |
+| OCD FTP server (`OCDWCVolumes`, `OCDCoreData`, XML, refreshed on the first Monday of each month) and the EMNRD Water Data Act API | **Not used.** The FTP server (anonymous, port 21) could not be reached from the environment where the module was built and tested; the API requires a registered account | — | — |
+| [Texas RRC, Production Data Query dump](https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/) (`PDQ_DSV.zip`, `}`-delimited, [manual](https://www.rrc.texas.gov/media/50ypu2cg/pdq-dump-user-manual.pdf)) | `GP_DISTRICT`, `GP_DATE_RANGE_CYCLE`, `OG_WELL_COMPLETION` and `OG_LEASE_CYCLE` for districts 08, 8A and 7C, 2015 onwards: oil, casinghead gas and condensate by lease and month, operator, field | Offered free of charge; public information, no licence statement. Production is reported by lease; there are no water volumes | Monthly series and indicators of the sampled single-well oil leases, rankings and a 0.1° grid |
+| [Texas RRC public GIS](https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1), layer *Well Locations* | NAD83 surface location by API number | Public information; no licence statement | Coordinates of the sampled wells |
 
 ## 3. Processing
 
@@ -315,6 +328,128 @@ Basin, each from its own source (§2.5), each in its own unit.
   GIS layer). If a source fails, the previous version of that component is kept and
   shown as such; the other components still update.
 
+## 6d. Well-level production analytics (Well production page)
+
+`well_analytics.py` takes the analysis from basin aggregates to individual wells,
+using only reported monthly volumes (§2.6). Settings are in
+`well_analytics_config.json`; outputs are `data/processed/wells_header.csv`,
+`wells_monthly.csv`, `wells_dca.csv` and `well_analytics.json`, and three open
+datasets (`permian-well-production-monthly`, `permian-well-performance`,
+`permian-well-decline-curves`).
+
+**Unified structure.** One row per well and month with: well identifier
+(`NM-<API>` or `TX-<district>-<lease>`), API number, name, operator, formation
+(pool or field name mapped by keyword rules, `Other` when no rule matches and
+`Not reported` when the source gives none), county, latitude/longitude (NAD27 in
+New Mexico as published by GO-TECH, NAD83 from the RRC GIS in Texas), month, oil
+(bbl), gas (Mcf), water (bbl, New Mexico only) and days produced where reported.
+
+**Cohorts and samples.** The two states publish different units, so they are kept
+apart and never pooled:
+
+- *New Mexico* (record = well): oil wells (type `O`) spudded 2021-01 to 2023-12
+  inside the EIA Permian Basin outline — 3,726 wells in the build of 12/12/2026.
+- *Texas* (record = single-well lease): RRC reports production by lease, so only
+  oil leases with exactly one well completion are used, which makes the lease
+  series a well series. Cohort: first oil 2021-01 to 2023-12, inside the outline,
+  and no oil before 2015 (the extract starts in 2015; 23 older leases that
+  restarted in the window are left out because they are not new wells) — 4,577
+  leases. Multi-well leases are not analysed, so the Texas cohort is not a
+  census of new wells.
+- From each cohort, 400 records are chosen by sorting on SHA-256 of the
+  identifier, a deterministic sample that anyone can reproduce and that does not
+  depend on production. Monthly histories are downloaded only for the sample.
+
+**Complete months.** Recent months are incomplete because operators report late.
+The last complete month is the latest month M in which the number of records
+reporting is at least 90% of those reporting in M−3 (New Mexico 2026-09, Texas
+2026-08 in this build). Later months are left out of every indicator and fit.
+Months before a well's first non-zero oil month are dropped. Missing months are
+**not** filled: a month that a well did not report is absent, and a reported zero
+is a shut-in.
+
+**Well performance.** Cumulative oil, gas and water; monthly series; initial
+production (IP) = highest calendar-day oil rate (bbl/month ÷ days in the month)
+in the first 3 months; cumulative oil at 6, 12 and 24 months (blank when the
+history is shorter — never extrapolated); GOR (scf/bbl) and water cut
+(water ÷ (oil + water), New Mexico only) over the last 12 complete months;
+P10/P50/P90 type curves by month on production for each state and formation with
+at least 20 wells; ranking by 12-month cumulative oil; a 0.1° grid map. Results of
+this build: median IP 1,100 b/d (New Mexico) and 805 b/d (Texas); median 12-month
+oil 187,342 bbl and 149,801 bbl; median GOR 4,444 and 3,956 scf/bbl; median water
+cut in New Mexico 73.3%.
+
+**Decline curve analysis (Arps).** For each well with at least 12 producing months
+in the fit window:
+
+- *Fit window*: from the highest monthly rate within the first 6 months to the
+  last complete month; months with zero oil are left out of the fit (a shut-in is
+  not a decline).
+- *Models*: exponential (b = 0), harmonic (b = 1) and hyperbolic
+  (0 < b ≤ 2), q(t) = qi / (1 + b·Di·t)^(1/b), fitted by least squares on the
+  logarithm of the rate (exponential by linear regression; harmonic and
+  hyperbolic by a grid over b and Di with the optimal qi in closed form, then a
+  finer grid around the best point). The fit is deterministic.
+- *Validation with real data*: each model is fitted again without the last 6
+  months and its predicted oil for those months is compared with the reported
+  volume (error = predicted ÷ reported − 1).
+- *Selection*: lowest Akaike information criterion on the training months; the
+  holdout result is not used to choose, so it remains an honest test.
+- *Projection*: 12 months after the last complete month with the selected model.
+
+Validation of this build (median error, median absolute error, share of wells
+within ±20%):
+
+| State | Model | Wells | Median error | Median abs. error | Within ±20% | Median b | b at limit 2 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| New Mexico | exponential | 388 | −29.1% | 30.7% | 28.6% | — | — |
+| New Mexico | harmonic | 388 | −2.8% | 16.3% | 59.5% | — | — |
+| New Mexico | hyperbolic | 388 | −1.8% | 15.9% | 55.4% | 1.14 | 13.9% |
+| Texas | exponential | 389 | −30.3% | 33.0% | 23.7% | — | — |
+| Texas | harmonic | 389 | −4.3% | 17.5% | 53.7% | — | — |
+| Texas | hyperbolic | 389 | −4.7% | 16.7% | 56.0% | 1.02 | 11.8% |
+
+The table on the page is rebuilt with every run; the figures above are those of
+the build of December 2026.
+
+**Limitations of each model.**
+
+- *Exponential*: constant percentage decline. Unconventional wells decline fast at
+  first and then slowly, so it under-predicts the next six months by about 30%
+  (median) and should not be used for these wells beyond a check.
+- *Harmonic*: a fixed b = 1. The least biased over 6 months here, but over long
+  horizons it declines too slowly and implies very large late-life volumes.
+- *Hyperbolic*: the most flexible. Median b is above 1, which fits the transient
+  (linear) flow of fractured horizontal wells but is not physical for
+  boundary-dominated flow; 12–14% of wells reach the upper bound b = 2, a sign
+  that the decline is not yet resolved. No terminal (minimum) decline is
+  applied, so the curve is not used for long-term volumes.
+- *All models*: assume unchanged operating conditions — no refracs, workovers,
+  artificial-lift changes, new offset wells (parent–child interference),
+  curtailments or shut-ins. Months with partial uptime are not normalised,
+  because days produced are not available for Texas leases. Errors are measured
+  over 6 months only and grow with the horizon.
+- *No EUR or reserves* are estimated, and the 12-month projection is shown as a
+  dashed line labelled with its assumptions; it is not a forecast of what the
+  operator will do.
+
+**Data quality and checks.** Each run records: number of GO-TECH wells
+(≥ 50,000) and share of the sample whose monthly page parsed (≥ 90%); monthly
+volumes of each New Mexico well summed over 2024–2025 against the annual totals
+of the GO-TECH file (389 of 390 wells within 1% in this build); number of Texas
+oil leases (≥ 20,000), share of Texas wells with a GIS location (99.9%) and
+cohort size (≥ 300). A cross-check against the EIA: in 2025 the GO-TECH Permian
+counties of New Mexico (793.2 million bbl) plus the oil and condensate of RRC
+districts 08, 8A and 7C (1,600.0 million bbl) add up to 99.6% of the EIA STEO
+Permian region (2,402.6 million bbl). The areas are not identical, so this is a
+consistency check, not a reconciliation to the barrel.
+
+**Versioning and failures.** A state is rebuilt only when its source version
+changes (the GO-TECH "last updated" date, or the RRC file name, date and size)
+or the configuration or method changes. If a state fails, its previous rows and
+results are kept and marked as such; the other state still updates. Every run is
+logged in `data/processed/well_analytics_log.jsonl`.
+
 ## 7. Publication and reproducibility
 
 - The website and the open datasets are rebuilt by a weekly GitHub Actions
@@ -358,9 +493,11 @@ model. Rules:
    The forecast months for production and price are the EIA's, not this project's.
 5. **National price.** WTI is a U.S. benchmark, not a Permian price. The
    breakeven is a survey average, and individual operators differ.
-6. **Basin level only.** Without well-level data there are no decline curves,
-   water cut or gas-oil ratio. Those need Texas Railroad Commission and New
-   Mexico OCD data, and are planned.
+6. **Well level.** Well results (§6d) describe deterministic samples of
+   recent oil wells, not every well. Texas reports by lease: only single-well
+   oil leases are covered there, without water. A month that was not reported is
+   left out, never estimated. Decline curves are validated on 6 held-out months
+   only, and projections stop at 12 months; no reserves are estimated.
 7. **Association is not cause.** Correlations and alert frequencies describe the
    past; they do not explain it or predict the future.
 8. **Comparison caveats.** Definitions differ between the two sources (§6).

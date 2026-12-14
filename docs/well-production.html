@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well-Level Production Analytics — Permian Wells, Decline Curves and Productivity (NM OCD, Texas RRC)</title>
+<meta name="description" content="Monthly production of individual Permian wells from New Mexico OCD (via GO-TECH) and Texas RRC records: cumulative and initial production, GOR, water cut, Arps decline curves validated on held-out months, well comparison, map and productivity ranking.">
+<link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/well-production.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
+<meta property="og:title" content="Well-Level Production Analytics — Permian Basin">
+<meta property="og:description" content="Production of individual Permian wells, Arps decline curves validated with real data, and a productivity ranking, from New Mexico OCD and Texas RRC records.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/well-production.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/og.png?v=325f0038542692c1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+<style>
+  :root{
+    --bg:#07141c; --card:#0e2230; --card2:#112a3b; --border:#1c3a4d; --hair:#16303f;
+    --ink:#e8eef3; --muted:#8da4b5; --soft:#b9c9d6;
+    --pm:#f2a33a; --pos:#4cc38a; --decline:#ef6b5f; --info:#5db6f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:radial-gradient(1200px 520px at 80% -120px,#0f2f43 0,rgba(15,47,67,0) 70%),var(--bg);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.5vw,24px)}
+  a{color:var(--pm)}
+
+  .hero{padding:30px 0 6px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .hero h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.015em}
+  .lede{color:var(--soft);font-size:15.5px;max-width:86ch;margin:0}
+  .lede b{color:#fff;font-weight:600}
+  .status{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  .status b{color:var(--ink)}.status .warn{color:var(--pm);display:block;font-weight:600;margin-bottom:4px}
+  .causal{margin:16px 0 0;padding:10px 14px;border:1px solid #2d5873;border-left:3px solid var(--info);border-radius:8px;background:rgba(93,182,240,.06);color:var(--soft);font-size:13px;max-width:100ch}
+  .causal b{color:#fff}
+
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .toc a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+  .toc a:hover{color:#fff}
+
+  section.blk{padding:30px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .sec-h .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--pm);font-weight:600}
+  .sec-h h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
+  .sec-d{color:var(--muted);margin:0 0 14px;max-width:90ch}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px 0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 14px 8px;min-width:0}
+  .panel.wide{grid-column:1 / -1}
+  .panel .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .panel h3{font-family:Archivo,sans-serif;font-size:15px;margin:0;color:#fff}
+  .panel .sub{font-size:12px;color:var(--muted)}
+  .chart{width:100%;height:320px}.chart.map{height:460px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:var(--card2);flex-wrap:wrap}
+  .seg button{font:inherit;font-size:12.5px;padding:5px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--pm);color:#1a1205;font-weight:700}
+  .seg button:focus-visible{outline:2px solid var(--pm);outline-offset:1px}
+  select.sel{font:inherit;font-size:12.5px;background:var(--card2);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:5px 8px}
+  .note{font-size:12px;color:var(--muted);margin:6px 4px 8px}
+  .ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .kpi .k{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .kpi .v{font-family:Archivo,sans-serif;font-size:26px;color:#fff;margin:4px 0 2px}
+  .kpi .v small{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);font-weight:500}
+  .kpi .d{font-size:12px;color:var(--soft)}
+  .kpi .src{font-size:11px;color:var(--muted);margin-top:6px}
+
+  .alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .al{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;border-left:3px solid #4d6677}
+  .al.alert{border-left-color:var(--decline)}.al.watch{border-left-color:var(--pm)}.al.ok{border-left-color:var(--pos)}.al.info{border-left-color:var(--info)}
+  .al .top{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+  .al h3{font-family:Archivo,sans-serif;font-size:14.5px;margin:0;color:#fff}
+  .lv{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+  .lv.alert{color:var(--decline)}.lv.watch{color:var(--pm)}.lv.ok{color:var(--pos)}.lv.info{color:var(--info)}
+  .al p{margin:6px 0 0;font-size:12.5px;color:var(--soft)}
+  .al .r,.al .c{color:var(--muted);font-size:11.5px}
+
+  .tbl-wrap{overflow-x:auto}
+  table.f{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  table.f th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:bottom}
+  table.f th.r,table.f td.r{text-align:right}
+  table.f td{padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--soft)}
+  table.f td.num{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--ink);white-space:nowrap}
+  table.f td.na{color:#4d6677;text-align:right}
+  .bn{font-weight:700;white-space:nowrap}
+  .bn i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+  .sid{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9fb4c3}
+
+  .meth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.meth{grid-template-columns:1fr}}
+  .meth .panel{padding:16px 18px}
+  .meth h3{margin-bottom:8px}
+  .meth li,.meth p{color:var(--soft);font-size:13px}
+  .meth ul{margin:0;padding-left:18px}.meth li{margin-bottom:6px}
+  .checks{list-style:none;padding:0!important;margin:0}
+  .checks li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--hair);margin:0}
+  .checks li:last-child{border-bottom:0}
+  .checks .s{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;min-width:38px}
+  .checks .s.pass{color:var(--pos)}.checks .s.warn{color:var(--pm)}.checks .s.fail{color:var(--decline)}
+  .checks .d{color:var(--muted);font-size:12px;display:block}
+  .stale{color:var(--pm);font-size:12px;font-weight:600;margin:0 0 8px}
+
+  footer{border-top:1px solid var(--hair);color:var(--muted);font-size:12px;padding:18px 0 44px;line-height:1.7;margin-top:22px}
+  footer b{color:var(--soft)}
+  footer .sig{display:flex;align-items:center;gap:10px;margin-top:12px}
+  footer .sig img{height:26px}
+  .wtbl{max-height:460px;overflow:auto}
+  .wtbl table.f thead th{position:sticky;top:0;background:var(--card)}
+  .ctrls{min-width:0;max-width:100%}
+  select.sel{max-width:100%;text-overflow:ellipsis}
+  .pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+  .pill.sel{color:var(--pm);border-color:var(--pm)}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="pagenav"><div class="wrap">
+    <a href="index.html">Dashboard</a>
+    <a href="briefing.html">Briefing</a>
+    <a href="wells.html">Wells map</a>
+    <a href="diorama.html">3D diorama</a>
+    <a href="compare.html">Permian vs Vaca Muerta</a>
+    <a href="basins.html">U.S. shale basins</a>
+    <a href="environment.html">Environment</a>
+    <a href="well-production.html" class="active">Well production</a>
+    <a href="open-data.html">Open data</a>
+    <a href="report.html">Weekly report</a>
+  </div></nav>
+
+<header class="site-hd"><div class="wrap in">
+  <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
+  <span class="live"><span class="dot"></span>New Mexico to <b id="l-nm">—</b> · Texas to <b id="l-tx">—</b> · input checks <b id="l-chk">—</b></span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Well-level production analytics · Permian Basin</p>
+    <h1>Well production</h1>
+    <!--WELLS_SUMMARY--><noscript><p class="noscript-summary">New Mexico: 392 wells analysed (data to 2026-09); median 12-month cumulative oil 187,342 barrels; hyperbolic decline curves predicted the last 6 months within ±20% for 55.4% of wells. Texas: 400 single-well leases analysed (data to 2026-08); median 12-month cumulative oil 149,801 barrels; hyperbolic decline curves predicted the last 6 months within ±20% for 56.0% of wells. The interactive charts and maps need JavaScript. The data are on the <a href="open-data.html#permian-well-production-monthly">Open data</a> page (CSV and JSON).</p></noscript><!--/WELLS_SUMMARY-->
+    <p class="lede">From basin totals to <b>individual wells</b>: monthly oil, gas and water reported to the state regulators, turned into <b>cumulative and initial production, GOR and water cut</b>, <b>Arps decline curves</b> (exponential, hyperbolic, harmonic) checked against months the models did not see, a comparison between wells, a map and a productivity ranking. New Mexico reports <b>by well</b>; Texas reports <b>by lease</b>, so only Texas oil leases with a single well are treated as wells.</p>
+    <div class="causal"><b>Observed, then projected.</b> Curves are fitted on reported months only; nothing missing is filled in. The only extrapolation is a 12-month projection per well, drawn dashed and labelled with its assumptions. No reserves or EUR are estimated.</div>
+    <p class="status" id="status">Well data not loaded.</p>
+  </section>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#glance">At a glance</a><a href="#performance">Performance</a><a href="#well">Production curves</a><a href="#decline">Decline curves</a><a href="#compare">Compare wells</a><a href="#map">Map</a><a href="#ranking">Ranking</a><a href="#sources">Method &amp; limits</a>
+  </nav>
+
+  <section class="blk" id="glance">
+    <div class="sec-h"><span class="n">01</span><h2>At a glance</h2></div>
+    <p class="sec-d">Medians of the analysed sample in each state. Each state has its own data cut-off: the last month that nearly all recently active records have reported.</p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="blk" id="performance">
+    <div class="sec-h"><span class="n">02</span><h2>Well performance</h2></div>
+    <p class="sec-d">Type curves: the spread of oil rate across the sampled wells by month on production (month 1 = first reported month). P10 is the high case (10% of wells above it), P90 the low case. Months shown only where at least 20 wells have data.</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3 id="tc-h">Type curve</h3><div class="sub" id="tc-sub">Calendar-day oil rate, barrels per day</div></div>
+        <div class="ctrls"><div class="seg" id="tcstate" role="group" aria-label="State"></div><select class="sel" id="tc-f" aria-label="Formation"></select><div class="seg" id="tcscale" role="group" aria-label="Scale"><button data-v="log" class="on">Log</button><button data-v="linear">Linear</button></div></div></div>
+        <div id="c-tc" class="chart"></div><p class="note" id="tc-note"></p></div>
+      <div class="panel wide"><div class="ph"><div><h3>By formation</h3><div class="sub">Medians of the sampled wells · formation grouped from the pool (NM) or field (TX) name</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-form"></table></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="well">
+    <div class="sec-h"><span class="n">03</span><h2>Production curves of a well</h2></div>
+    <p class="sec-d">Monthly calendar-day rates of one well and the evolution of its gas-oil ratio and water cut. The wells listed are spread evenly over the ranking of 12-month cumulative oil (high, middle and low producers), not the best ones only.</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3 id="w-h">Oil, gas and water</h3><div class="sub" id="w-sub"></div></div>
+        <div class="ctrls"><select class="sel" id="w-sel" aria-label="Well"></select><div class="seg" id="wscale" role="group" aria-label="Scale"><button data-v="log" class="on">Log</button><button data-v="linear">Linear</button></div></div></div>
+        <div id="c-well" class="chart"></div></div>
+      <div class="panel wide"><div class="ph"><div><h3>Gas-oil ratio and water cut</h3><div class="sub">GOR in standard cubic feet per barrel (left) · water cut = water ÷ (oil + water), % (right; New Mexico only)</div></div></div>
+        <div id="c-ratio" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="decline">
+    <div class="sec-h"><span class="n">04</span><h2>Decline curve analysis</h2></div>
+    <p class="sec-d">Arps models fitted to the oil rate of the well chosen above, from its peak month to the data cut-off. The last 6 months are first held out to test each model, then the models are fitted on all months and projected 12 months ahead (dashed).</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3 id="d-h">Decline curves</h3><div class="sub" id="d-sub">Oil rate, barrels per day, log scale</div></div></div>
+        <div id="c-dca" class="chart" style="height:360px"></div><p class="note" id="d-note"></p>
+        <div class="tbl-wrap"><table class="f" id="t-dca"></table></div></div>
+      <div class="panel wide"><div class="ph"><div><h3>Validation with real data</h3><div class="sub" id="v-sub">Each model refitted without the last 6 months; error = predicted ÷ reported oil volume of those months − 1</div></div></div>
+        <div class="tbl-wrap"><table class="f" id="t-val"></table></div><p class="note" id="v-note"></p></div>
+      <div class="panel wide"><h3>Assumptions of the models</h3><ul id="assume" style="color:var(--soft);font-size:13px;margin:8px 0 6px;padding-left:18px"></ul></div>
+    </div>
+  </section>
+
+  <section class="blk" id="compare">
+    <div class="sec-h"><span class="n">05</span><h2>Comparison between wells</h2></div>
+    <p class="sec-d">Oil rate by month on production, so that wells that started in different months can be compared, and the full table of the analysed sample.</p>
+    <div class="grid">
+      <div class="panel wide"><div class="ph"><div><h3>Oil rate by month on production</h3><div class="sub">Barrels per day · log scale · wells spread over the 12-month cumulative ranking</div></div>
+        <div class="seg" id="cmpstate" role="group" aria-label="State"></div></div>
+        <div id="c-cmp" class="chart" style="height:380px"></div></div>
+      <div class="panel wide"><div class="ph"><div><h3 id="s-h">Analysed sample</h3><div class="sub">Sorted by 12-month cumulative oil · IP = highest calendar-day oil rate in the first 3 months</div></div>
+        <div class="seg" id="smpstate" role="group" aria-label="State"></div></div>
+        <div class="tbl-wrap wtbl"><table class="f" id="t-sample"></table></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="map">
+    <div class="sec-h"><span class="n">06</span><h2>Geographic distribution</h2></div>
+    <p class="sec-d" id="map-d">Oil produced in the last complete year, summed per 0.1° cell (about 10 km), inside the EIA Permian outline. New Mexico: every well. Texas: single-well oil leases only (multi-well leases have no single location).</p>
+    <div class="panel"><div class="ph"><div><h3 id="m-h">Oil per cell</h3><div class="sub" id="m-sub"></div></div>
+      <div class="seg" id="mapstate" role="group" aria-label="State"><button data-v="both" class="on">Both states</button><button data-v="new_mexico">New Mexico</button><button data-v="texas">Texas</button></div></div>
+      <div id="c-map" class="chart map"></div></div>
+  </section>
+
+  <section class="blk" id="ranking">
+    <div class="sec-h"><span class="n">07</span><h2>Productivity ranking</h2></div>
+    <p class="sec-d" id="rk-d">Largest oil producers in the last complete year among all records inside the outline (not only the sample). New Mexico ranks wells; Texas ranks single-well oil leases. A ranking by volume favours newer wells; the sample table above ranks by the first 12 months instead.</p>
+    <div class="panel"><div class="ph"><div><h3 id="rk-h">Top producers</h3><div class="sub" id="rk-sub"></div></div>
+      <div class="seg" id="rkstate" role="group" aria-label="State"></div></div>
+      <div id="c-rk" class="chart" style="height:420px"></div>
+      <div class="tbl-wrap"><table class="f" id="t-rk"></table></div></div>
+  </section>
+
+  <section class="blk" id="sources">
+    <div class="sec-h"><span class="n">08</span><h2>Method, sources and limitations</h2></div>
+    <div class="panel"><div class="tbl-wrap"><table class="f" id="t-src"></table></div></div>
+    <div class="meth" style="margin-top:16px">
+      <div class="panel"><h3>Coverage and limitations</h3><ul id="limits"></ul></div>
+      <div class="panel"><h3>Guardrails</h3><ul id="guard"></ul></div>
+      <div class="panel"><h3>Input checks</h3><ul class="checks" id="checks"></ul><p id="run" style="margin:12px 0 0;font-size:12px;color:var(--muted)"></p></div>
+      <div class="panel"><h3>Cross-check with the EIA</h3><p id="recon"></p></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Sources:</b> New Mexico Oil Conservation Division C-115 reports, through GO-TECH (Petroleum Recovery Research Center, New Mexico Tech); Railroad Commission of Texas, Production Data Query dump and public GIS (well locations); U.S. EIA, Permian Basin outline and Short-Term Energy Outlook. Module built by <code>well_analytics.py</code>, refreshed with the weekly Permian pipeline when a source publishes a new version. Data: <a href="open-data.html#permian-well-production-monthly">Open data</a> (CSV, JSON). Methodology: <a href="https://github.com/chavobutassi/permian-analytics/blob/main/METHODOLOGY.md">METHODOLOGY.md</a>.
+    <div class="sig"><img src="logo-primary-dark.svg" alt="Claudio Butassi"><span class="mono">Claudio Butassi · Energy &amp; Data Analytics · github.com/chavobutassi</span></div>
+  </footer>
+</main>
+
+<script src="well_production.js"></script>
+<script>
+(function(){
+  var D=window.PERMIAN_WELLS;
+  function $(id){return document.getElementById(id);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function n(v,d){return v==null||isNaN(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function sg(v,d){return v==null?'—':(v>0?'+':(v<0?'−':''))+n(Math.abs(v),d);}
+  if(!D){ $('status').textContent='well_production.js not found: run well_analytics.py.'; return; }
+  var ST=['new_mexico','texas'].filter(function(s){return D[s];});
+  var NAME={new_mexico:'New Mexico',texas:'Texas'}, COL={new_mexico:'#f2a33a',texas:'#5db6f0'};
+  var MC={exponential:'#ef6b5f',hyperbolic:'#4cc38a',harmonic:'#c58af2'};
+  function ymAdd(ym,k){var y=+ym.slice(0,4),m=+ym.slice(5,7)-1+k; y+=Math.floor(m/12); m=((m%12)+12)%12; return y+'-'+(m<9?'0':'')+(m+1);}
+  function ymDiff(a,b){return (+a.slice(0,4)-+b.slice(0,4))*12+(+a.slice(5,7))-(+b.slice(5,7));}
+  var info={}; ST.forEach(function(s){ D[s].wells.forEach(function(w){ info[w.well_id]=Object.assign({state:s},w); }); });
+
+  // ---- status ----
+  $('l-nm').textContent=D.new_mexico?D.new_mexico.cutoff:'—'; $('l-tx').textContent=D.texas?D.texas.cutoff:'—';
+  var all=[]; ST.forEach(function(s){ all=all.concat(D[s].checks||[]); });
+  var np=all.filter(function(c){return c.status==='pass';}).length, nf=all.filter(function(c){return c.status==='fail';}).length;
+  $('l-chk').textContent=nf?'failed':(np===all.length?'✓ '+np+'/'+all.length+' passed':np+'/'+all.length+' passed, warnings');
+  var warn=[];
+  Object.keys(D.components).forEach(function(k){ var c=D.components[k]; if(c.outcome!=='published') warn.push('The '+esc(NAME[k]||k)+' source was not refreshed in the last run ('+esc(c.reason)+'); '+(c.outcome==='kept_previous'?'showing the previous version.':'no data.')); });
+  $('status').innerHTML=warn.map(function(w){return '<span class="warn">'+w+'</span>';}).join('')+'Built '+esc((D.generated_at||'').slice(0,10))+' · source versions: '+ST.map(function(s){return NAME[s]+' '+esc(D[s].version);}).join(' · ');
+
+  // ---- 01 KPIs ----
+  var K=[];
+  ST.forEach(function(s){ var b=D[s], unit=s==='new_mexico'?'wells':'single-well leases';
+    K.push([NAME[s]+': analysed',n(b.analysed),unit,'hash sample of '+n(b.sample)+' from a cohort of '+n(b.stats.cohort)+' · '+b.cohort_rule+' · first oil '+b.first_month_range[0]+' to '+b.first_month_range[1]+' · data to '+b.cutoff, s==='new_mexico'?'NM OCD via GO-TECH':'Texas RRC (PDQ)']);
+    K.push([NAME[s]+': median 12-month oil',n(b.median_cum12_oil_bbl),'barrels','median IP '+n(b.median_ip_oil_bpd)+' b/d (highest calendar-day rate in the first 3 months)',NAME[s]+' sample']);
+    K.push([NAME[s]+': gas-oil ratio',n(b.median_gor_scf_bbl),'scf per barrel','median of the last 12 months'+(b.median_water_cut_pct!=null?' · water cut '+n(b.median_water_cut_pct,1)+'%':' · no water volumes in Texas data'),NAME[s]+' sample']); });
+  $('kpis').innerHTML=K.map(function(k){return '<div class="kpi"><div class="k">'+esc(k[0])+'</div><div class="v">'+k[1]+' <small>'+esc(k[2])+'</small></div><div class="d">'+esc(k[3])+'</div><div class="src">'+esc(k[4])+'</div></div>';}).join('');
+
+  // ---- chart helpers ----
+  var hasP=!!window.Plotly, pcfg={displayModeBar:false,responsive:true};
+  if(!hasP) document.querySelectorAll('.chart').forEach(function(e){e.innerHTML='<p style="color:#8da4b5;padding:20px">Charts need the Plotly library (blocked or offline). The tables on this page and the <a href="open-data.html">open data</a> files work without it.</p>';});
+  function lay(ytitle,extra){return Object.assign({
+    margin:{l:62,r:16,t:10,b:38},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    font:{family:'Inter,sans-serif',size:11.5,color:'#b9c9d6'},hovermode:'x unified',
+    hoverlabel:{bgcolor:'#0e2230',bordercolor:'#1c3a4d',font:{color:'#e8eef3'}},
+    legend:{orientation:'h',y:1.14,x:0,font:{size:11.5}},
+    xaxis:{gridcolor:'#16303f',zeroline:false},
+    yaxis:{title:{text:ytitle,font:{size:11}},gridcolor:'#16303f',zerolinecolor:'#2d5873'}},extra||{});}
+  function plot(id,t,l){ if(hasP) Plotly.react(id,t,l,pcfg); }
+  function seg(id,set){ document.querySelectorAll('#'+id+' button').forEach(function(btn){ btn.addEventListener('click',function(){
+    document.querySelectorAll('#'+id+' button').forEach(function(o){o.classList.toggle('on',o===btn);}); set(btn.dataset.v); }); }); }
+  function stateSeg(id,set){ $(id).innerHTML=ST.map(function(s,i){return '<button data-v="'+s+'"'+(i?'':' class="on"')+'>'+NAME[s]+'</button>';}).join(''); seg(id,set); }
+  function ylog(t,lg){return {type:lg?'log':'linear',title:{text:t,font:{size:11}},gridcolor:'#16303f',zerolinecolor:'#2d5873',rangemode:lg?undefined:'tozero'};}
+
+  // ---- 02 type curves ----
+  var tcs=ST[0], tcl=true;
+  function tcOpts(){ var f=$('tc-f'); f.innerHTML=''; D.type_curves.filter(function(t){return t.state===NAME[tcs];}).forEach(function(t){
+    var o=document.createElement('option'); o.value=t.formation; o.textContent=(t.formation==='All'?'All formations':t.formation)+' ('+t.wells+' wells)'; f.appendChild(o); }); }
+  function drawTC(){ var t=D.type_curves.filter(function(x){return x.state===NAME[tcs]&&x.formation===$('tc-f').value;})[0];
+    if(!t){ plot('c-tc',[],lay('b/d')); $('tc-note').textContent='Not enough wells for a type curve.'; return; }
+    var c=COL[tcs];
+    plot('c-tc',[
+      {type:'scatter',mode:'lines',x:t.month,y:t.p90,name:'P90 (low)',line:{color:c,width:1,dash:'dot'},hovertemplate:'P90 %{y:,.0f} b/d<extra></extra>'},
+      {type:'scatter',mode:'lines',x:t.month,y:t.p10,name:'P10 (high)',line:{color:c,width:1,dash:'dot'},fill:'tonexty',fillcolor:'rgba(242,163,58,.10)',hovertemplate:'P10 %{y:,.0f} b/d<extra></extra>'},
+      {type:'scatter',mode:'lines+markers',x:t.month,y:t.p50,name:'P50 (median)',line:{color:c,width:2.6},marker:{size:4},customdata:t.n,hovertemplate:'P50 %{y:,.0f} b/d · %{customdata} wells<extra></extra>'}],
+      lay('oil, b/d',{xaxis:{title:{text:'month on production',font:{size:11}},gridcolor:'#16303f',dtick:6},yaxis:ylog('oil, b/d',tcl)}));
+    $('tc-h').textContent='Type curve, '+NAME[tcs]+(t.formation==='All'?'':' · '+t.formation);
+    $('tc-note').textContent=t.wells+' wells; well count per month falls with time because later starters have fewer months ('+t.n[0]+' in month 1, '+t.n[t.n.length-1]+' in month '+t.month[t.month.length-1]+').'; }
+  stateSeg('tcstate',function(v){tcs=v;tcOpts();drawTC();}); seg('tcscale',function(v){tcl=v==='log';drawTC();});
+  $('tc-f').addEventListener('change',drawTC); tcOpts(); drawTC();
+  $('t-form').innerHTML='<thead><tr><th>State</th><th>Formation</th><th class="r">Wells</th><th class="r">IP<br>b/d</th><th class="r">12-month oil<br>bbl</th><th class="r">GOR<br>scf/bbl</th><th class="r">Water cut<br>%</th></tr></thead><tbody>'+
+    ST.map(function(s){return D[s].by_formation.map(function(r){return '<tr><td><span class="bn"><i style="background:'+COL[s]+'"></i>'+NAME[s]+'</span></td><td>'+esc(r.formation)+'</td><td class="num">'+r.wells+'</td><td class="num">'+n(r.median_ip_oil_bpd)+'</td><td class="num">'+n(r.median_cum12_oil_bbl)+'</td><td class="num">'+n(r.median_gor_scf_bbl)+'</td><td class="'+(r.median_water_cut_pct==null?'na':'num')+'">'+n(r.median_water_cut_pct,1)+'</td></tr>';}).join('');}).join('')+'</tbody>';
+
+  // ---- 03 + 04 one well ----
+  var wsel=$('w-sel'), wl=true, ids=Object.keys(D.series);
+  ST.forEach(function(s){ var g=document.createElement('optgroup'); g.label=NAME[s]+' (high → low 12-month oil)';
+    ids.filter(function(id){return info[id]&&info[id].state===s;}).sort(function(a,b){return (info[b].cum12_oil_bbl||0)-(info[a].cum12_oil_bbl||0);}).forEach(function(id){
+      var o=document.createElement('option'); o.value=id; o.textContent=info[id].name+' · '+info[id].operator.slice(0,28)+' · '+n(info[id].cum12_oil_bbl)+' bbl'; g.appendChild(o); });
+    wsel.appendChild(g); });
+  function drawWell(){ var id=wsel.value, S=D.series[id], w=info[id]; if(!S) return;
+    var x=S.months.map(function(m){return m+'-01';});
+    var t=[{type:'scatter',mode:'lines',x:x,y:S.oil_bpd,name:'Oil, b/d',line:{color:'#4cc38a',width:2},hovertemplate:'oil %{y:,.0f} b/d<extra></extra>'},
+           {type:'scatter',mode:'lines',x:x,y:S.gas_mcfd,name:'Gas, Mcf/d',line:{color:'#ef6b5f',width:2},hovertemplate:'gas %{y:,.0f} Mcf/d<extra></extra>'}];
+    if(S.water_bpd.some(function(v){return v!=null;})) t.push({type:'scatter',mode:'lines',x:x,y:S.water_bpd,name:'Water, b/d',line:{color:'#5db6f0',width:2},hovertemplate:'water %{y:,.0f} b/d<extra></extra>'});
+    var lp=function(a){return a.map(function(v){return wl&&!(v>0)?null:v;});}; t.forEach(function(tr){tr.y=lp(tr.y);});
+    plot('c-well',t,lay('per day',{yaxis:ylog('barrels or Mcf per day',wl)}));
+    $('w-h').textContent=w.name; $('w-sub').textContent=NAME[w.state]+' · '+(w.state==='texas'?'lease '+id.slice(3)+' · ':'API '+id.slice(3)+' · ')+w.operator+' · '+w.formation+' · '+w.county+' County · first reported '+w.first_month+' · zero months are gaps on the log scale';
+    var gor=S.oil_bpd.map(function(o,i){return o>0&&S.gas_mcfd[i]!=null?S.gas_mcfd[i]*1000/o:null;});
+    var wc=S.water_bpd.map(function(v,i){return v!=null&&(v+(S.oil_bpd[i]||0))>0?v/(v+(S.oil_bpd[i]||0))*100:null;});
+    var rt=[{type:'scatter',mode:'lines',x:x,y:gor,name:'GOR, scf/bbl',line:{color:'#ef6b5f',width:2},hovertemplate:'GOR %{y:,.0f} scf/bbl<extra></extra>'}];
+    if(wc.some(function(v){return v!=null;})) rt.push({type:'scatter',mode:'lines',x:x,y:wc,name:'Water cut, % (right)',yaxis:'y2',line:{color:'#5db6f0',width:2},hovertemplate:'water cut %{y:.1f}%<extra></extra>'});
+    plot('c-ratio',rt,lay('scf/bbl',{yaxis:{title:{text:'scf/bbl',font:{size:11}},gridcolor:'#16303f',rangemode:'tozero'},yaxis2:{overlaying:'y',side:'right',range:[0,100],title:{text:'%',font:{size:11}},gridcolor:'rgba(0,0,0,0)'},margin:{l:62,r:50,t:10,b:38}}));
+    drawDCA(id); }
+  function drawDCA(id){ var S=D.series[id], w=info[id];
+    if(!S.fit_start){ plot('c-dca',[],lay('b/d')); $('d-note').textContent='Not enough months after the peak to fit and validate a decline curve.'; $('t-dca').innerHTML=''; return; }
+    var obs=[],ox=[], inFit=[]; S.months.forEach(function(m,i){ if(S.oil_bpd[i]>0){ ox.push(m+'-01'); obs.push(S.oil_bpd[i]); inFit.push(m>=S.fit_start); } });
+    var t=[{type:'scatter',mode:'markers',x:ox,y:obs,name:'Reported oil rate',marker:{size:5,color:inFit.map(function(f){return f?'#e8eef3':'#4d6677';})},hovertemplate:'%{y:,.0f} b/d<extra></extra>'}];
+    var fx=[]; for(var k=0;k<=ymDiff(S.fit_end,S.fit_start);k++) fx.push(ymAdd(S.fit_start,k)+'-01');
+    var px=S.proj_months.map(function(m){return m+'-01';});
+    ['exponential','hyperbolic','harmonic'].forEach(function(m){ var M=S.models[m]; if(!M) return;
+      t.push({type:'scatter',mode:'lines',x:fx,y:M.fit,name:m[0].toUpperCase()+m.slice(1)+(M.selected?' (selected)':''),legendgroup:m,line:{color:MC[m],width:M.selected?3:1.6},hovertemplate:m+' %{y:,.0f} b/d<extra></extra>'});
+      t.push({type:'scatter',mode:'lines',x:[fx[fx.length-1]].concat(px),y:[M.fit[M.fit.length-1]].concat(M.proj),name:m+' projection',legendgroup:m,showlegend:false,line:{color:MC[m],width:M.selected?2.4:1.2,dash:'dash'},hovertemplate:m+' projected %{y:,.0f} b/d<extra></extra>'}); });
+    plot('c-dca',t,lay('b/d',{yaxis:ylog('oil, b/d (log)',true),shapes:[
+      {type:'rect',xref:'x',yref:'paper',x0:ymAdd(S.train_end,1)+'-01',x1:S.fit_end+'-01',y0:0,y1:1,fillcolor:'rgba(93,182,240,.08)',line:{width:0}},
+      {type:'rect',xref:'x',yref:'paper',x0:px[0],x1:px[px.length-1],y0:0,y1:1,fillcolor:'rgba(242,163,58,.06)',line:{width:0}}],
+      annotations:[{xref:'x',yref:'paper',x:ymAdd(S.train_end,1)+'-01',y:1,text:'holdout',showarrow:false,xanchor:'left',yanchor:'top',font:{size:10,color:'#5db6f0'}},
+                   {xref:'x',yref:'paper',x:px[0],y:1,text:'projection',showarrow:false,xanchor:'left',yanchor:'top',font:{size:10,color:'#f2a33a'}}]}));
+    $('d-h').textContent='Decline curves · '+w.name; $('d-sub').textContent='Oil rate, barrels per day, log scale · fit window '+S.fit_start+' to '+S.fit_end+' · grey points: before the peak, not fitted';
+    $('d-note').textContent='Blue band: the 6 held-out months used for validation. Orange band: 12-month projection ('+S.proj_months[0]+' to '+S.proj_months[S.proj_months.length-1]+') assuming unchanged operating conditions; it is not a forecast of what the operator will do.';
+    $('t-dca').innerHTML='<thead><tr><th>Model</th><th class="r">qi<br>b/d</th><th class="r">Di<br>per month</th><th class="r">b</th><th class="r">R² of log rate<br>(all months)</th><th class="r">Holdout error<br>%</th><th class="r">12-month projection<br>bbl</th></tr></thead><tbody>'+
+      ['exponential','hyperbolic','harmonic'].map(function(m){var M=S.models[m]; return M?'<tr><td><span class="bn"><i style="background:'+MC[m]+'"></i>'+m+'</span> '+(M.selected?'<span class="pill sel">selected</span>':'')+'</td><td class="num">'+n(M.qi)+'</td><td class="num">'+n(M.di,4)+'</td><td class="num">'+n(M.b,2)+'</td><td class="num">'+n(M.r2_log,3)+'</td><td class="num">'+sg(M.holdout_error_pct,1)+'</td><td class="num">'+n(M.proj_volume_bbl)+'</td></tr>':'';}).join('')+'</tbody>'; }
+  wsel.addEventListener('change',drawWell); seg('wscale',function(v){wl=v==='log';drawWell();}); if(ids.length) drawWell();
+
+  // validation
+  $('t-val').innerHTML='<thead><tr><th>State</th><th>Model</th><th class="r">Wells</th><th class="r">Median error<br>%</th><th class="r">Median absolute<br>error %</th><th class="r">Within ±'+D.dca.within_pct+'%<br>% of wells</th><th class="r">Selected<br>wells</th><th class="r">Median b</th><th class="r">b at the limit '+D.dca.b_max+'<br>% of wells</th></tr></thead><tbody>'+
+    D.validation.map(function(r){return '<tr><td>'+esc(r.state)+'</td><td><span class="bn"><i style="background:'+MC[r.model]+'"></i>'+r.model+'</span></td><td class="num">'+r.wells+'</td><td class="num">'+sg(r.median_error_pct,1)+'</td><td class="num">'+n(r.median_abs_error_pct,1)+'</td><td class="num">'+n(r.share_within_pct,1)+'</td><td class="num">'+r.selected_wells+'</td><td class="'+(r.median_b==null?'na':'num')+'">'+n(r.median_b,2)+'</td><td class="'+(r.share_b_at_limit_pct==null?'na':'num')+'">'+n(r.share_b_at_limit_pct,1)+'</td></tr>';}).join('')+'</tbody>';
+  $('v-note').textContent='A negative error means the model predicted less oil than was reported. These are errors over the next 6 months only; errors grow with the horizon, so longer projections are not shown.';
+  $('assume').innerHTML=D.dca.assumptions.map(function(a){return '<li>'+esc(a)+'</li>';}).join('');
+
+  // ---- 05 compare ----
+  var cmps=ST[0];
+  function drawCmp(){ var pal=['#f2a33a','#5db6f0','#4cc38a','#c58af2','#ef6b5f','#e8eef3','#ffd38a','#9fd8ff','#a6e8c6','#e0c2fa','#ffb0a8','#9fb4c3'];
+    var ws=ids.filter(function(id){return info[id]&&info[id].state===cmps;}).sort(function(a,b){return (info[b].cum12_oil_bbl||0)-(info[a].cum12_oil_bbl||0);});
+    plot('c-cmp',ws.map(function(id,i){var S=D.series[id]; var k=[],y=[]; S.k.forEach(function(v,j){ if(S.oil_bpd[j]>0){k.push(v+1);y.push(S.oil_bpd[j]);} });
+      return {type:'scatter',mode:'lines',x:k,y:y,name:info[id].name.slice(0,30),line:{color:pal[i%pal.length],width:1.8},hovertemplate:esc(info[id].name)+': %{y:,.0f} b/d<extra></extra>'};}),
+      lay('oil, b/d',{hovermode:'closest',xaxis:{title:{text:'month on production',font:{size:11}},gridcolor:'#16303f',dtick:6},yaxis:ylog('oil, b/d (log)',true),legend:{orientation:'h',y:-0.22,x:0,font:{size:10.5}},margin:{l:62,r:10,t:10,b:110}})); }
+  stateSeg('cmpstate',function(v){cmps=v;drawCmp();}); drawCmp();
+  var smps=ST[0];
+  function drawSmp(){ var b=D[smps];
+    $('s-h').textContent='Analysed sample, '+NAME[smps]+' ('+b.wells.length+(smps==='texas'?' single-well leases)':' wells)');
+    $('t-sample').innerHTML='<thead><tr><th>#</th><th>'+(smps==='texas'?'Lease':'Well')+'</th><th>Operator</th><th>Formation</th><th>County</th><th>First</th><th class="r">IP<br>b/d</th><th class="r">12-month oil<br>bbl</th><th class="r">Cumulative oil<br>bbl</th><th class="r">GOR<br>scf/bbl</th><th class="r">Water cut<br>%</th><th>DCA model</th><th class="r">Holdout<br>error %</th></tr></thead><tbody>'+
+      b.wells.map(function(r,i){return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(r.name)+'<br><span class="sid">'+esc(r.well_id)+'</span></td><td>'+esc(r.operator)+'</td><td>'+esc(r.formation)+'</td><td>'+esc(r.county)+'</td><td class="num">'+esc(r.first_month)+'</td><td class="num">'+n(r.ip_oil_bpd)+'</td><td class="'+(r.cum12_oil_bbl==null?'na':'num')+'">'+n(r.cum12_oil_bbl)+'</td><td class="num">'+n(r.cum_oil_bbl)+'</td><td class="num">'+n(r.gor_last12_scf_bbl)+'</td><td class="'+(r.water_cut_last12_pct==null?'na':'num')+'">'+n(r.water_cut_last12_pct,1)+'</td><td>'+esc(r.dca_model||'—')+(r.dca_b!=null&&r.dca_model==='hyperbolic'?' <span class="sid">b '+n(r.dca_b,2)+'</span>':'')+'</td><td class="'+(r.dca_holdout_error_pct==null?'na':'num')+'">'+sg(r.dca_holdout_error_pct,1)+'</td></tr>';}).join('')+'</tbody>'; }
+  stateSeg('smpstate',function(v){smps=v;drawSmp();}); drawSmp();
+
+  // ---- 06 map ----
+  var A=D.area, mps='both';
+  function drawMap(){ var ex=[],ey=[]; A.extent.forEach(function(r){ r.forEach(function(p){ex.push(p[0]);ey.push(p[1]);}); ex.push(null); ey.push(null); });
+    var t=[{type:'scattergeo',mode:'lines',lon:ex,lat:ey,line:{color:'#e8eef3',width:1.4},name:'Permian outline (EIA)',hoverinfo:'skip'}], tot=0, cells=0, mx=1;
+    var use=ST.filter(function(s){return mps==='both'||mps===s;});
+    use.forEach(function(s){ mx=Math.max(mx,Math.max.apply(null,D[s].map.oil_bbl)); });
+    use.forEach(function(s){ var g=D[s].map; tot+=g.oil_total_bbl; cells+=g.lon.length;
+      t.push({type:'scattergeo',mode:'markers',lon:g.lon,lat:g.lat,name:NAME[s]+' ('+(s==='texas'?'single-well leases':'wells')+')',
+        marker:{symbol:'square',size:g.oil_bbl.map(function(v){return 3+13*Math.sqrt(v/mx);}),color:COL[s],opacity:.55,line:{width:0}},
+        text:g.oil_bbl.map(function(v,i){return NAME[s]+': '+n(v)+' bbl from '+g.wells[i]+' '+(s==='texas'?'leases':'wells');}),hovertemplate:'%{text}<extra></extra>'}); });
+    plot('c-map',t,{margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter,sans-serif',size:11.5,color:'#b9c9d6'},
+      geo:{scope:'north america',projection:{type:'mercator'},lonaxis:{range:A.map_lon},lataxis:{range:A.map_lat},showland:true,landcolor:'#0e2230',showlakes:false,showcountries:true,countrycolor:'#2d5873',showsubunits:true,subunitcolor:'#2d5873',bgcolor:'rgba(0,0,0,0)',showocean:false,showframe:false,resolution:50},
+      legend:{orientation:'h',y:0.01,x:0.01,bgcolor:'rgba(7,20,28,.75)',font:{size:11}},hoverlabel:{bgcolor:'#0e2230',bordercolor:'#1c3a4d',font:{color:'#e8eef3'}}});
+    var yrs=use.map(function(s){return D[s].map.year;});
+    $('m-h').textContent='Oil per 0.1° cell, '+yrs.filter(function(v,i){return yrs.indexOf(v)===i;}).join('/');
+    $('m-sub').textContent=n(tot)+' barrels in '+n(cells)+' cells · square area proportional to volume'; }
+  seg('mapstate',function(v){mps=v;drawMap();}); drawMap();
+
+  // ---- 07 ranking ----
+  var rks=ST[0];
+  function drawRk(){ var b=D[rks], R=b.ranking_year.slice().reverse();
+    plot('c-rk',[{type:'bar',orientation:'h',y:R.map(function(r){return r.name.slice(0,34);}),x:R.map(function(r){return r.oil_bbl;}),marker:{color:COL[rks]},
+      text:R.map(function(r){return n(r.oil_bbl);}),textposition:'outside',cliponaxis:false,customdata:R.map(function(r){return r.operator;}),hovertemplate:'%{y}<br>%{customdata}<br>%{x:,.0f} bbl<extra></extra>'}],
+      lay('',{hovermode:'closest',showlegend:false,margin:{l:230,r:70,t:10,b:38},xaxis:{title:{text:'oil, barrels in '+b.year,font:{size:11}},gridcolor:'#16303f'},yaxis:{type:'category',gridcolor:'rgba(0,0,0,0)',automargin:true}}));
+    $('rk-h').textContent='Top '+b.ranking_year.length+' '+(rks==='texas'?'single-well oil leases':'wells')+', '+NAME[rks]+', '+b.year;
+    $('rk-sub').textContent='Oil, barrels in '+b.year+' · all records inside the outline';
+    $('t-rk').innerHTML='<thead><tr><th>#</th><th>'+(rks==='texas'?'Lease':'Well')+'</th><th>Operator</th><th>Formation</th><th>County</th><th class="r">Oil<br>bbl</th><th class="r">Gas<br>Mcf</th><th class="r">Water<br>bbl</th></tr></thead><tbody>'+
+      b.ranking_year.map(function(r,i){return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(r.name)+'<br><span class="sid">'+esc(r.well_id)+'</span></td><td>'+esc(r.operator)+'</td><td>'+esc(r.formation)+'</td><td>'+esc(r.county)+'</td><td class="num">'+n(r.oil_bbl)+'</td><td class="num">'+n(r.gas_mcf)+'</td><td class="'+(r.water_bbl==null?'na':'num')+'">'+n(r.water_bbl)+'</td></tr>';}).join('')+'</tbody>'; }
+  stateSeg('rkstate',function(v){rks=v;drawRk();}); drawRk();
+
+  // ---- 08 sources ----
+  $('t-src').innerHTML='<thead><tr><th>Source</th><th>Licence / terms</th><th>Citation and notes</th></tr></thead><tbody>'+
+    D.sources.map(function(s){ var notes=[s.citation,s.not_used,s.manual?'Manual: '+s.manual:null].filter(Boolean);
+      return '<tr><td><a href="'+esc(s.url)+'">'+esc(s.short)+'</a><br><span class="sub" style="color:var(--muted)">'+esc(s.name)+'</span></td><td>'+
+        (s.license?esc(s.license):'No licence stated')+(s.terms?'<br><span style="color:var(--muted)">'+esc(s.terms)+'</span>':'')+'</td><td>'+notes.map(esc).join('<br>')+'</td></tr>'; }).join('')+'</tbody>';
+  $('limits').innerHTML=D.limitations.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('guard').innerHTML=D.guardrails.map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+  $('checks').innerHTML=ST.map(function(s){return (D[s].checks||[]).map(function(c){return '<li><span class="s '+c.status+'">'+c.status.toUpperCase()+'</span><span><b style="color:#fff">'+esc(c.check)+'</b><span class="d">'+esc(c.detail)+'</span></span></li>';}).join('');}).join('');
+  var la=D.last_attempt||{}; $('run').textContent='Last attempt: '+(la.at||'').slice(0,16).replace('T',' ')+' UTC · '+(la.reason||'')+'.';
+  var R=D.reconciliation;
+  $('recon').innerHTML=R?'In '+R.year+', the New Mexico wells file adds up to '+n(R.nm_counties_oil_bbl)+' barrels of oil and the Texas districts to '+n(R.tx_districts_oil_cond_bbl)+' barrels of oil and condensate: '+n(R.sum_bbl)+' barrels, or <b style="color:#fff">'+n(R.ratio_pct,1)+'%</b> of the '+n(R.eia_permian_bbl)+' barrels the EIA STEO estimates for its Permian region. '+esc(R.note):'Not available for the latest data (the two states end in different years or the EIA series is incomplete).';
+})();
+</script>
+</body>
+</html>

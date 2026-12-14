@@ -52,7 +52,7 @@ DOCS = Path("docs")
 DATA_DIR = DOCS / "data"
 PAGE = DOCS / "open-data.html"
 SUMMARY_PAGES = ["index.html", "briefing.html", "compare.html"]
-SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "basins.html", "environment.html", "open-data.html", "wells.html", "diorama.html"]
+SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "basins.html", "environment.html", "well-production.html", "open-data.html", "wells.html", "diorama.html"]
 REPORT_PAGES = ["report.html", "reports/index.html"]  # added to the sitemap when weekly_report.py has published
 
 SRC_EIA = {"name": "U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)",
@@ -85,8 +85,10 @@ def _atomic(dest: Path, data: bytes) -> None:
 
 
 def _clean(v):
-    if v is None:
+    if v is None or v is pd.NA:
         return None
+    if isinstance(v, np.bool_):
+        return bool(v)
     if isinstance(v, (float, np.floating)):
         return None if not np.isfinite(v) else float(v)
     if isinstance(v, (np.integer,)):
@@ -636,7 +638,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     e = html.escape
     nav = "".join(f'    <a href="{h}"{" class=\"active\"" if h == "open-data.html" else ""}>{t}</a>\n'
                   for h, t in [("index.html", "Dashboard"), ("briefing.html", "Briefing"), ("wells.html", "Wells map"),
-                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"), ("environment.html", "Environment"),
+                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"), ("environment.html", "Environment"), ("well-production.html", "Well production"),
                                ("open-data.html", "Open data"), ("report.html", "Weekly report")])
     cards, dicts = [], []
     for d in datasets:
@@ -862,6 +864,162 @@ def _put(out: dict, dest: Path, data: bytes) -> None:
     out[dest] = data
 
 
+# ───────────────────────────── well-level production (well_analytics.py) ─────────────────────────────
+
+WELL_LIMITS = [
+    "Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.",
+    "Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.",
+    "Months not reported are absent and never estimated; months after the last complete reporting month are left out.",
+]
+
+
+def _int(df: pd.DataFrame, cols) -> pd.DataFrame:
+    df = df.copy()
+    for c in cols:
+        df[c] = pd.to_numeric(df[c], errors="coerce").round().astype("Int64")
+    return df
+
+
+def _well_src(w: dict, ids) -> list[dict]:
+    return [_env_src(w, i) for i in ids]
+
+
+def _well_info(w: dict, comp: str, **kw) -> dict:
+    return {"updated": _date(w.get("generated_at")), "version": (w.get("fingerprints") or {}).get(comp),
+            "page": "well-production.html",
+            "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
+            "spatial": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline",
+            **kw}
+
+
+def _cut(w: dict) -> str:
+    return "; ".join(f"{w[s]['name']} to {w[s]['cutoff']}" for s in ("new_mexico", "texas") if w.get(s))
+
+
+def dataset_well_monthly(w: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "wells_monthly.csv", dtype={"well_id": str, "month": str})
+    df = _int(df, ["oil_bbl", "gas_mcf", "water_bbl", "days"])
+    nm, tx = "NM OCD C-115 reports via GO-TECH (NM Tech PRRC)", "Texas RRC Production Data Query dump (lease cycle table)"
+    src = f"{nm}; {tx}"
+    vars_ = [_var("well_id", "Identifier: NM-<10-digit API> for a New Mexico well; TX-<district>-<lease number> for a Texas single-well oil lease. Joins permian-well-performance.", "id", "Built by this project", kind="key"),
+             _var("month", "Production month, YYYY-MM.", "month", src, kind="key"),
+             _var("oil_bbl", "Oil produced in the month (Texas: lease oil volume).", "barrels", src),
+             _var("gas_mcf", "Gas produced in the month (New Mexico: all completions of the well; Texas: casinghead gas of the lease).", "thousand cubic feet", src),
+             _var("water_bbl", "Water produced in the month.", "barrels", nm, "Empty for Texas: the PDQ data carry no water volumes."),
+             _var("days", "Days produced in the month, as reported.", "days", nm, "Empty for Texas.")]
+    info = _well_info(w, "monthly",
+        id="permian-well-production-monthly",
+        title="Monthly oil, gas and water of individual Permian wells (New Mexico wells and Texas single-well leases)",
+        description=("Monthly production of the wells analysed in the Well production module: a deterministic sample of recent oil "
+                     "wells in New Mexico (C-115 reports, with water) and of Texas oil leases holding exactly one well. Months run from "
+                     "the first reported production to the last complete reporting month; nothing is filled in."),
+        keywords=["Permian Basin", "well production", "decline curve", "New Mexico OCD", "Texas Railroad Commission", "C-115", "oil", "gas", "produced water"],
+        sources=_well_src(w, ["gotech", "rrc_pdq"]),
+        temporal=f"{df['month'].min()}/{df['month'].max()}",
+        methodology=("New Mexico: the monthly history of each sampled well from GO-TECH, completions (pools) summed per well. Texas: lease "
+                     "cycle records of the PDQ dump for single-well oil leases. Details: well-production.html and METHODOLOGY.md §6d."),
+        limitations=WELL_LIMITS + ["A zero month between reported months is a reported zero (shut-in) or a missing report; the source does not distinguish them."],
+        latest=_cut(w))
+    return df, info, vars_
+
+
+def dataset_well_performance(w: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "wells_header.csv", dtype=str)
+    df = _int(df, ["months_reported", "months_span", "cum6_oil_bbl", "cum12_oil_bbl", "cum24_oil_bbl", "cum_oil_bbl", "cum_gas_mcf",
+                   "cum_water_bbl", "oil_last12_bbl", "proj12_oil_bbl"])
+    df = _round(df, ["lat", "lon", "ip_oil_bpd", "gor_last12_scf_bbl", "water_cut_last12_pct", "dca_qi_bpd", "dca_di_month", "dca_b",
+                     "dca_r2_log", "dca_holdout_error_pct"])
+    df["in_basin"] = df["in_basin"].map({"True": True, "False": False})
+    reg, comp = "NM OCD via GO-TECH; Texas RRC PDQ and GIS", "Computed by this project (well_analytics.py)"
+    D = [("well_id", "Identifier (see permian-well-production-monthly).", "id", "Built by this project", "", "key"),
+         ("state", "NM or TX.", "category", reg, "", "measured"),
+         ("record_type", "well (New Mexico) or single-well lease (Texas).", "category", reg, "", "measured"),
+         ("api", "API number of the well (10 digits).", "id", reg, "", "measured"),
+         ("name", "Well name (NM) or lease name (TX).", "text", reg, "", "measured"),
+         ("operator", "Operator name (latest record).", "text", reg, "", "measured"),
+         ("operator_id", "OGRID (NM) or RRC operator number (TX).", "id", reg, "", "measured"),
+         ("formation", "Formation group from the pool or field name by keyword rules (well_analytics_config.json).", "category", comp, "A regulatory name, not a geological interpretation; 'Not reported' when the name is empty.", "derived"),
+         ("pool_field", "Producing pool (NM) or field (TX) name.", "text", reg, "", "measured"),
+         ("county", "County.", "text", reg, "", "measured"),
+         ("lat", "Latitude of the well (NM: NAD27, estimated by the OCD from the land grid; TX: NAD83 surface location).", "degrees", reg, "Datums differ; horizontal laterals are not represented.", "measured"),
+         ("lon", "Longitude (same datums as lat).", "degrees", reg, "", "measured"),
+         ("in_basin", "True when the location is inside the EIA Permian outline.", "boolean", comp, "", "derived"),
+         ("first_month", "First month with reported production.", "month", comp, "Texas: within the dump (1993 onwards) and for the lease, which can predate a recompletion.", "derived"),
+         ("last_month", "Last month used (last complete reporting month or the well's last report).", "month", comp, "", "derived"),
+         ("months_reported", "Months with a record from first_month to last_month.", "months", comp, "", "derived"),
+         ("months_span", "Calendar months from first_month to last_month, inclusive.", "months", comp, "", "derived"),
+         ("ip_oil_bpd", "Initial production: highest calendar-day oil rate in the first 3 months.", "barrels per day", comp, "", "derived"),
+         ("cum6_oil_bbl", "Oil in the first 6 calendar months from first_month.", "barrels", comp, "Empty if the well has fewer months.", "derived"),
+         ("cum12_oil_bbl", "Oil in the first 12 calendar months.", "barrels", comp, "Empty if the well has fewer months.", "derived"),
+         ("cum24_oil_bbl", "Oil in the first 24 calendar months.", "barrels", comp, "Empty if the well has fewer months.", "derived"),
+         ("cum_oil_bbl", "Cumulative oil from first_month to last_month.", "barrels", comp, "", "derived"),
+         ("cum_gas_mcf", "Cumulative gas.", "thousand cubic feet", comp, "", "derived"),
+         ("cum_water_bbl", "Cumulative water.", "barrels", comp, "Empty for Texas.", "derived"),
+         ("oil_last12_bbl", "Oil in the last 12 calendar months to last_month.", "barrels", comp, "", "derived"),
+         ("gor_last12_scf_bbl", "Gas-oil ratio of the last 12 months: gas × 1,000 ÷ oil.", "standard cubic feet per barrel", comp, "", "derived"),
+         ("water_cut_last12_pct", "Water ÷ (oil + water), last 12 months.", "%", comp, "Empty for Texas.", "derived"),
+         ("dca_model", "Arps model selected on the training months (lowest AIC): exponential, hyperbolic or harmonic.", "category", comp, "Empty when the well has too few months after its peak.", "derived"),
+         ("dca_qi_bpd", "Initial rate of the selected model at the start of the fit (final fit on all months).", "barrels per day", comp, "", "derived"),
+         ("dca_di_month", "Nominal initial decline of the selected model.", "per month", comp, "", "derived"),
+         ("dca_b", "Arps b exponent (0 exponential, 1 harmonic).", "dimensionless", comp, "Bounded to 2; values above 1 are not physical for boundary-dominated flow.", "derived"),
+         ("dca_r2_log", "R² of the log rate, final fit.", "ratio", comp, "", "derived"),
+         ("dca_holdout_error_pct", "Selected model fitted without the last 6 months: predicted ÷ reported oil of those months − 1.", "%", comp, "", "derived"),
+         ("dca_fit_start", "First month of the fit window (peak month).", "month", comp, "", "derived"),
+         ("dca_fit_end", "Last month of the fit window.", "month", comp, "", "derived"),
+         ("proj12_oil_bbl", "Oil of the selected model over the 12 months after dca_fit_end.", "barrels", comp, "A projection under unchanged operating conditions; not a forecast or a reserve estimate.", "derived")]
+    vars_ = [_var(a, b, c, d, e, kind=f) for a, b, c, d, e, f in D]
+    info = _well_info(w, "header",
+        id="permian-well-performance",
+        title="Permian well performance and Arps decline parameters (New Mexico wells and Texas single-well leases)",
+        description=("One row per analysed well: identity, operator, formation group and location, initial production, cumulative "
+                     "oil, gas and water, recent gas-oil ratio and water cut, and the parameters of the selected Arps decline curve "
+                     "with its error on held-out months."),
+        keywords=["Permian Basin", "well performance", "decline curve analysis", "Arps", "initial production", "GOR", "water cut"],
+        sources=_well_src(w, ["gotech", "rrc_pdq", "rrc_gis"]),
+        temporal=f"{df['first_month'].min()}/{df['last_month'].max()}",
+        methodology="Indicators and fits computed from permian-well-production-monthly. Details: well-production.html and METHODOLOGY.md §6d.",
+        limitations=WELL_LIMITS + ["Projections are limited to 12 months and assume unchanged operating conditions; no EUR is estimated."],
+        latest=_cut(w))
+    return df, info, vars_
+
+
+def dataset_well_dca(w: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "wells_dca.csv", dtype={"well_id": str})
+    df = _int(df, ["points", "holdout_months"])
+    df = _round(df, ["qi_bpd", "di_month", "b", "r2_log", "aic", "holdout_b", "holdout_r2_log_train", "holdout_error_pct"])
+    df["selected"] = df["selected"].astype(str).map({"True": True, "False": False})
+    comp = "Computed by this project (well_analytics.py) from permian-well-production-monthly"
+    D = [("well_id", "Identifier of the well.", "id", "key"), ("state", "New Mexico or Texas.", "category", "derived"),
+         ("model", "exponential, hyperbolic or harmonic.", "category", "key"),
+         ("selected", "True for the model chosen on the training months (lowest AIC).", "boolean", "derived"),
+         ("fit_start", "First month of the fit (peak calendar-day oil rate within the first 6 months).", "month", "derived"),
+         ("fit_end", "Last month of the fit.", "month", "derived"),
+         ("train_end", "Last training month of the validation fit (fit_end minus the held-out months).", "month", "derived"),
+         ("points", "Months with oil > 0 in the fit window.", "months", "derived"),
+         ("qi_bpd", "Initial rate, final fit on all months.", "barrels per day", "derived"),
+         ("di_month", "Nominal initial decline, final fit.", "per month", "derived"),
+         ("b", "Arps b exponent, final fit.", "dimensionless", "derived"),
+         ("r2_log", "R² of the log rate, final fit.", "ratio", "derived"),
+         ("aic", "Akaike information criterion of the final fit (log-rate residuals).", "dimensionless", "derived"),
+         ("holdout_months", "Months held out for validation.", "months", "derived"),
+         ("holdout_b", "b of the validation fit.", "dimensionless", "derived"),
+         ("holdout_r2_log_train", "R² of the log rate on the training months.", "ratio", "derived"),
+         ("holdout_error_pct", "Predicted ÷ reported oil volume of the held-out months − 1.", "%", "derived")]
+    vars_ = [_var(a, b, c, comp, kind=k) for a, b, c, k in D]
+    info = _well_info(w, "dca",
+        id="permian-well-decline-curves",
+        title="Arps decline curve fits and their validation on held-out months, Permian wells",
+        description=("For every analysed well with enough history, the three Arps models (exponential, hyperbolic, harmonic) fitted on "
+                     "the log of the calendar-day oil rate, with their error when predicting the last 6 reported months."),
+        keywords=["Permian Basin", "decline curve analysis", "Arps", "hyperbolic decline", "model validation"],
+        sources=_well_src(w, ["gotech", "rrc_pdq"]),
+        temporal=f"{df['fit_start'].min()}/{df['fit_end'].max()}",
+        methodology="Grid search with closed-form initial rate on log rate; b in [0.01, 2]. Details: well-production.html and METHODOLOGY.md §6d.",
+        limitations=WELL_LIMITS + ["Validation covers 6 months only; errors grow with the horizon."],
+        latest=_cut(w))
+    return df, info, vars_
+
+
 def build() -> dict:
     meta = _read_json(PROC / "_metadata.json")
     intel = _read_json(PROC / "intelligence.json")
@@ -881,6 +1039,12 @@ def build() -> dict:
                                ("methane", "env_methane_sources.csv", dataset_env_methane_sources)):
             if env.get(comp) and (PROC / path).exists():
                 specs.append(fn(env))
+    wa = _read_json(PROC / "well_analytics.json") if (PROC / "well_analytics.json").exists() else None
+    if wa:
+        for path, fn in (("wells_monthly.csv", dataset_well_monthly), ("wells_header.csv", dataset_well_performance),
+                         ("wells_dca.csv", dataset_well_dca)):
+            if (PROC / path).exists():
+                specs.append(fn(wa))
 
     datasets, dictionary = [], []
     out: dict[Path, bytes] = {}  # everything is built first and written at the end: no partial publish
@@ -940,6 +1104,7 @@ def build() -> dict:
     dates["compare.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "permian-vs-vaca-muerta-monthly"), updated)
     dates["basins.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "us-shale-basins-monthly"), updated)
     dates["environment.html"] = max((d["info"]["updated"] for d in datasets if d["info"]["page"] == "environment.html"), default=updated)
+    dates["well-production.html"] = max((d["info"]["updated"] for d in datasets if d["info"]["page"] == "well-production.html"), default=updated)
     dates["diorama.html"] = max(filter(None, [wells_date, dates["index.html"]]))
     reports = {}
     for f in sorted((DOCS / "reports").glob("*-W*.json"), reverse=True):

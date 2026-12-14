@@ -36,7 +36,14 @@ Planned as 1.0.0, the first archived release. Content as of December 2026:
   CO2 and N2O kept in separate units, maps, comparisons and documented alerts; EIA Permian
   outline as reference area; per-source fallback; datasets `permian-seismicity-monthly`,
   `permian-gas-flaring-annual`, `ghgrp-methane-basins-annual`, `permian-methane-sources-annual`.
-- Open data: eight datasets in CSV and JSON with stable URLs, a data dictionary,
+- Well-level production analytics (`well_analytics.py`, `well-production.html`): New Mexico
+  OCD C-115 well records (through GO-TECH) and the Texas RRC PDQ dump (single-well oil
+  leases), a normalised well/month structure, cumulative and initial production, GOR,
+  water cut, type curves, Arps exponential/hyperbolic/harmonic fits validated on 6 held-out
+  months, 12-month projections with stated assumptions, well comparison, map and ranking;
+  source-version check before any download; datasets `permian-well-production-monthly`,
+  `permian-well-performance`, `permian-well-decline-curves`.
+- Open data: eleven datasets in CSV and JSON with stable URLs, a data dictionary,
   a catalog with fingerprints and SHA-256 checksums, Schema.org Dataset metadata,
   sitemap (`open_data.py`).
 - Weekly Energy Report (`weekly_report.py`, `report_images.py`): HTML/JSON report with

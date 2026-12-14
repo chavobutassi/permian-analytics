@@ -3,7 +3,7 @@
  "url": "https://chavobutassi.github.io/permian-analytics/open-data.html",
  "publisher": "Claudio Julián Butassi",
  "repository": "https://github.com/chavobutassi/permian-analytics",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "software_version": "1.0.0-dev",
  "doi": null,
  "citation_guide": "https://github.com/chavobutassi/permian-analytics/blob/main/CITING.md",
@@ -595,6 +595,241 @@
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json",
      "bytes": 21602,
      "sha256": "70780a594caa7ff57e7b801013847fb6a715c4e6a48f3682d06967850a5719a4"
+    }
+   }
+  },
+  {
+   "id": "permian-well-production-monthly",
+   "title": "Monthly oil, gas and water of individual Permian wells (New Mexico wells and Texas single-well leases)",
+   "description": "Monthly production of the wells analysed in the Well production module: a deterministic sample of recent oil wells in New Mexico (C-115 reports, with water) and of Texas oil leases holding exactly one well. Months run from the first reported production to the last complete reporting month; nothing is filled in.",
+   "version": "5398eb0d427ae53f",
+   "updated": "2026-12-14",
+   "temporal": "2021-01/2026-09",
+   "spatial": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline",
+   "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
+   "methodology": "New Mexico: the monthly history of each sampled well from GO-TECH, completions (pools) summed per well. Texas: lease cycle records of the PDQ dump for single-well oil leases. Details: well-production.html and METHODOLOGY.md §6d.",
+   "limitations": [
+    "Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.",
+    "Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.",
+    "Months not reported are absent and never estimated; months after the last complete reporting month are left out.",
+    "A zero month between reported months is a reported zero (shut-in) or a missing report; the source does not distinguish them."
+   ],
+   "sources": [
+    {
+     "name": "GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)",
+     "url": "https://gotech.nmt.edu/gotech/",
+     "terms": "No licence stated. GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are 'the best we can produce, but not legally binding'; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation."
+    },
+    {
+     "name": "Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date",
+     "url": "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/",
+     "terms": "Public information (Texas Public Information Act); no licence statement. The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well."
+    }
+   ],
+   "keywords": [
+    "Permian Basin",
+    "well production",
+    "decline curve",
+    "New Mexico OCD",
+    "Texas Railroad Commission",
+    "C-115",
+    "oil",
+    "gas",
+    "produced water"
+   ],
+   "rows": 36646,
+   "columns": [
+    "well_id",
+    "month",
+    "oil_bbl",
+    "gas_mcf",
+    "water_bbl",
+    "days"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-permian-well-production-monthly",
+   "page": "https://chavobutassi.github.io/permian-analytics/well-production.html",
+   "files": {
+    "csv": {
+     "path": "data/permian-well-production-monthly.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-well-production-monthly.csv",
+     "bytes": 1339955,
+     "sha256": "2aa8de2bb1435be5b2662e3b9083ca9236e5f22e316cb25a3099b4501573777d"
+    },
+    "json": {
+     "path": "data/permian-well-production-monthly.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-well-production-monthly.json",
+     "bytes": 3805094,
+     "sha256": "ecda88b7dca00ee1e7433a987c0c0cde8bb89adff76698a6ab59588d23383daa"
+    }
+   }
+  },
+  {
+   "id": "permian-well-performance",
+   "title": "Permian well performance and Arps decline parameters (New Mexico wells and Texas single-well leases)",
+   "description": "One row per analysed well: identity, operator, formation group and location, initial production, cumulative oil, gas and water, recent gas-oil ratio and water cut, and the parameters of the selected Arps decline curve with its error on held-out months.",
+   "version": "3af12e8cfd51454e",
+   "updated": "2026-12-14",
+   "temporal": "2021-01/2026-09",
+   "spatial": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline",
+   "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
+   "methodology": "Indicators and fits computed from permian-well-production-monthly. Details: well-production.html and METHODOLOGY.md §6d.",
+   "limitations": [
+    "Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.",
+    "Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.",
+    "Months not reported are absent and never estimated; months after the last complete reporting month are left out.",
+    "Projections are limited to 12 months and assume unchanged operating conditions; no EUR is estimated."
+   ],
+   "sources": [
+    {
+     "name": "GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)",
+     "url": "https://gotech.nmt.edu/gotech/",
+     "terms": "No licence stated. GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are 'the best we can produce, but not legally binding'; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation."
+    },
+    {
+     "name": "Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date",
+     "url": "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/",
+     "terms": "Public information (Texas Public Information Act); no licence statement. The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well."
+    },
+    {
+     "name": "Railroad Commission of Texas (RRC), Public GIS Viewer — Well Locations",
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1",
+     "terms": "Public information (Texas Public Information Act); RRC GIS data carry no licence statement"
+    }
+   ],
+   "keywords": [
+    "Permian Basin",
+    "well performance",
+    "decline curve analysis",
+    "Arps",
+    "initial production",
+    "GOR",
+    "water cut"
+   ],
+   "rows": 792,
+   "columns": [
+    "well_id",
+    "state",
+    "record_type",
+    "api",
+    "name",
+    "operator",
+    "operator_id",
+    "formation",
+    "pool_field",
+    "county",
+    "lat",
+    "lon",
+    "in_basin",
+    "first_month",
+    "last_month",
+    "months_reported",
+    "months_span",
+    "ip_oil_bpd",
+    "cum6_oil_bbl",
+    "cum12_oil_bbl",
+    "cum24_oil_bbl",
+    "cum_oil_bbl",
+    "cum_gas_mcf",
+    "cum_water_bbl",
+    "oil_last12_bbl",
+    "gor_last12_scf_bbl",
+    "water_cut_last12_pct",
+    "dca_model",
+    "dca_qi_bpd",
+    "dca_di_month",
+    "dca_b",
+    "dca_r2_log",
+    "dca_holdout_error_pct",
+    "dca_fit_start",
+    "dca_fit_end",
+    "proj12_oil_bbl"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-permian-well-performance",
+   "page": "https://chavobutassi.github.io/permian-analytics/well-production.html",
+   "files": {
+    "csv": {
+     "path": "data/permian-well-performance.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-well-performance.csv",
+     "bytes": 244626,
+     "sha256": "c342f5d699d3fd39754fed2a27cd80c7834c9c447d83070373a6e6f44b46d620"
+    },
+    "json": {
+     "path": "data/permian-well-performance.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-well-performance.json",
+     "bytes": 657799,
+     "sha256": "c4b1b79bbd2d2d680b3591f91292ce2d0529dc361081a0f51a97cf4ca7a8f8c6"
+    }
+   }
+  },
+  {
+   "id": "permian-well-decline-curves",
+   "title": "Arps decline curve fits and their validation on held-out months, Permian wells",
+   "description": "For every analysed well with enough history, the three Arps models (exponential, hyperbolic, harmonic) fitted on the log of the calendar-day oil rate, with their error when predicting the last 6 reported months.",
+   "version": "5593e603e0392b23",
+   "updated": "2026-12-14",
+   "temporal": "2021-01/2026-09",
+   "spatial": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline",
+   "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
+   "methodology": "Grid search with closed-form initial rate on log rate; b in [0.01, 2]. Details: well-production.html and METHODOLOGY.md §6d.",
+   "limitations": [
+    "Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.",
+    "Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.",
+    "Months not reported are absent and never estimated; months after the last complete reporting month are left out.",
+    "Validation covers 6 months only; errors grow with the horizon."
+   ],
+   "sources": [
+    {
+     "name": "GO-TECH, Petroleum Recovery Research Center, New Mexico Institute of Mining and Technology — New Mexico production data (from the NM Oil Conservation Division ONGARD/OCD database)",
+     "url": "https://gotech.nmt.edu/gotech/",
+     "terms": "No licence stated. GO-TECH states that its data come from the New Mexico Oil Conservation Division, are updated monthly and are 'the best we can produce, but not legally binding'; no licence is stated. For complete statewide records GO-TECH refers users to the OCD FTP server. This project republishes only derived well-level indicators and the monthly series of the wells it analyses, with the citation."
+    },
+    {
+     "name": "Railroad Commission of Texas (RRC) — Production Data Query (PDQ) dump, oil and gas production by lease, January 1993 to date",
+     "url": "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/",
+     "terms": "Public information (Texas Public Information Act); no licence statement. The RRC offers these data sets free of charge; conversion of the data is the responsibility of the user. Public information under the Texas Public Information Act; no licence statement. Texas reports production by lease, not by well."
+    }
+   ],
+   "keywords": [
+    "Permian Basin",
+    "decline curve analysis",
+    "Arps",
+    "hyperbolic decline",
+    "model validation"
+   ],
+   "rows": 2331,
+   "columns": [
+    "well_id",
+    "state",
+    "model",
+    "selected",
+    "fit_start",
+    "fit_end",
+    "train_end",
+    "points",
+    "qi_bpd",
+    "di_month",
+    "b",
+    "r2_log",
+    "aic",
+    "holdout_months",
+    "holdout_b",
+    "holdout_r2_log_train",
+    "holdout_error_pct"
+   ],
+   "dictionary": "https://chavobutassi.github.io/permian-analytics/open-data.html#dict-permian-well-decline-curves",
+   "page": "https://chavobutassi.github.io/permian-analytics/well-production.html",
+   "files": {
+    "csv": {
+     "path": "data/permian-well-decline-curves.csv",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-well-decline-curves.csv",
+     "bytes": 277734,
+     "sha256": "5593e603e0392b2304a34aa2a8afcbf1dade8d454e249d3a1a49b2a57d0b2341"
+    },
+    "json": {
+     "path": "data/permian-well-decline-curves.json",
+     "url": "https://chavobutassi.github.io/permian-analytics/data/permian-well-decline-curves.json",
+     "bytes": 757931,
+     "sha256": "e89effbfb43609c9dc3c053f5d5a3d9ab6cfc747af1d5d68010f31761ab41db9"
     }
    }
   }

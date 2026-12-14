@@ -64,6 +64,7 @@ def report() -> str:
     out += _international()
     out += _basins()
     out += _environment()
+    out += _wells()
     return "\n".join(out)
 
 
@@ -132,6 +133,32 @@ def _environment() -> list[str]:
     if al:
         out += ["", "| Alert | Level | Evidence |", "|---|---|---|"]
         out += [f"| {a['title']} | {a['level']} | {a['evidence']} |" for a in al]
+    return out + [""]
+
+
+def _wells() -> list[str]:
+    """Well-level production module (well_analytics.py): one row per state, plus the decline-curve validation."""
+    w = _json(P / "well_analytics.json")
+    if not w:
+        return []
+    icon = {"published": "✅", "kept_previous": "⏸️", "failed": "⛔"}
+    la = w.get("last_attempt") or {}
+    log_lines = (P / "well_analytics_log.jsonl").read_text(encoding="utf-8").splitlines() if (P / "well_analytics_log.jsonl").exists() else []
+    last = json.loads(log_lines[-1]) if log_lines else {}
+    out = ["## Well-level production analytics (New Mexico OCD, Texas RRC)", "",
+           f"Built {w.get('generated_at', '—')} · last build attempt {la.get('at', '—')} · last run: {last.get('outcome', '—')}"
+           + (f" ({last.get('reason')})" if last.get("reason") else ""), "",
+           "| State | Outcome | Data to | Source version | Analysed | Reason |", "|---|---|---|---|---|---|"]
+    for k, c in (w.get("components") or {}).items():
+        b = w.get(k) or {}
+        out.append(f"| {b.get('name', k)} | {icon.get(c.get('outcome'), '•')} {c.get('outcome')} | {b.get('cutoff', '—')} | "
+                   f"{b.get('version', '—')} | {b.get('analysed', '—')} | {c.get('reason') or '—'} |")
+    sym = {"pass": "✅", "warn": "⚠️", "fail": "⛔"}
+    out += ["", "| | Input check | Detail |", "|---|---|---|"]
+    out += [f"| {sym.get(c['status'], c['status'])} | {k}: {c['check']} | {c['detail']} |"
+            for k in ("new_mexico", "texas") for c in (w.get(k) or {}).get("checks", [])]
+    out += ["", "| State | Model | Wells | Median holdout error % | Within ±20% |", "|---|---|---|---|---|"]
+    out += [f"| {v['state']} | {v['model']} | {v['wells']} | {v['median_error_pct']} | {v['share_within_pct']}% |" for v in w.get("validation") or []]
     return out + [""]
 
 

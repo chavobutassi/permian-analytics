@@ -13,7 +13,8 @@ import open_data
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ["permian-monthly", "permian-alerts", "permian-vs-vaca-muerta-monthly", "us-shale-basins-monthly",
-            "permian-seismicity-monthly", "permian-gas-flaring-annual", "ghgrp-methane-basins-annual", "permian-methane-sources-annual"]
+            "permian-seismicity-monthly", "permian-gas-flaring-annual", "ghgrp-methane-basins-annual", "permian-methane-sources-annual",
+            "permian-well-production-monthly", "permian-well-performance", "permian-well-decline-curves"]
 
 
 @pytest.fixture(scope="module")
