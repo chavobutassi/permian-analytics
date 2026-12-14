@@ -113,6 +113,8 @@ def _get(url: str, timeout: int = 120, tries: int = 4, data: Optional[dict] = No
                 break
         except requests.RequestException as e:
             err = type(e).__name__
+            # The published reason stays short; the workflow log keeps the cause.
+            log.warning("Attempt %d of %d failed for %s: %r", i + 1, tries, url.split("?")[0], e)
         time.sleep(min(2 ** i * 2, 20))
     raise SourceError(f"{url.split('?')[0]}: {err}")
 

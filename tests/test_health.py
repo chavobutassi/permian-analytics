@@ -43,3 +43,23 @@ def test_build_warns_and_never_fails(tmp_path, monkeypatch, capsys):
     assert "::warning::Well production / texas: stale" in out and "new_mexico: " not in out
     states = {r["source"]: r["state"] for r in json.loads((tmp_path / "health.json").read_text())["sources"]}
     assert states["texas"] == "stale" and states["new_mexico"] == "ok" and states["EIA ETL"] == "unknown"
+
+
+def test_download_errors_log_the_cause_and_keep_a_short_reason(monkeypatch, caplog):
+    import pytest
+    import requests
+
+    import environment as E
+    import well_analytics as W
+
+    def boom(*a, **k):
+        raise requests.exceptions.SSLError("certificate detail")
+
+    for module, error in ((E, E.SourceError), (W, W.SourceError)):
+        monkeypatch.setattr(module.requests, "get", boom)
+        monkeypatch.setattr(module.time, "sleep", lambda s: None)
+        caplog.clear()
+        with pytest.raises(error) as info:
+            module._get("https://example.test/data?x=1")
+        assert str(info.value) == "https://example.test/data: SSLError"
+        assert "certificate detail" in caplog.text
