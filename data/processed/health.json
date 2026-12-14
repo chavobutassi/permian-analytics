@@ -1,0 +1,95 @@
+{
+ "generated_at": "2026-12-14T10:22:02+00:00",
+ "sources": [
+  {
+   "module": "EIA ETL",
+   "source": "EIA ETL",
+   "state": "ok",
+   "outcome": "published",
+   "reason": null,
+   "last_run": "2026-12-14T10:16:13+00:00",
+   "last_ok": "2026-12-14T10:16:13+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Permian vs Vaca Muerta",
+   "source": "Permian vs Vaca Muerta",
+   "state": "ok",
+   "outcome": "published",
+   "reason": null,
+   "last_run": "2026-12-14T10:16:15+00:00",
+   "last_ok": "2026-12-14T10:16:15+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Multi-basin",
+   "source": "Multi-basin",
+   "state": "ok",
+   "outcome": "unchanged",
+   "reason": null,
+   "last_run": "2026-12-14T10:16:29+00:00",
+   "last_ok": "2026-12-14T10:16:29+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Environment",
+   "source": "seismicity",
+   "state": "ok",
+   "outcome": "published",
+   "reason": null,
+   "last_run": "2026-12-14T10:21:46+00:00",
+   "last_ok": "2026-12-14T10:21:46+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Environment",
+   "source": "flaring",
+   "state": "ok",
+   "outcome": "published",
+   "reason": null,
+   "last_run": "2026-12-14T10:21:46+00:00",
+   "last_ok": "2026-12-14T10:21:46+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Environment",
+   "source": "methane",
+   "state": "ok",
+   "outcome": "published",
+   "reason": null,
+   "last_run": "2026-12-14T10:21:46+00:00",
+   "last_ok": "2026-12-14T10:21:46+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Environment",
+   "source": "injection",
+   "state": "ok",
+   "outcome": "published",
+   "reason": null,
+   "last_run": "2026-12-14T10:21:46+00:00",
+   "last_ok": "2026-12-14T10:21:46+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Well production",
+   "source": "new_mexico",
+   "state": "ok",
+   "outcome": "unchanged",
+   "reason": null,
+   "last_run": "2026-12-14T02:39:46+00:00",
+   "last_ok": "2026-12-14T02:39:46+00:00",
+   "failed_runs": 0
+  },
+  {
+   "module": "Well production",
+   "source": "texas",
+   "state": "stale",
+   "outcome": "kept_previous",
+   "reason": "https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d: SSLError",
+   "last_run": "2026-12-14T02:39:46+00:00",
+   "last_ok": "2026-12-14T01:26:32+00:00",
+   "failed_runs": 2
+  }
+ ]
+}

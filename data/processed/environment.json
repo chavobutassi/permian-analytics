@@ -1,9 +1,9 @@
 {
  "module": "environment",
  "version": 1,
- "generated_at": "2026-12-14T02:15:11+00:00",
+ "generated_at": "2026-12-14T10:21:46+00:00",
  "fingerprints": {
-  "seismicity": "45d2effbbd3996e9",
+  "seismicity": "8b7bd2226d872de8",
   "flaring": "feb72737487657c4",
   "methane": "b553c3c54bef48b0",
   "injection": "8b72b41dc2aa9c2f"
@@ -3003,7 +3003,7 @@
   ]
  },
  "seismicity": {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "first_month": "2017-01",
   "annual": [
    {
@@ -11243,8 +11243,8 @@
   },
   "recent": {
    "days": 90,
-   "events_ml2": 409,
-   "unreviewed_pct_ml2": 2.7,
+   "events_ml2": 405,
+   "unreviewed_pct_ml2": 0.7,
    "large": [
     {
      "date": "2026-10-11",
@@ -12846,7 +12846,7 @@
     0.0,
     0.0,
     0.0,
-    15.5
+    4.2
    ]
   },
   "alerts": [
@@ -12877,9 +12877,9 @@
     "domain": "seismicity",
     "level": "alert",
     "title": "Earthquakes ML ≥ 4.0, last 90 days",
-    "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-13",
+    "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-14",
     "evidence": "ML 4.0 on 2026-10-11 (Delaware Basin).",
-    "period": "to 2026-12-13",
+    "period": "to 2026-12-14",
     "source": "TexNet",
     "caution": "A change in counts describes where and when earthquakes were recorded. It does not identify a cause, and no earthquake is attributed to a particular well, operator or activity."
    },
@@ -12889,8 +12889,8 @@
     "level": "info",
     "title": "Recent events still under review",
     "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-    "evidence": "2.7% of 409 events not yet final; locations and magnitudes can change.",
-    "period": "to 2026-12-13",
+    "evidence": "0.7% of 405 events not yet final; locations and magnitudes can change.",
+    "period": "to 2026-12-14",
     "source": "TexNet",
     "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
    }
@@ -25936,9 +25936,9 @@
    "domain": "seismicity",
    "level": "alert",
    "title": "Earthquakes ML ≥ 4.0, last 90 days",
-   "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-13",
+   "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-14",
    "evidence": "ML 4.0 on 2026-10-11 (Delaware Basin).",
-   "period": "to 2026-12-13",
+   "period": "to 2026-12-14",
    "source": "TexNet",
    "caution": "A change in counts describes where and when earthquakes were recorded. It does not identify a cause, and no earthquake is attributed to a particular well, operator or activity."
   },
@@ -25948,8 +25948,8 @@
    "level": "info",
    "title": "Recent events still under review",
    "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-   "evidence": "2.7% of 409 events not yet final; locations and magnitudes can change.",
-   "period": "to 2026-12-13",
+   "evidence": "0.7% of 405 events not yet final; locations and magnitudes can change.",
+   "period": "to 2026-12-14",
    "source": "TexNet",
    "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
   },
@@ -26003,7 +26003,7 @@
    {
     "check": "texnet_years",
     "status": "pass",
-    "detail": "38,464 events (all Texas, ML ≥ 1.5) in 10 yearly files"
+    "detail": "38,467 events (all Texas, ML ≥ 1.5) in 10 yearly files"
    },
    {
     "check": "texnet_fields",
@@ -26013,7 +26013,7 @@
    {
     "check": "texnet_in_basin",
     "status": "pass",
-    "detail": "32,493 events inside the EIA Permian outline; latest 2026-12-13"
+    "detail": "32,495 events inside the EIA Permian outline; latest 2026-12-14"
    }
   ],
   "flaring": [
@@ -26193,7 +26193,7 @@
   "Nothing is filled in or modelled: a value that a source does not publish stays empty."
  ],
  "last_attempt": {
-  "at": "2026-12-14T02:10:00+00:00",
+  "at": "2026-12-14T10:16:30+00:00",
   "outcome": "published",
   "reason": "seismicity published, flaring published, methane published, injection published"
  }

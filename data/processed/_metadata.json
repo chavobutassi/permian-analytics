@@ -1,9 +1,9 @@
 {
-  "generado_en": "2026-12-14T02:33:56+00:00",
+  "generado_en": "2026-12-14T10:16:13+00:00",
   "data_fingerprint": "325f0038542692c1",
   "fuente": "EIA API v2 — Short-Term Energy Outlook (STEO)",
-  "run_id": "49199185036",
-  "code_version": "16e9bbddd584",
+  "run_id": "49262886889",
+  "code_version": "2d4ef1a0c83d",
   "series": 17,
   "filas": 168,
   "periodo_min": "2014-01",
