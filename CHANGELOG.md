@@ -26,7 +26,24 @@ Planned as 1.0.0, the first archived release. Content as of December 2026:
   rules with historical frequencies (`intelligence.py`).
 - International comparison with Vaca Muerta (Argentina) in common units
   (`international.py`).
-- Open data: three datasets in CSV and JSON with stable URLs, a data dictionary,
+- Multi-basin analytics (`basins.py`, `basins.html`): the Permian next to the Bakken,
+  Eagle Ford, Haynesville and Appalachia on the same EIA STEO regional series, units and
+  months; comparative indicators, rankings, an availability matrix, per-basin methodology
+  and EIA series IDs, 9 input checks; dataset `us-shale-basins-monthly`.
+- Environmental intelligence (`environment.py`, `environment.html`): TexNet earthquakes by
+  magnitude and sub-basin with Texas injection/disposal well locations as context (no
+  attribution), World Bank GFMR satellite flaring estimates, EPA GHGRP Subpart W methane,
+  CO2 and N2O kept in separate units, maps, comparisons and documented alerts; EIA Permian
+  outline as reference area; per-source fallback; datasets `permian-seismicity-monthly`,
+  `permian-gas-flaring-annual`, `ghgrp-methane-basins-annual`, `permian-methane-sources-annual`.
+- Well-level production analytics (`well_analytics.py`, `well-production.html`): New Mexico
+  OCD C-115 well records (through GO-TECH) and the Texas RRC PDQ dump (single-well oil
+  leases), a normalised well/month structure, cumulative and initial production, GOR,
+  water cut, type curves, Arps exponential/hyperbolic/harmonic fits validated on 6 held-out
+  months, 12-month projections with stated assumptions, well comparison, map and ranking;
+  source-version check before any download; datasets `permian-well-production-monthly`,
+  `permian-well-performance`, `permian-well-decline-curves`.
+- Open data: eleven datasets in CSV and JSON with stable URLs, a data dictionary,
   a catalog with fingerprints and SHA-256 checksums, Schema.org Dataset metadata,
   sitemap (`open_data.py`).
 - Weekly Energy Report (`weekly_report.py`, `report_images.py`): HTML/JSON report with

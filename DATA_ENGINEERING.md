@@ -21,6 +21,7 @@ EIA API v2 (STEO, 17 series)
   └─ export_web.py → docs/data.js (rows + status + checks + last update)
        └─ intelligence.py → docs/intelligence.js
   └─ international.py → docs/international.js (Permian vs Vaca Muerta, see below)
+  └─ basins.py → docs/basins.js (five U.S. shale basins, see below)
   └─ weekly_report.py → docs/reports/ (HTML, JSON, PNG, RSS) · docs/report.html · docs/og.png · reports/ (drafts)
   └─ open_data.py → docs/data/ (CSV, JSON, dictionary, catalog) · open-data.html · sitemap.xml
   └─ GitHub Actions commits → GitHub Pages serves docs/ → workflow verifies the served data.js
@@ -48,6 +49,78 @@ raw.githubusercontent.com/chavobutassi/vaca-muerta-analytics/main/docs/data/
 - A failed check or an unreachable source keeps the previous `international.json` (outcome `kept_previous`, shown on the page). The script exits 1 only when there is no comparison to show at all, and that never stops the Permian publication.
 - `fingerprints.permian` uses the same fingerprint as `data.js`; the page warns if they differ. `generated_at` changes only when either input changes.
 - The data fingerprint rounds to 9 and then to 6 decimals. Different pandas versions can parse the same CSV value 1 ULP apart, and a single rounding then gave different fingerprints locally and in CI.
+
+## Multi-basin analytics (`basins.py`)
+
+```
+data/processed/permian.csv (reference basin, not downloaded again) ───────────┐
+EIA STEO, 55 series: 4 basins × 12 regional + 6 formation + NGMPPUS + COPRPM   │
+  source      EIA_API_KEY set → EIA API v2 through etl._fetch_serie (same retries, schema
+              validation, 20 h key-free cache in data/raw/) · no key or API error → EIA bulk
+              STEO.zip (public, 3 attempts, cached in data/raw/steo_bulk/ for 20 h) ·
+              BASINS_SOURCE=api|bulk forces one · BASINS_BULK_FILE=<path> reads a local copy
+  checks      blocking: series present · units · non-negative · five-basin sum ≤ U.S. total (+1%)
+              warnings: same STEO release (Permian crude: permian.csv vs source, ≤ 0.0005 M b/d) ·
+              continuity · same last actual month · coverage from 2014-01 · ±30% monthly jumps
+              lineage: permian.csv columns must map to the expected EIA series in _metadata.json
+  transform   common monthly index · status per basin (forecast / estimate / actual) · derived
+              metrics · rankings for the common month · availability matrix
+  load        atomic writes: basins_monthly.csv · basins.json · docs/basins.js ·
+              <noscript> summary in docs/basins.html (BASINS_SUMMARY markers)
+  record      basins_log.jsonl (published / unchanged / kept_previous / failed)
+```
+
+- All or nothing: a blocking failure or an unreachable source keeps the previous output (`kept_previous`, shown on the page). Exit code 1 only when there is nothing to show at all; it never stops the Permian publication.
+- Deterministic: the output only changes with the data. When the table fingerprint is unchanged, `generated_at`, `fetched_at` and `last_attempt` keep their previous values, so a run without new data produces no diff (checked with pandas 3.0.5 and 3.1.2).
+- The 6-letter codes come from the EIA: `PM`, `BK`, `EF`, `HA`, `AP`. A new basin is a new entry in `basins_config.json` once its series are verified.
+
+## Environmental intelligence (`environment.py`)
+
+```
+data/reference/permian_boundary.json (EIA outline + 5 sub-basins, from the EIA zip; sha256 recorded)
+  seismicity  TexNet CSV API, one file per year since 2017 (ML ≥ 1.5), 4 attempts, 20 h cache
+  flaring     World Bank GFMR workbook (sheet Dashboard_file, U.S. rows), 6-day cache
+  methane     Envirofacts EF_W_EMISSIONS_SOURCE_GHG (onshore production) + EF_W_FACILITY_OVERVIEW (Permian)
+  injection   RRC GIS layer 4: object ids in the bounding box, then POST batches of 500 (ids repeat)
+  checks      per component: fields · events/locations inside the outline · non-negative ·
+              latest year (warn) · sources add up to basin totals · complete paging
+  transform   point-in-polygon (even-odd ray casting, numpy) · monthly / annual sums · 0.1° grids ·
+              rolling windows · alerts with rule, evidence and caution
+  load        atomic writes: env_seismicity_monthly.csv · env_flaring_annual.csv ·
+              env_methane_basins.csv · env_methane_sources.csv · environment.json ·
+              docs/environment.js · <noscript> summary in docs/environment.html (ENV_SUMMARY markers)
+  record      environment_log.jsonl (per component: published / kept_previous / failed)
+```
+
+- Per-component fallback: a source that fails, or fails a blocking check, keeps its previous block and CSV (`kept_previous`, shown on the page); the other components update. Exit code 1 only when nothing at all can be shown.
+- Deterministic: same inputs, same bytes (tested; checked with pandas 3.0.5 and 3.1.2). TexNet adds events daily, so the seismicity files change on most runs; flaring and methane change only when their sources publish.
+- `python environment.py --boundary <zip>` rebuilds the reference outline from the EIA file.
+- `tests/test_environment.py` covers point assignment, counts, windows, alerts (no causal wording), unit separation, fallbacks and determinism without network.
+
+## Well-level production (`well_analytics.py`)
+
+```
+version probe  GO-TECH "Last updated on" date · RRC GoDrive listing (file, date, size): if both equal the
+               last build (and the config hash), the run stops here: outcome "unchanged", nothing downloaded
+new mexico     PermianBasin.zip (Access, read with mdbtools' mdb-export; every well, annual volumes of the last
+               3 years) → deterministic sample → single_1.aspx monthly history per well (0.5 s pause,
+               cached per GO-TECH version) → completions summed per well, unreported months dropped
+texas          PDQ_DSV.zip through the GoDrive form (~3.7 GB, 25-day cache) → GP_DISTRICT (internal district
+               codes) · OG_WELL_COMPLETION (wells per lease) · OG_LEASE_CYCLE read in 2-million-row chunks,
+               districts 08/8A/7C since 2015 → oil leases with one well → RRC GIS locations by API (POST, 200 per call)
+completeness   last month that ≥ 90% of recently active records have reported (per state)
+checks         record counts · sample read ratio · monthly sums vs the annual file (NM) · locations found (TX) ·
+               cohort size
+transform      performance indicators · Arps fits (grid on b and Di, closed-form qi, log rate) with 6-month
+               holdout · type curves · rankings · 0.1° grid · EIA cross-check
+load           atomic writes: wells_header.csv · wells_monthly.csv · wells_dca.csv · well_analytics.json ·
+               docs/well_production.js · <noscript> summary in docs/well-production.html (WELLS_SUMMARY markers)
+record         well_analytics_log.jsonl (per state: published / unchanged / kept_previous / failed)
+```
+
+- Per-state fallback: a state that fails, or fails a blocking check, keeps its previous rows and block; the other state updates. In the workflow the step has its own 40-minute limit and `continue-on-error`, so it can never block the rest of the refresh.
+- Deterministic: fixed sample order (SHA-256), grid search without random starts, two-step rounding.
+- `tests/test_well_analytics.py` covers parsing, unreported months, completeness, formation rules, Arps fits, holdout, short histories, the single-well lease rule and the "unchanged" path, without network.
 
 ## Open data (`open_data.py`)
 

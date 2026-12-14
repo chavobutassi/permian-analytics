@@ -7,6 +7,7 @@ indicators) and publishes it as stable, documented files:
   docs/data/permian-monthly.csv|json                  production, drilling activity, price (EIA STEO)
   docs/data/permian-alerts.csv|json                   current status of the Energy Intelligence alert rules
   docs/data/permian-vs-vaca-muerta-monthly.csv|json   international comparison, both basins, common units
+  docs/data/us-shale-basins-monthly.csv|json          five U.S. shale regions on one structure (basins.py)
   docs/data/data-dictionary.csv|json                  every variable: description, unit, source, frequency, limits
   docs/data/catalog.json                              versions, coverage, checksums, sources, methodology
   docs/open-data.html                                 the OPEN DATA page (static HTML + Schema.org Dataset JSON-LD)
@@ -14,6 +15,7 @@ indicators) and publishes it as stable, documented files:
   <noscript> summaries between OPEN_DATA_SUMMARY markers in index.html, briefing.html, compare.html
 
 Inputs: data/processed/permian.csv, _metadata.json, intelligence.json, international.json,
+basins.json and basins_monthly.csv,
 docs/wells_web.js (snapshot date only, for the sitemap).
 
 Output is deterministic: it only changes when the input data change, so a run
@@ -50,7 +52,7 @@ DOCS = Path("docs")
 DATA_DIR = DOCS / "data"
 PAGE = DOCS / "open-data.html"
 SUMMARY_PAGES = ["index.html", "briefing.html", "compare.html"]
-SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "open-data.html", "wells.html", "diorama.html"]
+SITEMAP_PAGES = ["index.html", "briefing.html", "compare.html", "basins.html", "environment.html", "well-production.html", "open-data.html", "wells.html", "diorama.html"]
 REPORT_PAGES = ["report.html", "reports/index.html"]  # added to the sitemap when weekly_report.py has published
 
 SRC_EIA = {"name": "U.S. Energy Information Administration (EIA), Short-Term Energy Outlook (STEO)",
@@ -83,8 +85,10 @@ def _atomic(dest: Path, data: bytes) -> None:
 
 
 def _clean(v):
-    if v is None:
+    if v is None or v is pd.NA:
         return None
+    if isinstance(v, np.bool_):
+        return bool(v)
     if isinstance(v, (float, np.floating)):
         return None if not np.isfinite(v) else float(v)
     if isinstance(v, (np.integer,)):
@@ -359,6 +363,238 @@ def dataset_intl(intl: dict) -> tuple[pd.DataFrame, dict, list]:
     return df, info, vars_
 
 
+FREQ_BASINS = ("Rebuilt by the weekly pipeline (Mondays) from the latest EIA STEO release; the EIA publishes the "
+               "STEO once a month and each release can revise past months.")
+
+
+def dataset_basins(bas: dict) -> tuple[pd.DataFrame, dict, list]:
+    """us-shale-basins-monthly: the common structure written by basins.py, read as is."""
+    df = pd.read_csv(PROC / "basins_monthly.csv", dtype={"period": str})
+    num = [c for c in df.columns if c not in ("period", "basin", "status")]
+    df = _round(df, num)
+    src = f"{SRC_EIA['name']}, regional series; Permian via this project's ETL (permian-monthly), other basins via basins.py"
+    codes = {b: v["code"] for b, v in bas["basins"].items()}
+    vars_ = [_var("period", "Month, YYYY-MM.", "month", src, kind="key"),
+             _var("basin", "EIA STEO region: " + ", ".join(f"{b} ({c})" for b, c in codes.items()) + ".", "category", src, kind="key"),
+             _var("status", "actual, estimate or forecast, per basin.", "category", src, STATUS_NOTE, kind="derived")]
+    for c, ic in bas["indicators"].items():
+        vars_.append(_var(c, f"{ic['label']}. {ic['definition']}", ic["unit"], src,
+                          "Series ID = prefix + basin code. " + ("EIA estimate. " if ic["group"] != "production" else "")
+                          + ("No forecast months." if ic["group"] != "production" else "Includes EIA forecast months (status 'forecast')."),
+                          source_series=ic["prefix"] + "{" + "|".join(codes.values()) + "}"))
+    for c, fc in bas["formation_indicators"].items():
+        ids = {b: a[c]["series"] for b, a in bas["availability"].items()}
+        vars_.append(_var(c, f"{fc['label']}. {fc['definition']}", fc["unit"], src,
+                          "Empty for " + ", ".join(b for b, i in ids.items() if not i) + ": no EIA series. No forecast months.",
+                          source_series=", ".join(f"{b}: {i}" for b, i in ids.items() if i)))
+    for d in bas["derived"]:
+        vars_.append(_var(d["name"], d["description"], d["unit"], "Computed by this project (basins.py) from the EIA series above", kind="derived"))
+    info = {
+        "id": "us-shale-basins-monthly",
+        "title": "U.S. shale basins: monthly oil and gas production, drilling activity and productivity (Permian, Bakken, Eagle Ford, Haynesville, Appalachia)",
+        "description": ("Monthly EIA Short-Term Energy Outlook regional series for five U.S. shale regions on one structure: "
+                        "crude oil and marketed gas production, rigs, wells drilled and completed, DUCs, new-well and existing-well "
+                        "production trends, formation-level tight oil and shale gas where the EIA publishes them, and derived "
+                        "shares, growth rates, indices and ratios."),
+        "keywords": ["Permian Basin", "Bakken", "Eagle Ford", "Haynesville", "Appalachia", "Marcellus", "shale",
+                     "oil production", "natural gas", "drilling rigs", "DUC wells", "EIA STEO"],
+        "sources": [SRC_EIA],
+        "spatial": "Permian, Bakken, Eagle Ford, Haynesville and Appalachia regions as defined by the EIA (United States)",
+        "temporal": f"{df['period'].min()}/{df['period'].max()}",
+        "updated": _date(bas.get("generated_at")),
+        "version": (bas.get("fingerprints") or {}).get("basins"),
+        "frequency": FREQ_BASINS,
+        "methodology": ("Permian values are read from permian-monthly (this project's ETL); the other four regions are read "
+                        "from the same EIA STEO release (EIA API v2, or the EIA bulk STEO file when no API key is available), "
+                        f"after {len(bas.get('checks', []))} input checks. Same units and months for every basin; derived metrics are "
+                        "arithmetic. Details: basins.html and METHODOLOGY.md."),
+        "limitations": [
+            "The regions are EIA STEO regions (groups of counties), not geological basin outlines, and do not add up to the U.S. total.",
+            "Wells, DUCs and the new-well and existing-well series are EIA estimates; the new-well and existing-well series are one-year trends.",
+            "Formation series (tight oil, shale gas) cover formations, not regions, and exist only for some basins.",
+            "Rows with status 'forecast' are EIA forecasts; derived metrics on those rows inherit that status.",
+            "Totals in barrels of oil equivalent use 6,000 cubic feet per barrel, an energy convention.",
+        ],
+        "page": "basins.html",
+        "latest": bas.get("ranking_month"),
+    }
+    return df, info, vars_
+
+
+FREQ_ENV = ("Rebuilt by the weekly pipeline (Mondays). The source itself is updated {}.")
+SUB_LABELS = {"cbp": "Central Basin Platform", "delaware": "Delaware Basin", "midland": "Midland Basin",
+              "ozona": "Ozona Arch", "val_verde": "Val Verde Basin", "outside": "inside the Permian outline but outside the five EIA sub-basins"}
+
+
+def _env_src(env: dict, sid: str) -> dict:
+    s = next(x for x in env["sources"] if x["id"] == sid)
+    terms = s.get("license") or "No licence stated"
+    if s.get("license_url"):
+        terms += f" ({s['license_url']})"
+    if s.get("terms"):
+        terms += ". " + s["terms"]
+    if s.get("attribution"):
+        terms += " Attribution: " + s["attribution"] + "."
+    return {"name": s["name"], "url": s["url"], "terms": terms}
+
+
+def _env_info(env: dict, comp: str, **kw) -> dict:
+    return {"updated": _date(env.get("generated_at")), "version": (env.get("fingerprints") or {}).get(comp),
+            "page": "environment.html", **kw}
+
+
+ENV_LIMIT_AREA = "Area: the EIA Permian Basin outline and sub-basins (2017), not the EIA STEO Permian region (counties) used in the production datasets."
+
+
+def dataset_env_seismicity(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    """permian-seismicity-monthly: earthquake counts only; the TexNet event list is not redistributed."""
+    df = pd.read_csv(PROC / "env_seismicity_monthly.csv", dtype={"period": str, "status": str})
+    df = _round(df, [c for c in df.columns if c not in ("period", "status")])
+    src = "TexNet Earthquake Catalog (BEG, UT Austin); counts computed by this project (environment.py)"
+    vars_ = [_var("period", "Month, YYYY-MM (origin date of the earthquake, UTC).", "month", src, kind="key"),
+             _var("status", "complete, or partial for the month in progress.", "category", src, kind="derived")]
+    for c, m in (("events_ml2", "2.0"), ("events_ml3", "3.0"), ("events_ml4", "4.0")):
+        vars_.append(_var(c, f"Earthquakes with local magnitude (ML) ≥ {m} located inside the EIA Permian outline.", "events", src,
+                          "Detection improved as TexNet added stations from 2017; small events are undercounted in early years." if m == "2.0" else "",
+                          kind="derived"))
+    vars_.append(_var("max_ml", "Largest local magnitude in the month inside the outline.", "ML", src, kind="derived"))
+    for c in [c for c in df.columns if c.startswith("ml2_")]:
+        k = c[4:]
+        vars_.append(_var(c, f"Earthquakes with ML ≥ 2.0 in {SUB_LABELS.get(k, k)}.", "events", src, kind="derived"))
+    vars_.append(_var("unreviewed_pct", "Share of the month's ML ≥ 2.0 events whose TexNet evaluation status is not 'final' (automatic or preliminary).",
+                      "%", src, kind="derived"))
+    sb = env.get("seismicity") or {}
+    info = _env_info(env, "seismicity",
+        id="permian-seismicity-monthly",
+        title="Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
+        description=("Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class "
+                     "(2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: "
+                     "the event catalog stays with TexNet."),
+        keywords=["Permian Basin", "induced seismicity", "earthquakes", "TexNet", "Delaware Basin", "Midland Basin", "Texas"],
+        sources=[_env_src(env, "texnet"), _env_src(env, "eia_boundary")],
+        spatial="Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas",
+        temporal=f"{df['period'].min()}/{df['period'].max()}",
+        frequency=FREQ_ENV.format("continuously (new events daily; analysts review automatic solutions)"),
+        methodology=("Yearly CSV files from the TexNet catalog API (ML ≥ 1.5), de-duplicated by event ID, assigned to the outline and "
+                     "sub-basins by point-in-polygon on the published epicentre. Details: environment.html and METHODOLOGY.md."),
+        limitations=[ENV_LIMIT_AREA,
+                     "TexNet's coverage of the New Mexico part of the basin is partial; New Mexico counts are incomplete.",
+                     "The magnitude of completeness fell as stations were added; compare ML ≥ 3.0 across years.",
+                     "Recent events can be automatic or preliminary and change after review.",
+                     "Counts say nothing about cause; no event is attributed to an operation."],
+        latest=sb.get("as_of"))
+    return df, info, vars_
+
+
+def dataset_env_flaring(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "env_flaring_annual.csv", dtype={"production_status": str})
+    df = _round(df, [c for c in df.columns if c not in ("year", "active_sites", "production_status")])
+    src = "World Bank GFMR flare volume estimates (NOAA, Payne Institute, VIIRS); sums by this project (environment.py)"
+    eia = "EIA STEO Permian region (permian-monthly), annual average of the 12 months"
+    vars_ = [_var("year", "Calendar year.", "year", src, kind="key"),
+             _var("volume_mcm", "Estimated flared gas at flare locations inside the EIA Permian outline.", "million cubic metres", src,
+                  "Satellite estimate, not a reported volume.", kind="derived"),
+             _var("active_sites", "Flare locations inside the outline with a volume above zero that year.", "locations", src,
+                  "A location can group several nearby flares.", kind="derived"),
+             _var("oil_field_share_pct", "Share of volume_mcm at locations the source classifies as oil fields.", "%", src, kind="derived"),
+             _var("us_volume_mcm", "Estimated flared gas at all U.S. flare locations in the same file.", "million cubic metres", src, kind="derived"),
+             _var("share_us_pct", "volume_mcm ÷ us_volume_mcm.", "%", src, kind="derived"),
+             _var("oil_mbd", "Permian crude oil production, annual average.", "million barrels per day", eia, "Empty before 2014 and for incomplete years."),
+             _var("gas_bcfd", "Permian marketed natural gas production, annual average.", "billion cubic feet per day", eia, "Empty before 2014 and for incomplete years."),
+             _var("intensity_m3_per_bbl", "volume_mcm × 10^6 ÷ (oil_mbd × 10^6 × days in the year): cubic metres flared per barrel of oil.",
+                  "cubic metres per barrel", "Computed by this project", "Indicative: the flare area and the production region are defined differently.", kind="derived"),
+             _var("flared_pct_of_marketed_gas", "Flared gas (converted at 35.3147 cubic feet per cubic metre, per day) ÷ gas_bcfd.", "%",
+                  "Computed by this project", "Indicative: the flare area and the production region are defined differently.", kind="derived"),
+             _var("production_status", "actual, or estimate when the year includes months this project flags as estimates.", "category",
+                  "Computed by this project", kind="derived")]
+    for c in [c for c in df.columns if c.startswith("volume_mcm_")]:
+        k = c[len("volume_mcm_"):]
+        vars_.append(_var(c, f"Estimated flared gas in {SUB_LABELS.get(k, k)}.", "million cubic metres", src, kind="derived"))
+    fb = env.get("flaring") or {}
+    info = _env_info(env, "flaring",
+        id="permian-gas-flaring-annual",
+        title="Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)",
+        description=("Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), "
+                     "summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and "
+                     "indicative ratios to EIA oil and gas production."),
+        keywords=["Permian Basin", "gas flaring", "VIIRS", "World Bank", "GFMR", "GGFR", "natural gas", "satellite"],
+        sources=[_env_src(env, "ggfr"), _env_src(env, "eia_boundary"), _env_src(env, "eia_steo")],
+        spatial="Permian Basin outline (EIA, 2017), Texas and New Mexico",
+        temporal=f"{int(df['year'].min())}/{int(df['year'].max())}",
+        frequency=FREQ_ENV.format("once a year by the World Bank; a new file needs a new address in environment_config.json"),
+        methodology=("Flare locations of the World Bank file assigned to the outline by point-in-polygon and summed by year. "
+                     "Details: environment.html and METHODOLOGY.md."),
+        limitations=[ENV_LIMIT_AREA,
+                     "VIIRS estimates can miss small or intermittent flares and are revised when the source updates its method.",
+                     "Annual only: the monthly VIIRS Nightfire product requires a data-use licence and is not used.",
+                     "Licence of the source: CC BY 4.0 per the World Bank Data Catalog; attribute NOAA, the Payne Institute and the World Bank/GFMR."],
+        latest=str(fb.get("latest_year")))
+    return df, info, vars_
+
+
+def dataset_env_methane_basins(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "env_methane_basins.csv", dtype={"basin_code": str, "basin": str})
+    df = _round(df, ["ch4_t", "co2_t", "n2o_t", "ch4_share_us_pct"])
+    src = "EPA GHGRP Subpart W, onshore petroleum and natural gas production (Envirofacts); sums by this project (environment.py)"
+    vars_ = [_var("year", "Reporting year.", "year", src, kind="key"),
+             _var("basin_code", "AAPG geologic province code reported by the facility (430 = Permian Basin).", "code", src, kind="key"),
+             _var("basin", "Basin name (the most frequent spelling in the latest year it appears).", "text", src),
+             _var("facilities", "Facilities reporting (one operator's wells in one basin).", "facilities", src, kind="derived"),
+             _var("ch4_t", "Reported methane emissions.", "metric tons of CH4", src, "Mostly calculated with emission factors; not measured.", kind="derived"),
+             _var("co2_t", "Reported carbon dioxide emissions.", "metric tons of CO2", src, kind="derived"),
+             _var("n2o_t", "Reported nitrous oxide emissions.", "metric tons of N2O", src, kind="derived"),
+             _var("ch4_share_us_pct", "ch4_t ÷ all basins' CH4 in the onshore production segment that year.", "%", src, kind="derived"),
+             _var("ch4_rank", "Rank of the basin by ch4_t that year (1 = largest).", "rank", src, kind="derived")]
+    mb = env.get("methane") or {}
+    info = _env_info(env, "methane",
+        id="ghgrp-methane-basins-annual",
+        title="Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
+        description=("Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas "
+                     "production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent."),
+        keywords=["methane", "greenhouse gas", "EPA", "GHGRP", "Subpart W", "Permian Basin", "oil and gas", "emissions"],
+        sources=[_env_src(env, "epa_w")],
+        spatial="United States, onshore production basins (AAPG provinces)",
+        temporal=f"{int(df['year'].min())}/{int(df['year'].max())}",
+        frequency=FREQ_ENV.format("once a year by the EPA, about ten months after the reporting year ends"),
+        methodology="Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, onshore production segment, summed by year and basin. Details: METHODOLOGY.md.",
+        limitations=["Only facilities above 25,000 t CO2e per year report; smaller operators are missing.",
+                     "Only the onshore production segment carries a basin; gathering and boosting, processing and transmission are excluded.",
+                     "Values are calculated by operators with EPA methods (mostly emission factors), not measured.",
+                     "Years before 2015 have no basin and are left out."],
+        latest=str(mb.get("latest_year")))
+    return df, info, vars_
+
+
+def dataset_env_methane_sources(env: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "env_methane_sources.csv", dtype={"source": str, "cfr_paragraph": str})
+    df = _round(df, ["ch4_t", "co2_t", "n2o_t"])
+    src = "EPA GHGRP Subpart W, onshore production, basin 430 (Envirofacts); sums by this project (environment.py)"
+    vars_ = [_var("year", "Reporting year.", "year", src, kind="key"),
+             _var("source", "Emission source, labelled by this project from the 40 CFR 98.236 paragraph.", "category", src, kind="key"),
+             _var("cfr_paragraph", "Paragraph of 40 CFR 98.236 under which the source is reported.", "code", src, kind="key"),
+             _var("facilities", "Permian facilities reporting the source.", "facilities", src, kind="derived"),
+             _var("ch4_t", "Reported methane emissions.", "metric tons of CH4", src, kind="derived"),
+             _var("co2_t", "Reported carbon dioxide emissions.", "metric tons of CO2", src, kind="derived"),
+             _var("n2o_t", "Reported nitrous oxide emissions.", "metric tons of N2O", src, kind="derived")]
+    mb = env.get("methane") or {}
+    info = _env_info(env, "methane",
+        id="permian-methane-sources-annual",
+        title="Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
+        description=("Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source "
+                     "(pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out."),
+        keywords=["methane", "Permian Basin", "EPA", "GHGRP", "Subpart W", "pneumatic devices", "flaring", "venting"],
+        sources=[_env_src(env, "epa_w")],
+        spatial="Permian Basin (AAPG province 430), Texas and New Mexico",
+        temporal=f"{int(df['year'].min())}/{int(df['year'].max())}",
+        frequency=FREQ_ENV.format("once a year by the EPA, about ten months after the reporting year ends"),
+        methodology="Envirofacts table EF_W_EMISSIONS_SOURCE_GHG, basin 430, summed by year and 40 CFR 98.236 paragraph; the sources add up to the basin total in ghgrp-methane-basins-annual.",
+        limitations=["Source labels changed over the years; they are grouped by regulatory paragraph, so a few labels cover renamed categories.",
+                     "Values are calculated by operators with EPA methods (mostly emission factors), not measured.",
+                     "Only facilities above 25,000 t CO2e per year report."],
+        latest=str(mb.get("latest_year")))
+    return df, info, vars_
+
+
 # ───────────────────────────── page, JSON-LD, sitemap ─────────────────────────────
 
 def _jsonld(datasets: list[dict]) -> dict:
@@ -390,7 +626,7 @@ def _jsonld(datasets: list[dict]) -> dict:
         items.append(item)
     return {"@context": "https://schema.org", "@type": "DataCatalog",
             "name": "Permian Analytics open data", "url": BASE_URL + "open-data.html",
-            "description": "Open, documented datasets on Permian Basin oil and gas and an international shale comparison, rebuilt by an automated pipeline from official sources.",
+            "description": "Open, documented datasets on Permian Basin oil and gas, an international shale comparison, five U.S. shale basins and environmental indicators (earthquakes, gas flaring, methane), rebuilt by an automated pipeline from official sources.",
             "creator": AUTHOR, "publisher": AUTHOR, "dataset": items}
 
 
@@ -402,12 +638,13 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
     e = html.escape
     nav = "".join(f'    <a href="{h}"{" class=\"active\"" if h == "open-data.html" else ""}>{t}</a>\n'
                   for h, t in [("index.html", "Dashboard"), ("briefing.html", "Briefing"), ("wells.html", "Wells map"),
-                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"),
+                               ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"), ("environment.html", "Environment"), ("well-production.html", "Well production"),
                                ("open-data.html", "Open data"), ("report.html", "Weekly report")])
     cards, dicts = [], []
     for d in datasets:
         i, f = d["info"], d["files"]
         srcs = "; ".join(f'<a href="{e(s["url"])}">{e(s["name"])}</a>' for s in i["sources"])
+        terms = " ".join(f"{e(s['name'].split(' — ')[0].split(',')[0])}: {e(s['terms'])}" for s in i["sources"] if s.get("terms"))
         lim = "".join(f"<li>{e(x)}</li>" for x in i["limitations"])
         cards.append(f"""
     <article class="ds" id="{i['id']}">
@@ -426,6 +663,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
         <div><dt>Version</dt><dd class="mono">{e(i['version'] or '—')}</dd></div>
       </dl>
       <p><b>Source:</b> {srcs}.</p>
+      {f'<p><b>Terms of the sources:</b> {terms}</p>' if terms else ''}
       <p><b>Update frequency:</b> {e(i['frequency'])}</p>
       <p><b>Methodology:</b> {e(i['methodology'])}</p>
       <details><summary>Limitations</summary><ul>{lim}</ul></details>
@@ -456,13 +694,13 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Data — Permian Oil &amp; Gas Datasets (CSV, JSON) | Permian Analytics</title>
-<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, and a Permian vs Vaca Muerta comparison. Sources, versions and data dictionary included.">
+<meta name="description" content="Download documented Permian Basin datasets in CSV and JSON: monthly oil and gas production, rigs, new wells, DUC inventory and WTI from the EIA STEO, alert rules, a Permian vs Vaca Muerta comparison and five U.S. shale basins (Bakken, Eagle Ford, Haynesville, Appalachia). Sources, versions and data dictionary included.">
 <link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
 <link rel="canonical" href="{BASE_URL}open-data.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
 <meta property="og:title" content="Open Data — Permian Oil &amp; Gas Datasets | Permian Analytics">
-<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules and a Permian vs Vaca Muerta comparison, rebuilt automatically from official sources.">
+<meta property="og:description" content="Documented CSV and JSON datasets on Permian Basin oil and gas, alert rules, a Permian vs Vaca Muerta comparison, five U.S. shale basins and Permian earthquakes, gas flaring and methane, rebuilt automatically from official sources.">
 <meta property="og:url" content="{BASE_URL}open-data.html">
 <meta property="og:image" content="{BASE_URL}og.png{og_v}">
 <meta property="og:image:width" content="1200">
@@ -495,9 +733,9 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
   .sec-d{{color:var(--muted);margin:0 0 14px;max-width:90ch}}
   .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}
   @media(max-width:1100px){{.grid{{grid-template-columns:1fr}}}}
-  .ds{{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft)}}
+  .ds{{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-top:3px solid var(--oil);border-radius:12px;padding:16px 18px;color:var(--soft);min-width:0}}
   .ds h3{{font-family:Archivo,sans-serif;font-size:16px;color:#fff;margin:0 0 8px;line-height:1.3}}
-  .ds p{{margin:0 0 8px;font-size:13px}}
+  .ds p{{margin:0 0 8px;font-size:13px;overflow-wrap:anywhere}}
   .ds b{{color:#fff}}
   .ds .desc{{color:var(--soft)}}
   .dl{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0!important}}
@@ -626,6 +864,162 @@ def _put(out: dict, dest: Path, data: bytes) -> None:
     out[dest] = data
 
 
+# ───────────────────────────── well-level production (well_analytics.py) ─────────────────────────────
+
+WELL_LIMITS = [
+    "Texas reports production by lease: only oil leases with exactly one well completion are included, and Texas has no water volumes.",
+    "Well-level results cover deterministic samples (a hash of the identifier within a cohort of recent oil wells), not every well.",
+    "Months not reported are absent and never estimated; months after the last complete reporting month are left out.",
+]
+
+
+def _int(df: pd.DataFrame, cols) -> pd.DataFrame:
+    df = df.copy()
+    for c in cols:
+        df[c] = pd.to_numeric(df[c], errors="coerce").round().astype("Int64")
+    return df
+
+
+def _well_src(w: dict, ids) -> list[dict]:
+    return [_env_src(w, i) for i in ids]
+
+
+def _well_info(w: dict, comp: str, **kw) -> dict:
+    return {"updated": _date(w.get("generated_at")), "version": (w.get("fingerprints") or {}).get(comp),
+            "page": "well-production.html",
+            "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
+            "spatial": "Permian Basin, New Mexico (Eddy, Lea, Chaves, Roosevelt counties) and Texas (RRC districts 08, 8A, 7C), inside the EIA Permian outline",
+            **kw}
+
+
+def _cut(w: dict) -> str:
+    return "; ".join(f"{w[s]['name']} to {w[s]['cutoff']}" for s in ("new_mexico", "texas") if w.get(s))
+
+
+def dataset_well_monthly(w: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "wells_monthly.csv", dtype={"well_id": str, "month": str})
+    df = _int(df, ["oil_bbl", "gas_mcf", "water_bbl", "days"])
+    nm, tx = "NM OCD C-115 reports via GO-TECH (NM Tech PRRC)", "Texas RRC Production Data Query dump (lease cycle table)"
+    src = f"{nm}; {tx}"
+    vars_ = [_var("well_id", "Identifier: NM-<10-digit API> for a New Mexico well; TX-<district>-<lease number> for a Texas single-well oil lease. Joins permian-well-performance.", "id", "Built by this project", kind="key"),
+             _var("month", "Production month, YYYY-MM.", "month", src, kind="key"),
+             _var("oil_bbl", "Oil produced in the month (Texas: lease oil volume).", "barrels", src),
+             _var("gas_mcf", "Gas produced in the month (New Mexico: all completions of the well; Texas: casinghead gas of the lease).", "thousand cubic feet", src),
+             _var("water_bbl", "Water produced in the month.", "barrels", nm, "Empty for Texas: the PDQ data carry no water volumes."),
+             _var("days", "Days produced in the month, as reported.", "days", nm, "Empty for Texas.")]
+    info = _well_info(w, "monthly",
+        id="permian-well-production-monthly",
+        title="Monthly oil, gas and water of individual Permian wells (New Mexico wells and Texas single-well leases)",
+        description=("Monthly production of the wells analysed in the Well production module: a deterministic sample of recent oil "
+                     "wells in New Mexico (C-115 reports, with water) and of Texas oil leases holding exactly one well. Months run from "
+                     "the first reported production to the last complete reporting month; nothing is filled in."),
+        keywords=["Permian Basin", "well production", "decline curve", "New Mexico OCD", "Texas Railroad Commission", "C-115", "oil", "gas", "produced water"],
+        sources=_well_src(w, ["gotech", "rrc_pdq"]),
+        temporal=f"{df['month'].min()}/{df['month'].max()}",
+        methodology=("New Mexico: the monthly history of each sampled well from GO-TECH, completions (pools) summed per well. Texas: lease "
+                     "cycle records of the PDQ dump for single-well oil leases. Details: well-production.html and METHODOLOGY.md §6d."),
+        limitations=WELL_LIMITS + ["A zero month between reported months is a reported zero (shut-in) or a missing report; the source does not distinguish them."],
+        latest=_cut(w))
+    return df, info, vars_
+
+
+def dataset_well_performance(w: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "wells_header.csv", dtype=str)
+    df = _int(df, ["months_reported", "months_span", "cum6_oil_bbl", "cum12_oil_bbl", "cum24_oil_bbl", "cum_oil_bbl", "cum_gas_mcf",
+                   "cum_water_bbl", "oil_last12_bbl", "proj12_oil_bbl"])
+    df = _round(df, ["lat", "lon", "ip_oil_bpd", "gor_last12_scf_bbl", "water_cut_last12_pct", "dca_qi_bpd", "dca_di_month", "dca_b",
+                     "dca_r2_log", "dca_holdout_error_pct"])
+    df["in_basin"] = df["in_basin"].map({"True": True, "False": False})
+    reg, comp = "NM OCD via GO-TECH; Texas RRC PDQ and GIS", "Computed by this project (well_analytics.py)"
+    D = [("well_id", "Identifier (see permian-well-production-monthly).", "id", "Built by this project", "", "key"),
+         ("state", "NM or TX.", "category", reg, "", "measured"),
+         ("record_type", "well (New Mexico) or single-well lease (Texas).", "category", reg, "", "measured"),
+         ("api", "API number of the well (10 digits).", "id", reg, "", "measured"),
+         ("name", "Well name (NM) or lease name (TX).", "text", reg, "", "measured"),
+         ("operator", "Operator name (latest record).", "text", reg, "", "measured"),
+         ("operator_id", "OGRID (NM) or RRC operator number (TX).", "id", reg, "", "measured"),
+         ("formation", "Formation group from the pool or field name by keyword rules (well_analytics_config.json).", "category", comp, "A regulatory name, not a geological interpretation; 'Not reported' when the name is empty.", "derived"),
+         ("pool_field", "Producing pool (NM) or field (TX) name.", "text", reg, "", "measured"),
+         ("county", "County.", "text", reg, "", "measured"),
+         ("lat", "Latitude of the well (NM: NAD27, estimated by the OCD from the land grid; TX: NAD83 surface location).", "degrees", reg, "Datums differ; horizontal laterals are not represented.", "measured"),
+         ("lon", "Longitude (same datums as lat).", "degrees", reg, "", "measured"),
+         ("in_basin", "True when the location is inside the EIA Permian outline.", "boolean", comp, "", "derived"),
+         ("first_month", "First month with reported production.", "month", comp, "Texas: within the dump (1993 onwards) and for the lease, which can predate a recompletion.", "derived"),
+         ("last_month", "Last month used (last complete reporting month or the well's last report).", "month", comp, "", "derived"),
+         ("months_reported", "Months with a record from first_month to last_month.", "months", comp, "", "derived"),
+         ("months_span", "Calendar months from first_month to last_month, inclusive.", "months", comp, "", "derived"),
+         ("ip_oil_bpd", "Initial production: highest calendar-day oil rate in the first 3 months.", "barrels per day", comp, "", "derived"),
+         ("cum6_oil_bbl", "Oil in the first 6 calendar months from first_month.", "barrels", comp, "Empty if the well has fewer months.", "derived"),
+         ("cum12_oil_bbl", "Oil in the first 12 calendar months.", "barrels", comp, "Empty if the well has fewer months.", "derived"),
+         ("cum24_oil_bbl", "Oil in the first 24 calendar months.", "barrels", comp, "Empty if the well has fewer months.", "derived"),
+         ("cum_oil_bbl", "Cumulative oil from first_month to last_month.", "barrels", comp, "", "derived"),
+         ("cum_gas_mcf", "Cumulative gas.", "thousand cubic feet", comp, "", "derived"),
+         ("cum_water_bbl", "Cumulative water.", "barrels", comp, "Empty for Texas.", "derived"),
+         ("oil_last12_bbl", "Oil in the last 12 calendar months to last_month.", "barrels", comp, "", "derived"),
+         ("gor_last12_scf_bbl", "Gas-oil ratio of the last 12 months: gas × 1,000 ÷ oil.", "standard cubic feet per barrel", comp, "", "derived"),
+         ("water_cut_last12_pct", "Water ÷ (oil + water), last 12 months.", "%", comp, "Empty for Texas.", "derived"),
+         ("dca_model", "Arps model selected on the training months (lowest AIC): exponential, hyperbolic or harmonic.", "category", comp, "Empty when the well has too few months after its peak.", "derived"),
+         ("dca_qi_bpd", "Initial rate of the selected model at the start of the fit (final fit on all months).", "barrels per day", comp, "", "derived"),
+         ("dca_di_month", "Nominal initial decline of the selected model.", "per month", comp, "", "derived"),
+         ("dca_b", "Arps b exponent (0 exponential, 1 harmonic).", "dimensionless", comp, "Bounded to 2; values above 1 are not physical for boundary-dominated flow.", "derived"),
+         ("dca_r2_log", "R² of the log rate, final fit.", "ratio", comp, "", "derived"),
+         ("dca_holdout_error_pct", "Selected model fitted without the last 6 months: predicted ÷ reported oil of those months − 1.", "%", comp, "", "derived"),
+         ("dca_fit_start", "First month of the fit window (peak month).", "month", comp, "", "derived"),
+         ("dca_fit_end", "Last month of the fit window.", "month", comp, "", "derived"),
+         ("proj12_oil_bbl", "Oil of the selected model over the 12 months after dca_fit_end.", "barrels", comp, "A projection under unchanged operating conditions; not a forecast or a reserve estimate.", "derived")]
+    vars_ = [_var(a, b, c, d, e, kind=f) for a, b, c, d, e, f in D]
+    info = _well_info(w, "header",
+        id="permian-well-performance",
+        title="Permian well performance and Arps decline parameters (New Mexico wells and Texas single-well leases)",
+        description=("One row per analysed well: identity, operator, formation group and location, initial production, cumulative "
+                     "oil, gas and water, recent gas-oil ratio and water cut, and the parameters of the selected Arps decline curve "
+                     "with its error on held-out months."),
+        keywords=["Permian Basin", "well performance", "decline curve analysis", "Arps", "initial production", "GOR", "water cut"],
+        sources=_well_src(w, ["gotech", "rrc_pdq", "rrc_gis"]),
+        temporal=f"{df['first_month'].min()}/{df['last_month'].max()}",
+        methodology="Indicators and fits computed from permian-well-production-monthly. Details: well-production.html and METHODOLOGY.md §6d.",
+        limitations=WELL_LIMITS + ["Projections are limited to 12 months and assume unchanged operating conditions; no EUR is estimated."],
+        latest=_cut(w))
+    return df, info, vars_
+
+
+def dataset_well_dca(w: dict) -> tuple[pd.DataFrame, dict, list]:
+    df = pd.read_csv(PROC / "wells_dca.csv", dtype={"well_id": str})
+    df = _int(df, ["points", "holdout_months"])
+    df = _round(df, ["qi_bpd", "di_month", "b", "r2_log", "aic", "holdout_b", "holdout_r2_log_train", "holdout_error_pct"])
+    df["selected"] = df["selected"].astype(str).map({"True": True, "False": False})
+    comp = "Computed by this project (well_analytics.py) from permian-well-production-monthly"
+    D = [("well_id", "Identifier of the well.", "id", "key"), ("state", "New Mexico or Texas.", "category", "derived"),
+         ("model", "exponential, hyperbolic or harmonic.", "category", "key"),
+         ("selected", "True for the model chosen on the training months (lowest AIC).", "boolean", "derived"),
+         ("fit_start", "First month of the fit (peak calendar-day oil rate within the first 6 months).", "month", "derived"),
+         ("fit_end", "Last month of the fit.", "month", "derived"),
+         ("train_end", "Last training month of the validation fit (fit_end minus the held-out months).", "month", "derived"),
+         ("points", "Months with oil > 0 in the fit window.", "months", "derived"),
+         ("qi_bpd", "Initial rate, final fit on all months.", "barrels per day", "derived"),
+         ("di_month", "Nominal initial decline, final fit.", "per month", "derived"),
+         ("b", "Arps b exponent, final fit.", "dimensionless", "derived"),
+         ("r2_log", "R² of the log rate, final fit.", "ratio", "derived"),
+         ("aic", "Akaike information criterion of the final fit (log-rate residuals).", "dimensionless", "derived"),
+         ("holdout_months", "Months held out for validation.", "months", "derived"),
+         ("holdout_b", "b of the validation fit.", "dimensionless", "derived"),
+         ("holdout_r2_log_train", "R² of the log rate on the training months.", "ratio", "derived"),
+         ("holdout_error_pct", "Predicted ÷ reported oil volume of the held-out months − 1.", "%", "derived")]
+    vars_ = [_var(a, b, c, comp, kind=k) for a, b, c, k in D]
+    info = _well_info(w, "dca",
+        id="permian-well-decline-curves",
+        title="Arps decline curve fits and their validation on held-out months, Permian wells",
+        description=("For every analysed well with enough history, the three Arps models (exponential, hyperbolic, harmonic) fitted on "
+                     "the log of the calendar-day oil rate, with their error when predicting the last 6 reported months."),
+        keywords=["Permian Basin", "decline curve analysis", "Arps", "hyperbolic decline", "model validation"],
+        sources=_well_src(w, ["gotech", "rrc_pdq"]),
+        temporal=f"{df['fit_start'].min()}/{df['fit_end'].max()}",
+        methodology="Grid search with closed-form initial rate on log rate; b in [0.01, 2]. Details: well-production.html and METHODOLOGY.md §6d.",
+        limitations=WELL_LIMITS + ["Validation covers 6 months only; errors grow with the horizon."],
+        latest=_cut(w))
+    return df, info, vars_
+
+
 def build() -> dict:
     meta = _read_json(PROC / "_metadata.json")
     intel = _read_json(PROC / "intelligence.json")
@@ -634,6 +1028,23 @@ def build() -> dict:
     specs = [dataset_permian(meta), dataset_alerts(intel)]
     if intl and intl.get("basins"):
         specs.append(dataset_intl(intl))
+    bas = _read_json(PROC / "basins.json") if (PROC / "basins.json").exists() else None
+    if bas and bas.get("basins") and (PROC / "basins_monthly.csv").exists():
+        specs.append(dataset_basins(bas))
+    env = _read_json(PROC / "environment.json") if (PROC / "environment.json").exists() else None
+    if env:
+        for comp, path, fn in (("seismicity", "env_seismicity_monthly.csv", dataset_env_seismicity),
+                               ("flaring", "env_flaring_annual.csv", dataset_env_flaring),
+                               ("methane", "env_methane_basins.csv", dataset_env_methane_basins),
+                               ("methane", "env_methane_sources.csv", dataset_env_methane_sources)):
+            if env.get(comp) and (PROC / path).exists():
+                specs.append(fn(env))
+    wa = _read_json(PROC / "well_analytics.json") if (PROC / "well_analytics.json").exists() else None
+    if wa:
+        for path, fn in (("wells_monthly.csv", dataset_well_monthly), ("wells_header.csv", dataset_well_performance),
+                         ("wells_dca.csv", dataset_well_dca)):
+            if (PROC / path).exists():
+                specs.append(fn(wa))
 
     datasets, dictionary = [], []
     out: dict[Path, bytes] = {}  # everything is built first and written at the end: no partial publish
@@ -690,6 +1101,10 @@ def build() -> dict:
     dates = {p: updated for p in SITEMAP_PAGES}
     dates["index.html"] = dates["briefing.html"] = max(filter(None, [datasets[0]["info"]["updated"], datasets[1]["info"]["updated"]]))
     dates["wells.html"] = wells_date or updated
+    dates["compare.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "permian-vs-vaca-muerta-monthly"), updated)
+    dates["basins.html"] = next((d["info"]["updated"] for d in datasets if d["info"]["id"] == "us-shale-basins-monthly"), updated)
+    dates["environment.html"] = max((d["info"]["updated"] for d in datasets if d["info"]["page"] == "environment.html"), default=updated)
+    dates["well-production.html"] = max((d["info"]["updated"] for d in datasets if d["info"]["page"] == "well-production.html"), default=updated)
     dates["diorama.html"] = max(filter(None, [wells_date, dates["index.html"]]))
     reports = {}
     for f in sorted((DOCS / "reports").glob("*-W*.json"), reverse=True):

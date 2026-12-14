@@ -1,0 +1,1 @@
+{"stage": "well_analytics", "started_at": "2026-12-14T01:23:38+00:00", "outcome": "unchanged", "components": {"new_mexico": {"outcome": "published", "reason": null}, "texas": {"outcome": "published", "reason": null}}, "fingerprints": {"header": "3af12e8cfd51454e", "monthly": "5398eb0d427ae53f", "dca": "5593e603e0392b23"}, "finished_at": "2026-12-14T01:26:32+00:00"}

@@ -1,0 +1,143 @@
+year,source,cfr_paragraph,facilities,ch4_t,co2_t,n2o_t
+2015,Natural gas pneumatic devices,98.236(b),57,83672.0,8759.0,0.0
+2015,Equipment leaks,"98.236(q,r)",57,33625.5,6062.0,0.0
+2015,Atmospheric storage tanks,98.236(j),57,22345.6,389857.2,2.785
+2015,Associated gas venting and flaring,98.236(m),57,19584.2,3639325.0,12.937
+2015,Flare stacks,98.236(n),57,6951.4,1330878.4,2.165
+2015,Natural gas driven pneumatic pumps,98.236(c),57,6393.8,560.5,0.0
+2015,Gas well completions and workovers (label used until 2015),"98.236(g,h)",57,3477.1,30539.3,0.034
+2015,Well testing,98.236(l),57,3317.9,75710.8,0.153
+2015,Combustion equipment,98.236(z),57,1495.3,3477191.1,16.789
+2015,Well venting for liquids unloading,98.236(f),57,788.1,178.1,0.0
+2015,Reciprocating compressors,98.236(p),57,498.0,75.9,0.0
+2015,Dehydrators,98.236(e),57,442.0,7606.9,0.461
+2015,Centrifugal compressors,98.236(o),57,230.4,27.9,0.0
+2015,Enhanced oil recovery hydrocarbon liquids,98.236(x),57,0.0,9567.9,0.0
+2015,Enhanced oil recovery injection pumps,98.236(w),57,0.0,1.7,0.0
+2016,Natural gas pneumatic devices,98.236(b),66,83192.4,10514.2,0.0
+2016,Equipment leaks,"98.236(q,r)",66,34892.8,5690.6,0.0
+2016,Atmospheric storage tanks,98.236(j),66,32726.7,1548055.4,2.177
+2016,Associated gas venting and flaring,98.236(m),66,12936.8,1700982.6,8.345
+2016,Centrifugal compressors,98.236(o),66,5068.4,613.4,0.0
+2016,Natural gas driven pneumatic pumps,98.236(c),66,4947.8,333.5,0.0
+2016,Completions and workovers with hydraulic fracturing,98.236(g),66,4434.0,516106.2,0.902
+2016,Flare stacks,98.236(n),66,4271.1,1047623.3,2.212
+2016,Combustion equipment,98.236(z),66,1712.7,3981016.2,19.165
+2016,Well testing,98.236(l),66,972.9,11233.9,0.018
+2016,Reciprocating compressors,98.236(p),66,589.8,90.1,0.0
+2016,Dehydrators,98.236(e),66,358.3,8389.2,0.006
+2016,Well venting for liquids unloading,98.236(f),66,343.8,39.3,0.0
+2016,Completions and workovers without hydraulic fracturing,98.236(h),66,41.7,1488.7,0.002
+2016,Enhanced oil recovery hydrocarbon liquids,98.236(x),66,0.0,8835.4,0.0
+2016,Enhanced oil recovery injection pumps,98.236(w),66,0.0,208.0,0.0
+2017,Natural gas pneumatic devices,98.236(b),65,91946.7,13195.6,0.0
+2017,Equipment leaks,"98.236(q,r)",65,34074.2,7542.9,0.0
+2017,Atmospheric storage tanks,98.236(j),65,24459.8,983842.2,1.468
+2017,Associated gas venting and flaring,98.236(m),65,17349.5,2417426.8,10.473
+2017,Completions and workovers with hydraulic fracturing,98.236(g),65,8818.2,750358.0,1.246
+2017,Flare stacks,98.236(n),65,7033.1,1639797.6,3.298
+2017,Centrifugal compressors,98.236(o),65,5068.8,613.4,0.0
+2017,Natural gas driven pneumatic pumps,98.236(c),65,4413.0,281.7,0.0
+2017,Well venting for liquids unloading,98.236(f),65,1816.7,57.8,0.0
+2017,Combustion equipment,98.236(z),65,1774.9,5001593.9,27.28
+2017,Reciprocating compressors,98.236(p),65,680.4,103.4,0.0
+2017,Dehydrators,98.236(e),65,295.0,14528.3,0.04
+2017,Completions and workovers without hydraulic fracturing,98.236(h),65,53.4,84.8,0.0
+2017,Well testing,98.236(l),65,22.8,5885.5,0.039
+2017,Acid gas removal units,98.236(d),65,0.0,0.2,0.0
+2017,Enhanced oil recovery hydrocarbon liquids,98.236(x),65,0.0,7255.8,0.0
+2017,Enhanced oil recovery injection pumps,98.236(w),65,0.0,45.7,0.0
+2018,Natural gas pneumatic devices,98.236(b),76,93361.3,11874.4,0.0
+2018,Atmospheric storage tanks,98.236(j),76,34762.0,1481173.9,21.79
+2018,Equipment leaks,"98.236(q,r)",76,31125.9,3893.6,0.0
+2018,Associated gas venting and flaring,98.236(m),76,29266.2,5687678.4,18.549
+2018,Centrifugal compressors,98.236(o),76,12441.6,1505.5,0.0
+2018,Completions and workovers with hydraulic fracturing,98.236(g),76,7953.4,1006192.4,1.68
+2018,Flare stacks,98.236(n),76,7180.6,1849300.9,3.0
+2018,Natural gas driven pneumatic pumps,98.236(c),76,4542.1,291.3,0.0
+2018,Combustion equipment,98.236(z),76,2207.4,7608979.5,45.46
+2018,Well venting for liquids unloading,98.236(f),76,2056.7,57.7,0.0
+2018,Reciprocating compressors,98.236(p),76,828.4,125.9,0.0
+2018,Dehydrators,98.236(e),76,155.5,21825.3,0.028
+2018,Well testing,98.236(l),76,66.5,16257.7,0.017
+2018,Completions and workovers without hydraulic fracturing,98.236(h),76,40.4,48.5,0.0
+2018,Enhanced oil recovery hydrocarbon liquids,98.236(x),76,0.0,10332.7,0.0
+2018,Enhanced oil recovery injection pumps,98.236(w),76,0.0,45.9,0.0
+2019,Natural gas pneumatic devices,98.236(b),82,134703.4,5728.8,0.0
+2019,Associated gas venting and flaring,98.236(m),82,76656.9,6145836.1,10.513
+2019,Equipment leaks,"98.236(q,r)",82,33421.1,10749.3,0.0
+2019,Flare stacks,98.236(n),82,23171.4,4762012.8,8.18
+2019,Atmospheric storage tanks,98.236(j),82,17905.8,1987196.1,2.12
+2019,Completions and workovers with hydraulic fracturing,98.236(g),82,6108.8,568684.1,1.022
+2019,Natural gas driven pneumatic pumps,98.236(c),82,4637.2,220.6,0.0
+2019,Combustion equipment,98.236(z),82,4062.2,10924194.7,59.365
+2019,Centrifugal compressors,98.236(o),82,2764.8,334.5,0.0
+2019,Reciprocating compressors,98.236(p),82,969.2,150.5,0.0
+2019,Well venting for liquids unloading,98.236(f),82,380.8,5.6,0.0
+2019,Dehydrators,98.236(e),82,132.6,14727.8,0.024
+2019,Completions and workovers without hydraulic fracturing,98.236(h),82,49.2,6.3,0.0
+2019,Well testing,98.236(l),82,1.8,525.0,0.001
+2019,Acid gas removal units,98.236(d),82,0.0,1218.2,0.0
+2019,Enhanced oil recovery hydrocarbon liquids,98.236(x),82,0.0,9985.6,0.0
+2019,Enhanced oil recovery injection pumps,98.236(w),82,0.0,45.9,0.0
+2020,Natural gas pneumatic devices,98.236(b),85,110964.7,4677.1,0.0
+2020,Equipment leaks,"98.236(q,r)",85,36609.2,8253.1,0.0
+2020,Associated gas venting and flaring,98.236(m),85,26610.8,3124567.2,5.342
+2020,Flare stacks,98.236(n),85,18032.8,3169408.2,5.781
+2020,Atmospheric storage tanks,98.236(j),85,12699.2,2119078.4,2.361
+2020,Centrifugal compressors,98.236(o),85,9676.8,1170.8,0.0
+2020,Completions and workovers with hydraulic fracturing,98.236(g),85,5960.2,266275.5,0.539
+2020,Combustion equipment,98.236(z),85,4503.3,9279817.0,40.742
+2020,Natural gas driven pneumatic pumps,98.236(c),85,2978.2,107.2,0.0
+2020,Reciprocating compressors,98.236(p),85,1068.5,163.7,0.0
+2020,Dehydrators,98.236(e),85,403.5,34908.0,0.538
+2020,Completions and workovers without hydraulic fracturing,98.236(h),85,203.1,1156.4,0.0
+2020,Well venting for liquids unloading,98.236(f),85,166.6,5.7,0.0
+2020,Enhanced oil recovery hydrocarbon liquids,98.236(x),85,0.0,10930.3,0.0
+2020,Enhanced oil recovery injection pumps,98.236(w),85,0.0,45.9,0.0
+2021,Natural gas pneumatic devices,98.236(b),87,109494.0,3202.5,0.0
+2021,Equipment leaks,"98.236(q,r)",87,28843.6,3239.8,0.0
+2021,Associated gas venting and flaring,98.236(m),87,17612.4,2035115.8,3.376
+2021,Flare stacks,98.236(n),87,12399.9,2528959.2,4.347
+2021,Atmospheric storage tanks,98.236(j),87,11256.4,1488410.3,1.512
+2021,Centrifugal compressors,98.236(o),87,6912.0,836.3,0.0
+2021,Combustion equipment,98.236(z),87,4590.1,12054441.2,55.354
+2021,Completions and workovers with hydraulic fracturing,98.236(g),87,2792.3,208016.1,0.38
+2021,Natural gas driven pneumatic pumps,98.236(c),87,2102.1,73.9,0.0
+2021,Reciprocating compressors,98.236(p),87,1210.5,183.8,0.0
+2021,Dehydrators,98.236(e),87,350.1,1967.2,0.002
+2021,Completions and workovers without hydraulic fracturing,98.236(h),87,163.7,101.6,0.0
+2021,Well venting for liquids unloading,98.236(f),87,64.7,16.1,0.0
+2021,Enhanced oil recovery hydrocarbon liquids,98.236(x),87,0.0,9813.1,0.0
+2021,Enhanced oil recovery injection pumps,98.236(w),87,0.0,45.9,0.0
+2022,Natural gas pneumatic devices,98.236(b),92,72751.4,6655.2,0.0
+2022,Equipment leaks,"98.236(q,r)",92,26258.0,5853.9,0.0
+2022,Associated gas venting and flaring,98.236(m),92,19028.2,2071987.8,3.534
+2022,Flare stacks,98.236(n),92,11366.3,2747892.0,4.609
+2022,Atmospheric storage tanks,98.236(j),92,7150.8,966734.4,1.177
+2022,Combustion equipment,98.236(z),92,4668.6,13510295.2,64.383
+2022,Centrifugal compressors,98.236(o),92,4608.0,557.6,0.0
+2022,Well venting for liquids unloading,98.236(f),92,3051.4,850.2,0.0
+2022,Reciprocating compressors,98.236(p),92,1277.4,194.2,0.0
+2022,Natural gas driven pneumatic pumps,98.236(c),92,1258.6,48.7,0.0
+2022,Completions and workovers with hydraulic fracturing,98.236(g),92,1227.2,30718.5,0.054
+2022,Completions and workovers without hydraulic fracturing,98.236(h),92,199.6,431.4,0.0
+2022,Dehydrators,98.236(e),92,85.6,6210.7,0.007
+2022,Well testing,98.236(l),92,36.8,10811.1,0.017
+2022,Enhanced oil recovery hydrocarbon liquids,98.236(x),92,0.0,10949.0,0.0
+2022,Enhanced oil recovery injection pumps,98.236(w),92,0.0,0.1,0.0
+2023,Natural gas pneumatic devices,98.236(b),93,118795.9,6195.0,0.0
+2023,Equipment leaks,"98.236(q,r)",93,26998.2,6127.7,0.0
+2023,Associated gas venting and flaring,98.236(m),93,25161.8,3587246.6,6.515
+2023,Flare stacks,98.236(n),93,17232.8,3668009.6,6.443
+2023,Atmospheric storage tanks,98.236(j),93,11869.8,1210306.3,1.575
+2023,Combustion equipment,98.236(z),93,5257.3,15296600.0,70.59
+2023,Reciprocating compressors,98.236(p),93,1454.2,222.9,0.0
+2023,Completions and workovers with hydraulic fracturing,98.236(g),93,1396.5,156748.3,0.287
+2023,Natural gas driven pneumatic pumps,98.236(c),93,1309.4,72.4,0.0
+2023,Well venting for liquids unloading,98.236(f),93,280.5,9.3,0.0
+2023,Completions and workovers without hydraulic fracturing,98.236(h),93,73.2,5.7,0.002
+2023,Dehydrators,98.236(e),93,71.3,6724.9,0.015
+2023,Well testing,98.236(l),93,2.3,754.4,0.001
+2023,Enhanced oil recovery hydrocarbon liquids,98.236(x),93,0.0,6014.3,0.0
+2023,Enhanced oil recovery injection pumps,98.236(w),93,0.0,0.3,0.0

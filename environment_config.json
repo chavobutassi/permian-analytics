@@ -1,0 +1,104 @@
+{
+ "area": {
+  "boundary_file": "data/reference/permian_boundary.json",
+  "grid_deg": 0.1,
+  "map_lon": [
+   -105.6,
+   -99.6
+  ],
+  "map_lat": [
+   29.2,
+   34.3
+  ]
+ },
+ "sources": {
+  "texnet": {
+   "name": "TexNet Seismic Monitoring Program, Bureau of Economic Geology, The University of Texas at Austin — TexNet Earthquake Catalog",
+   "short": "TexNet Earthquake Catalog (BEG, UT Austin)",
+   "url": "https://catalog.texnet.beg.utexas.edu/",
+   "download": "https://catalog.texnet.beg.utexas.edu/api/earthquake/DownloadCsv?minMagnitude={min_mag}&start={year}-01-01&end={year}-12-31T23:59:59Z",
+   "start_year": 2017,
+   "min_magnitude_download": 1.5,
+   "terms": "Catalog disclaimer: the Bureau of Economic Geology does not warrant the data and reserves the publication rights; data used in other data sets or maps for distribution or publication must reference the source. This project publishes only derived counts and maps, with the citation; the event list itself is not redistributed.",
+   "citation": "TexNet Earthquake Catalog, TexNet Seismic Monitoring Program, Bureau of Economic Geology, The University of Texas at Austin, https://catalog.texnet.beg.utexas.edu/ (accessed on the date of each build).",
+   "license": null
+  },
+  "ggfr": {
+   "name": "World Bank Global Flaring and Methane Reduction Partnership (GFMR, formerly GGFR) — Flare volume estimates by individual flare location, 2012–2025",
+   "short": "World Bank GFMR flare volume estimates (NOAA / Payne Institute VIIRS)",
+   "url": "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data",
+   "download": "https://thedocs.worldbank.org/en/doc/b34e0c054bb3fe3695e70154c28eef3f-0400072026/related/Flare-Volume-Estimates-by-individual-Flare-Location-2012-2025.xlsx",
+   "sheet": "Dashboard_file",
+   "last_year_expected": 2025,
+   "license": "CC BY 4.0",
+   "license_url": "https://datacatalog.worldbank.org/search/dataset/0037743",
+   "license_note": "CC BY 4.0 is the licence of the World Bank Data Catalog entry 'Global Gas Flaring Database' (dataset 0037743). The 2012–2025 file on the GFMR page carries no licence statement of its own; the catalog licence is assumed to apply and should be re-checked when the file changes.",
+   "attribution": "Flare gas volumes — NOAA, the Payne Institute at the Colorado School of Mines, World Bank/GFMR",
+   "not_used": "Monthly VIIRS Nightfire (VNF) detections from the Earth Observation Group (Payne Institute, Colorado School of Mines) need a VIIRS Nightfire Data Use License since 10 January 2025 (https://payneinstitute.mines.edu/viirs-nightfire-licensing/); they are not used here."
+  },
+  "epa_w": {
+   "name": "U.S. Environmental Protection Agency, Greenhouse Gas Reporting Program (GHGRP), Subpart W — Petroleum and Natural Gas Systems, through Envirofacts",
+   "short": "EPA GHGRP Subpart W (Envirofacts)",
+   "url": "https://www.epa.gov/ghgreporting",
+   "emissions": "https://data.epa.gov/efservice/EF_W_EMISSIONS_SOURCE_GHG/industry_segment/CONTAINING/Onshore%20petroleum%20and%20natural%20gas%20production/CSV",
+   "overview": "https://data.epa.gov/efservice/EF_W_FACILITY_OVERVIEW/basin_associated_with_facility/CONTAINING/Permian/CSV",
+   "service_doc": "https://www.epa.gov/enviro/greenhouse-gas-restful-data-service",
+   "basin_code": "430",
+   "segment": "Onshore petroleum and natural gas production",
+   "first_year_with_basin": 2015,
+   "reporting_threshold": "Facilities (all wells of one operator in one basin) report when their emissions reach 25,000 metric tons of CO2 equivalent per year.",
+   "license": "Public domain (U.S. Government work)"
+  },
+  "rrc": {
+   "name": "Railroad Commission of Texas (RRC), Public GIS Viewer — Injection/Disposal well locations",
+   "short": "Railroad Commission of Texas, GIS layer Injection/Disposal",
+   "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/4",
+   "page_size": 1000,
+   "uic_note": "Monthly injection volumes (UIC database, H-10 reports) are only distributed as fixed-width files through the RRC's file-transfer portal (https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/), a separate download that this module does not integrate yet.",
+   "license": "Public information (Texas Public Information Act); RRC GIS data carry no licence statement"
+  },
+  "eia_boundary": {
+   "name": "U.S. Energy Information Administration — Permian Basin boundary, structure and tectonic features (December 2017)",
+   "short": "EIA Permian Basin boundary (2017)",
+   "url": "https://www.eia.gov/maps/oil-naturalgas.php",
+   "download": "https://www.eia.gov/maps/map_data/PermianBasin_Boundary_Structural_Tectonic.zip",
+   "license": "Public domain (U.S. Government work)"
+  },
+  "eia_steo": {
+   "name": "U.S. Energy Information Administration, Short-Term Energy Outlook — Permian region (this project's ETL, permian-monthly)",
+   "short": "EIA STEO Permian region (permian-monthly)",
+   "url": "https://www.eia.gov/outlooks/steo/",
+   "license": "Public domain (U.S. Government work)"
+  }
+ },
+ "seismicity": {
+  "magnitude_classes": [
+   2.0,
+   3.0,
+   4.0
+  ],
+  "map_min_magnitude": 3.0,
+  "window_months": 12
+ },
+ "conversion": {
+  "cubic_feet_per_cubic_meter": 35.3147,
+  "days_per_year_from_months": true
+ },
+ "alerts": {
+  "seismic_12m_change_watch_pct": 25,
+  "seismic_12m_change_alert_pct": 50,
+  "seismic_min_events_for_change": 20,
+  "seismic_large_magnitude": 4.0,
+  "seismic_recent_days": 90,
+  "flaring_change_watch_pct": 15,
+  "methane_change_watch_pct": 15,
+  "data_lag_years_watch": 2
+ },
+ "checks": {
+  "min_texnet_events_per_year": 50,
+  "min_flare_sites": 500,
+  "min_ghgrp_permian_facilities": 20,
+  "min_rrc_wells": 5000,
+  "max_change_vs_previous_pct": 50
+ }
+}

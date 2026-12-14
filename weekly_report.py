@@ -408,7 +408,7 @@ def visual_data(r: dict, df, p: str) -> dict:
 # ───────────────────────────── rendering ─────────────────────────────
 
 NAV = [("index.html", "Dashboard"), ("briefing.html", "Briefing"), ("wells.html", "Wells map"),
-       ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("open-data.html", "Open data"),
+       ("diorama.html", "3D diorama"), ("compare.html", "Permian vs Vaca Muerta"), ("basins.html", "U.S. shale basins"), ("environment.html", "Environment"), ("well-production.html", "Well production"), ("open-data.html", "Open data"),
        ("report.html", "Weekly report")]
 
 

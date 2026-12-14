@@ -10,6 +10,7 @@
 | **Open data** (CSV, JSON, dictionary) | https://chavobutassi.github.io/permian-analytics/open-data.html |
 | **Weekly Energy Report** (+ RSS) | https://chavobutassi.github.io/permian-analytics/report.html · [feed](https://chavobutassi.github.io/permian-analytics/reports/feed.xml) |
 | **Permian vs Vaca Muerta** | https://chavobutassi.github.io/permian-analytics/compare.html |
+| **U.S. shale basins** (Permian, Bakken, Eagle Ford, Haynesville, Appalachia) | https://chavobutassi.github.io/permian-analytics/basins.html |
 | **Methodology, sources, limitations** | [METHODOLOGY.md](METHODOLOGY.md) |
 | **How to cite** | [CITING.md](CITING.md) · [CITATION.cff](CITATION.cff) |
 | **Version** | `1.0.0-dev`, not released yet ([CHANGELOG.md](CHANGELOG.md), [VERSIONING.md](VERSIONING.md)) |
@@ -50,7 +51,9 @@ This project is a public demonstration of the data methods behind my proposed U.
 - **Price:** WTI against a survey breakeven.
 - **Energy Intelligence:** an automated reading in three blocks (*What the data shows*, *What it could mean*, *What to watch*) plus 19 configurable alert rules.
 - **Permian vs Vaca Muerta:** production, growth, wells brought online and productivity ratios of both basins in common units, linked to [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics).
-- **Open data:** three datasets in CSV and JSON with stable URLs, a data dictionary, version fingerprints, checksums and Schema.org metadata.
+- **U.S. shale basins (multi-basin analytics):** the Permian next to the Bakken, Eagle Ford, Haynesville and Appalachia, on the same EIA series, units and months: production and its history, drilling activity, new-well productivity, shares of U.S. output, rankings and a data-availability matrix. See below.
+- **Environmental intelligence:** earthquakes (TexNet) with Texas injection/disposal well locations as context, satellite-estimated gas flaring (World Bank GFMR) and reported methane (EPA GHGRP), with maps, comparisons and documented alerts. Correlation is not presented as cause. See below.
+- **Open data:** eleven datasets in CSV and JSON with stable URLs, a data dictionary, version fingerprints, checksums and Schema.org metadata.
 - **Weekly Energy Report:** an automated report of production, activity, month-on-month changes, alerts, data gaps and methodology notes. It comes with a summary image, an RSS feed and LinkedIn drafts in Spanish and English, prepared for review and never posted automatically. See below.
 - **Wells map and 3D diorama:** a FracFocus snapshot of disclosed fractured wells, shown for context.
 
@@ -59,9 +62,15 @@ This project is a public demonstration of the data methods behind my proposed U.
 | Source | Used for | Access |
 |---|---|---|
 | U.S. EIA, *Short-Term Energy Outlook* (17 monthly series) | All Permian indicators, open datasets | [EIA API v2](https://www.eia.gov/opendata/), weekly |
+| U.S. EIA, *Short-Term Energy Outlook*, regional series (55 more series: 4 basins + U.S. gas total) | Multi-basin module | EIA API v2, or the public EIA bulk file `STEO.zip` (same release) when no key is available, weekly |
 | Secretaría de Energía de la Nación (Argentina), well-level production (Capítulo IV) | Vaca Muerta side of the comparison | Via [Vaca Muerta Analytics](https://github.com/chavobutassi/vaca-muerta-analytics), weekly |
 | Federal Reserve Bank of Dallas, *Dallas Fed Energy Survey* | Breakeven reference line | Entered by hand, yearly |
 | FracFocus chemical-disclosure registry | Wells map and diorama only | One-time snapshot |
+| TexNet Earthquake Catalog (BEG, UT Austin) | Environment page: earthquake counts and map | Catalog CSV download, weekly; derived counts only, cited |
+| World Bank GFMR flare volume estimates (NOAA, Payne Institute; VIIRS) | Environment page: gas flaring | Annual workbook, CC BY 4.0 |
+| U.S. EPA GHGRP Subpart W (Envirofacts) | Environment page: methane, CO2 and N2O | Envirofacts REST service, weekly (EPA updates yearly) |
+| Railroad Commission of Texas, public GIS | Environment page: injection/disposal well locations | ArcGIS REST layer, weekly |
+| U.S. EIA Permian Basin boundary (2017) | Environment page: basin and sub-basin outlines | Reference file in `data/reference/` |
 
 Series identifiers, units and terms of use are listed in [METHODOLOGY.md](METHODOLOGY.md#2-sources).
 
@@ -78,10 +87,11 @@ Full description: [METHODOLOGY.md](METHODOLOGY.md). Data contract and engineerin
 
 - STEO values are **EIA model estimates at regional level**, revised with every monthly release. Recent months are the most uncertain.
 - Regional series (crude, marketed gas) and formation series (tight oil, shale gas) have **different scopes**.
-- No well-level analysis: decline curves, water cut and gas-oil ratio need Texas RRC and New Mexico OCD data.
+- Well-level analysis covers deterministic samples of recent oil wells. Texas reports by lease, so only single-well oil leases are covered there, without water volumes. Decline projections are limited to 12 months and assume unchanged operating conditions.
 - WTI is a national benchmark, and the breakeven is a survey average.
 - Correlations and alert frequencies describe the past. They are **not causes or forecasts**.
 - The two sources in the Vaca Muerta comparison define oil, gas and new wells differently.
+- Environmental indicators show where earthquakes, wells, flares and reported emissions coincide; they **do not attribute** any earthquake to an operation. Injection data are locations only (no volumes), and methane data lag by about two years.
 
 The complete list is in [METHODOLOGY.md](METHODOLOGY.md#8-limitations).
 
@@ -110,6 +120,7 @@ etl.py           →  extracts the 17 EIA series, validates, runs 14 checks → 
 export_web.py    →  dashboard data → docs/data.js
 intelligence.py  →  Energy Intelligence (run by export_web.py) → docs/intelligence.js
 international.py →  Permian vs Vaca Muerta comparison → docs/international.js (docs/compare.html)
+basins.py        →  five U.S. shale basins on one basis → docs/basins.js (docs/basins.html)
 weekly_report.py →  Weekly Energy Report, summary image, RSS, og.png, LinkedIn drafts (report_images.py draws the images)
 open_data.py     →  open data: docs/data/*.csv|json, docs/open-data.html, sitemap.xml, robots.txt
 release.py       →  versions and citation metadata (VERSION, CITATION.cff, CHANGELOG.md)
@@ -136,6 +147,38 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 - **Not compared, and said so:** rig counts (no Vaca Muerta series), producing wells (no Permian series), EIA forecast months, and the causes of any difference. Every finding lists its indicators and periods.
 - **Quality:** the Vaca Muerta input goes through 12 checks (schema, nulls, duplicates, negatives, dates, continuity, freshness, unit plausibility, monthly jumps, spikes in wells brought online, revisions, history length). A failed check, or the source being down, keeps the last good comparison and never blocks the Permian refresh. Spikes are reported and not adjusted: January 2024 shows 266 Vaca Muerta wells with a first production month, against a median of 35, and the producing-well count rises by 259 the same month.
 
+## Multi-basin analytics: U.S. shale basins
+
+`basins.py` puts the Permian next to four other U.S. shale regions of the EIA Short-Term Energy Outlook: **Bakken**, **Eagle Ford**, **Haynesville** and **Appalachia**. It writes `docs/basins.js` for [`basins.html`](https://chavobutassi.github.io/permian-analytics/basins.html), `data/processed/basins.json` (snapshot, rankings, availability, checks, lineage) and a common monthly table, `data/processed/basins_monthly.csv` (one row per basin and month).
+
+- **One source, one release:** the Permian values are read from `permian.csv` (the ETL above; nothing is downloaded twice). The other basins come from the same STEO release, through the EIA API with the ETL's own retry, validation and cache code, or, without an API key or if the API fails, from the public EIA bulk file. A check confirms that the Permian series in both match.
+- **Common structure:** the same 12 regional indicators for every basin (crude oil, marketed gas, rigs, wells drilled and completed, DUCs, new-well and existing-well oil and gas trends, per rig), with the same names, units and months. Formation series (tight oil, shale gas) are kept separate and are empty where the EIA does not publish them (Haynesville tight oil; Appalachia, published only as Marcellus and Utica).
+- **Comparative indicators:** oil + gas in barrels of oil equivalent (6,000 ft³ per barrel), gas share, year-on-year growth, index to 2019, shares of U.S. oil and gas and of the five-basin total, wells per rig, DUC cover and net monthly change. Definitions in `basins_config.json` and on the page.
+- **Rankings:** 13 measures for one common month, with the rank a year earlier. Growth and per-rig rankings exclude basins below a minimum production base (0.1 M b/d of oil, 1 Bcf/d of gas) and say so.
+- **Checks:** 9 per run (series present, units, same STEO release, non-negative, continuity, basins below the U.S. total, same last month, window coverage, plausible monthly changes). A blocking failure keeps the last good version.
+- **Page:** a basin selector (kept in the URL), line charts for production, history, activity and productivity, bar charts and a table for rankings, the availability matrix and methodology and EIA series IDs by basin. No pie charts. EIA forecast months are not charted or ranked.
+
+## Environmental intelligence: seismicity, flaring, methane
+
+`environment.py` builds the [Environment](https://chavobutassi.github.io/permian-analytics/environment.html) page from four public sources, inside the EIA outline of the Permian Basin and its five sub-basins (`data/reference/permian_boundary.json`):
+
+- **Induced seismicity context:** TexNet earthquakes per month by magnitude (ML ≥ 2, 3, 4) and sub-basin since 2017, a map of ML ≥ 3 events, and Texas injection/disposal well locations (RRC) shown alongside, never linked by a computed ratio.
+- **Gas flaring:** annual satellite-estimated flared volumes (World Bank GFMR, VIIRS) by sub-basin, share of U.S. flaring, and indicative ratios to EIA oil and gas production, with a map by year.
+- **Methane:** CH4, CO2 and N2O reported to the EPA GHGRP (Subpart W) by onshore production facilities, kept in separate units: Permian totals, emission sources, comparison with other basins and reporting coverage.
+- **Documented alerts:** each with its rule, threshold, evidence and what it does not mean.
+- **Per-source components:** if one source fails, its previous version stays and the others update. Sources, licences and limits are on the page and in [METHODOLOGY.md](METHODOLOGY.md#25-environmental-sources-environment-page).
+
+## Well-level production analytics
+
+`well_analytics.py` builds the [Well production](https://chavobutassi.github.io/permian-analytics/well-production.html) page from the state regulators' records:
+
+- **Sources:** New Mexico OCD C-115 monthly reports (by well completion, with oil, gas, water and days produced) through GO-TECH (Petroleum Recovery Research Center, NM Tech); Texas RRC Production Data Query dump (by lease, monthly since 1993, ~3.7 GB) and RRC GIS well locations. Texas reports **by lease**, so only oil leases with exactly one well are treated as wells, and Texas has no water volumes.
+- **Normalised structure:** one header row per well (identifier, API, operator, formation group, pool or field, county, location) and one row per well and month (oil, gas, water, days), in `data/processed/wells_header.csv` and `wells_monthly.csv`.
+- **Well performance:** cumulative oil, gas and water, initial production (highest calendar-day rate of the first 3 months), 6/12/24-month cumulative oil, gas-oil ratio, water cut, type curves (P10/P50/P90 by month on production) and formation medians.
+- **Decline curves:** Arps exponential, hyperbolic and harmonic models fitted on the log of the rate from the peak month, **validated by holding out the last 6 reported months**, and projected 12 months only, with stated assumptions. No EUR or reserves.
+- **Samples, not cherry-picking:** a cohort of recent oil wells per state, ordered by a SHA-256 hash of the identifier. Rankings and the map use every record of the last complete year.
+- **No repeated downloads:** the module compares each source's version (GO-TECH database date, RRC file date and size) with the last build and does nothing when neither changed; a failing state keeps its previous version.
+
 ## Open data
 
 `open_data.py` publishes the data the site already uses as open, documented files. It only reads the outputs of the steps above (no extraction, no indicator recalculated), and it writes everything or nothing.
@@ -145,12 +188,17 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 | `permian-monthly` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-monthly.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-monthly.json) | The 17 EIA STEO series, 2 derived columns and `data_status` (actual / estimate / forecast), one row per month since 2014 |
 | `permian-alerts` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-alerts.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-alerts.json) | Current status, value, threshold and historical frequency of each Energy Intelligence rule |
 | `permian-vs-vaca-muerta-monthly` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-vs-vaca-muerta-monthly.json) | Both basins in common units, with rolling, growth and ratio metrics (no EIA forecast months) |
+| `us-shale-basins-monthly` | [csv](https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/us-shale-basins-monthly.json) | Five U.S. shale regions (EIA STEO) on one structure: 14 EIA indicators and 16 derived ones, `status` per basin, one row per basin and month since 2014 (EIA forecast rows flagged) |
+| `permian-seismicity-monthly` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.json) | Earthquake counts per month by magnitude class and sub-basin inside the EIA Permian outline (TexNet, counts only) |
+| `permian-gas-flaring-annual` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.json) | Satellite-estimated flared gas per year, by sub-basin, share of U.S. flaring, indicative intensity (World Bank GFMR, CC BY 4.0) |
+| `ghgrp-methane-basins-annual` | [csv](https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.json) | CH4, CO2 and N2O reported by onshore production facilities, by basin and year (EPA GHGRP Subpart W) |
+| `permian-methane-sources-annual` | [csv](https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.csv) | [json](https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json) | Permian reported emissions by emission source and year (EPA GHGRP Subpart W) |
 
 - **Data dictionary:** [CSV](https://chavobutassi.github.io/permian-analytics/data/data-dictionary.csv) · [JSON](https://chavobutassi.github.io/permian-analytics/data/data-dictionary.json). Every column has a description, unit, source (with the EIA series id), type, update frequency, last update and limitations. A test fails if a published column is not documented.
 - **Catalog:** [catalog.json](https://chavobutassi.github.io/permian-analytics/data/catalog.json) lists version (data fingerprint), last update, coverage, sources, methodology, limitations, row count and SHA-256 of every file.
 - **Search engines:** `open-data.html` is static HTML (readable without JavaScript) with Schema.org `DataCatalog` / `Dataset` JSON-LD for Google Dataset Search. `sitemap.xml` lists the pages with dates taken from the data, so it does not change between runs without new data. `index.html`, `briefing.html` and `compare.html` carry a `<noscript>` summary of the latest figures, written between `<!--OPEN_DATA_SUMMARY-->` markers.
 - **robots.txt:** crawlers only read it at the root of a host. On GitHub Pages this site lives under `/permian-analytics/`, so `docs/robots.txt` takes effect only with a custom domain; until then the sitemap is submitted in Google Search Console.
-- **License:** none declared yet for the derived files. The EIA and the Secretaría de Energía keep their own terms. The FracFocus wells snapshot is not republished as open data.
+- **License:** none declared yet for the derived files. The EIA, the Secretaría de Energía, TexNet, the World Bank (CC BY 4.0, with attribution to NOAA, the Payne Institute and the World Bank/GFMR), the EPA and the Texas RRC keep their own terms, listed per dataset. The FracFocus wells snapshot is not republished as open data.
 
 ## Weekly Energy Report
 
@@ -184,7 +232,7 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs every Monday and on demand:
 
 1. installs pinned dependency ranges (`requirements-dev.txt`) and runs the test suite: if the pipeline code is broken, nothing is touched;
-2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails) and `weekly_report.py` (weekly report, images, RSS, drafts; warns and keeps the previous reports if it fails) and `open_data.py` (downloadable datasets, dictionary, sitemap; warns and keeps the last files if it fails);
+2. runs `etl.py` (EIA API, retries only on transient errors), `export_web.py` (dashboard data + Energy Intelligence) and `international.py` (Permian vs Vaca Muerta; keeps the last good comparison if the Vaca Muerta source fails), `basins.py` (U.S. shale basins; keeps the last good version if the EIA source or a check fails) and `weekly_report.py` (weekly report, images, RSS, drafts; warns and keeps the previous reports if it fails) and `open_data.py` (downloadable datasets, dictionary, sitemap; warns and keeps the last files if it fails);
 3. writes a job summary (`pipeline_report.py`), commits the data with push retries, and uploads the run log as an artifact;
 4. **verifies the GitHub Pages deployment**: it polls the live site until it serves exactly the `data.js` just committed (up to 10 minutes) and fails otherwise;
 5. fails the run when the ETL could not publish for a reason that needs attention (stale data, bad key, schema change, failed checks), after recording the attempt.
@@ -209,6 +257,7 @@ pip install -r requirements-dev.txt
 python etl.py            # download data (ETL_FORCE_REFRESH=1 ignores the 20-hour cache)
 python export_web.py     # dashboard data + Energy Intelligence
 python international.py  # Permian vs Vaca Muerta (reads the vaca-muerta-analytics files)
+python basins.py         # five U.S. shale basins (EIA API with a key; else the EIA bulk file)
 python weekly_report.py  # weekly report, image, RSS, og.png, LinkedIn drafts (only if the data changed)
 python open_data.py      # open data files, dictionary, sitemap
 python -m pytest         # tests, including the citation metadata
@@ -224,6 +273,9 @@ The `.env` file holds the API key and is excluded from version control via `.git
 | `etl.py`, `quality.py` | Extraction, validation, quality checks |
 | `export_web.py`, `intelligence.py`, `intelligence_config.json` | Dashboard data and Energy Intelligence |
 | `international.py`, `international_config.json` | Permian vs Vaca Muerta |
+| `basins.py`, `basins_config.json` | Multi-basin analytics (U.S. shale basins) |
+| `environment.py`, `environment_config.json`, `data/reference/permian_boundary.json` | Environmental intelligence (seismicity, flaring, methane) |
+| `well_analytics.py`, `well_analytics_config.json` | Well-level production analytics (New Mexico OCD, Texas RRC) |
 | `weekly_report.py`, `report_images.py`, `assets/fonts/` | Weekly report, images, RSS |
 | `reports/` | LinkedIn drafts and review checklists (not published) |
 | `open_data.py` | Open datasets, dictionary, catalog, sitemap |
@@ -235,7 +287,7 @@ The `.env` file holds the API key and is excluded from version control via `.git
 
 ## Roadmap
 
-- **Well-level analytics:** integrate Texas RRC and New Mexico OCD data for per-well decline curves, water cut and GOR.
+- **Well-level analytics, next steps:** the OCD's own bulk files (FTP) for every New Mexico well instead of a sample; Texas well-level allocation for multi-well leases.
 - **Archiving:** first release (1.0.0) on Zenodo once a license is chosen; see [PUBLISHING.md](PUBLISHING.md).
 
 ## License
@@ -255,10 +307,16 @@ Python (pandas, requests) · EIA API v2 · Secretaría de Energía open data (vi
 - un dashboard;
 - una lectura automática con alertas;
 - un comparativo con Vaca Muerta en unidades comunes;
+- un módulo multicuenca (Permian, Bakken, Eagle Ford, Haynesville y Appalachia) con las mismas series de la EIA, rankings y matriz de disponibilidad;
+- un módulo ambiental (sismicidad de TexNet, quema de gas estimada por satélite del Banco Mundial y metano reportado a la EPA) con alertas documentadas, sin atribuir sismos a operaciones;
+- un módulo de producción por pozo (New Mexico OCD y Texas RRC): producción acumulada e inicial, GOR, water cut, curvas de declinación de Arps validadas con meses reales reservados, comparación entre pozos, mapa y ranking;
 - datasets abiertos en CSV y JSON con diccionario de datos.
 
 - **Dashboard:** https://chavobutassi.github.io/permian-analytics/
 - **Datos abiertos:** https://chavobutassi.github.io/permian-analytics/open-data.html
+- **Cuencas de shale de EE.UU.:** https://chavobutassi.github.io/permian-analytics/basins.html
+- **Ambiente (sismicidad, quema de gas, metano):** https://chavobutassi.github.io/permian-analytics/environment.html
+- **Producción por pozo:** https://chavobutassi.github.io/permian-analytics/well-production.html
 - **Metodología, fuentes y limitaciones:** [METHODOLOGY.md](METHODOLOGY.md)
 - **Cómo citar:** [CITING.md](CITING.md). El proyecto **todavía no tiene DOI**: está preparado para archivarse en Zenodo con su primer release (1.0.0). Habrá un DOI conceptual para el proyecto y uno por versión.
 - **Informe semanal:** https://chavobutassi.github.io/permian-analytics/report.html, con imagen resumen, feed RSS y borradores de LinkedIn en español e inglés (en `reports/`, para revisión manual: nunca se publican solos). Se genera solo cuando hay datos nuevos y lista los datos faltantes.

@@ -1,0 +1,88 @@
+{
+  "reference": "permian",
+  "basins": {
+    "permian": {
+      "label": "Permian", "code": "PM", "color": "#f2a33a",
+      "location": "West Texas and southeastern New Mexico",
+      "plays": "Wolfcamp, Spraberry, Bone Spring and other Permian formations",
+      "note": "Reference basin of this project. Its values come from data/processed/permian.csv (etl.py, EIA API v2); they are not downloaded again."
+    },
+    "bakken": {
+      "label": "Bakken", "code": "BK", "color": "#5db6f0",
+      "location": "Williston Basin: North Dakota and Montana",
+      "plays": "Bakken and Three Forks",
+      "note": ""
+    },
+    "eagle_ford": {
+      "label": "Eagle Ford", "code": "EF", "color": "#4cc38a",
+      "location": "South Texas",
+      "plays": "Eagle Ford (oil, condensate and gas windows)",
+      "note": ""
+    },
+    "haynesville": {
+      "label": "Haynesville", "code": "HA", "color": "#c58af2",
+      "location": "Northwest Louisiana and East Texas",
+      "plays": "Haynesville and Bossier (dry gas)",
+      "note": "Crude oil output is very small: oil growth and oil-per-rig rankings exclude it by the minimum-base rule."
+    },
+    "appalachia": {
+      "label": "Appalachia", "code": "AP", "color": "#ef6b5f",
+      "location": "Mainly Pennsylvania, West Virginia and Ohio",
+      "plays": "Marcellus and Utica/Point Pleasant (gas, with liquids-rich areas)",
+      "note": "The EIA publishes formation-level shale gas for Marcellus (SNGPRMC) and Utica (SNGPRUA), not for the Appalachia region, so the formation indicator is left empty for this basin."
+    }
+  },
+  "indicators": {
+    "oil_mbd":                 {"prefix": "COPR",  "unit": "million barrels per day",  "short": "M b/d",   "decimals": 4, "group": "production", "label": "Crude oil production", "permian_col": "crude_oil_prod",
+                                "definition": "Crude oil including lease condensate, EIA STEO region."},
+    "gas_bcfd":                {"prefix": "NGMP",  "unit": "billion cubic feet per day", "short": "Bcf/d", "decimals": 3, "group": "production", "label": "Marketed natural gas production", "permian_col": "gas_marketed_prod",
+                                "definition": "Marketed natural gas (gross withdrawals less gas used for repressuring, vented and flared, and nonhydrocarbon gases removed), EIA STEO region."},
+    "rigs":                    {"prefix": "RIGS",  "unit": "rigs",  "short": "rigs",  "decimals": 1, "group": "activity", "label": "Active rigs", "permian_col": "active_rigs",
+                                "definition": "Active drilling rigs in the region (monthly average, as published by the EIA)."},
+    "wells_drilled":           {"prefix": "NWD",   "unit": "wells per month", "short": "wells", "decimals": 0, "group": "activity", "label": "New wells drilled", "permian_col": "new_wells_drilled",
+                                "definition": "New wells drilled in the month (EIA estimate)."},
+    "wells_completed":         {"prefix": "NWC",   "unit": "wells per month", "short": "wells", "decimals": 0, "group": "activity", "label": "New wells completed", "permian_col": "new_wells_completed",
+                                "definition": "New wells completed in the month (EIA estimate)."},
+    "ducs":                    {"prefix": "DUCS",  "unit": "wells", "short": "wells", "decimals": 0, "group": "activity", "label": "Drilled but uncompleted wells (DUCs)", "permian_col": "ducs",
+                                "definition": "Wells drilled but not yet completed at the end of the month (EIA estimate)."},
+    "newwell_oil_kbd":         {"prefix": "CONW",  "unit": "thousand barrels per day", "short": "k b/d", "decimals": 2, "group": "productivity", "label": "New-well oil production (one-year trend)", "permian_col": "newwell_oil_prod",
+                                "definition": "Oil from wells in their first month of production, one-year trend (EIA)."},
+    "newwell_oil_per_rig_kbd": {"prefix": "CONWR", "unit": "thousand barrels per day per rig", "short": "k b/d per rig", "decimals": 4, "group": "productivity", "label": "New-well oil production per rig", "permian_col": "newwell_oil_per_rig",
+                                "definition": "New-well oil production divided by active rigs, one-year trend (EIA)."},
+    "existing_oil_change_kbd": {"prefix": "COEOP", "unit": "thousand barrels per day", "short": "k b/d", "decimals": 2, "group": "productivity", "label": "Existing-well oil production change", "permian_col": "existing_oil_change",
+                                "definition": "Monthly change in oil from existing wells, one-year trend (EIA). Negative values are the decline of existing wells."},
+    "newwell_gas_mmcfd":       {"prefix": "NGNW",  "unit": "million cubic feet per day", "short": "MMcf/d", "decimals": 1, "group": "productivity", "label": "New-well gas production (one-year trend)", "permian_col": "newwell_gas_prod",
+                                "definition": "Gas from wells in their first month of production, one-year trend (EIA)."},
+    "newwell_gas_per_rig_mmcfd": {"prefix": "NGNWR", "unit": "million cubic feet per day per rig", "short": "MMcf/d per rig", "decimals": 4, "group": "productivity", "label": "New-well gas production per rig", "permian_col": "newwell_gas_per_rig",
+                                "definition": "New-well gas production divided by active rigs, one-year trend (EIA)."},
+    "existing_gas_change_mmcfd": {"prefix": "NGEOP", "unit": "million cubic feet per day", "short": "MMcf/d", "decimals": 1, "group": "productivity", "label": "Existing-well gas production change", "permian_col": "existing_gas_change",
+                                "definition": "Monthly change in gas from existing wells, one-year trend (EIA). Negative values are the decline of existing wells."}
+  },
+  "formation_indicators": {
+    "tight_oil_mbd": {"unit": "million barrels per day", "short": "M b/d", "decimals": 4, "label": "Tight oil production (formation)", "permian_col": "tight_oil_prod",
+                      "definition": "Tight oil from the named formation(s). Formation series, not the same geography as the region series.",
+                      "series": {"permian": "TOPRPM", "bakken": "TOPRBK", "eagle_ford": "TOPREF", "haynesville": null, "appalachia": null},
+                      "why_missing": {"haynesville": "The EIA publishes no tight oil series for the Haynesville formation.",
+                                      "appalachia": "The EIA publishes no tight oil series for Marcellus or Utica."}},
+    "shale_gas_bcfd": {"unit": "billion cubic feet per day", "short": "Bcf/d", "decimals": 3, "label": "Shale gas production (formation, dry)", "permian_col": "shale_gas_prod",
+                       "definition": "Dry shale gas from the named formation(s). Formation series, not the same geography or gas definition as marketed gas by region.",
+                       "series": {"permian": "SNGPRPM", "bakken": "SNGPRBK", "eagle_ford": "SNGPREF", "haynesville": "SNGPRHA", "appalachia": null},
+                       "why_missing": {"appalachia": "Published by formation (Marcellus SNGPRMC, Utica SNGPRUA), not for the Appalachia region; not summed here because the formations and the region do not cover the same area."}}
+  },
+  "totals": {
+    "us_oil_mbd": {"series": "COPRPUS", "unit": "million barrels per day", "permian_col": "us_crude_prod", "label": "U.S. crude oil production"},
+    "us_gas_bcfd": {"series": "NGMPPUS", "unit": "billion cubic feet per day", "label": "U.S. marketed natural gas production"}
+  },
+  "window": {"from": "2014-01", "index_base_year": 2019, "estimate_months": 3},
+  "conversion": {"mcf_per_boe": 6},
+  "ranking": {"min_oil_mbd_for_oil_metrics": 0.1, "min_gas_bcfd_for_gas_metrics": 1.0},
+  "checks": {"jump_pct": 30, "us_total_tolerance_pct": 1.0, "release_tolerance": 0.0005},
+  "source": {
+    "publisher": "U.S. Energy Information Administration (EIA)",
+    "product": "Short-Term Energy Outlook (STEO)",
+    "api": "https://api.eia.gov/v2/steo/data/",
+    "bulk": "https://api.eia.gov/bulk/STEO.zip",
+    "page": "https://www.eia.gov/outlooks/steo/",
+    "regions_note": "The EIA STEO regions are groups of counties defined by the EIA; they are not the geological basin outlines. The locations above are descriptive only."
+  }
+}
