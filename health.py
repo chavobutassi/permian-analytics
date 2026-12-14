@@ -53,9 +53,10 @@ def source_status(entries: list[dict], component: str | None) -> dict:
     for e in entries:
         part = (e.get("components") or {}).get(component) if component else e
         if component and part is None:
-            # A run that ended before reaching its components counts against all of them.
-            if e.get("outcome") in OK or e.get("components"):
+            if e.get("components"):
                 continue
+            # A run with no component detail applies to all of them: it either ended
+            # before reaching them or found every source version unchanged.
             part = e
         runs.append((_when(e), part.get("outcome"), part.get("reason")))
     if not runs:
