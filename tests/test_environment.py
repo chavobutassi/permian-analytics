@@ -267,7 +267,7 @@ def test_methane_blank_values_stay_unknown_and_warn():
     b, bt, st, checks = E.build_methane(em, ov, permian_df(), CFG)
     assert bt["n2o_t"].isna().all() and st["n2o_t"].isna().all()
     note = {c["check"]: c for c in checks}["ghgrp_blank_emissions"]
-    assert note["status"] == "pass" and f"{len(em)} of " in note["detail"]
+    assert note["status"] == "pass" and "rows leave at least one gas blank" in note["detail"]
 
 
 def test_methane_without_any_permian_ch4_fails_the_check():
