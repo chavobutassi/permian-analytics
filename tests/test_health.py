@@ -63,3 +63,9 @@ def test_download_errors_log_the_cause_and_keep_a_short_reason(monkeypatch, capl
             module._get("https://example.test/data?x=1")
         assert str(info.value) == "https://example.test/data: SSLError"
         assert "certificate detail" in caplog.text
+
+
+def test_unchanged_run_without_components_confirms_every_source():
+    log = [run("d1", texas="kept_previous"), {"finished_at": "d2", "outcome": "unchanged", "components": {}}]
+    s = H.source_status(log, "texas")
+    assert (s["state"], s["failed_runs"], s["last_ok"], s["reason"]) == ("ok", 0, "d2", None)
