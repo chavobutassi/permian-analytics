@@ -17,6 +17,9 @@ release is planned as **1.0.0** and will contain the section below.
 Planned as 1.0.0, the first archived release. Content as of December 2026:
 
 ### Added
+- Data health report (`health.py`): after each run it lists, per source, whether it
+  refreshed, when it was last confirmed and how many runs in a row it has failed,
+  with a workflow warning for each one that did not.
 - Automated extraction of 17 monthly EIA Short-Term Energy Outlook series through
   the EIA API v2, with response validation, 14 quality checks, per-series lineage
   and a run log (`etl.py`, `quality.py`).
