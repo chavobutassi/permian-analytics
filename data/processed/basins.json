@@ -8334,74 +8334,74 @@
    "lineage": {
     "oil_mbd": {
      "series": "COPRBK",
-     "via": "bulk",
-     "description": "Crude Oil Production: Bakken, Monthly"
+     "via": "api",
+     "description": "Crude Oil Production: Bakken"
     },
     "gas_bcfd": {
      "series": "NGMPBK",
-     "via": "bulk",
-     "description": "Natural Gas Bakken Marketed Production, Monthly"
+     "via": "api",
+     "description": "Natural Gas Bakken Marketed Production"
     },
     "rigs": {
      "series": "RIGSBK",
-     "via": "bulk",
-     "description": "Bakken Active Rigs, Monthly"
+     "via": "api",
+     "description": "Bakken Active Rigs"
     },
     "wells_drilled": {
      "series": "NWDBK",
-     "via": "bulk",
-     "description": "Bakken New Wells Drilled, Monthly"
+     "via": "api",
+     "description": "Bakken New Wells Drilled"
     },
     "wells_completed": {
      "series": "NWCBK",
-     "via": "bulk",
-     "description": "Bakken New Wells Completed, Monthly"
+     "via": "api",
+     "description": "Bakken New Wells Completed"
     },
     "ducs": {
      "series": "DUCSBK",
-     "via": "bulk",
-     "description": "Bakken Drilled but Uncompleted Wells , Monthly"
+     "via": "api",
+     "description": "Bakken Drilled but Uncompleted Wells "
     },
     "newwell_oil_kbd": {
      "series": "CONWBK",
-     "via": "bulk",
-     "description": "Bakken New-wells Oil Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Bakken New-wells Oil Production, One-year Trend"
     },
     "newwell_oil_per_rig_kbd": {
      "series": "CONWRBK",
-     "via": "bulk",
-     "description": "Bakken New-wells Oil Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Bakken New-wells Oil Production Per Rig, One-year Trend"
     },
     "existing_oil_change_kbd": {
      "series": "COEOPBK",
-     "via": "bulk",
-     "description": "Bakken Existing Oil Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Bakken Existing Oil Production Change, One-year Trend"
     },
     "newwell_gas_mmcfd": {
      "series": "NGNWBK",
-     "via": "bulk",
-     "description": "Bakken New-wells Gas Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Bakken New-wells Gas Production, One-year Trend"
     },
     "newwell_gas_per_rig_mmcfd": {
      "series": "NGNWRBK",
-     "via": "bulk",
-     "description": "Bakken New-wells Gas Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Bakken New-wells Gas Production Per Rig, One-year Trend"
     },
     "existing_gas_change_mmcfd": {
      "series": "NGEOPBK",
-     "via": "bulk",
-     "description": "Bakken Existing Gas Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Bakken Existing Gas Production Change, One-year Trend"
     },
     "tight_oil_mbd": {
      "series": "TOPRBK",
-     "via": "bulk",
-     "description": "Tight oil production from Bakken formation, Monthly",
+     "via": "api",
+     "description": "Tight oil production from Bakken formation",
      "why_missing": null
     },
     "shale_gas_bcfd": {
      "series": "SNGPRBK",
-     "via": "bulk",
-     "description": "Shale natural gas production from Bakken formation, Monthly",
+     "via": "api",
+     "description": "Shale natural gas production from Bakken formation",
      "why_missing": null
     }
    }
@@ -12537,74 +12537,74 @@
    "lineage": {
     "oil_mbd": {
      "series": "COPREF",
-     "via": "bulk",
-     "description": "Crude Oil Production: Eagle Ford, Monthly"
+     "via": "api",
+     "description": "Crude Oil Production: Eagle Ford"
     },
     "gas_bcfd": {
      "series": "NGMPEF",
-     "via": "bulk",
-     "description": "Natural Gas Eagle Ford Marketed Production, Monthly"
+     "via": "api",
+     "description": "Natural Gas Eagle Ford Marketed Production"
     },
     "rigs": {
      "series": "RIGSEF",
-     "via": "bulk",
-     "description": "Eagle Ford Active Rigs, Monthly"
+     "via": "api",
+     "description": "Eagle Ford Active Rigs"
     },
     "wells_drilled": {
      "series": "NWDEF",
-     "via": "bulk",
-     "description": "Eagle Ford New Wells Drilled, Monthly"
+     "via": "api",
+     "description": "Eagle Ford New Wells Drilled"
     },
     "wells_completed": {
      "series": "NWCEF",
-     "via": "bulk",
-     "description": "Eagle Ford New Wells Completed, Monthly"
+     "via": "api",
+     "description": "Eagle Ford New Wells Completed"
     },
     "ducs": {
      "series": "DUCSEF",
-     "via": "bulk",
-     "description": "Eagle Ford Drilled but Uncompleted Wells , Monthly"
+     "via": "api",
+     "description": "Eagle Ford Drilled but Uncompleted Wells "
     },
     "newwell_oil_kbd": {
      "series": "CONWEF",
-     "via": "bulk",
-     "description": "Eagle Ford New-wells Oil Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Eagle Ford New-wells Oil Production, One-year Trend"
     },
     "newwell_oil_per_rig_kbd": {
      "series": "CONWREF",
-     "via": "bulk",
-     "description": "Eagle Ford New-wells Oil Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Eagle Ford New-wells Oil Production Per Rig, One-year Trend"
     },
     "existing_oil_change_kbd": {
      "series": "COEOPEF",
-     "via": "bulk",
-     "description": "Eagle Ford Existing Oil Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Eagle Ford Existing Oil Production Change, One-year Trend"
     },
     "newwell_gas_mmcfd": {
      "series": "NGNWEF",
-     "via": "bulk",
-     "description": "Eagle Ford New-wells Gas Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Eagle Ford New-wells Gas Production, One-year Trend"
     },
     "newwell_gas_per_rig_mmcfd": {
      "series": "NGNWREF",
-     "via": "bulk",
-     "description": "Eagle Ford New-wells Gas Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Eagle Ford New-wells Gas Production Per Rig, One-year Trend"
     },
     "existing_gas_change_mmcfd": {
      "series": "NGEOPEF",
-     "via": "bulk",
-     "description": "Eagle Ford Existing Gas Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Eagle Ford Existing Gas Production Change, One-year Trend"
     },
     "tight_oil_mbd": {
      "series": "TOPREF",
-     "via": "bulk",
-     "description": "Tight oil production from Eagle Ford formation, Monthly",
+     "via": "api",
+     "description": "Tight oil production from Eagle Ford formation",
      "why_missing": null
     },
     "shale_gas_bcfd": {
      "series": "SNGPREF",
-     "via": "bulk",
-     "description": "Shale natural gas production from Eagle Ford formation, Monthly",
+     "via": "api",
+     "description": "Shale natural gas production from Eagle Ford formation",
      "why_missing": null
     }
    }
@@ -16740,63 +16740,63 @@
    "lineage": {
     "oil_mbd": {
      "series": "COPRHA",
-     "via": "bulk",
-     "description": "Crude Oil Production: Haynesville, Monthly"
+     "via": "api",
+     "description": "Crude Oil Production: Haynesville"
     },
     "gas_bcfd": {
      "series": "NGMPHA",
-     "via": "bulk",
-     "description": "Natural Gas Haynesville Marketed Production, Monthly"
+     "via": "api",
+     "description": "Natural Gas Haynesville Marketed Production"
     },
     "rigs": {
      "series": "RIGSHA",
-     "via": "bulk",
-     "description": "Haynesville Active Rigs, Monthly"
+     "via": "api",
+     "description": "Haynesville Active Rigs"
     },
     "wells_drilled": {
      "series": "NWDHA",
-     "via": "bulk",
-     "description": "Haynesville New Wells Drilled, Monthly"
+     "via": "api",
+     "description": "Haynesville New Wells Drilled"
     },
     "wells_completed": {
      "series": "NWCHA",
-     "via": "bulk",
-     "description": "Haynesville New Wells Completed, Monthly"
+     "via": "api",
+     "description": "Haynesville New Wells Completed"
     },
     "ducs": {
      "series": "DUCSHA",
-     "via": "bulk",
-     "description": "Haynesville Drilled but Uncompleted Wells , Monthly"
+     "via": "api",
+     "description": "Haynesville Drilled but Uncompleted Wells "
     },
     "newwell_oil_kbd": {
      "series": "CONWHA",
-     "via": "bulk",
-     "description": "Haynesville New-wells Oil Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Haynesville New-wells Oil Production, One-year Trend"
     },
     "newwell_oil_per_rig_kbd": {
      "series": "CONWRHA",
-     "via": "bulk",
-     "description": "Haynesville New-wells Oil Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Haynesville New-wells Oil Production Per Rig, One-year Trend"
     },
     "existing_oil_change_kbd": {
      "series": "COEOPHA",
-     "via": "bulk",
-     "description": "Haynesville Existing Oil Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Haynesville Existing Oil Production Change, One-year Trend"
     },
     "newwell_gas_mmcfd": {
      "series": "NGNWHA",
-     "via": "bulk",
-     "description": "Haynesville New-wells Gas Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Haynesville New-wells Gas Production, One-year Trend"
     },
     "newwell_gas_per_rig_mmcfd": {
      "series": "NGNWRHA",
-     "via": "bulk",
-     "description": "Haynesville New-wells Gas Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Haynesville New-wells Gas Production Per Rig, One-year Trend"
     },
     "existing_gas_change_mmcfd": {
      "series": "NGEOPHA",
-     "via": "bulk",
-     "description": "Haynesville Existing Gas Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Haynesville Existing Gas Production Change, One-year Trend"
     },
     "tight_oil_mbd": {
      "series": null,
@@ -16806,8 +16806,8 @@
     },
     "shale_gas_bcfd": {
      "series": "SNGPRHA",
-     "via": "bulk",
-     "description": "Shale natural gas production from Haynesville formation, Monthly",
+     "via": "api",
+     "description": "Shale natural gas production from Haynesville formation",
      "why_missing": null
     }
    }
@@ -20943,63 +20943,63 @@
    "lineage": {
     "oil_mbd": {
      "series": "COPRAP",
-     "via": "bulk",
-     "description": "Crude Oil Production: Appalachia, Monthly"
+     "via": "api",
+     "description": "Crude Oil Production: Appalachia"
     },
     "gas_bcfd": {
      "series": "NGMPAP",
-     "via": "bulk",
-     "description": "Natural Gas Appalachia Marketed Production, Monthly"
+     "via": "api",
+     "description": "Natural Gas Appalachia Marketed Production"
     },
     "rigs": {
      "series": "RIGSAP",
-     "via": "bulk",
-     "description": "Appalachia Active Rigs, Monthly"
+     "via": "api",
+     "description": "Appalachia Active Rigs"
     },
     "wells_drilled": {
      "series": "NWDAP",
-     "via": "bulk",
-     "description": "Appalachia New Wells Drilled, Monthly"
+     "via": "api",
+     "description": "Appalachia New Wells Drilled"
     },
     "wells_completed": {
      "series": "NWCAP",
-     "via": "bulk",
-     "description": "Appalachia New Wells Completed, Monthly"
+     "via": "api",
+     "description": "Appalachia New Wells Completed"
     },
     "ducs": {
      "series": "DUCSAP",
-     "via": "bulk",
-     "description": "Appalachia Drilled but Uncompleted Wells , Monthly"
+     "via": "api",
+     "description": "Appalachia Drilled but Uncompleted Wells "
     },
     "newwell_oil_kbd": {
      "series": "CONWAP",
-     "via": "bulk",
-     "description": "Appalachia New-wells Oil Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Appalachia New-wells Oil Production, One-year Trend"
     },
     "newwell_oil_per_rig_kbd": {
      "series": "CONWRAP",
-     "via": "bulk",
-     "description": "Appalachia New-wells Oil Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Appalachia New-wells Oil Production Per Rig, One-year Trend"
     },
     "existing_oil_change_kbd": {
      "series": "COEOPAP",
-     "via": "bulk",
-     "description": "Appalachia Existing Oil Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Appalachia Existing Oil Production Change, One-year Trend"
     },
     "newwell_gas_mmcfd": {
      "series": "NGNWAP",
-     "via": "bulk",
-     "description": "Appalachia New-wells Gas Production, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Appalachia New-wells Gas Production, One-year Trend"
     },
     "newwell_gas_per_rig_mmcfd": {
      "series": "NGNWRAP",
-     "via": "bulk",
-     "description": "Appalachia New-wells Gas Production Per Rig, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Appalachia New-wells Gas Production Per Rig, One-year Trend"
     },
     "existing_gas_change_mmcfd": {
      "series": "NGEOPAP",
-     "via": "bulk",
-     "description": "Appalachia Existing Gas Production Change, One-year Trend, Monthly"
+     "via": "api",
+     "description": "Appalachia Existing Gas Production Change, One-year Trend"
     },
     "tight_oil_mbd": {
      "series": null,
@@ -22880,9 +22880,9 @@
   "basins": "2f0f18564c503d05"
  },
  "source": {
-  "origin": "bulk",
-  "location": "https://api.eia.gov/bulk/STEO.zip (local copy: STEO.zip)",
-  "release_updated": "2026-12-08T17:41:44-05:00",
+  "origin": "api",
+  "location": "https://api.eia.gov/v2/steo/data/",
+  "release_updated": null,
   "fetched_at": "2026-12-13T21:08:30+00:00",
   "api_error": null,
   "series": 55

@@ -331,7 +331,7 @@
    "title": "Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
    "description": "Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class (2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: the event catalog stays with TexNet.",
    "version": "45d2effbbd3996e9",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "temporal": "2017-01/2026-12",
    "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
@@ -393,7 +393,7 @@
      "path": "data/permian-seismicity-monthly.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.json",
      "bytes": 30483,
-     "sha256": "cf73c5a04b50663cd8466790e8bb404ededfeb7d1a51eda405dc2ad8af003e7f"
+     "sha256": "74af37ce5a962e0bd28ea95eb1848d99abc0fa73d711d9c5a46c9ed4dbe82780"
     }
    }
   },
@@ -402,7 +402,7 @@
    "title": "Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)",
    "description": "Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and indicative ratios to EIA oil and gas production.",
    "version": "feb72737487657c4",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "temporal": "2012/2025",
    "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
@@ -473,7 +473,7 @@
      "path": "data/permian-gas-flaring-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.json",
      "bytes": 8249,
-     "sha256": "aa939a66180083ca9f9b04838d2827be4f62575331eb64751b09f31f5a574702"
+     "sha256": "3d92040a440a8a602a65822810ee0bde8de06470dd2454998e6e7fc79099600c"
     }
    }
   },
@@ -482,7 +482,7 @@
    "title": "Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
    "description": "Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent.",
    "version": "d15e0fc865af5451",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "temporal": "2015/2023",
    "spatial": "United States, onshore production basins (AAPG provinces)",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
@@ -535,7 +535,7 @@
      "path": "data/ghgrp-methane-basins-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.json",
      "bytes": 56767,
-     "sha256": "adf17f513014a276d03b572cff89596b7cc58df1f5289f1000c7c2f566933679"
+     "sha256": "341bcf7acbdc77bfba2ee3f79ddc3c8af9a93646746e5d27eed367f8b492e334"
     }
    }
   },
@@ -544,7 +544,7 @@
    "title": "Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
    "description": "Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source (pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out.",
    "version": "d15e0fc865af5451",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "temporal": "2015/2023",
    "spatial": "Permian Basin (AAPG province 430), Texas and New Mexico",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
@@ -594,7 +594,7 @@
      "path": "data/permian-methane-sources-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json",
      "bytes": 21602,
-     "sha256": "70780a594caa7ff57e7b801013847fb6a715c4e6a48f3682d06967850a5719a4"
+     "sha256": "d348becccd88edb2ff28f63ca072f6b501552c27d48b73cabee9c768b5487396"
     }
    }
   },
