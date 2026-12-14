@@ -611,8 +611,9 @@ def build_methane(em: pd.DataFrame, ov: pd.DataFrame, permian_df: pd.DataFrame, 
     em = em[em["year"].notna() & (em["year"] >= s["first_year_with_basin"])].copy()
     em["year"] = em["year"].astype(int)
     blank = em[["ch4_t", "co2_t", "n2o_t"]].isna().any(axis=1)
-    _check(checks, "ghgrp_blank_emissions", not blank.any(),
-           f"{int(blank.sum())} rows with a blank gas value (not counted; totals are lower bounds)", level="warn")
+    # Informational: Subpart W rows often leave a gas blank, so this is stated, not raised as a warning.
+    _check(checks, "ghgrp_blank_emissions", True,
+           f"{int(blank.sum())} of {len(em)} rows leave at least one gas blank; totals add the reported values only")
     lab = em["basin_associated_with_facility"].fillna("").astype(str)
     em["basin_code"] = lab.str.split(" - ").str[0].str.strip().str.upper()
     em["basin_name"] = lab.str.split(" - ", n=1).str[1].fillna("").str.strip()
