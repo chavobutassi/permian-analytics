@@ -224,7 +224,7 @@ def fetch_api(sids: list[str]) -> dict:
         except (etl.EIAError, etl.EsquemaError) as e:
             raise SourceError(f"EIA API: {e}") from e
         info = col.series.get(sid, {})
-        out[sid] = {"data": df.rename(columns={"value": "value"}), "unit": info.get("unit"),
+        out[sid] = {"data": df, "unit": info.get("unit"),
                     "description": info.get("description"), "origin": info.get("source", "api")}
     return {"series": out, "origin": "api", "location": "https://api.eia.gov/v2/steo/data/",
             "release_updated": None, "fetched_at": _now()}
@@ -540,7 +540,10 @@ def _rank(frames: dict, cfg: dict, col: str, rule: Optional[str], month: pd.Peri
         if rule:
             bc, floor, what = mins[rule]
             base = f.at[month, bc]
-            if pd.isna(base) or base < floor:
+            if pd.isna(base):
+                excluded.append({"basin": b, "reason": "no value in the source for this month"})
+                continue
+            if base < floor:
                 excluded.append({"basin": b, "reason": f"below the minimum base ({floor:g} {what})"})
                 continue
         if pd.isna(v):
@@ -678,13 +681,19 @@ PAGE = Path("docs/basins.html")
 SUMMARY_RE = re.compile(r"(<!--BASINS_SUMMARY-->).*?(<!--/BASINS_SUMMARY-->)", re.S)
 
 
+SUMMARY_FIELDS = (("oil_mbd", ".2f", "million b/d of crude oil", "crude oil"),
+                  ("gas_bcfd", ".1f", "Bcf/d of marketed gas", "marketed gas"),
+                  ("rigs", ".0f", "rigs", "rigs"))
+
+
 def summary_html(payload: dict) -> str:
     """Static text for readers and crawlers without JavaScript."""
     parts = []
     for b in payload["order"]:
         s = payload["basins"][b]["snapshot"]
-        parts.append(f"{payload['basins'][b]['label']} {s['oil_mbd']:.2f} million b/d of crude oil, {s['gas_bcfd']:.1f} Bcf/d of marketed gas, "
-                     f"{s['rigs']:.0f} rigs")
+        vals = [f"{s[c]:{fmt}} {unit}" if s[c] is not None else f"{what} not reported"
+                for c, fmt, unit, what in SUMMARY_FIELDS]
+        parts.append(f"{payload['basins'][b]['label']} " + ", ".join(vals))
     st = " (estimate)" if payload["ranking_status"] == "estimate" else ""
     return ('<noscript><p class="noscript-summary">' + html.escape(
         f"EIA Short-Term Energy Outlook regional data, {payload['ranking_month']}{st}: " + "; ".join(parts) + ".")

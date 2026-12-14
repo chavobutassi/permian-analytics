@@ -384,8 +384,9 @@ def dataset_basins(bas: dict) -> tuple[pd.DataFrame, dict, list]:
                           source_series=ic["prefix"] + "{" + "|".join(codes.values()) + "}"))
     for c, fc in bas["formation_indicators"].items():
         ids = {b: a[c]["series"] for b, a in bas["availability"].items()}
-        vars_.append(_var(c, f"{fc['label']}. {fc['definition']}", fc["unit"], src,
-                          "Empty for " + ", ".join(b for b, i in ids.items() if not i) + ": no EIA series. No forecast months.",
+        missing = ", ".join(b for b, i in ids.items() if not i)
+        note = (f"Empty for {missing}: no EIA series. " if missing else "") + "No forecast months."
+        vars_.append(_var(c, f"{fc['label']}. {fc['definition']}", fc["unit"], src, note,
                           source_series=", ".join(f"{b}: {i}" for b, i in ids.items() if i)))
     for d in bas["derived"]:
         vars_.append(_var(d["name"], d["description"], d["unit"], "Computed by this project (basins.py) from the EIA series above", kind="derived"))

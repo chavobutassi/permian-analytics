@@ -259,3 +259,18 @@ def test_committed_outputs_are_consistent():
         assert env["components"][comp]["outcome"] in ("published", "kept_previous")
     # the TexNet event list is not redistributed as a dataset
     assert not list((ROOT / "docs/data").glob("*texnet*")) and not list((ROOT / "docs/data").glob("*events*"))
+
+
+def test_methane_blank_values_stay_unknown_and_warn():
+    em, ov = epa_dfs()
+    em["total_reported_n2o_emissions"] = None
+    b, bt, st, checks = E.build_methane(em, ov, permian_df(), CFG)
+    assert bt["n2o_t"].isna().all() and st["n2o_t"].isna().all()
+    assert {c["check"]: c["status"] for c in checks}["ghgrp_blank_emissions"] == "warn"
+
+
+def test_methane_without_any_permian_ch4_blocks():
+    em, ov = epa_dfs()
+    em["total_reported_ch4_emissions"] = None
+    *_, checks = E.build_methane(em, ov, permian_df(), CFG)
+    assert {c["check"]: c["status"] for c in checks}["ghgrp_permian_ch4_reported"] == "fail"
