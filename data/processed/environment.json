@@ -1,9 +1,9 @@
 {
  "module": "environment",
  "version": 1,
- "generated_at": "2026-12-14T10:32:25+00:00",
+ "generated_at": "2026-12-15T09:26:39+00:00",
  "fingerprints": {
-  "seismicity": "c95d8f07691def0c",
+  "seismicity": "aa896c51dfc4fc69",
   "flaring": "feb72737487657c4",
   "methane": "b553c3c54bef48b0",
   "injection": "8b72b41dc2aa9c2f"
@@ -3003,7 +3003,7 @@
   ]
  },
  "seismicity": {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "first_month": "2017-01",
   "annual": [
    {
@@ -3153,13 +3153,13 @@
    {
     "year": 2026,
     "complete": false,
-    "events_ml2": 1318,
+    "events_ml2": 1316,
     "events_ml3": 105,
     "events_ml4": 2,
     "max_ml": 4.3,
     "by_sub": {
      "cbp": 7,
-     "delaware": 1064,
+     "delaware": 1062,
      "midland": 198,
      "ozona": 0,
      "val_verde": 0,
@@ -11243,8 +11243,8 @@
   },
   "recent": {
    "days": 90,
-   "events_ml2": 404,
-   "unreviewed_pct_ml2": 0.5,
+   "events_ml2": 402,
+   "unreviewed_pct_ml2": 0.0,
    "large": [
     {
      "date": "2026-10-11",
@@ -11626,7 +11626,7 @@
     117,
     160,
     111,
-    70
+    68
    ],
    "events_ml3": [
     0,
@@ -12236,7 +12236,7 @@
     90,
     145,
     93,
-    53
+    51
    ],
    "ml2_midland": [
     0,
@@ -12846,7 +12846,7 @@
     0.0,
     0.0,
     0.0,
-    2.9
+    0.0
    ]
   },
   "alerts": [
@@ -12877,9 +12877,9 @@
     "domain": "seismicity",
     "level": "alert",
     "title": "Earthquakes ML ≥ 4.0, last 90 days",
-    "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-14",
+    "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-15",
     "evidence": "ML 4.0 on 2026-10-11 (Delaware Basin).",
-    "period": "to 2026-12-14",
+    "period": "to 2026-12-15",
     "source": "TexNet",
     "caution": "A change in counts describes where and when earthquakes were recorded. It does not identify a cause, and no earthquake is attributed to a particular well, operator or activity."
    },
@@ -12889,8 +12889,8 @@
     "level": "info",
     "title": "Recent events still under review",
     "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-    "evidence": "0.5% of 404 events not yet final; locations and magnitudes can change.",
-    "period": "to 2026-12-14",
+    "evidence": "0.0% of 402 events not yet final; locations and magnitudes can change.",
+    "period": "to 2026-12-15",
     "source": "TexNet",
     "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
    }
@@ -25864,7 +25864,7 @@
    "injection_wells": 1440,
    "ml2_last12": 1100,
    "ml3_last12": 80,
-   "ml2_since_start": 11865,
+   "ml2_since_start": 11863,
    "ml2_last12_per_1000km2": 35.31
   },
   {
@@ -25936,9 +25936,9 @@
    "domain": "seismicity",
    "level": "alert",
    "title": "Earthquakes ML ≥ 4.0, last 90 days",
-   "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-14",
+   "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-15",
    "evidence": "ML 4.0 on 2026-10-11 (Delaware Basin).",
-   "period": "to 2026-12-14",
+   "period": "to 2026-12-15",
    "source": "TexNet",
    "caution": "A change in counts describes where and when earthquakes were recorded. It does not identify a cause, and no earthquake is attributed to a particular well, operator or activity."
   },
@@ -25948,8 +25948,8 @@
    "level": "info",
    "title": "Recent events still under review",
    "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-   "evidence": "0.5% of 404 events not yet final; locations and magnitudes can change.",
-   "period": "to 2026-12-14",
+   "evidence": "0.0% of 402 events not yet final; locations and magnitudes can change.",
+   "period": "to 2026-12-15",
    "source": "TexNet",
    "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
   },
@@ -26003,7 +26003,7 @@
    {
     "check": "texnet_years",
     "status": "pass",
-    "detail": "38,467 events (all Texas, ML ≥ 1.5) in 10 yearly files"
+    "detail": "38,475 events (all Texas, ML ≥ 1.5) in 10 yearly files"
    },
    {
     "check": "texnet_fields",
@@ -26013,7 +26013,7 @@
    {
     "check": "texnet_in_basin",
     "status": "pass",
-    "detail": "32,495 events inside the EIA Permian outline; latest 2026-12-14"
+    "detail": "32,503 events inside the EIA Permian outline; latest 2026-12-15"
    }
   ],
   "flaring": [
@@ -26193,7 +26193,7 @@
   "Nothing is filled in or modelled: a value that a source does not publish stays empty."
  ],
  "last_attempt": {
-  "at": "2026-12-14T10:27:13+00:00",
+  "at": "2026-12-15T09:21:38+00:00",
   "outcome": "published",
   "reason": "seismicity published, flaring published, methane published, injection published"
  }

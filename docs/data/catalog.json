@@ -3,7 +3,7 @@
  "url": "https://chavobutassi.github.io/permian-analytics/open-data.html",
  "publisher": "Claudio Julián Butassi",
  "repository": "https://github.com/chavobutassi/permian-analytics",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "software_version": "1.0.0-dev",
  "doi": null,
  "citation_guide": "https://github.com/chavobutassi/permian-analytics/blob/main/CITING.md",
@@ -16,7 +16,7 @@
    "title": "Permian Basin monthly oil and gas production, drilling activity and WTI price",
    "description": "Monthly Permian Basin indicators from the U.S. EIA Short-Term Energy Outlook (STEO): crude oil, tight oil, marketed and shale gas production; active rigs, new wells drilled and completed, drilled-but-uncompleted (DUC) wells; new-well production and existing-well decline; U.S. crude production and the WTI price. One row per month since 2014, with each month labelled actual, estimate or EIA forecast.",
    "version": "325f0038542692c1",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "temporal": "2014-01/2027-12",
    "spatial": "Permian Basin (EIA region), Texas and New Mexico, United States",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
@@ -86,7 +86,7 @@
      "path": "data/permian-monthly.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-monthly.json",
      "bytes": 92733,
-     "sha256": "1d2451f23b41a9412b48fc9c7c3b0d32542af355c694033ebbc51324acfb1c66"
+     "sha256": "f297c97028a4a34c021fa83d2fce99bd1e7f7195b48b79fe5619fd4134878f26"
     }
    }
   },
@@ -95,7 +95,7 @@
    "title": "Permian Basin energy intelligence alert rules: current status and historical frequency",
    "description": "Current evaluation of the configurable alert rules of the Permian Analytics Energy Intelligence module (production, drilling activity, productivity, base decline, DUC inventory and WTI price): status in the latest actual month, value against threshold, and how often each rule held in history. Computed from the permian-monthly dataset; no forecasts.",
    "version": "325f0038542692c1",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "temporal": "2014-01/2026-11",
    "spatial": "Permian Basin (EIA region), Texas and New Mexico, United States",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
@@ -157,7 +157,7 @@
      "path": "data/permian-alerts.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-alerts.json",
      "bytes": 11233,
-     "sha256": "b850e7f0e5b242d6f53f55d9c9f51e248572812500f4ffebdfa79aecd8870ff6"
+     "sha256": "3c8f02b6f9f7c8e64088711d51b195e4318ecb5a1d29bbaebcadea670644c0d6"
     }
    }
   },
@@ -330,8 +330,8 @@
    "id": "permian-seismicity-monthly",
    "title": "Permian Basin earthquakes per month by magnitude and sub-basin (TexNet, 2017 onwards)",
    "description": "Monthly counts of earthquakes located by TexNet inside the EIA Permian Basin outline, by local magnitude class (2.0, 3.0, 4.0 and above) and by EIA sub-basin, with the largest magnitude of each month. Counts only: the event catalog stays with TexNet.",
-   "version": "c95d8f07691def0c",
-   "updated": "2026-12-14",
+   "version": "aa896c51dfc4fc69",
+   "updated": "2026-12-15",
    "temporal": "2017-01/2026-12",
    "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico; TexNet coverage is centred on Texas",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
@@ -387,13 +387,13 @@
      "path": "data/permian-seismicity-monthly.csv",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.csv",
      "bytes": 7944,
-     "sha256": "27bd2e780875d484247589efbd75f9ee85b9b9f28b46e1a70cbc8b4c8c2fcb1f"
+     "sha256": "0767b1ee898cdc33b52afab0d414e9ddfa9021b8e740f5a4f95bd2f34aae4c20"
     },
     "json": {
      "path": "data/permian-seismicity-monthly.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-seismicity-monthly.json",
      "bytes": 30482,
-     "sha256": "5f6f2f1a8c16c31c657fe05025eeb4cda7ec4d41e6ec5708c13ab9221c651977"
+     "sha256": "065e7b824de9bd2b329f197b88bbdaf8cd19820c579206c5f61938304e506d28"
     }
    }
   },
@@ -402,7 +402,7 @@
    "title": "Permian Basin gas flaring per year: satellite-estimated volumes, share of U.S. flaring and intensity (2012 onwards)",
    "description": "Annual flared gas estimated from VIIRS satellite observations for each flare location (World Bank GFMR), summed inside the EIA Permian Basin outline and by sub-basin, with the Permian share of U.S. flaring and indicative ratios to EIA oil and gas production.",
    "version": "feb72737487657c4",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "temporal": "2012/2025",
    "spatial": "Permian Basin outline (EIA, 2017), Texas and New Mexico",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
@@ -473,7 +473,7 @@
      "path": "data/permian-gas-flaring-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-gas-flaring-annual.json",
      "bytes": 8249,
-     "sha256": "3d92040a440a8a602a65822810ee0bde8de06470dd2454998e6e7fc79099600c"
+     "sha256": "00584a38db58aa73b27a783b4e023d651e0885344935b4452988c924ca439a38"
     }
    }
   },
@@ -482,7 +482,7 @@
    "title": "Reported methane, CO2 and N2O from U.S. onshore oil and gas production by basin (EPA GHGRP Subpart W, 2015 onwards)",
    "description": "Annual emissions reported to the EPA Greenhouse Gas Reporting Program by onshore petroleum and natural gas production facilities, summed by basin. Each gas in its own unit; no CO2 equivalent.",
    "version": "b553c3c54bef48b0",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "temporal": "2015/2023",
    "spatial": "United States, onshore production basins (AAPG provinces)",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
@@ -535,7 +535,7 @@
      "path": "data/ghgrp-methane-basins-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/ghgrp-methane-basins-annual.json",
      "bytes": 56767,
-     "sha256": "ff7dc999dd8b1d5c32198e45af3e11b2936363f6647b2094f104e84100ebc7b6"
+     "sha256": "79ed0bf6db7b79d2eb078707600063461a09da5527ec3885dea95897e5084cd0"
     }
    }
   },
@@ -544,7 +544,7 @@
    "title": "Permian Basin reported methane, CO2 and N2O by emission source (EPA GHGRP Subpart W, 2015 onwards)",
    "description": "Emissions reported by onshore production facilities in the Permian Basin (basin 430), by emission source (pneumatic devices, equipment leaks, venting and flaring, tanks, combustion...). Sources with no emissions are left out.",
    "version": "b553c3c54bef48b0",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "temporal": "2015/2023",
    "spatial": "Permian Basin (AAPG province 430), Texas and New Mexico",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
@@ -594,7 +594,7 @@
      "path": "data/permian-methane-sources-annual.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-methane-sources-annual.json",
      "bytes": 21669,
-     "sha256": "ffb3c7510e256149e49fc0c1e6cfeec038a4bf9a5dc2c8e292be1d6f1a782913"
+     "sha256": "9e0d33da0dd25b37d04367d1e5fadffeabcda7a6a48d248eaecae19d3da5b06a"
     }
    }
   },
