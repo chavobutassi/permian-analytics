@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "variables": [
   {
    "dataset": "permian-monthly",
@@ -1091,7 +1091,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1103,7 +1103,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1115,7 +1115,7 @@
    "type": "derived",
    "limitations": "Detection improved as TexNet added stations from 2017; small events are undercounted in early years.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1127,7 +1127,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1139,7 +1139,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1151,7 +1151,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1163,7 +1163,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1175,7 +1175,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1187,7 +1187,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1199,7 +1199,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1211,7 +1211,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1223,7 +1223,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1235,7 +1235,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1247,7 +1247,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1259,7 +1259,7 @@
    "type": "derived",
    "limitations": "Satellite estimate, not a reported volume.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1271,7 +1271,7 @@
    "type": "derived",
    "limitations": "A location can group several nearby flares.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1283,7 +1283,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1295,7 +1295,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1307,7 +1307,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1319,7 +1319,7 @@
    "type": "measured",
    "limitations": "Empty before 2014 and for incomplete years.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1331,7 +1331,7 @@
    "type": "measured",
    "limitations": "Empty before 2014 and for incomplete years.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1343,7 +1343,7 @@
    "type": "derived",
    "limitations": "Indicative: the flare area and the production region are defined differently.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1355,7 +1355,7 @@
    "type": "derived",
    "limitations": "Indicative: the flare area and the production region are defined differently.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1367,7 +1367,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1379,7 +1379,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1391,7 +1391,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1403,7 +1403,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1415,7 +1415,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1427,7 +1427,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1439,7 +1439,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1451,7 +1451,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1463,7 +1463,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1475,7 +1475,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1487,7 +1487,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1499,7 +1499,7 @@
    "type": "derived",
    "limitations": "Mostly calculated with emission factors; not measured.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1511,7 +1511,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1523,7 +1523,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1535,7 +1535,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1547,7 +1547,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1559,7 +1559,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1571,7 +1571,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1583,7 +1583,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1595,7 +1595,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1607,7 +1607,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1619,7 +1619,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1631,7 +1631,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-production-monthly",
@@ -1643,7 +1643,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-production-monthly",
@@ -1655,7 +1655,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-production-monthly",
@@ -1667,7 +1667,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-production-monthly",
@@ -1679,7 +1679,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-production-monthly",
@@ -1691,7 +1691,7 @@
    "type": "measured",
    "limitations": "Empty for Texas: the PDQ data carry no water volumes.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-production-monthly",
@@ -1703,7 +1703,7 @@
    "type": "measured",
    "limitations": "Empty for Texas.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1715,7 +1715,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1727,7 +1727,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1739,7 +1739,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1751,7 +1751,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1763,7 +1763,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1775,7 +1775,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1787,7 +1787,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1799,7 +1799,7 @@
    "type": "derived",
    "limitations": "A regulatory name, not a geological interpretation; 'Not reported' when the name is empty.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1811,7 +1811,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1823,7 +1823,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1835,7 +1835,7 @@
    "type": "measured",
    "limitations": "Datums differ; horizontal laterals are not represented.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1847,7 +1847,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1859,7 +1859,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1871,7 +1871,7 @@
    "type": "derived",
    "limitations": "Texas: within the dump (1993 onwards) and for the lease, which can predate a recompletion.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1883,7 +1883,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1895,7 +1895,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1907,7 +1907,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1919,7 +1919,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1931,7 +1931,7 @@
    "type": "derived",
    "limitations": "Empty if the well has fewer months.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1943,7 +1943,7 @@
    "type": "derived",
    "limitations": "Empty if the well has fewer months.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1955,7 +1955,7 @@
    "type": "derived",
    "limitations": "Empty if the well has fewer months.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1967,7 +1967,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1979,7 +1979,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -1991,7 +1991,7 @@
    "type": "derived",
    "limitations": "Empty for Texas.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2003,7 +2003,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2015,7 +2015,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2027,7 +2027,7 @@
    "type": "derived",
    "limitations": "Empty for Texas.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2039,7 +2039,7 @@
    "type": "derived",
    "limitations": "Empty when the well has too few months after its peak.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2051,7 +2051,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2063,7 +2063,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2075,7 +2075,7 @@
    "type": "derived",
    "limitations": "Bounded to 2; values above 1 are not physical for boundary-dominated flow.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2087,7 +2087,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2099,7 +2099,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2111,7 +2111,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2123,7 +2123,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-performance",
@@ -2135,7 +2135,7 @@
    "type": "derived",
    "limitations": "A projection under unchanged operating conditions; not a forecast or a reserve estimate.",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2147,7 +2147,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2159,7 +2159,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2171,7 +2171,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2183,7 +2183,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2195,7 +2195,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2207,7 +2207,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2219,7 +2219,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2231,7 +2231,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2243,7 +2243,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2255,7 +2255,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2267,7 +2267,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2279,7 +2279,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2291,7 +2291,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2303,7 +2303,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2315,7 +2315,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2327,7 +2327,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   },
   {
    "dataset": "permian-well-decline-curves",
@@ -2339,7 +2339,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline when a source publishes a new version (GO-TECH monthly; RRC PDQ dump monthly).",
-   "last_update": "2026-12-14"
+   "last_update": "2026-12-21"
   }
  ]
 }

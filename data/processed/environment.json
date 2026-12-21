@@ -1,12 +1,12 @@
 {
  "module": "environment",
  "version": 1,
- "generated_at": "2026-12-15T09:26:39+00:00",
+ "generated_at": "2026-12-21T20:47:38+00:00",
  "fingerprints": {
-  "seismicity": "aa896c51dfc4fc69",
+  "seismicity": "c82d972ecaf680fe",
   "flaring": "feb72737487657c4",
   "methane": "b553c3c54bef48b0",
-  "injection": "8b72b41dc2aa9c2f"
+  "injection": "bc445fb02a0cae97"
  },
  "components": {
   "seismicity": {
@@ -3003,7 +3003,7 @@
   ]
  },
  "seismicity": {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-21",
   "first_month": "2017-01",
   "annual": [
    {
@@ -3153,17 +3153,17 @@
    {
     "year": 2026,
     "complete": false,
-    "events_ml2": 1316,
-    "events_ml3": 105,
+    "events_ml2": 1334,
+    "events_ml3": 106,
     "events_ml4": 2,
     "max_ml": 4.3,
     "by_sub": {
      "cbp": 7,
-     "delaware": 1062,
+     "delaware": 1079,
      "midland": 198,
      "ozona": 0,
      "val_verde": 0,
-     "outside": 49
+     "outside": 50
     }
    }
   ],
@@ -4350,7 +4350,8 @@
     "2026-12-06",
     "2026-12-09",
     "2026-12-13",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19"
    ],
    "lat": [
     31.111,
@@ -5498,7 +5499,8 @@
     31.669,
     31.623,
     31.627,
-    31.645
+    31.645,
+    31.663
    ],
    "lon": [
     -103.325,
@@ -6646,7 +6648,8 @@
     -104.198,
     -104.341,
     -104.34,
-    -104.463
+    -104.463,
+    -104.449
    ],
    "ml": [
     3.2,
@@ -7792,6 +7795,7 @@
     3.4,
     3.5,
     3.1,
+    3.0,
     3.0,
     3.0,
     3.0
@@ -8942,7 +8946,8 @@
     6.1,
     6.1,
     6.4,
-    6.8
+    6.8,
+    6.9
    ],
    "sub": [
     "delaware",
@@ -10084,6 +10089,7 @@
     "midland",
     "delaware",
     "midland",
+    "delaware",
     "delaware",
     "delaware",
     "delaware",
@@ -11238,13 +11244,14 @@
     true,
     true,
     true,
+    true,
     true
    ]
   },
   "recent": {
    "days": 90,
-   "events_ml2": 402,
-   "unreviewed_pct_ml2": 0.0,
+   "events_ml2": 401,
+   "unreviewed_pct_ml2": 0.2,
    "large": [
     {
      "date": "2026-10-11",
@@ -11626,7 +11633,7 @@
     117,
     160,
     111,
-    68
+    86
    ],
    "events_ml3": [
     0,
@@ -11748,7 +11755,7 @@
     14,
     9,
     6,
-    11
+    12
    ],
    "events_ml4": [
     0,
@@ -12236,7 +12243,7 @@
     90,
     145,
     93,
-    51
+    68
    ],
    "ml2_midland": [
     0,
@@ -12724,7 +12731,7 @@
     3,
     1,
     1,
-    1
+    2
    ],
    "unreviewed_pct": [
     0.0,
@@ -12846,7 +12853,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    1.2
    ]
   },
   "alerts": [
@@ -12877,9 +12884,9 @@
     "domain": "seismicity",
     "level": "alert",
     "title": "Earthquakes ML ≥ 4.0, last 90 days",
-    "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-15",
+    "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-21",
     "evidence": "ML 4.0 on 2026-10-11 (Delaware Basin).",
-    "period": "to 2026-12-15",
+    "period": "to 2026-12-21",
     "source": "TexNet",
     "caution": "A change in counts describes where and when earthquakes were recorded. It does not identify a cause, and no earthquake is attributed to a particular well, operator or activity."
    },
@@ -12889,8 +12896,8 @@
     "level": "info",
     "title": "Recent events still under review",
     "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-    "evidence": "0.0% of 402 events not yet final; locations and magnitudes can change.",
-    "period": "to 2026-12-15",
+    "evidence": "0.2% of 401 events not yet final; locations and magnitudes can change.",
+    "period": "to 2026-12-21",
     "source": "TexNet",
     "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
    }
@@ -23502,14 +23509,14 @@
   ]
  },
  "injection": {
-  "wells_in_basin": 30780,
+  "wells_in_basin": 30775,
   "by_sub": {
-   "cbp": 11529,
+   "cbp": 11524,
    "delaware": 1440,
-   "midland": 4629,
+   "midland": 4626,
    "ozona": 275,
    "val_verde": 62,
-   "outside": 12845
+   "outside": 12848
   },
   "grid": {
    "deg": 0.1,
@@ -25247,7 +25254,7 @@
     24,
     10,
     61,
-    381,
+    380,
     21,
     208,
     158,
@@ -25298,13 +25305,13 @@
     106,
     230,
     577,
-    262,
+    260,
     49,
     259,
     73,
     70,
     251,
-    12,
+    9,
     144,
     36,
     56,
@@ -25320,14 +25327,14 @@
     29,
     75,
     43,
-    78,
+    77,
     149,
     124,
     57,
     234,
-    333,
+    332,
     48,
-    50,
+    51,
     129,
     461,
     28,
@@ -25387,7 +25394,7 @@
     22,
     12,
     6,
-    94,
+    93,
     4,
     12,
     12,
@@ -25427,7 +25434,7 @@
     3,
     3,
     1,
-    8,
+    9,
     1,
     23,
     1,
@@ -25484,7 +25491,7 @@
     156,
     4,
     161,
-    148,
+    149,
     2,
     10,
     11,
@@ -25507,7 +25514,7 @@
     11,
     1,
     1,
-    34,
+    35,
     4,
     1,
     5,
@@ -25649,7 +25656,7 @@
     5,
     4,
     1,
-    5,
+    4,
     1,
     6,
     2,
@@ -25685,7 +25692,7 @@
     302,
     7,
     17,
-    55,
+    54,
     4,
     3,
     4,
@@ -25734,7 +25741,7 @@
     385,
     111,
     252,
-    224,
+    225,
     16,
     49,
     1,
@@ -25821,7 +25828,7 @@
     1,
     1,
     10,
-    9,
+    10,
     1,
     4,
     3,
@@ -25851,7 +25858,7 @@
    "key": "cbp",
    "name": "Central Basin Platform",
    "area_km2": 16112.6,
-   "injection_wells": 11529,
+   "injection_wells": 11524,
    "ml2_last12": 12,
    "ml3_last12": 2,
    "ml2_since_start": 76,
@@ -25864,14 +25871,14 @@
    "injection_wells": 1440,
    "ml2_last12": 1100,
    "ml3_last12": 80,
-   "ml2_since_start": 11863,
+   "ml2_since_start": 11880,
    "ml2_last12_per_1000km2": 35.31
   },
   {
    "key": "midland",
    "name": "Midland Basin",
    "area_km2": 32635.8,
-   "injection_wells": 4629,
+   "injection_wells": 4626,
    "ml2_last12": 190,
    "ml3_last12": 15,
    "ml2_since_start": 1157,
@@ -25901,10 +25908,10 @@
    "key": "outside",
    "name": "Rest of the Permian outline",
    "area_km2": 63841.7,
-   "injection_wells": 12845,
+   "injection_wells": 12848,
    "ml2_last12": 65,
    "ml3_last12": 4,
-   "ml2_since_start": 698,
+   "ml2_since_start": 699,
    "ml2_last12_per_1000km2": 1.02
   }
  ],
@@ -25936,9 +25943,9 @@
    "domain": "seismicity",
    "level": "alert",
    "title": "Earthquakes ML ≥ 4.0, last 90 days",
-   "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-15",
+   "rule": "alert when the catalog has an event with ML ≥ 4.0 in the 90 days to 2026-12-21",
    "evidence": "ML 4.0 on 2026-10-11 (Delaware Basin).",
-   "period": "to 2026-12-15",
+   "period": "to 2026-12-21",
    "source": "TexNet",
    "caution": "A change in counts describes where and when earthquakes were recorded. It does not identify a cause, and no earthquake is attributed to a particular well, operator or activity."
   },
@@ -25948,8 +25955,8 @@
    "level": "info",
    "title": "Recent events still under review",
    "rule": "share of ML ≥ 2.0 events in the last 90 days whose TexNet evaluation status is not 'final'",
-   "evidence": "0.0% of 402 events not yet final; locations and magnitudes can change.",
-   "period": "to 2026-12-15",
+   "evidence": "0.2% of 401 events not yet final; locations and magnitudes can change.",
+   "period": "to 2026-12-21",
    "source": "TexNet",
    "caution": "Automatic and preliminary solutions are revised by TexNet analysts."
   },
@@ -26003,7 +26010,7 @@
    {
     "check": "texnet_years",
     "status": "pass",
-    "detail": "38,475 events (all Texas, ML ≥ 1.5) in 10 yearly files"
+    "detail": "38,498 events (all Texas, ML ≥ 1.5) in 10 yearly files"
    },
    {
     "check": "texnet_fields",
@@ -26013,7 +26020,7 @@
    {
     "check": "texnet_in_basin",
     "status": "pass",
-    "detail": "32,503 events inside the EIA Permian outline; latest 2026-12-15"
+    "detail": "32,508 events inside the EIA Permian outline; latest 2026-12-21"
    }
   ],
   "flaring": [
@@ -26079,7 +26086,7 @@
    {
     "check": "rrc_wells",
     "status": "pass",
-    "detail": "32,032 injection/disposal records in the basin's bounding box"
+    "detail": "32,027 injection/disposal records in the basin's bounding box"
    },
    {
     "check": "rrc_geometry",
@@ -26193,7 +26200,7 @@
   "Nothing is filled in or modelled: a value that a source does not publish stays empty."
  ],
  "last_attempt": {
-  "at": "2026-12-15T09:21:38+00:00",
+  "at": "2026-12-21T20:42:22+00:00",
   "outcome": "published",
   "reason": "seismicity published, flaring published, methane published, injection published"
  }

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Permian Weekly Energy Report — Week 51, 2026 (EIA data through November 2026)</title>
-<meta name="description" content="Permian Basin weekly energy report, Week 51, 2026: EIA data through November 2026. Production, drilling activity, month-on-month changes, 4 alerts triggered, data gaps and methodology notes.">
-<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/reports/2026-W51.html">
+<title>Permian Weekly Energy Report — Week 52, 2026 (EIA data through November 2026)</title>
+<meta name="description" content="Permian Basin weekly energy report, Week 52, 2026: EIA data through November 2026. Production, drilling activity, month-on-month changes, 4 alerts triggered, data gaps and methodology notes.">
+<link rel="canonical" href="https://chavobutassi.github.io/permian-analytics/reports/2026-W52.html">
 <link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="reports/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Claudio Butassi · Energy &amp; Data Analytics">
-<meta property="og:title" content="Permian Weekly Energy Report — Week 51, 2026">
-<meta property="og:description" content="Permian Basin weekly energy report, Week 51, 2026: EIA data through November 2026. Production, drilling activity, month-on-month changes, 4 alerts triggered, data gaps and methodology notes.">
-<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/reports/2026-W51.html">
-<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/reports/2026-W51.png">
+<meta property="og:title" content="Permian Weekly Energy Report — Week 52, 2026">
+<meta property="og:description" content="Permian Basin weekly energy report, Week 52, 2026: EIA data through November 2026. Production, drilling activity, month-on-month changes, 4 alerts triggered, data gaps and methodology notes.">
+<meta property="og:url" content="https://chavobutassi.github.io/permian-analytics/reports/2026-W52.html">
+<meta property="og:image" content="https://chavobutassi.github.io/permian-analytics/reports/2026-W52.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,12 +79,12 @@
 
 <header class="site-hd"><div class="wrap in">
   <img src="logo-primary-dark.svg" alt="Claudio Butassi — Energy & Data Analytics">
-  <span class="live"><span class="dot static"></span>Weekly report · <b>2026-W51</b> · EIA STEO actual through <b>2026-11</b> · data <b>325f0038542692c1</b></span>
+  <span class="live"><span class="dot static"></span>Weekly report · <b>2026-W52</b> · EIA STEO actual through <b>2026-11</b> · data <b>325f0038542692c1</b></span>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
-    <p class="kicker">Weekly energy report · Week 51, 2026 · <a href="reports/feed.xml">RSS</a> · <a href="reports/index.html">All reports</a></p>
+    <p class="kicker">Weekly energy report · Week 52, 2026 · <a href="reports/feed.xml">RSS</a> · <a href="reports/index.html">All reports</a></p>
     <h1>Permian Weekly Energy Report</h1>
     <p class="lede">Latest EIA actual month: <b>November 2026</b> (2026-09 to 2026-11 are estimates and can be revised). Generated automatically from the project's pipeline outputs: every figure below carries its period and source, missing data are listed, and nothing is forecast or explained causally. <b>4</b> of 19 alert rules are triggered and <b>5</b> are near their threshold.</p>
   </section>
@@ -92,11 +92,11 @@
   <section class="blk" id="summary" aria-labelledby="h-sum">
     <div class="sec-h"><span class="n">01</span><h2 id="h-sum">This week</h2></div>
     <div class="two">
-      <img class="card-img" src="reports/2026-W51.png" width="1200" height="1200" alt="Summary image: crude oil 6.86 million barrels per day, 276 active rigs, 871 DUC wells and WTI $89.37 in 2026-11, with 36-month trends.">
+      <img class="card-img" src="reports/2026-W52.png" width="1200" height="1200" alt="Summary image: crude oil 6.86 million barrels per day, 276 active rigs, 871 DUC wells and WTI $89.37 in 2026-11, with 36-month trends.">
       <div>
-        <div class="panel"><b>What changed since the previous report</b><ul class="plain"><li>Vaca Muerta data were updated (latest month 2026-10).</li><li>Resolved since the previous report: Data version differs between the ETL metadata (0ebb82579f9a1920) and the derived outputs (325f0038542692c1); it is realigned on the next ETL run. Values in this report come from the derived outputs.</li></ul></div>
+        <div class="panel"><b>What changed since the previous report</b><ul class="plain"><li>New data gap: Last ETL attempt (2026-12-21) did not publish: Error no transitorio de la API (COPRPM): COPRPM: HTTP 403 (no se reintenta: revisar clave o parámetros). The report uses the last good data.</li></ul></div>
         <div class="panel" style="margin-top:14px"><b>Largest month-on-month changes (2026-10 → 2026-11)</b><ul class="plain"><li><b>WTI spot</b>: −12.4% m/m (102.07 → 89.37 $/bbl)</li><li><b>Drilled-but-uncompleted wells (DUCs)</b>: +2.1% m/m (853 → 871 wells)</li><li><b>U.S. crude oil</b>: +2.1% m/m (13.83 → 14.11 M bbl/d)</li><li><b>New wells drilled</b>: +1.9% m/m (516 → 526 wells/month)</li><li><b>New wells completed</b>: +1.6% m/m (500 → 508 wells/month)</li></ul></div>
-        <div class="panel" style="margin-top:14px"><b>Data gaps and quality</b><ul class="plain"><li>Vaca Muerta check &#x27;new_well_spikes&#x27;: warn (1 month(s) with wells brought online at 4× or more the surrounding median (2024-01: 266 vs median 35); shown as reported, not adjusted).</li></ul></div>
+        <div class="panel" style="margin-top:14px"><b>Data gaps and quality</b><ul class="plain"><li>Last ETL attempt (2026-12-21) did not publish: Error no transitorio de la API (COPRPM): COPRPM: HTTP 403 (no se reintenta: revisar clave o parámetros). The report uses the last good data.</li><li>Vaca Muerta check &#x27;new_well_spikes&#x27;: warn (1 month(s) with wells brought online at 4× or more the surrounding median (2024-01: 266 vs median 35); shown as reported, not adjusted).</li></ul></div>
       </div>
     </div>
   </section>
@@ -142,10 +142,10 @@
     <div class="panel"><ul class="plain">
       <li>U.S. Energy Information Administration, <i>Short-Term Energy Outlook</i>, via the EIA API v2.</li>
       <li>Vaca Muerta: Secretaría de Energía de la Nación (Argentina), via <a href="https://github.com/chavobutassi/vaca-muerta-analytics">Vaca Muerta Analytics</a>.</li>
-      <li>EIA data, last successful ETL run: <span class="mono">2026-12-14T01:48:20+00:00</span></li><li>EIA data, last ETL attempt: <span class="mono">2026-12-14T01:48:20+00:00 (published)</span></li><li>Energy Intelligence rebuilt: <span class="mono">2026-12-14T01:48:21+00:00</span></li><li>Comparison rebuilt: <span class="mono">2026-12-14T01:48:22+00:00</span></li><li>Vaca Muerta Analytics pipeline run: <span class="mono">2026-12-13T14:18:31+00:00</span></li><li>Data version (EIA): <span class="mono">325f0038542692c1</span></li><li>Data version (Vaca Muerta): <span class="mono">1a98154384881f7b</span></li>
-      <li>Structured data of this report: <a href="reports/2026-W51.json">2026-W51.json</a>. Datasets: <a href="open-data.html">Open data</a>.</li>
+      <li>EIA data, last successful ETL run: <span class="mono">2026-12-15T09:20:01+00:00</span></li><li>EIA data, last ETL attempt: <span class="mono">2026-12-21T20:42:04+00:00 (failed)</span></li><li>Energy Intelligence rebuilt: <span class="mono">2026-12-15T09:20:01+00:00</span></li><li>Comparison rebuilt: <span class="mono">2026-12-14T01:48:22+00:00</span></li><li>Vaca Muerta Analytics pipeline run: <span class="mono">2026-12-13T14:18:31+00:00</span></li><li>Data version (EIA): <span class="mono">325f0038542692c1</span></li><li>Data version (Vaca Muerta): <span class="mono">1a98154384881f7b</span></li>
+      <li>Structured data of this report: <a href="reports/2026-W52.json">2026-W52.json</a>. Datasets: <a href="open-data.html">Open data</a>.</li>
     </ul></div>
-    <div class="panel" style="margin-top:14px"><b>Recent reports</b><ul class="plain"><li><a href="reports/2026-W51.html">2026-W51</a> · data through 2026-11</li><li><a href="reports/2026-W50.html">2026-W50</a> · data through 2026-11</li></ul></div>
+    <div class="panel" style="margin-top:14px"><b>Recent reports</b><ul class="plain"><li><a href="reports/2026-W52.html">2026-W52</a> · data through 2026-11</li><li><a href="reports/2026-W51.html">2026-W51</a> · data through 2026-11</li><li><a href="reports/2026-W50.html">2026-W50</a> · data through 2026-11</li></ul></div>
   </section>
 
   <footer>
