@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T20:30:50+00:00",
+ "generated_at": "2026-12-22T20:46:54+00:00",
  "sources": [
   {
    "module": "EIA ETL",
@@ -7,9 +7,9 @@
    "state": "failed",
    "outcome": "failed",
    "reason": "Error no transitorio de la API (COPRPM): COPRPM: HTTP 403 (no se reintenta: revisar clave o parámetros)",
-   "last_run": "2026-12-22T20:24:50+00:00",
+   "last_run": "2026-12-22T20:40:10+00:00",
    "last_ok": "2026-12-15T09:20:01+00:00",
-   "failed_runs": 3
+   "failed_runs": 4
   },
   {
    "module": "Permian vs Vaca Muerta",
@@ -17,8 +17,8 @@
    "state": "ok",
    "outcome": "published",
    "reason": null,
-   "last_run": "2026-12-22T20:24:51+00:00",
-   "last_ok": "2026-12-22T20:24:51+00:00",
+   "last_run": "2026-12-22T20:40:12+00:00",
+   "last_ok": "2026-12-22T20:40:12+00:00",
    "failed_runs": 0
   },
   {
@@ -27,9 +27,9 @@
    "state": "stale",
    "outcome": "kept_previous",
    "reason": "EIA source unavailable: EIA bulk STEO.zip: HTTP 403 after 3 attempts",
-   "last_run": "2026-12-22T20:25:08+00:00",
+   "last_run": "2026-12-22T20:40:28+00:00",
    "last_ok": "2026-12-15T09:21:38+00:00",
-   "failed_runs": 3
+   "failed_runs": 4
   },
   {
    "module": "Environment",
@@ -37,8 +37,8 @@
    "state": "ok",
    "outcome": "published",
    "reason": null,
-   "last_run": "2026-12-22T20:30:39+00:00",
-   "last_ok": "2026-12-22T20:30:39+00:00",
+   "last_run": "2026-12-22T20:46:01+00:00",
+   "last_ok": "2026-12-22T20:46:01+00:00",
    "failed_runs": 0
   },
   {
@@ -47,8 +47,8 @@
    "state": "ok",
    "outcome": "published",
    "reason": null,
-   "last_run": "2026-12-22T20:30:39+00:00",
-   "last_ok": "2026-12-22T20:30:39+00:00",
+   "last_run": "2026-12-22T20:46:01+00:00",
+   "last_ok": "2026-12-22T20:46:01+00:00",
    "failed_runs": 0
   },
   {
@@ -57,8 +57,8 @@
    "state": "ok",
    "outcome": "published",
    "reason": null,
-   "last_run": "2026-12-22T20:30:39+00:00",
-   "last_ok": "2026-12-22T20:30:39+00:00",
+   "last_run": "2026-12-22T20:46:01+00:00",
+   "last_ok": "2026-12-22T20:46:01+00:00",
    "failed_runs": 0
   },
   {
@@ -67,8 +67,8 @@
    "state": "ok",
    "outcome": "published",
    "reason": null,
-   "last_run": "2026-12-22T20:30:39+00:00",
-   "last_ok": "2026-12-22T20:30:39+00:00",
+   "last_run": "2026-12-22T20:46:01+00:00",
+   "last_ok": "2026-12-22T20:46:01+00:00",
    "failed_runs": 0
   },
   {
@@ -77,19 +77,19 @@
    "state": "ok",
    "outcome": "unchanged",
    "reason": null,
-   "last_run": "2026-12-22T20:30:48+00:00",
-   "last_ok": "2026-12-22T20:30:48+00:00",
+   "last_run": "2026-12-22T20:46:52+00:00",
+   "last_ok": "2026-12-22T20:46:52+00:00",
    "failed_runs": 0
   },
   {
    "module": "Well production",
    "source": "texas",
-   "state": "ok",
-   "outcome": "unchanged",
-   "reason": null,
-   "last_run": "2026-12-22T20:30:48+00:00",
+   "state": "stale",
+   "outcome": "kept_previous",
+   "reason": "https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d: SSLError",
+   "last_run": "2026-12-22T20:46:52+00:00",
    "last_ok": "2026-12-22T20:30:48+00:00",
-   "failed_runs": 0
+   "failed_runs": 1
   }
  ]
 }
