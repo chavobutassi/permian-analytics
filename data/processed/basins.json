@@ -22936,7 +22936,7 @@
  ],
  "checks_status": "pass",
  "last_attempt": {
-  "at": "2026-12-22T20:01:36+00:00",
+  "at": "2026-12-22T20:24:52+00:00",
   "outcome": "kept_previous",
   "reason": "EIA source unavailable: EIA bulk STEO.zip: HTTP 403 after 3 attempts",
   "checks": null

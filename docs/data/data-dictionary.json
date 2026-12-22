@@ -263,7 +263,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -275,7 +275,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -287,7 +287,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -299,7 +299,7 @@
    "type": "derived",
    "limitations": "Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -311,7 +311,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -323,7 +323,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -335,7 +335,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -347,7 +347,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -359,7 +359,7 @@
    "type": "derived",
    "limitations": "Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -371,7 +371,7 @@
    "type": "derived",
    "limitations": "Thresholds are set by this project, not by the EIA. Rules use actual and estimate months only.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -383,7 +383,7 @@
    "type": "derived",
    "limitations": "The latest months are flagged as estimates in permian-monthly and can be revised.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -395,7 +395,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -407,7 +407,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -419,7 +419,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -431,7 +431,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -443,7 +443,7 @@
    "type": "derived",
    "limitations": "A historical frequency, not a probability or a forecast.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -455,7 +455,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -467,7 +467,7 @@
    "type": "derived",
    "limitations": "A historical frequency, not a probability or a forecast.",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -479,7 +479,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -491,7 +491,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-alerts",
@@ -503,7 +503,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
-   "last_update": "2026-12-15"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-vs-vaca-muerta-monthly",

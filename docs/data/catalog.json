@@ -95,7 +95,7 @@
    "title": "Permian Basin energy intelligence alert rules: current status and historical frequency",
    "description": "Current evaluation of the configurable alert rules of the Permian Analytics Energy Intelligence module (production, drilling activity, productivity, base decline, DUC inventory and WTI price): status in the latest actual month, value against threshold, and how often each rule held in history. Computed from the permian-monthly dataset; no forecasts.",
    "version": "325f0038542692c1",
-   "updated": "2026-12-15",
+   "updated": "2026-12-22",
    "temporal": "2014-01/2026-11",
    "spatial": "Permian Basin (EIA region), Texas and New Mexico, United States",
    "frequency": "Rebuilt by the weekly pipeline (GitHub Actions, Mondays). The EIA publishes the STEO once a month, so values change about once a month; each release can revise past months.",
@@ -157,7 +157,7 @@
      "path": "data/permian-alerts.json",
      "url": "https://chavobutassi.github.io/permian-analytics/data/permian-alerts.json",
      "bytes": 11233,
-     "sha256": "3c8f02b6f9f7c8e64088711d51b195e4318ecb5a1d29bbaebcadea670644c0d6"
+     "sha256": "f87e06a7f66b141c53ca2b33db0ea01f20ca778ae9e0d8fea3dca93c3a02c946"
     }
    }
   },
