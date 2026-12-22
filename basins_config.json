@@ -81,7 +81,7 @@
     "publisher": "U.S. Energy Information Administration (EIA)",
     "product": "Short-Term Energy Outlook (STEO)",
     "api": "https://api.eia.gov/v2/steo/data/",
-    "bulk": "https://api.eia.gov/bulk/STEO.zip",
+    "bulk": "https://www.eia.gov/opendata/bulk/STEO.zip",
     "page": "https://www.eia.gov/outlooks/steo/",
     "regions_note": "The EIA STEO regions are groups of counties defined by the EIA; they are not the geological basin outlines. The locations above are descriptive only."
   }
