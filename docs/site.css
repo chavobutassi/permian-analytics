@@ -19,6 +19,7 @@
 .site-hd .live .warn{color:#f2a33a}
 .site-hd .dot{width:8px;height:8px;border-radius:50%;background:#4cc38a;flex:none;animation:site-pulse 2.4s infinite}
 .site-hd .dot.static{background:#8da4b5;animation:none}
+.site-hd .dot.failed{background:#f2a33a;animation:none}
 @keyframes site-pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.5)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
 @media(prefers-reduced-motion:reduce){.site-hd .dot{animation:none}}
 
