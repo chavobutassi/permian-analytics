@@ -198,7 +198,7 @@ explore_eia.py   →  discovers the Permian series available in the EIA API
 - **Catalog:** [catalog.json](https://chavobutassi.github.io/permian-analytics/data/catalog.json) lists version (data fingerprint), last update, coverage, sources, methodology, limitations, row count and SHA-256 of every file.
 - **Search engines:** `open-data.html` is static HTML (readable without JavaScript) with Schema.org `DataCatalog` / `Dataset` JSON-LD for Google Dataset Search. `sitemap.xml` lists the pages with dates taken from the data, so it does not change between runs without new data. `index.html`, `briefing.html` and `compare.html` carry a `<noscript>` summary of the latest figures, written between `<!--OPEN_DATA_SUMMARY-->` markers.
 - **robots.txt:** crawlers only read it at the root of a host. On GitHub Pages this site lives under `/permian-analytics/`, so `docs/robots.txt` takes effect only with a custom domain; until then the sitemap is submitted in Google Search Console.
-- **License:** none declared yet for the derived files. The EIA, the Secretaría de Energía, TexNet, the World Bank (CC BY 4.0, with attribution to NOAA, the Payne Institute and the World Bank/GFMR), the EPA and the Texas RRC keep their own terms, listed per dataset. The FracFocus wells snapshot is not republished as open data.
+- **License:** derived files are CC BY 4.0. The EIA, the Secretaría de Energía, TexNet, the World Bank (CC BY 4.0, with attribution to NOAA, the Payne Institute and the World Bank/GFMR), the EPA and the Texas RRC keep their own terms, listed per dataset. The FracFocus wells snapshot is not republished as open data.
 
 ## Weekly Energy Report
 
@@ -289,11 +289,11 @@ The `.env` file holds the API key and is excluded from version control via `.git
 ## Roadmap
 
 - **Well-level analytics, next steps:** the OCD's own bulk files (FTP) for every New Mexico well instead of a sample; Texas well-level allocation for multi-well leases.
-- **Archiving:** first release (1.0.0) on Zenodo once a license is chosen; see [PUBLISHING.md](PUBLISHING.md).
+- **Archiving:** first release (1.0.0) on Zenodo see [PUBLISHING.md](PUBLISHING.md).
 
 ## License
 
-**Not declared yet.** Until a license is added, the code and the derived data are published for consultation, and reuse rights are not formally granted. Choosing one is the first step of [PUBLISHING.md](PUBLISHING.md). The original data keep their own terms: EIA publications are in the public domain, and the EIA asks to be acknowledged. Argentine data follow the terms of datos.energia.gob.ar.
+Code: [MIT](LICENSE). Derived datasets in `docs/data/`: [CC BY 4.0](docs/data/LICENSE). The original data keep their own terms: EIA publications are in the public domain, and the EIA asks to be acknowledged. Argentine data follow the terms of datos.energia.gob.ar.
 
 ## Tech stack
 

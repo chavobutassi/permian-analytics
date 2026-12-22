@@ -800,7 +800,7 @@ def render_page(datasets: list[dict], catalog: dict, summary: dict) -> str:
       <ul>
         <li><b>Traceability.</b> Each dataset states its source, last update, version and methodology. The per-series EIA lineage and every pipeline run are recorded in the <a href="{REPO_URL}">repository</a> (<code>data/processed/_metadata.json</code>, <code>run_log.jsonl</code>); quality checks are described in <a href="{REPO_URL}/blob/main/DATA_ENGINEERING.md">DATA_ENGINEERING.md</a>.</li>
         <li><b>Verify a download.</b> Compare its SHA-256 with <a href="data/catalog.json">catalog.json</a>.</li>
-        <li><b>Original sources.</b> The EIA and the Secretaría de Energía keep their own terms of use; please also cite them. No license has been declared yet for the derived files in this repository.</li>
+        <li><b>Original sources.</b> The EIA and the Secretaría de Energía keep their own terms of use; please also cite them. The derived datasets are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under MIT.</li>
         <li><b>Versions and DOI.</b> Software version <span class="mono">{e(catalog['software_version'] or '—')}</span>. {doi_html} Full methodology, sources and limitations: <a href="{REPO_URL}/blob/main/METHODOLOGY.md">METHODOLOGY.md</a>. Reference formats (APA, BibTeX, RIS): <a href="{REPO_URL}/blob/main/CITING.md">CITING.md</a>.</li>
         <li><b>Suggested citation</b> (replace the version and access date):
           <pre>Butassi, C. J. ({catalog['updated'][:4]}). Permian Analytics open data: {datasets[0]['info']['id']} (version {e(ver or '')}). {BASE_URL}data/{datasets[0]['info']['id']}.csv. Source: U.S. Energy Information Administration, Short-Term Energy Outlook. Accessed [date].</pre></li>
@@ -1073,8 +1073,8 @@ def build() -> dict:
         "repository": REPO_URL,
         "updated": updated,
         **project_meta(),
-        "license": None,
-        "license_note": "No license declared yet for the derived files; original sources keep their own terms.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Derived files: CC BY 4.0. Original sources keep their own terms.",
         "datasets": [{**{k: d["info"][k] for k in ("id", "title", "description", "version", "updated", "temporal",
                                                     "spatial", "frequency", "methodology", "limitations", "sources", "keywords")},
                       "rows": d["rows"], "columns": [v["variable"] for v in d["vars"]],

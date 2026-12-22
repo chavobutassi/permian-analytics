@@ -31,6 +31,9 @@ authors:
     given-names: Claudio Julián
 repository-code: "https://github.com/chavobutassi/permian-analytics"
 url: "https://chavobutassi.github.io/permian-analytics/"
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - Permian Basin
   - shale oil

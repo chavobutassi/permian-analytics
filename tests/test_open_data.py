@@ -74,7 +74,7 @@ def test_every_column_documented(site):
 def test_catalog_checksums_and_metadata(site):
     cat = site["catalog"]
     assert [x["id"] for x in cat["datasets"]] == DATASETS
-    assert cat["license"] is None  # no license declared yet: never invent one
+    assert cat["license"] == "https://creativecommons.org/licenses/by/4.0/"
     for ds in cat["datasets"]:
         for k in ("version", "updated", "temporal", "methodology", "limitations", "sources", "frequency"):
             assert ds[k], (ds["id"], k)

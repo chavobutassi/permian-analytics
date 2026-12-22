@@ -28,6 +28,7 @@
   ],
   "language": "eng",
   "access_right": "open",
+  "license": "mit",
   "related_identifiers": [
     {
       "identifier": "https://chavobutassi.github.io/permian-analytics/",
@@ -60,5 +61,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Original data: U.S. Energy Information Administration, Short-Term Energy Outlook. EIA publications are in the public domain; the EIA asks users to acknowledge the source with its publication date (https://www.eia.gov/about/copyrights_reuse.php). Vaca Muerta data: Secretaría de Energía de la Nación (Argentina), datos.energia.gob.ar, under the terms of that portal. Please cite the original sources together with this record."
+  "notes": "The code is MIT. The derived datasets in docs/data/ are CC BY 4.0. Data from original sources keep their own terms. Original data: U.S. Energy Information Administration, Short-Term Energy Outlook. EIA publications are in the public domain; the EIA asks users to acknowledge the source with its publication date (https://www.eia.gov/about/copyrights_reuse.php). Vaca Muerta data: Secretaría de Energía de la Nación (Argentina), datos.energia.gob.ar, under the terms of that portal. Please cite the original sources together with this record."
 }
