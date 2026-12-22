@@ -8,8 +8,8 @@
  "doi": null,
  "citation_guide": "https://github.com/chavobutassi/permian-analytics/blob/main/CITING.md",
  "methodology": "https://github.com/chavobutassi/permian-analytics/blob/main/METHODOLOGY.md",
- "license": null,
- "license_note": "No license declared yet for the derived files; original sources keep their own terms.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "license_note": "Derived files: CC BY 4.0. Original sources keep their own terms.",
  "datasets": [
   {
    "id": "permian-monthly",
