@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "variables": [
   {
    "dataset": "permian-monthly",
@@ -1091,7 +1091,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1103,7 +1103,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1115,7 +1115,7 @@
    "type": "derived",
    "limitations": "Detection improved as TexNet added stations from 2017; small events are undercounted in early years.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1127,7 +1127,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1139,7 +1139,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1151,7 +1151,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1163,7 +1163,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1175,7 +1175,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1187,7 +1187,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1199,7 +1199,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1211,7 +1211,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1223,7 +1223,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-seismicity-monthly",
@@ -1235,7 +1235,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated continuously (new events daily; analysts review automatic solutions).",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1247,7 +1247,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1259,7 +1259,7 @@
    "type": "derived",
    "limitations": "Satellite estimate, not a reported volume.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1271,7 +1271,7 @@
    "type": "derived",
    "limitations": "A location can group several nearby flares.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1283,7 +1283,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1295,7 +1295,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1307,7 +1307,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1319,7 +1319,7 @@
    "type": "measured",
    "limitations": "Empty before 2014 and for incomplete years.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1331,7 +1331,7 @@
    "type": "measured",
    "limitations": "Empty before 2014 and for incomplete years.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1343,7 +1343,7 @@
    "type": "derived",
    "limitations": "Indicative: the flare area and the production region are defined differently.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1355,7 +1355,7 @@
    "type": "derived",
    "limitations": "Indicative: the flare area and the production region are defined differently.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1367,7 +1367,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1379,7 +1379,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1391,7 +1391,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1403,7 +1403,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1415,7 +1415,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1427,7 +1427,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-gas-flaring-annual",
@@ -1439,7 +1439,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the World Bank; a new file needs a new address in environment_config.json.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1451,7 +1451,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1463,7 +1463,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1475,7 +1475,7 @@
    "type": "measured",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1487,7 +1487,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1499,7 +1499,7 @@
    "type": "derived",
    "limitations": "Mostly calculated with emission factors; not measured.",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1511,7 +1511,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1523,7 +1523,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1535,7 +1535,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "ghgrp-methane-basins-annual",
@@ -1547,7 +1547,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1559,7 +1559,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1571,7 +1571,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1583,7 +1583,7 @@
    "type": "key",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1595,7 +1595,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1607,7 +1607,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1619,7 +1619,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-methane-sources-annual",
@@ -1631,7 +1631,7 @@
    "type": "derived",
    "limitations": "",
    "frequency": "Rebuilt by the weekly pipeline (Mondays). The source itself is updated once a year by the EPA, about ten months after the reporting year ends.",
-   "last_update": "2026-12-21"
+   "last_update": "2026-12-22"
   },
   {
    "dataset": "permian-well-production-monthly",

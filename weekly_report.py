@@ -545,6 +545,7 @@ def render_html(r: dict, prefix: str, canonical: str, archive: list[dict]) -> st
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <script src="{prefix}analytics.js" defer></script>
+<script src="{prefix}fold.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -647,6 +648,7 @@ def render_archive(archive: list[dict]) -> str:
 <link rel="canonical" href="{BASE_URL}reports/index.html">
 <link rel="alternate" type="application/rss+xml" title="Permian Weekly Energy Report" href="feed.xml">
 <script src="../analytics.js" defer></script>
+<script src="../fold.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>{STYLE}</style>

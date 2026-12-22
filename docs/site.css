@@ -26,3 +26,14 @@
 /* Text summary shown only when JavaScript is off (written by open_data.py) */
 .noscript-summary{max-width:88ch;margin:10px 0 14px;padding:10px 14px;border:1px solid #1c3a4d;border-radius:10px;background:#0e2230;color:#b9c9d6;font-size:14px;line-height:1.55}
 .noscript-summary a{color:#f2a33a}
+
+/* folded sections (fold.js, phones only) */
+.fold-h{cursor:pointer}
+.fold-h h2{flex:1}
+.fold-btn{all:unset;display:flex;justify-content:space-between;gap:10px;width:100%;cursor:pointer}
+.fold-btn::after{content:"−";color:#f2a33a}
+.folded .fold-btn::after{content:"+"}
+.fold-btn:focus-visible{outline:2px solid #f2a33a;outline-offset:2px}
+.blk.folded>*:not(.sec-h){display:none!important}
+.blk.folded{padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:10px}
+@media print{.blk.folded>*:not(.sec-h){display:revert!important}}
