@@ -27,6 +27,14 @@
 .noscript-summary{max-width:88ch;margin:10px 0 14px;padding:10px 14px;border:1px solid #1c3a4d;border-radius:10px;background:#0e2230;color:#b9c9d6;font-size:14px;line-height:1.55}
 .noscript-summary a{color:#f2a33a}
 
+/* EN / ES switch added by i18n.js; stays visible when the navigation scrolls on small screens */
+.pagenav .langsw{position:sticky;right:0;margin-left:auto;display:flex;align-items:center;gap:2px;padding:0 0 0 10px;background:#050f15;flex:none}
+.langsw button{font:600 12px/1 "IBM Plex Mono",monospace;color:#7f97a8;background:none;border:1px solid #1c3a4d;border-radius:6px;padding:6px 9px;cursor:pointer}
+.langsw button:hover{color:#fff}
+.langsw button[aria-pressed="true"]{color:#07141c;background:#f2a33a;border-color:#f2a33a}
+@media(min-width:900px){.pagenav a{padding-left:11px;padding-right:11px}}
+html[lang="es"] .pagenav a{font-size:12.5px;padding-left:9px;padding-right:9px}
+.pagenav .wrap{max-width:1320px}
 /* folded sections (fold.js, phones only) */
 .fold-h{cursor:pointer}
 .fold-h h2{flex:1}
