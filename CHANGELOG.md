@@ -17,6 +17,8 @@ release is planned as **1.0.0** and will contain the section below.
 Planned as 1.0.0, the first archived release. Content as of December 2026:
 
 ### Added
+- "Signals at a glance" panel on the dashboard: the status of the alert rules by
+  variable, and a warning when the last data check failed.
 - Data health report (`health.py`): after each run it lists, per source, whether it
   refreshed, when it was last confirmed and how many runs in a row it has failed,
   with a workflow warning for each one that did not.
