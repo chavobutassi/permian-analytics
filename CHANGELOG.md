@@ -15,6 +15,8 @@ Version 1.0.0 is the first release archived on Zenodo.
 
 ## [1.0.0] - 2026-12-25
 
+Zenodo DOI of this version: https://doi.org/10.5281/zenodo.25642857
+
 First archived release. Content as of December 2026:
 
 ### Added

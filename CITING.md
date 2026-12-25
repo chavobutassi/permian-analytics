@@ -1,16 +1,13 @@
 # Citing Permian Analytics
 
-> **Status: not yet archived.** No DOI has been issued for this project yet.
-> Until the first Zenodo release, cite the repository URL with the commit or the
-> access date (templates below). This file will list the DOIs once Zenodo has
-> minted them; do not use a DOI that does not appear here or in `CITATION.cff`.
+> **Archived on Zenodo.** Concept DOI: https://doi.org/10.5281/zenodo.25642856 · version 1.0.0: https://doi.org/10.5281/zenodo.25642857
 
 GitHub reads [`CITATION.cff`](CITATION.cff) and offers APA and BibTeX through
 the **Cite this repository** button on the repository page.
 
 ## Two kinds of DOI
 
-When the project is archived on Zenodo there will be two kinds of DOI:
+There are two kinds of DOI:
 
 | DOI | Points to | Use it when |
 |---|---|---|
@@ -22,8 +19,8 @@ past months with every monthly STEO release, so the live data change.
 
 | | DOI |
 |---|---|
-| Concept DOI (all versions) | *pending: not issued yet* |
-| Version DOIs | *pending: listed per version in [CHANGELOG.md](CHANGELOG.md) after each release* |
+| Concept DOI (all versions) | [10.5281/zenodo.25642856](https://doi.org/10.5281/zenodo.25642856) |
+| Version 1.0.0 | [10.5281/zenodo.25642857](https://doi.org/10.5281/zenodo.25642857) |
 
 ## Reference formats
 
@@ -72,27 +69,11 @@ UR  - https://doi.org/[version DOI]
 ER  -
 ```
 
-### Before archiving (no DOI yet)
+### Version 1.0.0
 
 **APA 7**
 
-> Butassi, C. J. (2026). *Permian Analytics: Automated analytics and open data on Permian Basin oil and gas production* [Computer software and data]. GitHub. Retrieved [access date], from https://github.com/chavobutassi/permian-analytics
-
-To pin the exact code and data, add the commit:
-`https://github.com/chavobutassi/permian-analytics/tree/[commit SHA]`.
-
-**BibTeX**
-
-```bibtex
-@misc{butassi_permian_analytics_github,
-  author       = {Butassi, Claudio Julián},
-  title        = {{Permian Analytics: Automated analytics and open data on Permian Basin oil and gas production}},
-  year         = {2026},
-  howpublished = {GitHub repository},
-  url          = {https://github.com/chavobutassi/permian-analytics},
-  note         = {Accessed [access date]; commit [commit SHA]}
-}
-```
+> Butassi, C. J. (2026). *Permian Analytics: Automated analytics and open data on Permian Basin oil and gas production* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25642857
 
 ### Citing a dataset file
 

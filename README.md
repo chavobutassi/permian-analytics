@@ -2,6 +2,7 @@
 
 **Automated, reproducible analytics and open data on Permian Basin oil and gas production, built on official U.S. Energy Information Administration (EIA) data.**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642856.svg)](https://doi.org/10.5281/zenodo.25642856)
 [![Weekly data refresh](https://github.com/chavobutassi/permian-analytics/actions/workflows/refresh.yml/badge.svg)](https://github.com/chavobutassi/permian-analytics/actions/workflows/refresh.yml)
 
 | | |
@@ -14,7 +15,7 @@
 | **Methodology, sources, limitations** | [METHODOLOGY.md](METHODOLOGY.md) |
 | **How to cite** | [CITING.md](CITING.md) · [CITATION.cff](CITATION.cff) |
 | **Version** | `1.0.0` ([CHANGELOG.md](CHANGELOG.md), [VERSIONING.md](VERSIONING.md)) |
-| **DOI** | Not issued yet. The project will be archived on Zenodo with its first release ([PUBLISHING.md](PUBLISHING.md)) |
+| **DOI** | [10.5281/zenodo.25642856](https://doi.org/10.5281/zenodo.25642856) (all versions) |
 | **Author** | Claudio Julián Butassi, Data & Business Intelligence Analyst |
 
 ---
@@ -97,15 +98,15 @@ The complete list is in [METHODOLOGY.md](METHODOLOGY.md#8-limitations).
 
 ## Citation
 
-> **No DOI has been issued yet.** The project is prepared for archiving on Zenodo (metadata in [`.zenodo.json`](.zenodo.json) and [`CITATION.cff`](CITATION.cff)), but it has not been published there. Until then, cite the repository with the commit or the access date.
+> Archived on Zenodo. Concept DOI: https://doi.org/10.5281/zenodo.25642856 · version 1.0.0: https://doi.org/10.5281/zenodo.25642857
 
 - GitHub offers APA and BibTeX through **Cite this repository**, read from [`CITATION.cff`](CITATION.cff).
-- After archiving there will be a **concept DOI**, which refers to the project and always resolves to its latest version, and one **version DOI** per release, which points to code and data exactly as released. Cite a version DOI when you rely on specific values: the EIA revises past data.
+- There is a **concept DOI**, which refers to the project and always resolves to its latest version, and one **version DOI** per release, which points to code and data exactly as released. Cite a version DOI when you rely on specific values: the EIA revises past data.
 - Reference formats (APA, Chicago, IEEE, BibTeX, RIS), dataset citation and how to credit the original sources: [CITING.md](CITING.md).
 
-Current citation (pre-release):
+Current citation:
 
-> Butassi, C. J. (2026). *Permian Analytics: Automated analytics and open data on Permian Basin oil and gas production* [Computer software and data]. GitHub. https://github.com/chavobutassi/permian-analytics
+> Butassi, C. J. (2026). *Permian Analytics: Automated analytics and open data on Permian Basin oil and gas production* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25642857
 
 ## Versioning and releases
 
