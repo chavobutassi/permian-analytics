@@ -31,6 +31,7 @@ authors:
     given-names: Claudio Julián
 repository-code: "https://github.com/chavobutassi/permian-analytics"
 url: "https://chavobutassi.github.io/permian-analytics/"
+doi: 10.5281/zenodo.25642856
 license:
   - MIT
   - CC-BY-4.0
@@ -52,7 +53,7 @@ keywords:
   - energy analytics
   - open data
   - reproducible research
-version: 1.0.0
+version: 1.1.0-dev
 date-released: '2026-12-25'
 references:
   - type: data
@@ -77,3 +78,7 @@ references:
       - family-names: Butassi
         given-names: Claudio Julián
     repository-code: "https://github.com/chavobutassi/vaca-muerta-analytics"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25642857
+    description: Version 1.0.0 (archived release on Zenodo)
