@@ -101,6 +101,19 @@ def test_open_data_shows_current_version():
 def sandbox(tmp_path, monkeypatch):
     for f in ["VERSION", "CITATION.cff", ".zenodo.json", "CHANGELOG.md"]:
         shutil.copy(ROOT / f, tmp_path / f)
+    # start every run from the state before a first release, whatever the repository holds today
+    (tmp_path / "VERSION").write_text("1.0.0-dev\n", encoding="utf-8")
+    cff = (tmp_path / "CITATION.cff").read_text(encoding="utf-8")
+    cff = re.sub(r"^license:.*\n(?:[ \t]+- .*\n)*", "", cff, flags=re.M)
+    cff = re.sub(r"^date-released:.*\n", "", cff, flags=re.M)
+    cff = re.sub(r"^version:.*$", "version: 1.0.0-dev", cff, count=1, flags=re.M)
+    (tmp_path / "CITATION.cff").write_text(cff, encoding="utf-8")
+    z = json.loads((tmp_path / ".zenodo.json").read_text(encoding="utf-8"))
+    z.pop("license", None)
+    (tmp_path / ".zenodo.json").write_text(json.dumps(z), encoding="utf-8")
+    log = (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
+    log = re.sub(r"^## \[\d+\.\d+\.\d+\] - .*\n", "", log, flags=re.M)
+    (tmp_path / "CHANGELOG.md").write_text(log, encoding="utf-8")
     for name, f in [("VERSION_F", "VERSION"), ("CFF", "CITATION.cff"), ("ZENODO", ".zenodo.json"),
                     ("CHANGELOG", "CHANGELOG.md")]:
         monkeypatch.setattr(release, name, tmp_path / f)
