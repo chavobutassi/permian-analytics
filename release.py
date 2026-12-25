@@ -110,7 +110,7 @@ def check(release: bool = False, tag: str | None = None) -> list[str]:
             errors.append("CITATION.cff date-released differs from the CHANGELOG date")
         if not license_file():
             errors.append("no LICENSE file: choose a license before the first archived release (PUBLISHING.md, step 1)")
-        if not cff_field("license", cff_text):
+        if not re.search(r"^license:(?:[ \t]+\S|[ \t]*\n[ \t]+- )", cff_text, re.M):
             errors.append("CITATION.cff has no license")
         if not zen.get("license"):
             errors.append(".zenodo.json has no license")

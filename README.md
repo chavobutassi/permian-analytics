@@ -13,7 +13,7 @@
 | **U.S. shale basins** (Permian, Bakken, Eagle Ford, Haynesville, Appalachia) | https://chavobutassi.github.io/permian-analytics/basins.html |
 | **Methodology, sources, limitations** | [METHODOLOGY.md](METHODOLOGY.md) |
 | **How to cite** | [CITING.md](CITING.md) · [CITATION.cff](CITATION.cff) |
-| **Version** | `1.0.0-dev`, not released yet ([CHANGELOG.md](CHANGELOG.md), [VERSIONING.md](VERSIONING.md)) |
+| **Version** | `1.0.0` ([CHANGELOG.md](CHANGELOG.md), [VERSIONING.md](VERSIONING.md)) |
 | **DOI** | Not issued yet. The project will be archived on Zenodo with its first release ([PUBLISHING.md](PUBLISHING.md)) |
 | **Author** | Claudio Julián Butassi, Data & Business Intelligence Analyst |
 

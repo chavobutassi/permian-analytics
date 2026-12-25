@@ -9,12 +9,13 @@ Weekly data refreshes are **not** versions: they change the data, not the
 software or the published data contract. Each data vintage is identified by its
 fingerprint (`version` in [`catalog.json`](https://chavobutassi.github.io/permian-analytics/data/catalog.json)).
 
-No version has been released or archived on Zenodo yet. The first archived
-release is planned as **1.0.0** and will contain the section below.
+Version 1.0.0 is the first release archived on Zenodo.
 
 ## [Unreleased]
 
-Planned as 1.0.0, the first archived release. Content as of December 2026:
+## [1.0.0] - 2026-12-25
+
+First archived release. Content as of December 2026:
 
 ### Added
 - On phones, page sections start folded and open from their title.
